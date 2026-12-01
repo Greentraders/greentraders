@@ -10,7 +10,7 @@
     :root { --primary:#04153d; --accent:#15803d; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1; --danger:#dc2626; --whatsapp:#16a34a; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
     body { background:var(--bg); color:var(--text); padding-bottom:92px; }
-    body.tab-customer { padding-bottom:24px; }
+    body.tab-reports { padding-bottom:24px; }
     body.multi-move-active { padding-bottom:130px; }
 
     .app-header { background:var(--primary); color:#fff; padding:8px 10px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
@@ -40,16 +40,22 @@
     .btn-danger { background:#fee2e2; color:var(--danger); }
     .btn-sm { padding:6px 9px; font-size:0.76rem; border-radius:6px; }
 
-    body.tab-customer .admin-only, body.tab-customer .order-only { display:none !important; }
-    body.tab-order .admin-only { display:none !important; }
-    body.tab-admin .order-only { display:none !important; }
+    body.tab-customer .admin-only, body.tab-customer .order-only, body.tab-customer .reports-only { display:none !important; }
+    body.tab-order .admin-only, body.tab-order .reports-only, body.tab-order .catalogue-bottom-bar { display:none !important; }
+    body.tab-admin .order-only, body.tab-admin .reports-only { display:none !important; }
+    body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
+    body:not(.tab-reports) .reports-only { display:none !important; }
     body:not(.tab-admin) .product-card.excluded { display:none !important; }
     body.multi-move-active .bottom-bar { display:none !important; }
 
     .container { max-width:1100px; margin:10px auto; padding:0 8px; }
     .toolbar, .admin-bar, .order-top-box { background:var(--card); padding:9px; border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,0.06); display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:9px; }
-    .admin-bar { justify-content:space-between; }
-    .admin-bar-btns { display:flex; flex-wrap:wrap; gap:6px; }
+    .admin-bar { flex-direction:column; align-items:stretch; gap:8px; }
+    .admin-bar-btns { display:grid; grid-template-columns:repeat(2, 1fr); gap:6px; width:100%; }
+    @media (min-width:620px) { .admin-bar-btns { grid-template-columns:repeat(3, 1fr); } }
+    @media (min-width:960px) { .admin-bar-btns { grid-template-columns:repeat(6, 1fr); } }
+    .admin-bar-btns .btn { width:100%; height:36px; padding:6px 8px; font-size:0.75rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; justify-content:center; }
+    .admin-bar-status-row { display:flex; justify-content:flex-end; align-items:center; }
     .order-top-box { border:1.5px solid #86efac; background:#f0fdf4; }
     .search-box { flex:1; min-width:140px; }
     input, select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff; color:var(--text); }
@@ -183,6 +189,9 @@
     .sku-table { width:100%; border-collapse:collapse; font-size:0.8rem; }
     .sku-table th, .sku-table td { border-bottom:1px solid #e2e8f0; padding:7px 4px; text-align:left; }
     .sku-table th { background:#f1f5f9; font-size:0.74rem; color:#334155; }
+    .user-report-card { background:#fff; border-radius:13px; border:1px solid #cbd5e1; padding:11px; box-shadow:0 1px 5px rgba(0,0,0,0.06); margin-bottom:10px; }
+    .user-profile-strip { background:#f0fdf4; border:1.5px solid #86efac; border-radius:11px; padding:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .desig-pill { display:inline-block; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:999px; background:#dbeafe; color:#1e40af; margin-left:4px; vertical-align:middle; }
 
     .toast { position:fixed; top:82px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:10px 18px; border-radius:999px; font-size:0.85rem; z-index:200; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.28); text-align:center; max-width:90%; }
     .empty-state { text-align:center; padding:48px 16px; background:#fff; border-radius:12px; color:var(--muted); }
@@ -432,16 +441,20 @@
     </div>
     <div class="top-tabs" id="topTabs">
       <button class="top-tab active" id="tabCustomer" onclick="switchTab('customer')">🛍️ Catalogue</button>
-      <button class="top-tab" id="tabOrder" onclick="switchTab('order')">🛒 Take Order</button>
+      <button class="top-tab" id="tabOrder" onclick="switchTab('order')">🛒 Order</button>
+      <button class="top-tab" id="tabReports" onclick="switchTab('reports')" style="display:none;">📊 Reports</button>
       <button class="top-tab" id="tabAdmin" onclick="switchTab('admin')">👑 Admin & PDF</button>
     </div>
   </header>
 
   <main class="container">
     <div class="order-top-box order-only">
-      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; font-weight:700; color:#14532d;">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.78rem; font-weight:700; color:#14532d; flex-wrap:wrap;">
         <span id="loggedBookerBadge">👤 Logged in: Admin</span>
-        <button class="btn btn-danger btn-sm" style="padding:3px 8px; font-size:0.72rem;" onclick="logoutBooker()">🚪 Logout</button>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <button type="button" class="btn btn-secondary btn-sm user-pass-only" id="btnOrderChangePass" style="padding:3px 8px; font-size:0.72rem; display:none;" onclick="openUserPassModal()">🔑 Password</button>
+          <button class="btn btn-danger btn-sm" style="padding:3px 8px; font-size:0.72rem;" onclick="logoutBooker()">🚪 Logout</button>
+        </div>
       </div>
       <div style="flex:1.4; min-width:150px;">
         <input type="text" id="activeShopName" placeholder="🏪 Shop Name (e.g. Bismillah Store)" oninput="saveActiveShopDraft()" />
@@ -450,7 +463,7 @@
       <button class="btn btn-primary btn-sm" id="btnMyOrdersBadge" onclick="handleMyOrdersClick()">📊 Orders (<span id="todayOrderBadge">0</span>)</button>
     </div>
 
-    <div class="toolbar">
+    <div class="toolbar catalogue-only">
       <div class="search-box"><input type="text" id="searchInput" placeholder="Search product name or pack..." oninput="renderProducts()" /></div>
       <div style="min-width:125px;"><select id="categoryFilter" onchange="renderProducts()"><option value="ALL">All Categories</option></select></div>
       <button class="btn btn-secondary btn-sm" id="btnGridToggle" onclick="toggleAppGrid()">📱 1-Col Big</button>
@@ -459,13 +472,15 @@
     <div class="admin-bar admin-only">
       <div class="admin-bar-btns">
         <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Item</button>
-        <button class="btn btn-whatsapp btn-sm" onclick="openUsersModal()">👥 Add / Manage Bookers (<span id="bookersCountLbl">0</span>)</button>
+        <button class="btn btn-whatsapp btn-sm" onclick="openUsersModal()">👥 Add / Manage Team (<span id="bookersCountLbl">0</span>)</button>
         <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Multi-Move</button>
         <button class="btn btn-gold btn-sm" id="btnUploadBannerQuick" onclick="openSettingsModal()">⚙️ Shop & Cloud</button>
         <button class="btn btn-secondary btn-sm" onclick="openDayEndModal()">🧾 Invoices</button>
         <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Lock Admin</button>
       </div>
-      <span class="cloud-pill" id="cloudStatusPill">📴 Local Only</span>
+      <div class="admin-bar-status-row">
+        <span class="cloud-pill" id="cloudStatusPill">📴 Local Only</span>
+      </div>
     </div>
 
     <div class="multi-move-banner admin-only">
@@ -486,20 +501,70 @@
       </div>
     </div>
 
-    <div class="catalog-clock-strip">
+    <div class="catalog-clock-strip catalogue-only">
       <span id="catalogLiveCount" style="font-size:0.78rem; font-weight:700; color:#475569;">Catalogue</span>
     </div>
-    <div id="productGrid" class="product-grid"></div>
+    <div id="productGrid" class="product-grid catalogue-only"></div>
+
+    <!-- User Reports & Account Section (For Non-Admin Team Members) -->
+    <section id="userReportsSection" class="reports-only">
+      <div class="user-profile-strip">
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:0.9rem; font-weight:800; color:#04153d;" id="userRepProfileName">👤 Team Member</div>
+          <div style="font-size:0.74rem; color:#15803d; font-weight:700;" id="userRepProfileSub">My Booking Summary & Invoices</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnUserRepSync" onclick="syncUserReportsNow()">🔄 Sync</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openUserPassModal()">🔑 Change Password</button>
+        </div>
+      </div>
+
+      <div class="user-report-card">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+          <input type="date" id="userReportDate" style="flex:1; min-width:130px;" onchange="loadUserReportsForDate(true)" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadUserReportsForDate(true)">🔄 Refresh</button>
+        </div>
+        <div style="margin-bottom:9px;">
+          <input type="text" id="userReportSearch" placeholder="🔍 Invoice # (e.g. GT01/021226) ya Shop Name..." oninput="renderUserReportsUI()" />
+        </div>
+        <div class="summary-grid" style="margin-bottom:10px;">
+          <div class="summary-tile"><span>My Invoices</span><strong id="urOrdersCount">0</strong></div>
+          <div class="summary-tile"><span>Total Qty (+Free)</span><strong id="urQtyCount">0</strong></div>
+          <div class="summary-tile"><span>Total Discount</span><strong id="urDiscTotal" style="color:#dc2626;">Rs. 0</strong></div>
+          <div class="summary-tile"><span>Total Order Amount</span><strong id="urNetTotal">Rs. 0</strong></div>
+        </div>
+        <div class="report-tabs" style="margin-bottom:10px;">
+          <button type="button" class="report-tab active" id="urTabSkus" onclick="switchUserReportSubTab('skus')">📦 All SKU-Wise Summary</button>
+          <button type="button" class="report-tab" id="urTabInvoices" onclick="switchUserReportSubTab('invoices')">🧾 My Invoices</button>
+        </div>
+
+        <div id="userRepSkuPanel">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button type="button" class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="downloadUserSkuPDF()">📕 Save SKU PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="printUserSkuSummary()">🖨️ Print SKU</button>
+            <button type="button" class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="shareUserSkuPDF()">📤 Share PDF</button>
+          </div>
+          <div id="userRepSkuTableWrap" style="overflow-x:auto;"></div>
+        </div>
+
+        <div id="userRepInvoicesPanel" style="display:none;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button type="button" class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="downloadUserShopWisePDF()">📕 Save Invoices PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="printUserInvoicesSummary()">🖨️ Print List</button>
+          </div>
+          <div id="userRepInvoicesList"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="dragGhost" class="drag-ghost">Moving item...</div>
 
-  <div class="bottom-bar admin-only">
+  <div class="bottom-bar catalogue-bottom-bar">
     <div class="bottom-inner">
       <button class="btn btn-primary" id="btnSavePdf" onclick="handleDownloadPDF()">📄 Save PDF</button>
       <button class="btn btn-gold" onclick="printCatalogueDirect()">🖨️ Print</button>
       <button class="btn btn-whatsapp" id="btnShareWa" onclick="handleShareWhatsAppPDF()">📲 Share PDF WhatsApp</button>
-      <button class="btn btn-secondary" onclick="handleShareWhatsAppText()">💬 Text List</button>
     </div>
   </div>
 
@@ -570,25 +635,73 @@
     </div>
   </div>
 
-  <!-- Manage Bookers Modal -->
+  <!-- Manage Team Modal -->
   <div class="modal-backdrop" id="usersModal">
     <div class="modal" style="max-width:520px;">
-      <div class="modal-header"><h2>👥 Add / Manage Bookers</h2><button class="close-btn" onclick="closeModal('usersModal')">&times;</button></div>
+      <div class="modal-header"><h2>👥 Add / Manage Team</h2><button class="close-btn" onclick="closeModal('usersModal')">&times;</button></div>
       <div class="modal-body">
         <form onsubmit="createBookerUser(event)" style="background:#f0fdf4; padding:10px; border-radius:10px; border:1px solid #86efac; display:flex; flex-direction:column; gap:8px;">
-          <strong style="font-size:0.86rem; color:var(--primary);">+ Create New Booker ID</strong>
+          <strong style="font-size:0.86rem; color:var(--primary);">+ Create New Team Member</strong>
           <div class="form-row">
-            <div class="form-group"><label>Booker Full Name *</label><input type="text" id="newBkName" placeholder="e.g. Ali Raza" required /></div>
-            <div class="form-group"><label>Area / Route</label><input type="text" id="newBkArea" placeholder="e.g. Shaheenabad" /></div>
+            <div class="form-group"><label>Member Full Name *</label><input type="text" id="newBkName" placeholder="e.g. Ali Raza" required /></div>
+            <div class="form-group">
+              <label>Designation *</label>
+              <input type="text" id="newBkDesignation" list="designationSuggestions" placeholder="e.g. Order Booker" required />
+              <datalist id="designationSuggestions">
+                <option value="Order Booker">
+                <option value="Sales Officer">
+                <option value="Area Manager">
+                <option value="Territory Manager">
+                <option value="Supervisor">
+                <option value="Delivery Officer">
+              </datalist>
+            </div>
           </div>
-          <div class="form-row">
-            <div class="form-group"><label>Login User ID *</label><input type="text" id="newBkUser" placeholder="e.g. ali01" required /></div>
-            <div class="form-group"><label>Password *</label><input type="text" id="newBkPass" placeholder="e.g. 1122" required /></div>
+          <div class="form-row-3">
+            <div class="form-group"><label>Area / Route</label><input type="text" id="newBkArea" placeholder="Shaheenabad" /></div>
+            <div class="form-group"><label>Login ID *</label><input type="text" id="newBkUser" placeholder="ali01" required /></div>
+            <div class="form-group"><label>Password *</label><input type="text" id="newBkPass" placeholder="1122" required /></div>
           </div>
-          <button type="submit" class="btn btn-primary btn-sm">✅ Create & Sync Booker</button>
+          <button type="submit" class="btn btn-primary btn-sm">✅ Create & Sync Member</button>
         </form>
-        <div style="font-size:0.82rem; font-weight:700; color:#334155;">Saved Bookers List:</div>
+        <div style="font-size:0.82rem; font-weight:700; color:#334155;">Saved Team List:</div>
         <div id="bookersListContainer" style="max-height:260px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Self Password Change Modal -->
+  <div class="modal-backdrop" id="userPassModal">
+    <div class="modal" style="max-width:390px;">
+      <div class="modal-header"><h2>🔑 Change My Password</h2><button class="close-btn" onclick="closeModal('userPassModal')">&times;</button></div>
+      <form onsubmit="updateMyBookerPassword(event)">
+        <div class="modal-body">
+          <p style="font-size:0.78rem; color:#475569;">Naya password save karne par Admin ke panel mein bhi auto update ho jayega.</p>
+          <div class="form-group"><label>Current Password *</label><input type="password" id="myCurPass" placeholder="Maujooda password" required /></div>
+          <div class="form-group"><label>New Password *</label><input type="text" id="myNewPass" placeholder="Naya password likhein" required /></div>
+          <div class="form-group"><label>Confirm New Password *</label><input type="text" id="myConfirmPass" placeholder="Dobara naya password likhein" required /></div>
+          <div id="myPassErr" class="auth-err"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('userPassModal')">Cancel</button>
+          <button type="submit" id="btnSaveMyPass" class="btn btn-primary">✅ Update & Sync</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PDF Share Modal (Guaranteed 1-Tap Native PDF Share / WhatsApp / Email) -->
+  <div class="modal-backdrop" id="pdfShareModal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header"><h2 id="pdfShareTitle">📤 Share Invoice PDF</h2><button class="close-btn" onclick="closeModal('pdfShareModal')">&times;</button></div>
+      <div class="modal-body">
+        <p style="font-size:0.84rem; color:#334155; font-weight:600;" id="pdfShareSub">PDF tayyar hai! WhatsApp ya Email par bhejne ke liye neeche button dabayein:</p>
+        <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" id="btnNativePdfShareNow" onclick="triggerPendingPdfNativeShare()">📤 Share PDF (WhatsApp / Email / Apps)</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-whatsapp" style="flex:1;" onclick="triggerPendingPdfDownloadAndWA()">📲 WhatsApp</button>
+          <button type="button" class="btn btn-secondary" style="flex:1;" onclick="triggerPendingPdfDownloadAndEmail()">📧 Email</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="triggerPendingPdfDownloadOnly()">⬇️ Download PDF File</button>
       </div>
     </div>
   </div>
@@ -638,7 +751,7 @@
           <input type="hidden" id="editingOrderId" />
           <div class="form-row">
             <div class="form-group"><label>Shop Name *</label><input type="text" id="cartShopName" list="savedShopsList" placeholder="e.g. Bismillah Store" required oninput="autoFillShopInfo()" /></div>
-            <div class="form-group"><label>Booker (Auto)</label><input type="text" id="cartBookerName" readonly style="background:#f1f5f9;" /></div>
+            <div class="form-group"><label>Booked By (Auto)</label><input type="text" id="cartBookerName" readonly style="background:#f1f5f9;" /></div>
           </div>
           <div class="form-row">
             <div class="form-group"><label>Area / Bazaar</label><input type="text" id="cartShopArea" placeholder="e.g. Shaheenabad" /></div>
@@ -667,7 +780,7 @@
           <button type="button" class="btn btn-secondary" onclick="closeModal('orderCartModal')">Back</button>
           <button type="submit" class="btn btn-primary" onclick="submitMode='save'">💾 Save</button>
           <button type="submit" class="btn btn-gold" onclick="submitMode='print'">🖨️ Save & Print</button>
-          <button type="submit" class="btn btn-whatsapp" onclick="submitMode='wa'">📲 Save & WA</button>
+          <button type="submit" class="btn btn-whatsapp" onclick="submitMode='share-pdf'">📤 Save & Share PDF</button>
         </div>
       </form>
     </div>
@@ -917,7 +1030,9 @@
             clearAuthSession(); return false;
           }
           isAdminUnlocked = false;
-          bookerSession = latest ? { id: latest.id, username: latest.username, name: latest.name, area: latest.area || '', password: latest.password } : s.booker;
+          bookerSession = latest
+            ? { id: latest.id, username: latest.username, name: latest.name, designation: latest.designation || 'Order Booker', area: latest.area || '', password: latest.password }
+            : { ...s.booker, designation: s.booker.designation || 'Order Booker' };
           return true;
         }
       } catch (_) {}
@@ -1068,6 +1183,7 @@
         if (cloudBookers && typeof cloudBookers === 'object') {
           saveBookersMap(cloudBookers);
           validateActiveBookerSession(cloudBookers);
+          if (isAdminUnlocked && document.getElementById('usersModal')?.classList.contains('open')) renderBookersList();
         }
         const list = cloudProducts ? Object.values(cloudProducts) : [];
         await dbClear('products');
@@ -1082,6 +1198,9 @@
         if (document.getElementById('dayEndModal')?.classList.contains('open')) {
           await loadOrdersForDate(true);
           if (shopBox) shopBox.scrollTop = prevShopScroll;
+        }
+        if (activeTab === 'reports' && !isAdminUnlocked) {
+          await loadUserReportsForDate(true);
         }
         lastAutoSyncAt = Date.now();
         if (pill) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); }
@@ -1130,7 +1249,9 @@
       if (!b || b.active === false || String(b.password) !== String(bookerSession.password)) {
         logoutFullApp(false, 'Admin ne aap ki ID block kar di hai ya Password tabdeel kar diya hai.');
       } else {
-        bookerSession.name = b.name; bookerSession.area = b.area || '';
+        bookerSession.name = b.name;
+        bookerSession.designation = b.designation || 'Order Booker';
+        bookerSession.area = b.area || '';
         const raw = localStorage.getItem(AUTH_SESSION_KEY);
         if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
         updateLoggedBookerUI();
@@ -1198,9 +1319,14 @@
 
     const UI_STATE_KEY = 'gt_ui_state_v1';
     let isRestoringUIState = false;
+    let userReportOrders = [];
+    let pendingSharePdf = null;
 
     function getActiveReportTab() {
       return document.getElementById('rtabSkus')?.classList.contains('active') ? 'skus' : 'shops';
+    }
+    function getActiveUserReportSubTab() {
+      return document.getElementById('urTabInvoices')?.classList.contains('active') ? 'invoices' : 'skus';
     }
     function saveUIState() {
       if (isRestoringUIState || document.body.classList.contains('auth-locked')) return;
@@ -1228,7 +1354,10 @@
           reportTab: getActiveReportTab(),
           reportBookerFilter: document.getElementById('reportBookerFilter')?.value || 'ALL',
           reportAreaFilter: document.getElementById('reportAreaFilter')?.value || 'ALL',
-          reportInvoiceSearch: document.getElementById('reportInvoiceSearch')?.value || ''
+          reportInvoiceSearch: document.getElementById('reportInvoiceSearch')?.value || '',
+          userReportDate: document.getElementById('userReportDate')?.value || '',
+          userReportSubTab: getActiveUserReportSubTab(),
+          userReportSearch: document.getElementById('userReportSearch')?.value || ''
         };
         localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
       } catch (_) {}
@@ -1251,9 +1380,19 @@
 
         let targetTab = st.activeTab || 'customer';
         if (targetTab === 'admin' && !isAdminUnlocked) targetTab = 'customer';
+        if (targetTab === 'reports' && isAdminUnlocked) targetTab = 'customer';
         switchTab(targetTab);
 
-        if (st.isSingleCol && targetTab !== 'customer') {
+        if (targetTab === 'reports' && !isAdminUnlocked) {
+          const udInp = document.getElementById('userReportDate');
+          if (udInp) udInp.value = st.userReportDate || getTodayDateStr();
+          const usInp = document.getElementById('userReportSearch');
+          if (usInp && typeof st.userReportSearch === 'string') usInp.value = st.userReportSearch;
+          switchUserReportSubTab(st.userReportSubTab === 'invoices' ? 'invoices' : 'skus');
+          await loadUserReportsForDate(true);
+        }
+
+        if (st.isSingleCol && targetTab !== 'customer' && targetTab !== 'reports') {
           isSingleCol = true;
           document.getElementById('productGrid').classList.add('single-col');
           document.getElementById('btnGridToggle').textContent = '⊞ 4-Item Grid';
@@ -1295,6 +1434,8 @@
           await openUsersModal();
         } else if (st.openModalId === 'settingsModal' && isAdminUnlocked) {
           openSettingsModal();
+        } else if (st.openModalId === 'userPassModal' && !isAdminUnlocked) {
+          openUserPassModal();
         }
         return true;
       } finally {
@@ -1426,14 +1567,15 @@
         const found = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
         if (found) {
           isAdminUnlocked = false;
-          bookerSession = { id: found.id, username: found.username, name: found.name, area: found.area || '', password: found.password };
+          const desig = found.designation || 'Order Booker';
+          bookerSession = { id: found.id, username: found.username, name: found.name, designation: desig, area: found.area || '', password: found.password };
           saveAuthSession('booker', bookerSession);
           document.getElementById('gatePassInput').value = '';
           document.getElementById('gatePassInput').type = 'password';
-          await playFingerprintUnlockFX(`🔓 ${found.name} Verified • Unlocking...`);
+          await playFingerprintUnlockFX(`🔓 ${found.name} (${desig}) • Unlocking...`);
           document.body.classList.remove('auth-locked');
           await loadProductsAndBootUI(false);
-          showToast(`🔓 Welcome ${found.name}! (1 Hour Session)`);
+          showToast(`🔓 Welcome ${found.name} (${desig})!`);
           return;
         }
 
@@ -1450,6 +1592,8 @@
       cartItems = {};
       currentEditingOrderId = '';
       dayEndOrders = [];
+      userReportOrders = [];
+      pendingSharePdf = null;
       if (isMultiMoveMode) toggleMultiMoveMode(true);
       [...document.querySelectorAll('.modal-backdrop.open')].forEach(m => m.classList.remove('open'));
       modalStack = [];
@@ -1465,15 +1609,23 @@
     }
 
     function getActiveBookerInfo() {
-      if (bookerSession) return { id: bookerSession.id, name: bookerSession.name };
-      if (isAdminUnlocked) return { id: 'admin', name: 'Admin' };
+      if (bookerSession) return { id: bookerSession.id, name: bookerSession.name, designation: bookerSession.designation || 'Order Booker' };
+      if (isAdminUnlocked) return { id: 'admin', name: 'Admin', designation: 'Admin' };
       return null;
     }
     function applyRoleAccessUI() {
       const isBookerOnly = !isAdminUnlocked;
-      const tabAdmin = document.getElementById('tabAdmin'), topTabs = document.getElementById('topTabs');
+      const tabAdmin = document.getElementById('tabAdmin');
+      const tabReports = document.getElementById('tabReports');
+      const tabOrder = document.getElementById('tabOrder');
+      const topTabs = document.getElementById('topTabs');
       if (tabAdmin) tabAdmin.style.display = isBookerOnly ? 'none' : 'flex';
-      if (topTabs) topTabs.classList.toggle('two-cols', isBookerOnly);
+      if (tabReports) tabReports.style.display = isBookerOnly ? 'flex' : 'none';
+      if (tabOrder) tabOrder.textContent = isBookerOnly ? '🛒 Order' : '🛒 Take Order';
+      if (topTabs) topTabs.classList.remove('two-cols');
+
+      const btnOrdPass = document.getElementById('btnOrderChangePass');
+      if (btnOrdPass) btnOrdPass.style.display = isBookerOnly ? 'inline-flex' : 'none';
 
       const activeShopEl = document.getElementById('activeShopName'), cartShopEl = document.getElementById('cartShopName');
       if (activeShopEl) { if (isAdminUnlocked) activeShopEl.setAttribute('list', 'savedShopsList'); else activeShopEl.removeAttribute('list'); }
@@ -1485,18 +1637,24 @@
         const curCount = document.getElementById('todayOrderBadge') ? document.getElementById('todayOrderBadge').textContent : '0';
         myOrdersBtn.innerHTML = isAdminUnlocked
           ? `📊 Orders (<span id="todayOrderBadge">${curCount}</span>)`
-          : `✅ Saved Today: <span id="todayOrderBadge">${curCount}</span>`;
+          : `📊 My Reports (<span id="todayOrderBadge">${curCount}</span>)`;
       }
     }
 
     function handleMyOrdersClick() {
       if (isAdminUnlocked) openDayEndModal();
-      else showToast('🔒 Booking & Customer data sirf Admin dekh sakta hai. Aapke orders Admin ko sync ho chuke hain!', 3200);
+      else switchTab('reports');
     }
 
     function updateLoggedBookerUI() {
       const info = getActiveBookerInfo(), lbl = document.getElementById('loggedBookerBadge');
-      if (lbl) lbl.textContent = info ? `👤 Logged in: ${info.name}${info.id === 'admin' ? ' (Admin)' : ' (Booker)'}` : '👤 Not Logged In';
+      if (lbl) lbl.textContent = info ? `👤 Logged in: ${info.name} (${info.designation})` : '👤 Not Logged In';
+      const repName = document.getElementById('userRepProfileName');
+      const repSub = document.getElementById('userRepProfileSub');
+      if (repName && info) repName.textContent = `👤 ${info.name} (${info.designation})`;
+      if (repSub) repSub.textContent = bookerSession
+        ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username} • Auto-Sync Active`
+        : 'My Booking Summary & Invoices';
     }
 
     function switchTab(mode) {
@@ -1505,18 +1663,30 @@
         showToast('🔒 Admin tab sirf Admin login ke liye hai!');
         return;
       }
-      if (mode === 'order' && !bookerSession && !isAdminUnlocked) {
+      if (mode === 'reports' && isAdminUnlocked) {
+        openDayEndModal();
+        return;
+      }
+      if ((mode === 'order' || mode === 'reports') && !bookerSession && !isAdminUnlocked) {
         logoutFullApp(); return;
       }
       if (mode !== 'admin' && isMultiMoveMode) toggleMultiMoveMode(true);
 
       activeTab = mode;
-      document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin'); document.body.classList.add('tab-' + mode);
+      document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin', 'tab-reports');
+      document.body.classList.add('tab-' + mode);
       document.getElementById('tabCustomer').classList.toggle('active', mode === 'customer');
       document.getElementById('tabOrder').classList.toggle('active', mode === 'order');
+      const tr = document.getElementById('tabReports');
+      if (tr) tr.classList.toggle('active', mode === 'reports');
       document.getElementById('tabAdmin').classList.toggle('active', mode === 'admin');
       if (mode === 'customer') { isSingleCol = false; document.getElementById('productGrid').classList.remove('single-col'); document.getElementById('btnGridToggle').textContent = '📱 1-Col Big'; }
       applyRoleAccessUI(); updateLoggedBookerUI(); renderProducts(); updateCartBottomBar(); refreshTodayOrdersCount();
+      if (mode === 'reports' && !isAdminUnlocked && !isRestoringUIState) {
+        const dInp = document.getElementById('userReportDate');
+        if (dInp && !dInp.value) dInp.value = getTodayDateStr();
+        loadUserReportsForDate(true);
+      }
       saveUIState();
     }
 
@@ -1538,9 +1708,9 @@
       if (getCloudUrl()) { try { const cb = await cloudRequest('bookers'); if (cb && typeof cb === 'object') saveBookersMap(cb); } catch (_) {} }
       const map = getBookersMap(), found = Object.values(map).find(b => (b.username || '').toLowerCase() === u && String(b.password) === p && b.active !== false);
       if (found) {
-        bookerSession = { id: found.id, username: found.username, name: found.name, area: found.area || '', password: found.password };
+        bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password };
         isAdminUnlocked = false; saveAuthSession('booker', bookerSession);
-        closeModal('bookerLoginModal'); switchTab('order'); showToast(`🔓 Welcome ${found.name}!`);
+        closeModal('bookerLoginModal'); switchTab('order'); showToast(`🔓 Welcome ${found.name} (${bookerSession.designation})!`);
       } else errEl.style.display = 'block';
     }
 
@@ -1554,27 +1724,37 @@
 
     async function createBookerUser(e) {
       e.preventDefault();
-      const name = document.getElementById('newBkName').value.trim(), area = document.getElementById('newBkArea').value.trim();
-      const username = document.getElementById('newBkUser').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, ''), password = document.getElementById('newBkPass').value.trim();
-      if (!username || !password || !name) { alert('Name, User ID aur Password zaroori hai!'); return; }
+      if (!isAdminUnlocked) return;
+      const name = document.getElementById('newBkName').value.trim();
+      const designation = document.getElementById('newBkDesignation').value.trim() || 'Order Booker';
+      const area = document.getElementById('newBkArea').value.trim();
+      const username = document.getElementById('newBkUser').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      const password = document.getElementById('newBkPass').value.trim();
+      if (!username || !password || !name) { alert('Name, Designation, User ID aur Password zaroori hai!'); return; }
       const map = getBookersMap(), id = 'bk_' + username;
       if (map[id] && !confirm(`User ID "${username}" pehle se maujood hai. Update karein?`)) return;
-      const userObj = { id, username, name, area, password, active: true, createdAt: Date.now() };
+      const userObj = { id, username, name, designation, area, password, active: true, createdAt: Date.now() };
       map[id] = userObj; saveBookersMap(map);
-      if (getCloudUrl()) { try { await cloudRequest(`bookers/${id}`, 'PUT', userObj); } catch (_) { showToast('Saved locally (Cloud offline)'); } }
-      e.target.reset(); renderBookersList(); showToast(`✅ Booker "${name}" ready!`);
+      if (getCloudUrl()) {
+        try {
+          await cloudRequest(`bookers/${id}`, 'PUT', userObj);
+          await cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() });
+        } catch (_) { showToast('Saved locally (Cloud offline)'); }
+      }
+      e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${designation}) ready!`);
     }
 
     function renderBookersList() {
       const box = document.getElementById('bookersListContainer'), list = Object.values(getBookersMap()).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-      if (!list.length) { box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:14px;">Abhi koi Booker nahi banaya gaya. Upar form se banayein.</p>'; return; }
+      if (!list.length) { box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:14px;">Abhi koi Team Member nahi banaya gaya. Upar form se banayein.</p>'; return; }
       box.innerHTML = list.map(b => `
         <div class="user-row ${b.active === false ? 'blocked' : ''}">
           <div style="min-width:0;">
-            <strong>${escapeHtml(b.name)}</strong> <span class="user-badge">${b.active === false ? 'BLOCKED' : 'ACTIVE'}</span>
+            <strong>${escapeHtml(b.name)}</strong><span class="desig-pill">${escapeHtml(b.designation || 'Order Booker')}</span> <span class="user-badge">${b.active === false ? 'BLOCKED' : 'ACTIVE'}</span>
             <div style="font-size:0.76rem; color:#334155;">ID: <strong>${escapeHtml(b.username)}</strong> | Pass: <strong>${escapeHtml(b.password)}</strong>${b.area ? ' | ' + escapeHtml(b.area) : ''}</div>
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button class="btn btn-secondary btn-sm" onclick="editBookerDesignation('${b.id}')" title="Edit Designation">🏷️</button>
             <button class="btn btn-secondary btn-sm" onclick="changeBookerPass('${b.id}')" title="Change Password">🔑</button>
             <button class="btn btn-secondary btn-sm" onclick="toggleBookerBlock('${b.id}')">${b.active === false ? '✅' : '🚫'}</button>
             <button class="btn btn-danger btn-sm" onclick="deleteBookerUser('${b.id}')">🗑️</button>
@@ -1582,25 +1762,114 @@
         </div>`).join('');
     }
 
+    async function editBookerDesignation(id) {
+      if (!isAdminUnlocked) return;
+      const map = getBookersMap(), b = map[id]; if (!b) return;
+      const nd = prompt(`"${b.name}" (${b.username}) ki Designation likhein:`, b.designation || 'Order Booker');
+      if (!nd || !nd.trim()) return;
+      b.designation = nd.trim(); map[id] = b; saveBookersMap(map);
+      if (getCloudUrl()) {
+        cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
+        cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() }).catch(() => {});
+      }
+      renderBookersList(); showToast(`✅ Designation updated: ${b.designation}`);
+    }
+
     async function changeBookerPass(id) {
+      if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
       const np = prompt(`"${b.name}" (${b.username}) ka naya Password likhein:`, b.password); if (!np || !np.trim()) return;
       b.password = np.trim(); map[id] = b; saveBookersMap(map);
-      if (getCloudUrl()) cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
+      if (getCloudUrl()) {
+        cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
+        cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() }).catch(() => {});
+      }
       renderBookersList(); showToast('Password updated!');
     }
     async function toggleBookerBlock(id) {
+      if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
       b.active = b.active === false ? true : false; map[id] = b; saveBookersMap(map);
       if (getCloudUrl()) cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
-      renderBookersList(); showToast(b.active ? 'Booker Enabled!' : 'Booker Blocked!');
+      renderBookersList(); showToast(b.active ? 'Member Enabled!' : 'Member Blocked!');
     }
     async function deleteBookerUser(id) {
+      if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
-      if (!confirm(`Delete Booker "${b.name}"?`)) return;
+      if (!confirm(`Delete "${b.name}"?`)) return;
       delete map[id]; saveBookersMap(map);
       if (getCloudUrl()) cloudRequest(`bookers/${id}`, 'DELETE').catch(() => {});
       renderBookersList(); showToast('Deleted.');
+    }
+
+    function openUserPassModal() {
+      if (!bookerSession || isAdminUnlocked) return;
+      const errEl = document.getElementById('myPassErr');
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      document.getElementById('myCurPass').value = '';
+      document.getElementById('myNewPass').value = '';
+      document.getElementById('myConfirmPass').value = '';
+      openModal('userPassModal');
+      setTimeout(() => document.getElementById('myCurPass')?.focus(), 80);
+    }
+
+    async function updateMyBookerPassword(e) {
+      e.preventDefault();
+      if (!bookerSession || isAdminUnlocked) return;
+      const curP = document.getElementById('myCurPass').value.trim();
+      const newP = document.getElementById('myNewPass').value.trim();
+      const confP = document.getElementById('myConfirmPass').value.trim();
+      const errEl = document.getElementById('myPassErr');
+      const btn = document.getElementById('btnSaveMyPass');
+      const showPassErr = (m) => { if (errEl) { errEl.textContent = m; errEl.style.display = 'block'; } };
+      if (errEl) errEl.style.display = 'none';
+
+      if (curP !== String(bookerSession.password)) { showPassErr('❌ Current password galat hai!'); return; }
+      if (!newP || newP.length < 2) { showPassErr('❌ Naya password kam az kam 2 characters ka likhein!'); return; }
+      if (newP !== confP) { showPassErr('❌ Dono naye passwords match nahi kar rahe!'); return; }
+
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+      try {
+        const map = getBookersMap();
+        const latest = map[bookerSession.id] || {
+          id: bookerSession.id,
+          username: bookerSession.username,
+          name: bookerSession.name,
+          designation: bookerSession.designation || 'Order Booker',
+          area: bookerSession.area || '',
+          active: true,
+          createdAt: Date.now()
+        };
+        latest.password = newP;
+        latest.passwordUpdatedAt = Date.now();
+        map[bookerSession.id] = latest;
+        saveBookersMap(map);
+
+        bookerSession.password = newP;
+        try {
+          const raw = localStorage.getItem(AUTH_SESSION_KEY);
+          if (raw) {
+            const s = JSON.parse(raw);
+            s.booker = bookerSession;
+            localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
+          }
+        } catch (_) {}
+
+        if (getCloudUrl()) {
+          try {
+            await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', latest);
+            await cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() });
+          } catch (_) {
+            showToast('Password locally save hua (Cloud offline)');
+            closeModal('userPassModal');
+            return;
+          }
+        }
+        closeModal('userPassModal');
+        showToast('✅ Password update ho gaya aur Admin ko sync ho gaya!');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✅ Update & Sync'; }
+      }
     }
 
     function escapeHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1760,7 +2029,7 @@
       document.getElementById('orderCartTitle').textContent = currentEditingOrderId ? '✏️ Update Shop Order' : '🛒 Save Shop Order';
       const sName = document.getElementById('activeShopName').value.trim();
       document.getElementById('cartShopName').value = sName;
-      document.getElementById('cartBookerName').value = bk ? bk.name : 'Admin';
+      document.getElementById('cartBookerName').value = bk ? `${bk.name}${bk.designation ? ' (' + bk.designation + ')' : ''}` : 'Admin';
       if (!currentEditingOrderId) {
         const info = findShopInfo(sName);
         document.getElementById('cartShopArea').value = info ? (info.area || '') : (bookerSession ? (bookerSession.area || '') : '');
@@ -1938,8 +2207,10 @@
       const shopName = document.getElementById('cartShopName').value.trim(), shopArea = document.getElementById('cartShopArea').value.trim(), shopPhone = document.getElementById('cartShopPhone').value.trim();
       if (!shopName) { alert('Shop Name likhein!'); return; }
       const items = Object.values(cartItems).map(x => ({ ...x })); if (!items.length) { showToast('Kam az kam 1 product shamil karein!'); return; }
-      const bk = getActiveBookerInfo() || { id: 'admin', name: 'Admin' };
-      const existingOrd = currentEditingOrderId ? dayEndOrders.find(o => o.id === currentEditingOrderId) : null;
+      const bk = getActiveBookerInfo() || { id: 'admin', name: 'Admin', designation: 'Admin' };
+      const existingOrd = currentEditingOrderId
+        ? (dayEndOrders.find(o => o.id === currentEditingOrderId) || userReportOrders.find(o => o.id === currentEditingOrderId))
+        : null;
       const bDisc = parseFloat(document.getElementById('cartBillDiscount').value) || 0, paymentType = document.getElementById('cartPaymentType').value, t = calcCartTotals(items, bDisc);
       const dateStr = existingOrd ? existingOrd.date : getTodayDateStr();
       const invoiceNo = (existingOrd && existingOrd.invoiceNo) ? existingOrd.invoiceNo : await allocateNextInvoiceNo(dateStr);
@@ -1950,6 +2221,7 @@
         shopName, shopArea, shopPhone,
         bookerId: existingOrd ? (existingOrd.bookerId || bk.id) : bk.id,
         bookerName: existingOrd ? (existingOrd.bookerName || bk.name) : bk.name,
+        bookerDesignation: existingOrd ? (existingOrd.bookerDesignation || bk.designation || '') : (bk.designation || ''),
         paymentType, billDiscount: bDisc, items, grossTotal: t.gross, itemDiscountTotal: t.itemDisc, totalDiscount: t.totalDisc, netTotal: t.net
       };
       order.pendingSync = Boolean(getCloudUrl());
@@ -1963,7 +2235,9 @@
       document.getElementById('activeShopName').value = ''; localStorage.setItem('gt_draft_shop', '');
       document.getElementById('cartBillDiscount').value = 0; document.getElementById('cartShopArea').value = ''; document.getElementById('cartShopPhone').value = '';
       updateCartBottomBar(); renderProducts(); refreshTodayOrdersCount();
-      if (submitMode === 'wa') sendSingleOrderWhatsApp(order);
+      if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
+      if (submitMode === 'share-pdf') { showToast(`✅ Saved (${invoiceNo})! Preparing PDF...`); await shareSingleOrderInvoicePDF(order); }
+      else if (submitMode === 'wa') sendSingleOrderWhatsApp(order);
       else if (submitMode === 'print') { showToast(`✅ Invoice ${invoiceNo} saved! Opening Print...`); printSingleOrderInvoice(order); }
       else showToast(`✅ Saved (${invoiceNo}) for ${shopName}!`);
     }
@@ -2181,8 +2455,8 @@
           </div>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="printSavedOrder('${o.id}')">🖨️ Print</button>
+            <button class="btn btn-whatsapp btn-sm" onclick="shareSavedOrderPDF('${o.id}')">📤 Share PDF</button>
             <button class="btn btn-secondary btn-sm" onclick="editSavedOrder('${o.id}')">✏️ Edit</button>
-            <button class="btn btn-whatsapp btn-sm" onclick="shareSavedOrderWA('${o.id}')">📲 Slip</button>
             <button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>
           </div>
         </div>`;
@@ -2196,26 +2470,194 @@
         </tbody></table>`;
     }
 
-    function shareSavedOrderWA(id) { const o = dayEndOrders.find(x => x.id === id); if (o) sendSingleOrderWhatsApp(o); }
+    function findAccessibleOrderById(id) {
+      const o = dayEndOrders.find(x => x.id === id) || userReportOrders.find(x => x.id === id);
+      if (!o) return null;
+      if (isAdminUnlocked) return o;
+      if (bookerSession && o.bookerId === bookerSession.id) return o;
+      return null;
+    }
+
+    function shareSavedOrderWA(id) { const o = findAccessibleOrderById(id); if (o) sendSingleOrderWhatsApp(o); }
+    async function shareSavedOrderPDF(id) { const o = findAccessibleOrderById(id); if (o) await shareSingleOrderInvoicePDF(o); }
     function printSavedOrder(id) {
-      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
-      const o = dayEndOrders.find(x => x.id === id);
-      if (o) printSingleOrderInvoice(o);
+      const o = findAccessibleOrderById(id);
+      if (!o) { showToast('🔒 Order access nahi hai!'); return; }
+      printSingleOrderInvoice(o);
     }
     function editSavedOrder(id) {
-      const o = dayEndOrders.find(x => x.id === id); if (!o) return;
+      const o = findAccessibleOrderById(id); if (!o) return;
       currentEditingOrderId = o.id; cartItems = {}; for (const it of (o.items || [])) cartItems[it.productId] = { ...it };
       document.getElementById('activeShopName').value = o.shopName;
       document.getElementById('cartBillDiscount').value = o.billDiscount || 0; document.getElementById('cartPaymentType').value = o.paymentType || 'Cash';
       closeModal('dayEndModal'); switchTab('order'); openOrderCartModal();
       document.getElementById('cartShopArea').value = o.shopArea || ''; document.getElementById('cartShopPhone').value = o.shopPhone || '';
-      document.getElementById('cartBookerName').value = o.bookerName || 'Admin';
+      document.getElementById('cartBookerName').value = o.bookerName ? `${o.bookerName}${o.bookerDesignation ? ' (' + o.bookerDesignation + ')' : ''}` : 'Admin';
     }
     async function deleteSavedOrder(id) {
+      const o = findAccessibleOrderById(id); if (!o) return;
       if (!confirm('Delete this shop order?')) return;
-      const o = dayEndOrders.find(x => x.id === id); await dbDelete('orders', id);
-      if (o && getCloudUrl()) cloudRequest(`orders/${o.date}/${id}`, 'DELETE').catch(() => {});
-      await loadOrdersForDate(false); refreshTodayOrdersCount(); showToast('Order deleted.');
+      await dbDelete('orders', id);
+      if (getCloudUrl()) cloudRequest(`orders/${o.date}/${id}`, 'DELETE').catch(() => {});
+      if (isAdminUnlocked) await loadOrdersForDate(false);
+      if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
+      refreshTodayOrdersCount(); showToast('Order deleted.');
+    }
+
+    // ---- Non-Admin Team User Reports Section ----
+    function switchUserReportSubTab(tab) {
+      document.getElementById('urTabSkus')?.classList.toggle('active', tab === 'skus');
+      document.getElementById('urTabInvoices')?.classList.toggle('active', tab === 'invoices');
+      const sp = document.getElementById('userRepSkuPanel'), ip = document.getElementById('userRepInvoicesPanel');
+      if (sp) sp.style.display = tab === 'skus' ? 'block' : 'none';
+      if (ip) ip.style.display = tab === 'invoices' ? 'block' : 'none';
+      saveUIState();
+    }
+
+    async function syncUserReportsNow() {
+      const btn = document.getElementById('btnUserRepSync');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+      try {
+        await syncFromCloud(false);
+        await loadUserReportsForDate(true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync'; }
+      }
+    }
+
+    function getFilteredUserOrders() {
+      const q = (document.getElementById('userReportSearch')?.value || '').trim().toLowerCase();
+      if (!q) return userReportOrders;
+      return userReportOrders.filter((o, idx) => {
+        const inv = getOrderInvoiceNo(o, idx + 1).toLowerCase();
+        return inv.includes(q) || (o.shopName || '').toLowerCase().includes(q) || (o.shopArea || '').toLowerCase().includes(q);
+      });
+    }
+
+    async function loadUserReportsForDate(fetchCloud = false) {
+      if (!bookerSession || isAdminUnlocked) return;
+      const dInp = document.getElementById('userReportDate');
+      const dateStr = (dInp && dInp.value) ? dInp.value : getTodayDateStr();
+      if (dInp && !dInp.value) dInp.value = dateStr;
+      if (fetchCloud) await syncOrdersForDateFromCloud(dateStr);
+      const all = await dbGetAll('orders');
+      const allForDate = await assignMissingInvoiceNumbers(all.filter(o => o.date === dateStr), dateStr);
+      userReportOrders = allForDate.filter(o => o.bookerId === bookerSession.id);
+      if (dateStr === getTodayDateStr()) {
+        const b = document.getElementById('todayOrderBadge');
+        if (b) b.textContent = userReportOrders.length;
+      }
+      renderUserReportsUI();
+    }
+
+    function renderUserReportsUI() {
+      const visible = getFilteredUserOrders(), cur = escapeHtml(settings.currency || 'Rs.');
+      let tQ = 0, tF = 0, tD = 0, tN = 0;
+      for (const o of visible) {
+        tD += Number(o.totalDiscount || 0);
+        tN += Number(o.netTotal || 0);
+        for (const it of (o.items || [])) { tQ += Number(it.qty || 0); tF += Number(it.freeQty || 0); }
+      }
+      document.getElementById('urOrdersCount').textContent = visible.length;
+      document.getElementById('urQtyCount').textContent = tF > 0 ? `${tQ} (+${tF} Free)` : tQ;
+      document.getElementById('urDiscTotal').textContent = `${cur} ${formatPrice(tD)}`;
+      document.getElementById('urNetTotal').textContent = `${cur} ${formatPrice(tN)}`;
+
+      const skus = buildSkuSummaryList(visible), skuWrap = document.getElementById('userRepSkuTableWrap');
+      let sumQty = 0, sumFree = 0, sumNet = 0;
+      skus.forEach(s => { sumQty += s.qty; sumFree += s.freeQty; sumNet += s.net; });
+      if (skuWrap) {
+        skuWrap.innerHTML = skus.length === 0
+          ? '<p style="text-align:center;color:var(--muted);padding:20px;">Is date par abhi koi booking nahi ki gayi.</p>'
+          : `<table class="sku-table">
+              <thead><tr><th>#</th><th>Product</th><th>Qty</th><th>Free</th><th>Total</th><th>Amount</th></tr></thead>
+              <tbody>
+                ${skus.map((s, idx) => `<tr><td>${idx + 1}</td><td><strong>${escapeHtml(s.name)}</strong>${s.discount > 0 ? `<br><span style="color:#dc2626;font-size:0.7rem;">Less: ${cur}${formatPrice(s.discount)}</span>` : ''}</td><td>${s.qty}</td><td>${s.freeQty}</td><td><strong>${s.qty + s.freeQty}</strong></td><td><strong>${cur} ${formatPrice(s.net)}</strong></td></tr>`).join('')}
+              </tbody>
+              <tfoot>
+                <tr style="background:#f0fdf4; font-weight:900;">
+                  <td colspan="2">TOTAL (${skus.length} SKUs)</td>
+                  <td>${sumQty}</td>
+                  <td>${sumFree}</td>
+                  <td>${sumQty + sumFree}</td>
+                  <td style="color:#15803d;">${cur} ${formatPrice(tN)}</td>
+                </tr>
+              </tfoot>
+            </table>`;
+      }
+
+      const invBox = document.getElementById('userRepInvoicesList');
+      if (invBox) {
+        invBox.innerHTML = visible.length === 0
+          ? '<p style="text-align:center;color:var(--muted);padding:20px;">Is date par aapki koi invoice nahi hai.</p>'
+          : visible.map((o, idx) => {
+            const timeStr = o.createdAt ? new Date(o.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+            return `
+              <div class="order-card" data-ord-id="${escapeHtml(o.id)}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px;">
+                  <div style="min-width:0;">
+                    <strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong>
+                    <span style="background:#dbeafe;color:#1e40af;font-size:0.68rem;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:5px;white-space:nowrap;">${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</span>
+                    <div style="font-size:0.72rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', timeStr].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+                  </div>
+                  <strong style="color:var(--accent); flex-shrink:0;">${cur} ${formatPrice(o.netTotal)}</strong>
+                </div>
+                <div style="font-size:0.78rem; color:#334155; margin-bottom:6px;">
+                  ${(o.items || []).map(it => { const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0)); return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} × ${formatPrice(nr)} = ${formatPrice(nr * it.qty)}`; }).join('<br>')}
+                  ${o.billDiscount > 0 ? `<br><span style="color:#dc2626;">Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}</span>` : ''}
+                </div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="printSavedOrder('${o.id}')">🖨️ Print</button>
+                  <button class="btn btn-whatsapp btn-sm" onclick="shareSavedOrderPDF('${o.id}')">📤 Share PDF</button>
+                  <button class="btn btn-secondary btn-sm" onclick="editSavedOrder('${o.id}')">✏️ Edit / Add SKU</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>
+                </div>
+              </div>`;
+          }).join('');
+      }
+    }
+
+    function getUserReportMeta() {
+      const info = getActiveBookerInfo() || { name: 'Team', designation: '' };
+      return {
+        areaName: (bookerSession && bookerSession.area) ? bookerSession.area : 'All Areas',
+        bookedBy: `${info.name}${info.designation ? ' (' + info.designation + ')' : ''}`,
+        dateStr: document.getElementById('userReportDate')?.value || getTodayDateStr()
+      };
+    }
+
+    async function downloadUserSkuPDF() {
+      const visible = getFilteredUserOrders();
+      if (!visible.length) { showToast('Koi booking nahi hai.'); return; }
+      const meta = getUserReportMeta();
+      const res = await buildSkuSummaryPDFDoc(visible, meta.dateStr, meta);
+      if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('SKU Summary PDF saved!'); }
+    }
+    async function shareUserSkuPDF() {
+      const visible = getFilteredUserOrders();
+      if (!visible.length) { showToast('Koi booking nahi hai.'); return; }
+      const meta = getUserReportMeta();
+      const res = await buildSkuSummaryPDFDoc(visible, meta.dateStr, meta);
+      if (!res) return;
+      await presentOrSharePdfFile(res.blob, res.fileName, `${settings.bizName} SKU Summary (${meta.dateStr})`, `SKU Summary - ${meta.bookedBy} (${meta.dateStr})`);
+    }
+    function printUserSkuSummary() {
+      const visible = getFilteredUserOrders();
+      if (!visible.length) { showToast('Koi booking nahi hai.'); return; }
+      const meta = getUserReportMeta();
+      printSkuWiseReportFromList(visible, meta.dateStr, meta);
+    }
+    async function downloadUserShopWisePDF() {
+      const visible = getFilteredUserOrders();
+      if (!visible.length) { showToast('Koi invoice nahi hai.'); return; }
+      const meta = getUserReportMeta();
+      await downloadShopWisePDFFromList(visible, meta.dateStr, meta);
+    }
+    function printUserInvoicesSummary() {
+      const visible = getFilteredUserOrders();
+      if (!visible.length) { showToast('Koi invoice nahi hai.'); return; }
+      const meta = getUserReportMeta();
+      printShopWiseReportFromList(visible, meta.dateStr, meta);
     }
 
     function openExportPrompt(actionType) {
@@ -2357,7 +2799,7 @@
             <div><strong>Shop Name:</strong> ${escapeHtml(order.shopName)}</div>
             <div><strong>Payment:</strong> ${escapeHtml(order.paymentType || 'Cash')}</div>
             <div><strong>Area / Bazaar:</strong> ${escapeHtml(order.shopArea || '-')}</div>
-            <div><strong>Booked By:</strong> ${escapeHtml(order.bookerName || 'Admin')}</div>
+            <div><strong>Booked By:</strong> ${escapeHtml(order.bookerName || 'Admin')}${order.bookerDesignation ? ` (${escapeHtml(order.bookerDesignation)})` : ''}</div>
             <div><strong>Contact:</strong> ${escapeHtml(order.shopPhone || '-')}</div>
             <div><strong>Total Items:</strong> ${items.length} SKUs (${totalQty} Pcs${totalFree > 0 ? ' + ' + totalFree + ' Free' : ''})</div>
           </div>
@@ -2429,8 +2871,11 @@
 
     function printShopWiseReport(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
       const visible = filterOrdersForRole(dayEndOrders);
-      if (!visible.length) { showToast('No orders.'); return; }
       const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      printShopWiseReportFromList(visible, dateStr, meta);
+    }
+    function printShopWiseReportFromList(visible, dateStr, meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
+      if (!visible.length) { showToast('No orders.'); return; }
       const cur = escapeHtml(settings.currency || 'Rs.');
       const bizUpper = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
       let gN = 0, gD = 0, gQ = 0, gF = 0;
@@ -2471,8 +2916,11 @@
 
     function printSkuWiseReport(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
       const visible = filterOrdersForRole(dayEndOrders);
-      if (!visible.length) { showToast('No orders.'); return; }
       const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      printSkuWiseReportFromList(visible, dateStr, meta);
+    }
+    function printSkuWiseReportFromList(visible, dateStr, meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
+      if (!visible.length) { showToast('No orders.'); return; }
       const cur = escapeHtml(settings.currency || 'Rs.');
       const bizUpper = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
       const skus = buildSkuSummaryList(visible);
@@ -2579,10 +3027,15 @@
     function shareSkuWhatsApp(meta) { const v = filterOrdersForRole(dayEndOrders); if (!v.length) { showToast('No orders.'); return; } window.open(`https://wa.me/?text=${encodeURIComponent(buildSkuWiseText(meta).txt)}`, '_blank'); }
 
     async function downloadShopWisePDF(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders); if (!visible.length) { showToast('No orders.'); return; }
+      const visible = filterOrdersForRole(dayEndOrders);
+      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      await downloadShopWisePDFFromList(visible, dateStr, meta);
+    }
+    async function downloadShopWisePDFFromList(visible, dateStr, meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
+      if (!visible.length) { showToast('No orders.'); return; }
       const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr(), cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 29, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
       doc.text(`${bizUpper} - SHOP-WISE SUMMARY`, 10, 10);
@@ -2616,11 +3069,11 @@
       triggerBlobDownload(doc.output('blob'), `Green-Traders-ShopWise-${dateStr}.pdf`); showToast('Shop-Wise PDF saved!');
     }
 
-    async function downloadSkuPDF(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders); if (!visible.length) { showToast('No orders.'); return; }
-      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+    async function buildSkuSummaryPDFDoc(visible, dateStr, meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
+      if (!visible.length) { showToast('No orders.'); return null; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return null; }
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr(), cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor), skus = buildSkuSummaryList(visible);
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor), skus = buildSkuSummaryList(visible);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 29, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
       doc.text(`${bizUpper} SKU SUMMARY`, 10, 10);
@@ -2643,7 +3096,14 @@
       doc.setFillColor(r, g, b); doc.roundedRect(10, y + 2, 190, 14, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
       doc.text(`Total Dispatch: ${sQ} + ${sF} Free = ${sQ + sF} Pcs   |   Discount: ${cur} ${formatPrice(sD)}`, 14, y + 8);
       doc.text(`GRAND NET SALE: ${cur} ${formatPrice(sN)}`, 196, y + 13.5, { align: 'right' });
-      triggerBlobDownload(doc.output('blob'), `Green-Traders-SKU-Summary-${dateStr}.pdf`); showToast('SKU Summary PDF saved!');
+      return { blob: doc.output('blob'), fileName: `Green-Traders-SKU-Summary-${dateStr}.pdf` };
+    }
+
+    async function downloadSkuPDF(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
+      const visible = filterOrdersForRole(dayEndOrders);
+      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const res = await buildSkuSummaryPDFDoc(visible, dateStr, meta);
+      if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('SKU Summary PDF saved!'); }
     }
 
     function initDragAndDrop() {
@@ -3010,6 +3470,198 @@
       return { blob: doc.output('blob'), fileName: `${safeName}-Catalogue-${getTodayDateStr()}.pdf` };
     }
 
+    async function buildSingleInvoicePDF(order) {
+      if (!order) return null;
+      const ok = await ensureJsPDF(); if (!ok) { alert('Internet connection slow ya band hai — PDF engine load nahi ho saka.'); return null; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
+      const invCode = getOrderInvoiceNo(order);
+      const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+      const logoFmt = (settings.logo && settings.logo.startsWith('data:image/png')) ? 'PNG' : 'JPEG';
+
+      let hx = 10;
+      if (settings.logo) {
+        try {
+          const pr = doc.getImageProperties(settings.logo);
+          const ratio = Math.min(18 / pr.width, 18 / pr.height), lw = pr.width * ratio, lh = pr.height * ratio;
+          doc.setFillColor(2, 11, 36); doc.roundedRect(10, 10, 18, 18, 2, 2, 'F');
+          doc.addImage(settings.logo, logoFmt, 10 + (18 - lw) / 2, 10 + (18 - lh) / 2, lw, lh);
+          hx = 31;
+        } catch (_) {}
+      }
+
+      doc.setTextColor(r, g, b); doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
+      doc.text(bizUpper, hx, 15.5);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(71, 85, 105);
+      if (settings.city) doc.text(String(settings.city).slice(0, 48), hx, 20.5);
+      if (settings.phone) doc.text(`Tel / WA: ${settings.phone}`.slice(0, 52), hx, 25);
+
+      try {
+        doc.setDrawColor(203, 213, 225); doc.roundedRect(114, 9.5, 22, 23, 1.5, 1.5, 'S');
+        doc.addImage(WHATSAPP_QR_DATA_URL, 'PNG', 117, 10.5, 16, 16);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(6); doc.setTextColor(4, 21, 61);
+        doc.text('For Orders / Info', 125, 30.2, { align: 'center' });
+      } catch (_) {}
+
+      doc.setFillColor(r, g, b); doc.roundedRect(172, 10, 28, 6.5, 1.5, 1.5, 'F');
+      doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text('INVOICE', 186, 14.6, { align: 'center' });
+      doc.setTextColor(15, 23, 42); doc.setFontSize(9);
+      doc.text(`Ref: ${invCode}`, 200, 21.5, { align: 'right' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2);
+      doc.text(`Date: ${order.date || getTodayDateStr()}${timeStr ? ' • ' + timeStr : ''}`, 200, 26.5, { align: 'right' });
+
+      doc.setDrawColor(r, g, b); doc.setLineWidth(0.6); doc.line(10, 34.5, 200, 34.5);
+
+      const items = order.items || [];
+      let totalQty = 0, totalFree = 0;
+      items.forEach(it => { totalQty += Number(it.qty || 0); totalFree += Number(it.freeQty || 0); });
+      const bookerLabel = `${order.bookerName || 'Admin'}${order.bookerDesignation ? ' (' + order.bookerDesignation + ')' : ''}`;
+
+      doc.setFillColor(248, 250, 252); doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.35);
+      doc.roundedRect(10, 37.5, 190, 20, 1.8, 1.8, 'FD');
+      doc.setFontSize(9); doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold'); doc.text('Shop Name:', 13, 43); doc.setFont('helvetica', 'normal'); doc.text(String(order.shopName || '').slice(0, 38), 35, 43);
+      doc.setFont('helvetica', 'bold'); doc.text('Area:', 13, 48.5); doc.setFont('helvetica', 'normal'); doc.text(String(order.shopArea || '-').slice(0, 38), 35, 48.5);
+      doc.setFont('helvetica', 'bold'); doc.text('Contact:', 13, 54); doc.setFont('helvetica', 'normal'); doc.text(String(order.shopPhone || '-').slice(0, 34), 35, 54);
+
+      doc.setFont('helvetica', 'bold'); doc.text('Payment:', 112, 43); doc.setFont('helvetica', 'normal'); doc.text(String(order.paymentType || 'Cash'), 132, 43);
+      doc.setFont('helvetica', 'bold'); doc.text('Booked By:', 112, 48.5); doc.setFont('helvetica', 'normal'); doc.text(bookerLabel.slice(0, 32), 132, 48.5);
+      doc.setFont('helvetica', 'bold'); doc.text('Items:', 112, 54); doc.setFont('helvetica', 'normal'); doc.text(`${items.length} SKUs (${totalQty} Pcs${totalFree > 0 ? ' + ' + totalFree + ' Free' : ''})`, 132, 54);
+
+      let y = 62;
+      const drawTableHeader = (topY) => {
+        doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.5, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(15, 23, 42);
+        doc.text('#', 13, topY + 5.2);
+        doc.text('Product Description', 21, topY + 5.2);
+        doc.text('Qty', 114, topY + 5.2, { align: 'center' });
+        doc.text('Free', 129, topY + 5.2, { align: 'center' });
+        doc.text('Rate', 151, topY + 5.2, { align: 'right' });
+        doc.text('Less', 171, topY + 5.2, { align: 'right' });
+        doc.text('Net Total', 198, topY + 5.2, { align: 'right' });
+      };
+      drawTableHeader(y);
+      y += 11.5;
+
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8);
+      items.forEach((it, idx) => {
+        if (y > 260) {
+          doc.addPage(); y = 14;
+          drawTableHeader(y);
+          y += 11.5;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8);
+        }
+        const q = Number(it.qty || 0), f = Number(it.freeQty || 0), bp = Number(it.basePrice || 0), less = Number(it.lessPerUnit || 0);
+        const nr = Math.max(0, bp - less), amt = nr * q;
+        doc.setTextColor(15, 23, 42);
+        doc.text(String(idx + 1), 13, y);
+        doc.text(String(it.name || '').slice(0, 44), 21, y);
+        doc.setFont('helvetica', 'bold'); doc.text(String(q), 114, y, { align: 'center' });
+        doc.setFont('helvetica', 'normal'); doc.text(f > 0 ? String(f) : '-', 129, y, { align: 'center' });
+        doc.text(`${cur} ${formatPrice(bp)}`, 151, y, { align: 'right' });
+        doc.text(less > 0 ? `${cur} ${formatPrice(less)}` : '-', 171, y, { align: 'right' });
+        doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(amt)}`, 198, y, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2);
+        y += 6.8;
+      });
+
+      if (y > 255) { doc.addPage(); y = 18; }
+      y += 4;
+      doc.setFillColor(240, 253, 244); doc.setDrawColor(r, g, b); doc.setLineWidth(0.5);
+      const boxH = (Number(order.itemDiscountTotal) > 0 || Number(order.billDiscount) > 0) ? 24 : 16;
+      doc.roundedRect(118, y, 82, boxH, 2, 2, 'FD');
+      let ty = y + 5.5;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(15, 23, 42);
+      doc.text('Gross Total:', 122, ty); doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(order.grossTotal)}`, 197, ty, { align: 'right' });
+      if (Number(order.itemDiscountTotal) > 0) {
+        ty += 5; doc.setFont('helvetica', 'normal'); doc.setTextColor(220, 38, 38);
+        doc.text('Item Less:', 122, ty); doc.text(`- ${cur} ${formatPrice(order.itemDiscountTotal)}`, 197, ty, { align: 'right' });
+      }
+      if (Number(order.billDiscount) > 0) {
+        ty += 5; doc.setFont('helvetica', 'normal'); doc.setTextColor(220, 38, 38);
+        doc.text('Extra Bill Less:', 122, ty); doc.text(`- ${cur} ${formatPrice(order.billDiscount)}`, 197, ty, { align: 'right' });
+      }
+      doc.setDrawColor(21, 128, 61); doc.line(121, y + boxH - 8.5, 197, y + boxH - 8.5);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(21, 128, 61);
+      doc.text('NET BILL:', 122, y + boxH - 2.8); doc.text(`${cur} ${formatPrice(order.netTotal)}`, 197, y + boxH - 2.8, { align: 'right' });
+
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(71, 85, 105);
+      if (settings.footerNote) doc.text(String(settings.footerNote).slice(0, 58), 10, y + 6);
+      doc.text('Signature: ________________________', 10, y + 18);
+
+      const safeInv = invCode.replace(/[^a-z0-9]+/gi, '-');
+      return { blob: doc.output('blob'), fileName: `Invoice-${safeInv}-${(order.shopName || 'Shop').replace(/[^a-z0-9]+/gi, '-').slice(0, 22)}.pdf` };
+    }
+
+    async function presentOrSharePdfFile(blob, fileName, title, text) {
+      const file = new File([blob], fileName, { type: 'application/pdf' });
+      pendingSharePdf = { blob, file, fileName, title, text };
+      const titleEl = document.getElementById('pdfShareTitle');
+      const subEl = document.getElementById('pdfShareSub');
+      if (titleEl) titleEl.textContent = `📤 ${fileName}`;
+      if (subEl) subEl.textContent = `${title} — WhatsApp ya Email par PDF bhejne ke liye neeche button dabayein:`;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title, text });
+          showToast('✅ PDF Shared!');
+          return;
+        } catch (se) {
+          if (se && se.name === 'AbortError') return;
+        }
+      }
+      openModal('pdfShareModal');
+    }
+
+    async function shareSingleOrderInvoicePDF(order) {
+      if (!order) return;
+      const res = await buildSingleInvoicePDF(order);
+      if (!res) return;
+      const cur = settings.currency || 'Rs.';
+      const invNo = getOrderInvoiceNo(order);
+      const shareText = `${settings.bizName || 'GREEN TRADERS'} - Invoice ${invNo}\nShop: ${order.shopName}\nDate: ${order.date}\nNet Bill: ${cur} ${formatPrice(order.netTotal)}`;
+      await presentOrSharePdfFile(res.blob, res.fileName, `Invoice ${invNo} - ${order.shopName}`, shareText);
+    }
+
+    async function triggerPendingPdfNativeShare() {
+      if (!pendingSharePdf) return;
+      const { file, blob, fileName, title, text } = pendingSharePdf;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title, text });
+          closeModal('pdfShareModal');
+          showToast('✅ PDF Shared!');
+          return;
+        } catch (se) {
+          if (se && se.name === 'AbortError') return;
+        }
+      }
+      triggerBlobDownload(blob, fileName);
+      showToast('PDF downloaded! WhatsApp ya Email mein attach karein.', 3800);
+    }
+
+    function triggerPendingPdfDownloadAndWA() {
+      if (!pendingSharePdf) return;
+      triggerBlobDownload(pendingSharePdf.blob, pendingSharePdf.fileName);
+      showToast('PDF saved! WhatsApp mein attach kar dein.', 4000);
+      window.open(`https://wa.me/?text=${encodeURIComponent(pendingSharePdf.text)}`, '_blank');
+    }
+
+    function triggerPendingPdfDownloadAndEmail() {
+      if (!pendingSharePdf) return;
+      triggerBlobDownload(pendingSharePdf.blob, pendingSharePdf.fileName);
+      showToast('PDF saved! Email mein attach kar dein.', 4000);
+      window.location.href = `mailto:?subject=${encodeURIComponent(pendingSharePdf.title)}&body=${encodeURIComponent(pendingSharePdf.text)}`;
+    }
+
+    function triggerPendingPdfDownloadOnly() {
+      if (!pendingSharePdf) return;
+      triggerBlobDownload(pendingSharePdf.blob, pendingSharePdf.fileName);
+      showToast('PDF file download ho gayi!');
+    }
+
     function triggerBlobDownload(blob, fileName) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 5000); }
     async function handleDownloadPDF() { const btn = document.getElementById('btnSavePdf'); btn.disabled = true; btn.textContent = '⏳ Creating...'; try { const res = await buildCataloguePDF(); if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('PDF saved!'); } } catch (err) { alert('Save PDF Error: ' + (err && err.message ? err.message : err)); } finally { btn.disabled = false; btn.textContent = '📄 Save PDF'; } }
     async function handleShareWhatsAppPDF() {
@@ -3020,13 +3672,6 @@
         if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: settings.bizName + ' Catalogue', text: shareText }); showToast('Shared on WhatsApp!'); return; } catch (se) { if (se && se.name === 'AbortError') return; } }
         triggerBlobDownload(res.blob, res.fileName); showToast('PDF saved! Attach it in WhatsApp.', 4500); window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
       } catch (err) { alert('Share Error: ' + (err && err.message ? err.message : err)); } finally { btn.disabled = false; btn.textContent = '📲 Share PDF WhatsApp'; }
-    }
-    function handleShareWhatsAppText() {
-      sortProductsList(); const selected = products.filter(p => p.included !== false); if (!selected.length) { alert('Please select at least 1 product.'); return; }
-      const cur = settings.currency || 'Rs.'; let msg = `*${settings.bizName}*\n`; if (settings.city) msg += `📍 ${settings.city}\n`; if (settings.phone) msg += `📞 ${settings.phone}\n`;
-      msg += `📅 *Rate List (${new Date().toLocaleDateString('en-PK')})*\n------------------------\n`;
-      selected.forEach((p, idx) => { msg += `${idx + 1}. *${p.name}*`; if (p.unit) msg += ` (${p.unit})`; if (p.oldPrice && Number(p.oldPrice) > Number(p.price)) msg += `\n   T.P: ~${cur} ${formatPrice(p.oldPrice)}~ | *Sale: ${cur} ${formatPrice(p.price)}*\n`; else msg += ` — *Sale: ${cur} ${formatPrice(p.price)}*\n`; });
-      if (settings.footerNote) msg += `\n_${settings.footerNote}_`; window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     init();
