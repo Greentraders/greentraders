@@ -13,14 +13,15 @@
     body.tab-customer { padding-bottom:24px; }
     body.multi-move-active { padding-bottom:130px; }
 
-    .app-header { background:var(--primary); color:#fff; padding:10px 12px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
-    .header-top { display:flex; justify-content:space-between; align-items:center; gap:8px; max-width:1100px; margin:0 auto 10px; }
-    .brand-info { display:flex; align-items:center; gap:9px; min-width:0; }
-    .brand-logo { height:46px; width:46px; border-radius:10px; object-fit:contain; background:#020b24; flex-shrink:0; border:1.5px solid #22c55e; }
+    .app-header { background:var(--primary); color:#fff; padding:8px 10px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
+    .header-top { display:flex; justify-content:space-between; align-items:center; gap:6px; max-width:1100px; margin:0 auto 8px; }
+    .brand-info { display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
+    .brand-logo { height:40px; width:40px; border-radius:9px; object-fit:contain; background:#020b24; flex-shrink:0; border:1.5px solid #22c55e; }
     .brand-text { min-width:0; }
-    .brand-text h1 { font-size:1.05rem; letter-spacing:0.4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .brand-text p { font-size:0.69rem; opacity:0.94; line-height:1.25; word-break:break-word; }
-    .header-actions { display:flex; gap:5px; flex-shrink:0; }
+    .brand-text h1 { font-size:0.98rem; letter-spacing:0.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .brand-text p { font-size:0.65rem; opacity:0.9; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .header-actions { display:flex; align-items:center; gap:5px; flex-shrink:0; }
+    .btn-sync-compact { padding:4px 7px !important; font-size:0.68rem !important; border-radius:6px !important; line-height:1.15; white-space:nowrap; }
 
     .top-tabs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; max-width:1100px; margin:0 auto; }
     .top-tabs.two-cols { grid-template-columns:1fr 1fr; }
@@ -187,8 +188,10 @@
     .empty-state { text-align:center; padding:48px 16px; background:#fff; border-radius:12px; color:var(--muted); }
 
     .catalog-clock-strip { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
-    .live-clock-box { margin-left:auto; display:inline-flex; align-items:center; gap:6px; background:#04153d; color:#dcfce7; border:1.5px solid #22c55e; border-radius:8px; padding:4px 10px; font-size:0.75rem; font-weight:700; font-variant-numeric:tabular-nums; box-shadow:0 1px 4px rgba(0,0,0,0.12); }
-    .live-clock-dot { width:7px; height:7px; border-radius:50%; background:#22c55e; display:inline-block; animation:gtPulse 1.4s infinite; }
+    .live-clock-box { display:inline-flex; flex-direction:column; align-items:flex-end; justify-content:center; background:rgba(2,11,36,0.82); color:#dcfce7; border:1px solid rgba(34,197,94,0.75); border-radius:7px; padding:3px 7px; line-height:1.1; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .live-clock-top { display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:#86efac; }
+    .live-clock-date { font-size:0.58rem; font-weight:600; color:#cbd5e1; margin-top:1px; }
+    .live-clock-dot { width:5px; height:5px; border-radius:50%; background:#22c55e; display:inline-block; animation:gtPulse 1.4s infinite; }
     @keyframes gtPulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
     .cart-add-panel { background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:8px; }
     .cart-add-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px solid #e2e8f0; font-size:0.8rem; }
@@ -197,8 +200,18 @@
     .area-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:6px; padding:4px 9px; font-size:0.74rem; font-weight:700; cursor:pointer; }
     .area-chip.selected { background:#15803d; color:#fff; border-color:#15803d; }
 
+    .auth-gate { display:none; position:fixed; inset:0; z-index:300; background:linear-gradient(155deg,#020b24 0%,#04153d 55%,#064e3b 100%); align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+    body.auth-locked .auth-gate { display:flex; }
+    body.auth-locked .app-header, body.auth-locked main.container, body.auth-locked .bottom-bar, body.auth-locked .multi-move-bar { display:none !important; }
+    .auth-gate-card { width:100%; max-width:390px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.45); border:1.5px solid rgba(34,197,94,0.45); }
+    .auth-gate-head { background:#04153d; color:#fff; padding:18px 16px; text-align:center; border-bottom:3px solid #22c55e; }
+    .auth-gate-head img { width:58px; height:58px; border-radius:12px; object-fit:contain; background:#020b24; border:1.5px solid #22c55e; margin-bottom:8px; display:inline-block; }
+    .auth-gate-head h2 { font-size:1.15rem; font-weight:900; letter-spacing:0.4px; }
+    .auth-gate-head p { font-size:0.74rem; color:#cbd5e1; margin-top:3px; }
+    .auth-gate-body { padding:18px 16px; display:flex; flex-direction:column; gap:12px; }
+
     @media print {
-      .app-header, .toolbar, .admin-bar, .order-top-box, .stats-bar, .bottom-bar, .multi-move-bar, .multi-move-banner, .card-actions, .card-check, .card-order-bar, .order-card-bar { display:none !important; }
+      .app-header, .toolbar, .admin-bar, .order-top-box, .stats-bar, .bottom-bar, .multi-move-bar, .multi-move-banner, .card-actions, .card-check, .card-order-bar, .order-card-bar, .auth-gate { display:none !important; }
       body { background:#fff; padding:0; }
       .product-card.excluded { display:none !important; }
       .product-grid { grid-template-columns:repeat(2,1fr) !important; gap:12px !important; }
@@ -206,7 +219,32 @@
     }
   </style>
 </head>
-<body class="tab-customer">
+<body class="tab-customer auth-locked">
+
+  <!-- Startup 24-Hour App Login Gate -->
+  <div id="appAuthGate" class="auth-gate">
+    <div class="auth-gate-card">
+      <div class="auth-gate-head">
+        <img id="gateLogoImg" style="display:none;" alt="Green Traders" />
+        <h2 id="gateBizName">GREEN TRADERS</h2>
+        <p id="gateBizSub">Shaheenabad Gujranwala Pakistan</p>
+      </div>
+      <form class="auth-gate-body" onsubmit="verifyGateLogin(event)">
+        <div style="font-size:0.84rem; font-weight:800; color:#04153d; text-align:center;">🔐 App Login (Admin / Booker)</div>
+        <div class="form-group">
+          <label>User ID *</label>
+          <input type="text" id="gateUserInput" placeholder="admin ya booker ID" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="gatePassInput" placeholder="••••" required autocomplete="current-password" />
+        </div>
+        <div id="gateLoginErr" class="auth-err">❌ ID ya Password galat hai (ya account block hai)!</div>
+        <button type="submit" id="btnGateLogin" class="btn btn-primary" style="width:100%; padding:11px; font-size:0.94rem;">🔓 Login Karein</button>
+        <p style="font-size:0.72rem; color:#64748b; text-align:center; line-height:1.35;">Ek dafa login karne par <strong>24 ghante</strong> tak session active rahega (jab tak Logout na karein).</p>
+      </form>
+    </div>
+  </div>
 
   <header class="app-header">
     <div class="header-top">
@@ -218,9 +256,13 @@
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn btn-outline-white btn-sm" id="btnSyncNow" onclick="manualSync()">🔄 Sync</button>
-        <button class="btn btn-gold btn-sm order-only" id="btnHeaderDayEnd" onclick="openDayEndModal()">📊 Day End</button>
-        <button class="btn btn-white btn-sm admin-only" onclick="openProductModal()">+ Add</button>
+        <button class="btn btn-outline-white btn-sync-compact" id="btnSyncNow" onclick="manualSync()">🔄 Sync</button>
+        <div class="live-clock-box" id="liveClockBox">
+          <div class="live-clock-top"><span class="live-clock-dot"></span><span id="liveClockTime">--:--:--</span></div>
+          <div class="live-clock-date" id="liveClockDate">---</div>
+        </div>
+        <button class="btn btn-white btn-sync-compact admin-only" onclick="openProductModal()">+ Add</button>
+        <button class="btn btn-outline-white btn-sync-compact" id="btnHeaderLogout" onclick="logoutFullApp()" title="Logout">🚪</button>
       </div>
     </div>
     <div class="top-tabs" id="topTabs">
@@ -281,10 +323,6 @@
 
     <div class="catalog-clock-strip">
       <span id="catalogLiveCount" style="font-size:0.78rem; font-weight:700; color:#475569;">Catalogue</span>
-      <div class="live-clock-box" id="liveClockBox">
-        <span class="live-clock-dot"></span>
-        <span id="liveClockText">--:--:--</span>
-      </div>
     </div>
     <div id="productGrid" class="product-grid"></div>
   </main>
@@ -626,7 +664,7 @@
 
   <script>
     // Optional: Paste your NEW Firebase Realtime DB URL inside quotes below after creating it!
-    const DEFAULT_CLOUD_URL = "https://greentraders-b5272-default-rtdb.firebaseio.com";
+    const DEFAULT_CLOUD_URL = '';
     const DEFAULT_ADMIN_ID = 'admin';
     const DEFAULT_ADMIN_PASS = '0099';
     const DB_NAME = 'GreenTradersDB', DB_VERSION = 1;
@@ -650,14 +688,48 @@
     function dbDelete(s, k) { return new Promise((res, rej) => { const r = db.transaction(s, 'readwrite').objectStore(s).delete(k); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
     function dbClear(s) { return new Promise((res, rej) => { const r = db.transaction(s, 'readwrite').objectStore(s).clear(); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
 
+    const AUTH_SESSION_KEY = 'gt_auth_session_v1';
+    const AUTH_TTL_MS = 24 * 60 * 60 * 1000;
     let products = [], currentFilteredList = [], currentViewIndex = 0;
     let activeTab = 'customer', isSingleCol = false;
-    let isAdminUnlocked = localStorage.getItem('gt_admin_session') === '1';
+    let isAdminUnlocked = false;
     let bookerSession = null;
-    try { bookerSession = JSON.parse(localStorage.getItem('gt_booker_session') || 'null'); } catch (_) { bookerSession = null; }
     let isMultiMoveMode = false, selectedForMove = new Set();
     let tempProductImage = '', tempLogoImage = '';
     let cartItems = {}, currentEditingOrderId = '', dayEndOrders = [], submitMode = 'save';
+    let appInitializedAfterLogin = false;
+
+    function saveAuthSession(role, bookerObj = null) {
+      const payload = { role, booker: bookerObj || null, loggedInAt: Date.now(), expiresAt: Date.now() + AUTH_TTL_MS };
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(payload));
+    }
+    function clearAuthSession() {
+      isAdminUnlocked = false;
+      bookerSession = null;
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      localStorage.removeItem('gt_admin_session');
+      localStorage.removeItem('gt_booker_session');
+    }
+    function restoreAuthSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        if (!raw) return false;
+        const s = JSON.parse(raw);
+        if (!s || !s.expiresAt || Date.now() >= Number(s.expiresAt)) { clearAuthSession(); return false; }
+        if (s.role === 'admin') { isAdminUnlocked = true; bookerSession = null; return true; }
+        if (s.role === 'booker' && s.booker) {
+          const map = getBookersMap(), latest = map[s.booker.id];
+          if (latest && (latest.active === false || String(latest.password) !== String(s.booker.password))) {
+            clearAuthSession(); return false;
+          }
+          isAdminUnlocked = false;
+          bookerSession = latest ? { id: latest.id, username: latest.username, name: latest.name, area: latest.area || '', password: latest.password } : s.booker;
+          return true;
+        }
+      } catch (_) {}
+      clearAuthSession();
+      return false;
+    }
 
     function getTodayDateStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
@@ -753,12 +825,12 @@
     let syncInFlight = false, lastAutoSyncAt = 0, pendingExportAction = null;
 
     function updateLiveClock() {
-      const el = document.getElementById('liveClockText');
-      if (!el) return;
+      const timeEl = document.getElementById('liveClockTime');
+      const dateEl = document.getElementById('liveClockDate');
+      if (!timeEl) return;
       const now = new Date();
-      const timePart = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-      const datePart = now.toLocaleDateString('en-PK', { day: '2-digit', month: 'short' });
-      el.textContent = `${timePart} • ${datePart}`;
+      timeEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+      if (dateEl) dateEl.textContent = now.toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
     async function cloudRequest(path, method = 'GET', body = undefined) {
@@ -821,15 +893,20 @@
 
     function startAutoSync() {
       setInterval(() => {
-        if (getCloudUrl() && document.visibilityState === 'visible' && !syncInFlight) {
+        checkSessionExpiry();
+        if (!document.body.classList.contains('auth-locked') && getCloudUrl() && document.visibilityState === 'visible' && !syncInFlight) {
           syncFromCloud(true);
         }
       }, 15000);
       window.addEventListener('focus', () => {
-        if (getCloudUrl() && Date.now() - lastAutoSyncAt > 4000) syncFromCloud(true);
+        checkSessionExpiry();
+        if (!document.body.classList.contains('auth-locked') && getCloudUrl() && Date.now() - lastAutoSyncAt > 4000) syncFromCloud(true);
       });
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && getCloudUrl() && Date.now() - lastAutoSyncAt > 4000) syncFromCloud(true);
+        if (document.visibilityState === 'visible') {
+          checkSessionExpiry();
+          if (!document.body.classList.contains('auth-locked') && getCloudUrl() && Date.now() - lastAutoSyncAt > 4000) syncFromCloud(true);
+        }
       });
     }
 
@@ -837,11 +914,12 @@
       if (!bookerSession || isAdminUnlocked) return;
       const b = bookersMap[bookerSession.id];
       if (!b || b.active === false || String(b.password) !== String(bookerSession.password)) {
-        bookerSession = null; localStorage.removeItem('gt_booker_session');
-        if (activeTab === 'order') { alert('Admin ne aap ki ID block kar di hai ya Password tabdeel kar diya hai.'); switchTab('customer'); }
+        logoutFullApp(false, 'Admin ne aap ki ID block kar di hai ya Password tabdeel kar diya hai.');
       } else {
         bookerSession.name = b.name; bookerSession.area = b.area || '';
-        localStorage.setItem('gt_booker_session', JSON.stringify(bookerSession)); updateLoggedBookerUI();
+        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
+        updateLoggedBookerUI();
       }
     }
 
@@ -904,16 +982,7 @@
     }
     function saveActiveShopDraft() { localStorage.setItem('gt_draft_shop', document.getElementById('activeShopName').value.trim()); updateCartBottomBar(); }
 
-    async function init() {
-      if (location.hash.startsWith('#view-')) { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} }
-      await openDB();
-      const savedSettings = await dbGetAll('settings');
-      if (savedSettings.length > 0) settings = { ...settings, ...savedSettings[0] }; else await dbPut('settings', settings);
-
-      const params = new URLSearchParams(window.location.search), paramCloud = cleanCloudUrl(params.get('cloud'));
-      if (paramCloud && paramCloud.startsWith('https://')) { settings.cloudUrl = paramCloud; await dbPut('settings', settings); }
-      else if (!settings.cloudUrl && DEFAULT_CLOUD_URL) { settings.cloudUrl = cleanCloudUrl(DEFAULT_CLOUD_URL); await dbPut('settings', settings); }
-
+    async function loadProductsAndBootUI() {
       const savedProducts = await dbGetAll('products');
       if (savedProducts.length === 0 && !localStorage.getItem('gt_seeded') && !getCloudUrl()) {
         const samples = getSampleProducts(); for (const p of samples) await dbPut('products', p);
@@ -926,13 +995,118 @@
       if (changed) { for (const p of products) await dbPut('products', p); }
 
       document.getElementById('activeShopName').value = localStorage.getItem('gt_draft_shop') || '';
-      updateLiveClock(); setInterval(updateLiveClock, 1000);
       applyRoleAccessUI();
       renderShopsDatalist(); updateBookersCountUI(); updateLoggedBookerUI();
       applySettingsUI(); populateCategoryFilter(); switchTab('customer');
-      initDragAndDrop(); initViewerSwipe(); refreshTodayOrdersCount();
+      if (!appInitializedAfterLogin) { initDragAndDrop(); initViewerSwipe(); appInitializedAfterLogin = true; }
+      refreshTodayOrdersCount();
       if (getCloudUrl()) syncFromCloud(true);
+    }
+
+    async function init() {
+      if (location.hash.startsWith('#view-')) { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} }
+      await openDB();
+      const savedSettings = await dbGetAll('settings');
+      if (savedSettings.length > 0) settings = { ...settings, ...savedSettings[0] }; else await dbPut('settings', settings);
+
+      const params = new URLSearchParams(window.location.search), paramCloud = cleanCloudUrl(params.get('cloud'));
+      if (paramCloud && paramCloud.startsWith('https://')) { settings.cloudUrl = paramCloud; await dbPut('settings', settings); }
+      else if (!settings.cloudUrl && DEFAULT_CLOUD_URL) { settings.cloudUrl = cleanCloudUrl(DEFAULT_CLOUD_URL); await dbPut('settings', settings); }
+
+      updateLiveClock(); setInterval(updateLiveClock, 1000);
+      applySettingsUI();
       startAutoSync();
+
+      if (restoreAuthSession()) {
+        document.body.classList.remove('auth-locked');
+        await loadProductsAndBootUI();
+      } else {
+        document.body.classList.add('auth-locked');
+        if (getCloudUrl()) {
+          Promise.all([cloudRequest('settings').catch(() => null), cloudRequest('bookers').catch(() => null)]).then(async ([cs, cb]) => {
+            if (cs && typeof cs === 'object') { settings = { ...settings, ...cs, key: 'appSettings', cloudUrl: getCloudUrl() }; await dbPut('settings', settings); applySettingsUI(); }
+            if (cb && typeof cb === 'object') saveBookersMap(cb);
+          });
+        }
+        setTimeout(() => { const el = document.getElementById('gateUserInput'); if (el) el.focus(); }, 120);
+      }
+    }
+
+    function checkSessionExpiry() {
+      if (document.body.classList.contains('auth-locked')) return;
+      if (!restoreAuthSession()) logoutFullApp(true);
+    }
+
+    async function verifyGateLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('gateUserInput').value.trim().toLowerCase();
+      const p = document.getElementById('gatePassInput').value.trim();
+      const errEl = document.getElementById('gateLoginErr');
+      const btn = document.getElementById('btnGateLogin');
+      errEl.style.display = 'none';
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking...'; }
+
+      try {
+        if (getCloudUrl()) {
+          const [cs, cb] = await Promise.all([
+            cloudRequest('settings').catch(() => null),
+            cloudRequest('bookers').catch(() => null)
+          ]);
+          if (cs && typeof cs === 'object') {
+            settings = { ...settings, ...cs, key: 'appSettings', cloudUrl: getCloudUrl() };
+            await dbPut('settings', settings);
+          }
+          if (cb && typeof cb === 'object') saveBookersMap(cb);
+        }
+
+        const adminId = String(settings.adminId || DEFAULT_ADMIN_ID).trim().toLowerCase();
+        const adminPin = String(settings.adminPin || DEFAULT_ADMIN_PASS).trim();
+        if (u === adminId && p === adminPin) {
+          isAdminUnlocked = true; bookerSession = null;
+          saveAuthSession('admin');
+          document.body.classList.remove('auth-locked');
+          document.getElementById('gatePassInput').value = '';
+          await loadProductsAndBootUI();
+          showToast('👑 Admin Login (24h Session Active)');
+          return;
+        }
+
+        const map = getBookersMap();
+        const found = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
+        if (found) {
+          isAdminUnlocked = false;
+          bookerSession = { id: found.id, username: found.username, name: found.name, area: found.area || '', password: found.password };
+          saveAuthSession('booker', bookerSession);
+          document.body.classList.remove('auth-locked');
+          document.getElementById('gatePassInput').value = '';
+          await loadProductsAndBootUI();
+          showToast(`🔓 Welcome ${found.name}! (24h Session Active)`);
+          return;
+        }
+
+        errEl.style.display = 'block';
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔓 Login Karein'; }
+      }
+    }
+
+    function logoutFullApp(expired = false, customMsg = '') {
+      clearAuthSession();
+      cartItems = {};
+      currentEditingOrderId = '';
+      dayEndOrders = [];
+      if (isMultiMoveMode) toggleMultiMoveMode(true);
+      [...document.querySelectorAll('.modal-backdrop.open')].forEach(m => m.classList.remove('open'));
+      modalStack = [];
+      document.body.classList.add('auth-locked');
+      const uEl = document.getElementById('gateUserInput'), pEl = document.getElementById('gatePassInput'), eEl = document.getElementById('gateLoginErr');
+      if (uEl) uEl.value = '';
+      if (pEl) pEl.value = '';
+      if (eEl) eEl.style.display = 'none';
+      if (customMsg) alert(customMsg);
+      else if (expired) showToast('⏰ 24 ghante poore ho gaye — dobara login karein!', 3500);
+      else showToast('🚪 Logged out!');
+      setTimeout(() => { if (uEl) uEl.focus(); }, 100);
     }
 
     function getActiveBookerInfo() {
@@ -941,13 +1115,10 @@
       return null;
     }
     function applyRoleAccessUI() {
-      const isBookerOnly = Boolean(bookerSession && !isAdminUnlocked);
+      const isBookerOnly = !isAdminUnlocked;
       const tabAdmin = document.getElementById('tabAdmin'), topTabs = document.getElementById('topTabs');
       if (tabAdmin) tabAdmin.style.display = isBookerOnly ? 'none' : 'flex';
       if (topTabs) topTabs.classList.toggle('two-cols', isBookerOnly);
-
-      const hdrDe = document.getElementById('btnHeaderDayEnd');
-      if (hdrDe) hdrDe.style.display = isAdminUnlocked ? '' : 'none';
 
       const activeShopEl = document.getElementById('activeShopName'), cartShopEl = document.getElementById('cartShopName');
       if (activeShopEl) { if (isAdminUnlocked) activeShopEl.setAttribute('list', 'savedShopsList'); else activeShopEl.removeAttribute('list'); }
@@ -974,14 +1145,13 @@
     }
 
     function switchTab(mode) {
+      if (document.body.classList.contains('auth-locked')) return;
       if (mode === 'admin' && !isAdminUnlocked) {
-        if (bookerSession) { showToast('🔒 Admin access sirf Admin account ke liye hai!'); return; }
-        document.getElementById('admIdInput').value = ''; document.getElementById('admPassInput').value = ''; document.getElementById('admLoginErr').style.display = 'none';
-        openModal('adminLoginModal'); setTimeout(() => document.getElementById('admIdInput').focus(), 100); return;
+        showToast('🔒 Admin tab sirf Admin login ke liye hai!');
+        return;
       }
       if (mode === 'order' && !bookerSession && !isAdminUnlocked) {
-        document.getElementById('bkUserInput').value = ''; document.getElementById('bkPassInput').value = ''; document.getElementById('bkLoginErr').style.display = 'none';
-        openModal('bookerLoginModal'); setTimeout(() => document.getElementById('bkUserInput').focus(), 100); return;
+        logoutFullApp(); return;
       }
       if (mode !== 'admin' && isMultiMoveMode) toggleMultiMoveMode(true);
 
@@ -998,12 +1168,12 @@
       e.preventDefault();
       const id = document.getElementById('admIdInput').value.trim().toLowerCase(), pw = document.getElementById('admPassInput').value.trim();
       if (id === (settings.adminId || DEFAULT_ADMIN_ID).toLowerCase() && pw === String(settings.adminPin || DEFAULT_ADMIN_PASS)) {
-        isAdminUnlocked = true; localStorage.setItem('gt_admin_session', '1');
+        isAdminUnlocked = true; bookerSession = null; saveAuthSession('admin');
         closeModal('adminLoginModal'); switchTab('admin'); showToast('👑 Admin Unlocked!');
       } else { document.getElementById('admLoginErr').style.display = 'block'; }
     }
 
-    function logoutAdmin() { isAdminUnlocked = false; localStorage.removeItem('gt_admin_session'); switchTab('customer'); showToast('🔒 Admin Locked!'); }
+    function logoutAdmin() { logoutFullApp(); }
 
     async function verifyBookerLogin(e) {
       e.preventDefault();
@@ -1013,18 +1183,15 @@
       const map = getBookersMap(), found = Object.values(map).find(b => (b.username || '').toLowerCase() === u && String(b.password) === p && b.active !== false);
       if (found) {
         bookerSession = { id: found.id, username: found.username, name: found.name, area: found.area || '', password: found.password };
-        localStorage.setItem('gt_booker_session', JSON.stringify(bookerSession));
+        isAdminUnlocked = false; saveAuthSession('booker', bookerSession);
         closeModal('bookerLoginModal'); switchTab('order'); showToast(`🔓 Welcome ${found.name}!`);
       } else errEl.style.display = 'block';
     }
 
-    function logoutBooker() {
-      bookerSession = null; localStorage.removeItem('gt_booker_session'); clearCart();
-      applyRoleAccessUI();
-      if (!isAdminUnlocked) switchTab('customer'); else { updateLoggedBookerUI(); showToast('Booker logged out (Admin active)'); }
-    }
+    function logoutBooker() { logoutFullApp(); }
 
     async function openUsersModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       if (getCloudUrl()) { try { const cb = await cloudRequest('bookers'); if (cb && typeof cb === 'object') saveBookersMap(cb); } catch (_) {} }
       renderBookersList(); openModal('usersModal');
     }
@@ -1093,6 +1260,10 @@
       document.getElementById('headerBizSub').textContent = [settings.city, settings.phone].filter(Boolean).join(' | ');
       const logoEl = document.getElementById('headerLogo');
       if (settings.logo) { logoEl.src = settings.logo; logoEl.style.display = 'block'; } else logoEl.style.display = 'none';
+      const gateBiz = document.getElementById('gateBizName'), gateSub = document.getElementById('gateBizSub'), gateLogo = document.getElementById('gateLogoImg');
+      if (gateBiz) gateBiz.textContent = settings.bizName || 'GREEN TRADERS';
+      if (gateSub) gateSub.textContent = settings.city || 'Shaheenabad Gujranwala Pakistan';
+      if (gateLogo) { if (settings.logo) { gateLogo.src = settings.logo; gateLogo.style.display = 'inline-block'; } else gateLogo.style.display = 'none'; }
       const pill = document.getElementById('cloudStatusPill');
       if (pill) { if (getCloudUrl()) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); } else { pill.textContent = '📴 Local Only'; pill.classList.remove('live'); } }
       document.getElementById('pdfLayoutSelect').value = String(settings.pdfPerPage || 4);
@@ -1846,6 +2017,7 @@
     }
 
     function openProductModal(id = null) {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       document.getElementById('productForm').reset(); document.getElementById('prodId').value = '';
       document.getElementById('calcHintText').textContent = '💡 T.P aur Discount % likhein, Sale Price khud adjust ho jayegi!';
       tempProductImage = ''; document.getElementById('prodImgPreviewBox').innerHTML = '<span style="color:#94a3b8;font-size:0.85rem;">No photo selected</span>';
@@ -1862,6 +2034,7 @@
 
     async function saveProduct(e) {
       e.preventDefault();
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       const id = document.getElementById('prodId').value || ('p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
       const existing = products.find(x => x.id === id), tpVal = document.getElementById('prodTpPrice').value ? parseFloat(document.getElementById('prodTpPrice').value) : '', saleVal = parseFloat(document.getElementById('prodSalePrice').value);
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
@@ -1873,6 +2046,7 @@
     }
 
     async function duplicateProduct(id) {
+      if (!isAdminUnlocked) return;
       const p = products.find(x => x.id === id); if (!p) return;
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
       const copy = { ...p, id: 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name: p.name + ' (Copy)', sortOrder: maxOrder + 1, createdAt: Date.now() };
@@ -1880,19 +2054,22 @@
     }
 
     async function deleteProduct(id) {
+      if (!isAdminUnlocked) return;
       if (!confirm('Delete this product?')) return;
       await dbDelete('products', id); products = products.filter(p => p.id !== id); selectedForMove.delete(id); updateMultiMoveBar();
       await cloudDeleteProduct(id); sortProductsList(); await saveNewOrder(); populateCategoryFilter(); showToast('Deleted.');
     }
 
-    async function toggleInclude(id) { const p = products.find(x => x.id === id); if (!p) return; p.included = p.included === false ? true : false; await dbPut('products', p); renderProducts(); cloudSaveProduct(p); }
+    async function toggleInclude(id) { if (!isAdminUnlocked) return; const p = products.find(x => x.id === id); if (!p) return; p.included = p.included === false ? true : false; await dbPut('products', p); renderProducts(); cloudSaveProduct(p); }
     async function toggleSelectAll() {
+      if (!isAdminUnlocked) return;
       const next = !products.every(p => p.included !== false);
       for (const p of products) { p.included = next; await dbPut('products', p); }
       renderProducts(); if (getCloudUrl()) { const patch = {}; for (const p of products) patch[`${p.id}/included`] = p.included; cloudRequest('products', 'PATCH', patch).catch(() => {}); }
     }
 
     function openSettingsModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       document.getElementById('setCloudUrl').value = settings.cloudUrl || DEFAULT_CLOUD_URL;
       document.getElementById('setAdminId').value = settings.adminId || DEFAULT_ADMIN_ID;
       document.getElementById('setAdminPin').value = settings.adminPin || DEFAULT_ADMIN_PASS;
@@ -1907,6 +2084,7 @@
 
     async function saveSettings(e) {
       e.preventDefault();
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       const newId = document.getElementById('setAdminId').value.trim(), newPin = document.getElementById('setAdminPin').value.trim();
       if (!newId || !newPin) { alert('Admin ID aur Password zaroori hai!'); return; }
       settings.cloudUrl = cleanCloudUrl(document.getElementById('setCloudUrl').value || DEFAULT_CLOUD_URL);
@@ -1917,8 +2095,9 @@
       await dbPut('settings', settings); applySettingsUI(); renderProducts(); closeModal('settingsModal'); await cloudSaveSettings(); showToast('Settings saved!');
     }
 
-    async function saveLayoutPref() { settings.pdfPerPage = parseInt(document.getElementById('pdfLayoutSelect').value, 10) || 4; await dbPut('settings', settings); }
+    async function saveLayoutPref() { if (!isAdminUnlocked) return; settings.pdfPerPage = parseInt(document.getElementById('pdfLayoutSelect').value, 10) || 4; await dbPut('settings', settings); }
     async function clearAllProducts() {
+      if (!isAdminUnlocked) return;
       if (!confirm('Delete ALL products?')) return;
       await dbClear('products'); products = []; selectedForMove.clear(); updateMultiMoveBar(); localStorage.setItem('gt_seeded', '1');
       if (getCloudUrl()) cloudRequest('products', 'DELETE').catch(() => {});
@@ -2086,4 +2265,3 @@
   </script>
 </body>
 </html>
-
