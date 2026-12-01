@@ -244,9 +244,78 @@
     .btn-gate-glow:disabled { opacity:0.65; cursor:not-allowed; }
     .gate-session-note { font-size:0.71rem; color:#93c5fd; text-align:center; line-height:1.4; background:rgba(14,165,233,0.1); border:1px solid rgba(56,189,248,0.22); border-radius:9px; padding:7px 10px; }
 
+    /* Fingerprint Biometric Unlock Animation Overlay */
+    .auth-gate.unlocking .auth-gate-card { transform:scale(0.95); opacity:0.22; filter:blur(3px); transition:transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease; pointer-events:none; }
+    .gate-unlock-fx { display:none; position:fixed; inset:0; z-index:20; align-items:center; justify-content:center; flex-direction:column; pointer-events:none; background:radial-gradient(circle at center, rgba(14,165,233,0.24) 0%, rgba(2,10,30,0.72) 55%, rgba(1,3,11,0.9) 100%); }
+    .gate-unlock-fx.active { display:flex; animation:fpFadeIn 0.2s ease-out forwards; }
+    .fp-stage { position:relative; width:240px; height:240px; display:flex; align-items:center; justify-content:center; }
+    .fp-wave { position:absolute; inset:0; margin:auto; border-radius:50%; opacity:0; }
+    .fp-wave.w1 { width:110px; height:110px; border:2.5px solid #38bdf8; box-shadow:0 0 28px rgba(56,189,248,0.9), inset 0 0 18px rgba(34,211,238,0.65); animation:fpWaveExpand 0.88s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .fp-wave.w2 { width:110px; height:110px; border:2px solid #22d3ee; box-shadow:0 0 24px rgba(34,211,238,0.85); animation:fpWaveExpand 0.92s cubic-bezier(0.16,1,0.3,1) 0.14s forwards; }
+    .fp-wave.w3 { width:110px; height:110px; border:1.5px solid #4ade80; box-shadow:0 0 22px rgba(74,222,128,0.8); animation:fpWaveExpand 0.95s cubic-bezier(0.16,1,0.3,1) 0.26s forwards; }
+    .fp-corona { position:absolute; width:195px; height:195px; border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(186,230,253,0.95) 0deg 3deg, rgba(56,189,248,0.28) 3deg 6deg, transparent 6deg 11deg); -webkit-mask-image:radial-gradient(circle, transparent 36%, #000 48%, rgba(0,0,0,0.85) 60%, transparent 74%); mask-image:radial-gradient(circle, transparent 36%, #000 48%, rgba(0,0,0,0.85) 60%, transparent 74%); filter:drop-shadow(0 0 18px rgba(56,189,248,0.95)); opacity:0; animation:fpCoronaBurst 0.92s cubic-bezier(0.18,0.9,0.28,1) forwards; }
+    .fp-neon-ring { position:absolute; width:126px; height:126px; border-radius:50%; border:2.5px solid rgba(56,189,248,0.85); box-shadow:0 0 30px rgba(14,165,233,0.85), inset 0 0 20px rgba(34,211,238,0.55); animation:fpRingGlow 0.85s ease-out forwards; }
+    .fp-core { position:relative; z-index:2; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(14,165,233,0.42) 0%, rgba(2,11,36,0.95) 75%); border:2px solid rgba(125,211,252,0.8); display:flex; align-items:center; justify-content:center; box-shadow:0 0 28px rgba(56,189,248,0.75); animation:fpCorePop 0.85s ease-out forwards; }
+    .fp-core svg { width:46px; height:46px; stroke:#7dd3fc; fill:none; stroke-width:2.2; stroke-linecap:round; filter:drop-shadow(0 0 8px rgba(56,189,248,0.95)); }
+    .fp-check-badge { position:absolute; bottom:-4px; right:-4px; width:28px; height:28px; border-radius:50%; background:#16a34a; color:#fff; font-size:0.9rem; font-weight:900; display:flex; align-items:center; justify-content:center; border:2px solid #bbf7d0; box-shadow:0 0 14px rgba(34,197,94,0.9); transform:scale(0); animation:fpCheckPop 0.35s cubic-bezier(0.2,1.4,0.4,1) 0.32s forwards; }
+    .fp-sparks span { position:absolute; top:50%; left:50%; width:5px; height:5px; border-radius:50%; background:#7dd3fc; box-shadow:0 0 10px 2px #38bdf8; opacity:0; animation:fpSparkOut 0.85s ease-out forwards; }
+    .fp-sparks span:nth-child(1) { --ang:0deg; } .fp-sparks span:nth-child(2) { --ang:36deg; }
+    .fp-sparks span:nth-child(3) { --ang:72deg; } .fp-sparks span:nth-child(4) { --ang:108deg; }
+    .fp-sparks span:nth-child(5) { --ang:144deg; } .fp-sparks span:nth-child(6) { --ang:180deg; }
+    .fp-sparks span:nth-child(7) { --ang:216deg; } .fp-sparks span:nth-child(8) { --ang:252deg; }
+    .fp-sparks span:nth-child(9) { --ang:288deg; } .fp-sparks span:nth-child(10) { --ang:324deg; }
+    .fp-status-pill { margin-top:10px; padding:6px 16px; border-radius:999px; background:rgba(6,78,59,0.75); border:1px solid rgba(74,222,128,0.65); color:#a7f3d0; font-size:0.82rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; box-shadow:0 0 18px rgba(34,197,94,0.35); }
+    @keyframes fpFadeIn { from{opacity:0;} to{opacity:1;} }
+    @keyframes fpWaveExpand { 0%{transform:scale(0.55); opacity:0.98;} 65%{opacity:0.78;} 100%{transform:scale(2.55); opacity:0;} }
+    @keyframes fpCoronaBurst { 0%{transform:scale(0.45) rotate(0deg); opacity:0;} 25%{opacity:1;} 75%{opacity:0.9;} 100%{transform:scale(1.42) rotate(32deg); opacity:0;} }
+    @keyframes fpRingGlow { 0%{transform:scale(0.65); opacity:0.4;} 40%{transform:scale(1.08); opacity:1;} 100%{transform:scale(1.22); opacity:0.85;} }
+    @keyframes fpCorePop { 0%{transform:scale(0.75);} 45%{transform:scale(1.08); box-shadow:0 0 38px rgba(34,211,238,0.95);} 100%{transform:scale(1);} }
+    @keyframes fpCheckPop { 0%{transform:scale(0);} 100%{transform:scale(1);} }
+    @keyframes fpSparkOut { 0%{transform:translate(-50%,-50%) rotate(var(--ang)) translateX(26px) scale(0.8); opacity:0;} 25%{opacity:1;} 100%{transform:translate(-50%,-50%) rotate(var(--ang)) translateX(128px) scale(0.2); opacity:0;} }
+
+    /* Order Multi-Select & Printing */
+    .order-select-bar { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:6px 8px; margin-bottom:8px; font-size:0.78rem; }
+    .order-card.order-selected { border:2px solid var(--accent); background:#f0fdf4; }
+    .order-chk { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; margin-top:2px; }
+
+    .print-sheet { display:none; color:#0f172a; background:#fff; }
+    .print-invoice { border:1.5px solid #0f172a; border-radius:8px; padding:14px 16px; margin-bottom:14px; background:#fff; break-inside:avoid; page-break-inside:avoid; }
+    .print-invoice-break { page-break-after:always; break-after:page; }
+    .print-invoice-break:last-child { page-break-after:auto; break-after:auto; }
+    .print-inv-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid #04153d; padding-bottom:10px; margin-bottom:10px; }
+    .print-inv-brand { display:flex; align-items:center; gap:10px; }
+    .print-inv-brand img { height:48px; width:48px; object-fit:contain; border-radius:6px; border:1px solid #cbd5e1; background:#020b24; }
+    .print-inv-brand h1 { font-size:18px; color:#04153d; letter-spacing:0.3px; margin:0; }
+    .print-inv-brand p { font-size:11px; color:#475569; margin:2px 0 0; }
+    .print-inv-tag { text-align:right; }
+    .print-inv-tag .tag-pill { display:inline-block; background:#04153d; color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px; letter-spacing:0.5px; }
+    .print-inv-tag div { font-size:11px; color:#334155; margin-top:3px; }
+    .print-inv-meta { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px; font-size:12px; margin-bottom:10px; }
+    .print-table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px; }
+    .print-table th, .print-table td { border:1px solid #cbd5e1; padding:6px 7px; text-align:left; vertical-align:top; }
+    .print-table th { background:#e2e8f0; color:#0f172a; font-weight:800; font-size:11px; }
+    .print-table td.num, .print-table th.num { text-align:right; white-space:nowrap; }
+    .print-table td.ctr, .print-table th.ctr { text-align:center; }
+    .print-totals-wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:6px; }
+    .print-sign-note { font-size:11px; color:#475569; }
+    .print-totals-box { min-width:230px; border:1.5px solid #04153d; border-radius:6px; padding:7px 10px; background:#f0fdf4; font-size:12px; }
+    .print-totals-row { display:flex; justify-content:space-between; gap:12px; margin-bottom:3px; }
+    .print-totals-row.net { border-top:1.5px solid #15803d; padding-top:4px; margin-top:4px; margin-bottom:0; font-size:14px; font-weight:900; color:#15803d; }
+    .print-summary-head { background:#04153d; color:#fff; padding:12px 14px; border-radius:6px; margin-bottom:10px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .print-summary-head h1 { font-size:17px; margin:0 0 4px; }
+    .print-summary-head p { font-size:11.5px; color:#dcfce7; margin:0; }
+    .print-cat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .print-cat-card { border:1px solid #94a3b8; border-radius:8px; padding:8px; break-inside:avoid; page-break-inside:avoid; display:flex; flex-direction:column; }
+    .print-cat-img { height:120px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid #e2e8f0; margin-bottom:6px; }
+    .print-cat-img img { max-width:100%; max-height:100%; object-fit:contain; }
+
     @media print {
-      .app-header, .toolbar, .admin-bar, .order-top-box, .stats-bar, .bottom-bar, .multi-move-bar, .multi-move-banner, .card-actions, .card-check, .card-order-bar, .order-card-bar, .auth-gate { display:none !important; }
-      body { background:#fff; padding:0; }
+      @page { margin:8mm; }
+      body.printing-sheet { background:#fff !important; padding:0 !important; margin:0 !important; }
+      body.printing-sheet > *:not(#printSheet) { display:none !important; }
+      body.printing-sheet #printSheet { display:block !important; }
+      .app-header, .toolbar, .admin-bar, .order-top-box, .stats-bar, .bottom-bar, .multi-move-bar, .multi-move-banner, .card-actions, .card-check, .card-order-bar, .order-card-bar, .auth-gate, .modal-backdrop, .toast, .drag-ghost { display:none !important; }
+      body { background:#fff; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .product-card.excluded { display:none !important; }
       .product-grid { grid-template-columns:repeat(2,1fr) !important; gap:12px !important; }
       .product-card { break-inside:avoid; page-break-inside:avoid; }
@@ -267,6 +336,26 @@
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
     </div>
+    <div id="gateUnlockFx" class="gate-unlock-fx" aria-hidden="true">
+      <div class="fp-stage">
+        <div class="fp-wave w1"></div>
+        <div class="fp-wave w2"></div>
+        <div class="fp-wave w3"></div>
+        <div class="fp-corona"></div>
+        <div class="fp-neon-ring"></div>
+        <div class="fp-sparks">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="fp-core">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+          </svg>
+          <span class="fp-check-badge">✓</span>
+        </div>
+      </div>
+      <div id="gateUnlockText" class="fp-status-pill">🔓 Verified • Unlocking...</div>
+    </div>
     <div class="auth-gate-card">
       <div class="auth-gate-head">
         <div class="gate-crest-wrap">
@@ -275,7 +364,7 @@
             <span id="gateLogoFallback" class="gate-crest-fallback">GT</span>
           </div>
         </div>
-        <h2 id="gateBizName">Welcome To Greentraders</h2>
+        <h2 id="gateBizName">Welcome To Green Traders</h2>
         <div class="gate-slogan">✦ Driven to Grow. ✦</div>
         <p id="gateBizSub" class="gate-sub-city">Shaheenabad Gujranwala Pakistan</p>
       </div>
@@ -388,6 +477,7 @@
   <div class="bottom-bar admin-only">
     <div class="bottom-inner">
       <button class="btn btn-primary" id="btnSavePdf" onclick="handleDownloadPDF()">📄 Save PDF</button>
+      <button class="btn btn-gold" onclick="printCatalogueDirect()">🖨️ Print</button>
       <button class="btn btn-whatsapp" id="btnShareWa" onclick="handleShareWhatsAppPDF()">📲 Share PDF WhatsApp</button>
       <button class="btn btn-secondary" onclick="handleShareWhatsAppText()">💬 Text List</button>
     </div>
@@ -555,8 +645,9 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeModal('orderCartModal')">Back</button>
-          <button type="submit" class="btn btn-primary" onclick="submitMode='save'">💾 Save Order</button>
-          <button type="submit" class="btn btn-whatsapp" onclick="submitMode='wa'">📲 Save & WhatsApp</button>
+          <button type="submit" class="btn btn-primary" onclick="submitMode='save'">💾 Save</button>
+          <button type="submit" class="btn btn-gold" onclick="submitMode='print'">🖨️ Save & Print</button>
+          <button type="submit" class="btn btn-whatsapp" onclick="submitMode='wa'">📲 Save & WA</button>
         </div>
       </form>
     </div>
@@ -585,16 +676,26 @@
         </div>
         <div id="reportShopPanel">
           <div id="shopExportBtns" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('shop-txt')">📄 Save .TXT</button>
-            <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('shop-pdf')">📕 Save PDF</button>
+            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('shop-txt')">📄 .TXT</button>
+            <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('shop-pdf')">📕 PDF</button>
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openExportPrompt('shop-print')">🖨️ Print List</button>
             <button class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="openExportPrompt('shop-wa')">📲 WhatsApp</button>
           </div>
-          <div id="shopOrdersList" style="max-height:260px; overflow-y:auto;"></div>
+          <div id="orderSelectBar" class="order-select-bar">
+            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSelectAllOrders()">☑️ Select All</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearSelectedOrders()">Clear</button>
+              <span id="selectedOrderCountLbl" style="font-weight:700; color:#334155;">0 selected</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnPrintSelectedOrders" onclick="printSelectedOrders()">🖨️ Print Selected (0)</button>
+          </div>
+          <div id="shopOrdersList" style="max-height:245px; overflow-y:auto;"></div>
         </div>
         <div id="reportSkuPanel" style="display:none;">
           <div id="skuExportBtns" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('sku-txt')">📄 Save .TXT</button>
-            <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('sku-pdf')">📕 Save PDF</button>
+            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('sku-txt')">📄 .TXT</button>
+            <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('sku-pdf')">📕 PDF</button>
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openExportPrompt('sku-print')">🖨️ Print SKU</button>
             <button class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="openExportPrompt('sku-wa')">📲 WhatsApp</button>
           </div>
           <div id="skuSummaryTableWrap" style="max-height:260px; overflow-y:auto;"></div>
@@ -717,6 +818,7 @@
   </div>
 
   <div id="toast" class="toast"></div>
+  <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 
   <script>
     // Optional: Paste your NEW Firebase Realtime DB URL inside quotes below after creating it!
@@ -753,6 +855,7 @@
     let isMultiMoveMode = false, selectedForMove = new Set();
     let tempProductImage = '', tempLogoImage = '';
     let cartItems = {}, currentEditingOrderId = '', dayEndOrders = [], submitMode = 'save';
+    let selectedOrderIds = new Set(), gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
 
     function saveAuthSession(role, bookerObj = null) {
@@ -1103,8 +1206,29 @@
       if (!restoreAuthSession()) logoutFullApp(true);
     }
 
+    function playFingerprintUnlockFX(statusText = '🔓 Verified • Unlocking...') {
+      return new Promise((resolve) => {
+        const gate = document.getElementById('appAuthGate');
+        const fx = document.getElementById('gateUnlockFx');
+        const txt = document.getElementById('gateUnlockText');
+        if (!gate || !fx) { resolve(); return; }
+        if (txt) txt.textContent = statusText;
+        fx.classList.remove('active');
+        void fx.offsetWidth;
+        gate.classList.add('unlocking');
+        fx.classList.add('active');
+        setTimeout(() => {
+          fx.classList.remove('active');
+          gate.classList.remove('unlocking');
+          resolve();
+        }, 900);
+      });
+    }
+
     async function verifyGateLogin(e) {
       e.preventDefault();
+      if (gateLoginBusy) return;
+      gateLoginBusy = true;
       const u = document.getElementById('gateUserInput').value.trim().toLowerCase();
       const p = document.getElementById('gatePassInput').value.trim();
       const errEl = document.getElementById('gateLoginErr');
@@ -1130,9 +1254,10 @@
         if (u === adminId && p === adminPin) {
           isAdminUnlocked = true; bookerSession = null;
           saveAuthSession('admin');
-          document.body.classList.remove('auth-locked');
           document.getElementById('gatePassInput').value = '';
           document.getElementById('gatePassInput').type = 'password';
+          await playFingerprintUnlockFX('👑 Admin Verified • Unlocking...');
+          document.body.classList.remove('auth-locked');
           await loadProductsAndBootUI();
           showToast('👑 Admin Login (1 Hour Session)');
           return;
@@ -1144,9 +1269,10 @@
           isAdminUnlocked = false;
           bookerSession = { id: found.id, username: found.username, name: found.name, area: found.area || '', password: found.password };
           saveAuthSession('booker', bookerSession);
-          document.body.classList.remove('auth-locked');
           document.getElementById('gatePassInput').value = '';
           document.getElementById('gatePassInput').type = 'password';
+          await playFingerprintUnlockFX(`🔓 ${found.name} Verified • Unlocking...`);
+          document.body.classList.remove('auth-locked');
           await loadProductsAndBootUI();
           showToast(`🔓 Welcome ${found.name}! (1 Hour Session)`);
           return;
@@ -1154,6 +1280,7 @@
 
         errEl.style.display = 'block';
       } finally {
+        gateLoginBusy = false;
         if (btn) { btn.disabled = false; btn.textContent = '🔓 Login Karein'; }
       }
     }
@@ -1329,7 +1456,9 @@
       const logoEl = document.getElementById('headerLogo');
       if (settings.logo) { logoEl.src = settings.logo; logoEl.style.display = 'block'; } else logoEl.style.display = 'none';
       const gateBiz = document.getElementById('gateBizName'), gateSub = document.getElementById('gateBizSub'), gateLogo = document.getElementById('gateLogoImg'), gateFb = document.getElementById('gateLogoFallback');
-      if (gateBiz) gateBiz.textContent = settings.bizName && settings.bizName.toUpperCase() !== 'GREEN TRADERS' ? `Welcome To ${settings.bizName}` : 'Welcome To Greentraders';
+      const rawBiz = (settings.bizName || '').trim();
+      const displayBiz = (!rawBiz || rawBiz.replace(/\s+/g, '').toLowerCase() === 'greentraders') ? 'Green Traders' : rawBiz;
+      if (gateBiz) gateBiz.textContent = `Welcome To ${displayBiz}`;
       if (gateSub) gateSub.textContent = settings.city || 'Shaheenabad Gujranwala Pakistan';
       if (gateLogo) {
         if (settings.logo) { gateLogo.src = settings.logo; gateLogo.style.display = 'block'; if (gateFb) gateFb.style.display = 'none'; }
@@ -1608,7 +1737,9 @@
       document.getElementById('activeShopName').value = ''; localStorage.setItem('gt_draft_shop', '');
       document.getElementById('cartBillDiscount').value = 0; document.getElementById('cartShopArea').value = ''; document.getElementById('cartShopPhone').value = '';
       updateCartBottomBar(); renderProducts(); refreshTodayOrdersCount();
-      if (submitMode === 'wa') sendSingleOrderWhatsApp(order); else showToast(`✅ Order saved for ${shopName}!`);
+      if (submitMode === 'wa') sendSingleOrderWhatsApp(order);
+      else if (submitMode === 'print') { showToast(`✅ Order saved! Opening Print...`); printSingleOrderInvoice(order); }
+      else showToast(`✅ Order saved for ${shopName}!`);
     }
 
     function sendSingleOrderWhatsApp(order) {
@@ -1697,6 +1828,8 @@
       if (fetchCloud) await syncOrdersForDateFromCloud(dateStr);
       const all = await dbGetAll('orders');
       dayEndOrders = all.filter(o => o.date === dateStr).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const validIds = new Set(dayEndOrders.map(o => o.id));
+      for (const id of [...selectedOrderIds]) { if (!validIds.has(id)) selectedOrderIds.delete(id); }
 
       if (dateStr === getTodayDateStr()) {
         const badgeCount = isAdminUnlocked ? dayEndOrders.length : (bookerSession ? dayEndOrders.filter(o => o.bookerId === bookerSession.id).length : 0);
@@ -1737,6 +1870,30 @@
       return Object.values(map).sort((a, b) => b.qty - a.qty);
     }
 
+    function updateOrderSelectionUI() {
+      const visibleIds = new Set(filterOrdersForRole(dayEndOrders).map(o => o.id));
+      let count = 0;
+      for (const id of selectedOrderIds) { if (visibleIds.has(id)) count++; }
+      const lbl = document.getElementById('selectedOrderCountLbl');
+      const btn = document.getElementById('btnPrintSelectedOrders');
+      if (lbl) lbl.textContent = `${count} selected`;
+      if (btn) btn.textContent = `🖨️ Print Selected (${count})`;
+    }
+    function toggleOrderSelect(id, checked) {
+      if (checked) selectedOrderIds.add(id); else selectedOrderIds.delete(id);
+      const card = document.querySelector(`.order-card[data-ord-id="${id}"]`);
+      if (card) card.classList.toggle('order-selected', checked);
+      updateOrderSelectionUI();
+    }
+    function toggleSelectAllOrders() {
+      const visible = filterOrdersForRole(dayEndOrders);
+      if (!visible.length) return;
+      const allSel = visible.every(o => selectedOrderIds.has(o.id));
+      visible.forEach(o => { if (allSel) selectedOrderIds.delete(o.id); else selectedOrderIds.add(o.id); });
+      renderDayEndUI();
+    }
+    function clearSelectedOrders() { selectedOrderIds.clear(); renderDayEndUI(); }
+
     function renderDayEndUI() {
       const visible = filterOrdersForRole(dayEndOrders), cur = escapeHtml(settings.currency || 'Rs.');
       let tQ = 0, tF = 0, tD = 0, tN = 0;
@@ -1747,22 +1904,30 @@
       document.getElementById('deNetTotal').textContent = `${cur} ${formatPrice(tN)}`;
 
       const shopBox = document.getElementById('shopOrdersList');
-      shopBox.innerHTML = visible.length === 0 ? '<p style="text-align:center;color:var(--muted);padding:20px;">Is date par koi order save nahi hai.</p>' : visible.map((o, idx) => `
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">
-            <div><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><div style="font-size:0.72rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
-            <strong style="color:var(--accent);">${cur} ${formatPrice(o.netTotal)}</strong>
+      shopBox.innerHTML = visible.length === 0 ? '<p style="text-align:center;color:var(--muted);padding:20px;">Is date par koi order save nahi hai.</p>' : visible.map((o, idx) => {
+        const isSel = selectedOrderIds.has(o.id);
+        return `
+        <div class="order-card ${isSel ? 'order-selected' : ''}" data-ord-id="${escapeHtml(o.id)}">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px;">
+            <div style="display:flex; align-items:flex-start; gap:7px; min-width:0; flex:1;">
+              <input type="checkbox" class="order-chk" ${isSel ? 'checked' : ''} onchange="toggleOrderSelect('${o.id}', this.checked)" aria-label="Select invoice" />
+              <div style="min-width:0;"><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><div style="font-size:0.72rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
+            </div>
+            <strong style="color:var(--accent); flex-shrink:0;">${cur} ${formatPrice(o.netTotal)}</strong>
           </div>
           <div style="font-size:0.78rem; color:#334155; margin-bottom:6px;">
             ${(o.items || []).map(it => { const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0)); return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} × ${formatPrice(nr)} = ${formatPrice(nr * it.qty)}`; }).join('<br>')}
             ${o.billDiscount > 0 ? `<br><span style="color:#dc2626;">Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}</span>` : ''}
           </div>
-          <div style="display:flex; gap:5px;">
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="printSavedOrder('${o.id}')">🖨️ Print</button>
             <button class="btn btn-secondary btn-sm" onclick="editSavedOrder('${o.id}')">✏️ Edit</button>
             <button class="btn btn-whatsapp btn-sm" onclick="shareSavedOrderWA('${o.id}')">📲 Slip</button>
             <button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
+      updateOrderSelectionUI();
 
       const skus = buildSkuSummaryList(visible), skuWrap = document.getElementById('skuSummaryTableWrap');
       skuWrap.innerHTML = skus.length === 0 ? '<p style="text-align:center;color:var(--muted);padding:20px;">No SKUs for this date.</p>' : `
@@ -1772,6 +1937,11 @@
     }
 
     function shareSavedOrderWA(id) { const o = dayEndOrders.find(x => x.id === id); if (o) sendSingleOrderWhatsApp(o); }
+    function printSavedOrder(id) {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const o = dayEndOrders.find(x => x.id === id);
+      if (o) printSingleOrderInvoice(o);
+    }
     function editSavedOrder(id) {
       const o = dayEndOrders.find(x => x.id === id); if (!o) return;
       currentEditingOrderId = o.id; cartItems = {}; for (const it of (o.items || [])) cartItems[it.productId] = { ...it };
@@ -1792,11 +1962,13 @@
       const visible = filterOrdersForRole(dayEndOrders);
       if (!visible.length) { showToast('Is filter/date par koi order nahi hai.'); return; }
       pendingExportAction = actionType;
-      const isSku = actionType.startsWith('sku-');
+      const isSku = actionType.startsWith('sku-'), isPrint = actionType.endsWith('-print');
       document.getElementById('exportPromptTitle').textContent = isSku ? '📦 SKU Summary Details' : '🏪 Shop-Wise Summary Details';
       document.getElementById('exportPromptSub').textContent = isSku
-        ? 'SKU summary save karne se pehle batayein yeh kis Area aur Booker ki hai:'
-        : 'Shop-Wise list save karne se pehle batayein yeh kis Area aur Booker ki hai:';
+        ? `SKU summary ${isPrint ? 'print' : 'save'} karne se pehle batayein yeh kis Area aur Booker ki hai:`
+        : `Shop-Wise list ${isPrint ? 'print' : 'save'} karne se pehle batayein yeh kis Area aur Booker ki hai:`;
+      const cBtn = document.getElementById('btnConfirmExport');
+      if (cBtn) cBtn.textContent = isPrint ? '🖨️ Confirm & Print' : '✅ Confirm & Save';
 
       const afVal = document.getElementById('reportAreaFilter')?.value || 'ALL';
       const bfSel = document.getElementById('reportBookerFilter');
@@ -1841,9 +2013,242 @@
       if (action === 'shop-txt') downloadShopWiseTXT(meta);
       else if (action === 'shop-pdf') await downloadShopWisePDF(meta);
       else if (action === 'shop-wa') shareShopWiseWhatsApp(meta);
+      else if (action === 'shop-print') printShopWiseReport(meta);
       else if (action === 'sku-txt') downloadSkuTXT(meta);
       else if (action === 'sku-pdf') await downloadSkuPDF(meta);
       else if (action === 'sku-wa') shareSkuWhatsApp(meta);
+      else if (action === 'sku-print') printSkuWiseReport(meta);
+    }
+
+    function safeImgUrl(url) {
+      const u = String(url || '').trim();
+      return (u.startsWith('data:image/') || u.startsWith('https://')) ? escapeHtml(u) : '';
+    }
+
+    function cleanupPrintSheet() {
+      if (printRestoreTimer) { clearTimeout(printRestoreTimer); printRestoreTimer = null; }
+      document.body.classList.remove('printing-sheet');
+      const ps = document.getElementById('printSheet');
+      if (ps) ps.innerHTML = '';
+      if (document._gtPrevTitle) { document.title = document._gtPrevTitle; delete document._gtPrevTitle; }
+    }
+    window.addEventListener('afterprint', () => setTimeout(cleanupPrintSheet, 300));
+
+    function printHtmlDocument(htmlContent, docTitle) {
+      const ps = document.getElementById('printSheet');
+      if (!ps) return;
+      cleanupPrintSheet();
+      document._gtPrevTitle = document.title;
+      if (docTitle) document.title = docTitle;
+      ps.innerHTML = htmlContent;
+      document.body.classList.add('printing-sheet');
+      setTimeout(() => {
+        try { window.print(); } catch (_) { showToast('Print supported nahi hai is browser mein.'); cleanupPrintSheet(); }
+        printRestoreTimer = setTimeout(cleanupPrintSheet, 45000);
+      }, 120);
+    }
+
+    function buildInvoiceHtml(order, numLabel = '') {
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const biz = escapeHtml(settings.bizName || 'GREEN TRADERS');
+      const logo = safeImgUrl(settings.logo);
+      const items = order.items || [];
+      let totalQty = 0, totalFree = 0;
+      const rows = items.map((it, i) => {
+        const q = Number(it.qty || 0), f = Number(it.freeQty || 0), bp = Number(it.basePrice || 0), less = Number(it.lessPerUnit || 0);
+        const nr = Math.max(0, bp - less), amt = nr * q;
+        totalQty += q; totalFree += f;
+        return `<tr>
+          <td class="ctr">${i + 1}</td>
+          <td><strong>${escapeHtml(it.name)}</strong>${it.unit ? `<br><span style="font-size:10px;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
+          <td class="ctr"><strong>${q}</strong></td>
+          <td class="ctr">${f > 0 ? f : '-'}</td>
+          <td class="num">${cur} ${formatPrice(bp)}</td>
+          <td class="num">${less > 0 ? cur + ' ' + formatPrice(less) : '-'}</td>
+          <td class="num"><strong>${cur} ${formatPrice(amt)}</strong></td>
+        </tr>`;
+      }).join('');
+      const invCode = escapeHtml((order.id || '').slice(-8).toUpperCase());
+      const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+      return `
+        <div class="print-invoice">
+          <div class="print-inv-header">
+            <div class="print-inv-brand">
+              ${logo ? `<img src="${logo}" alt="Logo" />` : ''}
+              <div>
+                <h1>${biz}</h1>
+                ${settings.city ? `<p>${escapeHtml(settings.city)}</p>` : ''}
+                ${settings.phone ? `<p>Tel / WhatsApp: ${escapeHtml(settings.phone)}</p>` : ''}
+              </div>
+            </div>
+            <div class="print-inv-tag">
+              <span class="tag-pill">${numLabel ? `INVOICE ${escapeHtml(numLabel)}` : 'ORDER INVOICE'}</span>
+              <div><strong>Ref:</strong> #${invCode}</div>
+              <div><strong>Date:</strong> ${escapeHtml(order.date || getTodayDateStr())}${timeStr ? ' • ' + escapeHtml(timeStr) : ''}</div>
+            </div>
+          </div>
+          <div class="print-inv-meta">
+            <div><strong>Shop Name:</strong> ${escapeHtml(order.shopName)}</div>
+            <div><strong>Payment:</strong> ${escapeHtml(order.paymentType || 'Cash')}</div>
+            <div><strong>Area / Bazaar:</strong> ${escapeHtml(order.shopArea || '-')}</div>
+            <div><strong>Booked By:</strong> ${escapeHtml(order.bookerName || 'Admin')}</div>
+            <div><strong>Contact:</strong> ${escapeHtml(order.shopPhone || '-')}</div>
+            <div><strong>Total Items:</strong> ${items.length} SKUs (${totalQty} Pcs${totalFree > 0 ? ' + ' + totalFree + ' Free' : ''})</div>
+          </div>
+          <table class="print-table">
+            <thead>
+              <tr><th class="ctr">#</th><th>Product Description</th><th class="ctr">Qty</th><th class="ctr">Free</th><th class="num">Rate</th><th class="num">Less/Pc</th><th class="num">Net Total</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div class="print-totals-wrap">
+            <div class="print-sign-note">
+              ${settings.footerNote ? `<div>${escapeHtml(settings.footerNote)}</div>` : ''}
+              <div style="margin-top:18px;">Signature: ________________________</div>
+            </div>
+            <div class="print-totals-box">
+              <div class="print-totals-row"><span>Gross Total:</span><strong>${cur} ${formatPrice(order.grossTotal)}</strong></div>
+              ${Number(order.itemDiscountTotal) > 0 ? `<div class="print-totals-row" style="color:#dc2626;"><span>Item Less:</span><strong>- ${cur} ${formatPrice(order.itemDiscountTotal)}</strong></div>` : ''}
+              ${Number(order.billDiscount) > 0 ? `<div class="print-totals-row" style="color:#dc2626;"><span>Extra Bill Less:</span><strong>- ${cur} ${formatPrice(order.billDiscount)}</strong></div>` : ''}
+              <div class="print-totals-row net"><span>NET BILL:</span><span>${cur} ${formatPrice(order.netTotal)}</span></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function printSingleOrderInvoice(order) {
+      if (!order) return;
+      const safeShop = (order.shopName || 'Shop').replace(/[^a-z0-9]+/gi, '-');
+      printHtmlDocument(`<div class="print-invoice-break">${buildInvoiceHtml(order)}</div>`, `Invoice-${safeShop}-${order.date || getTodayDateStr()}`);
+    }
+
+    function printSelectedOrders() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const visible = filterOrdersForRole(dayEndOrders);
+      const picked = visible.filter(o => selectedOrderIds.has(o.id));
+      if (!picked.length) {
+        showToast('Pehle kam az kam 1 invoice select karein (ya Select All dabayein)!', 3000);
+        return;
+      }
+      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const html = picked.map((o, i) => `<div class="print-invoice-break">${buildInvoiceHtml(o, `${i + 1} / ${picked.length}`)}</div>`).join('');
+      printHtmlDocument(html, `Green-Traders-Invoices-${picked.length}-${dateStr}`);
+    }
+
+    function printShopWiseReport(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
+      const visible = filterOrdersForRole(dayEndOrders);
+      if (!visible.length) { showToast('No orders.'); return; }
+      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const bizUpper = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
+      let gN = 0, gD = 0, gQ = 0, gF = 0;
+      const blocks = visible.map((o, idx) => {
+        gN += Number(o.netTotal || 0); gD += Number(o.totalDiscount || 0);
+        const itemRows = (o.items || []).map((it, i) => {
+          const q = Number(it.qty || 0), f = Number(it.freeQty || 0), bp = Number(it.basePrice || 0), less = Number(it.lessPerUnit || 0);
+          const nr = Math.max(0, bp - less); gQ += q; gF += f;
+          return `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(it.name)}</td><td class="ctr">${q}</td><td class="ctr">${f > 0 ? f : '-'}</td><td class="num">${cur} ${formatPrice(nr)}${less > 0 ? ` <span style="font-size:10px;color:#dc2626;">(-${formatPrice(less)})</span>` : ''}</td><td class="num"><strong>${cur} ${formatPrice(nr * q)}</strong></td></tr>`;
+        }).join('');
+        const subMeta = [o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ');
+        return `
+          <div style="border:1px solid #94a3b8; border-radius:6px; padding:8px 10px; margin-bottom:10px; break-inside:avoid; page-break-inside:avoid;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:5px; border-bottom:1px solid #cbd5e1; padding-bottom:4px;">
+              <div><strong style="font-size:13px;">${idx + 1}. ${escapeHtml(o.shopName)}</strong><div style="font-size:11px; color:#475569;">${subMeta}</div></div>
+              <strong style="font-size:13px; color:#15803d;">Net: ${cur} ${formatPrice(o.netTotal)}</strong>
+            </div>
+            <table class="print-table" style="margin-bottom:4px;">
+              <thead><tr><th class="ctr">#</th><th>Item</th><th class="ctr">Qty</th><th class="ctr">Free</th><th class="num">Net Rate</th><th class="num">Amount</th></tr></thead>
+              <tbody>${itemRows}</tbody>
+            </table>
+            ${Number(o.billDiscount) > 0 ? `<div style="text-align:right; font-size:11px; color:#dc2626;">Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}</div>` : ''}
+          </div>`;
+      }).join('');
+      const html = `
+        <div class="print-summary-head">
+          <h1>${bizUpper} - SHOP-WISE SUMMARY</h1>
+          <p>For Date: <strong>${escapeHtml(dateStr)}</strong> &nbsp;|&nbsp; Area: <strong>${escapeHtml(meta.areaName)}</strong> &nbsp;|&nbsp; Booked By: <strong>${escapeHtml(meta.bookedBy)}</strong></p>
+          <p style="margin-top:2px;">Total Shops: <strong>${visible.length}</strong> &nbsp;|&nbsp; Total Dispatch: <strong>${gQ}${gF > 0 ? ' + ' + gF + ' Free' : ''} Pcs</strong></p>
+        </div>
+        ${blocks}
+        <div class="print-totals-box" style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:8px;">
+          <div><strong>Total Discount Given:</strong> <span style="color:#dc2626;">${cur} ${formatPrice(gD)}</span></div>
+          <div style="font-size:15px; font-weight:900; color:#15803d;">GRAND TOTAL SALE: ${cur} ${formatPrice(gN)}</div>
+        </div>`;
+      printHtmlDocument(html, `Green-Traders-ShopWise-${dateStr}`);
+    }
+
+    function printSkuWiseReport(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
+      const visible = filterOrdersForRole(dayEndOrders);
+      if (!visible.length) { showToast('No orders.'); return; }
+      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const bizUpper = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
+      const skus = buildSkuSummaryList(visible);
+      let sQ = 0, sF = 0, sN = 0, sD = 0;
+      visible.forEach(o => { sN += Number(o.netTotal || 0); sD += Number(o.totalDiscount || 0); });
+      const rows = skus.map((s, idx) => {
+        sQ += s.qty; sF += s.freeQty;
+        return `<tr>
+          <td class="ctr">${idx + 1}</td>
+          <td><strong>${escapeHtml(s.name)}</strong>${s.unit ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(s.unit)})</span>` : ''}</td>
+          <td class="ctr">${s.qty}</td>
+          <td class="ctr">${s.freeQty}</td>
+          <td class="ctr"><strong>${s.qty + s.freeQty}</strong></td>
+          <td class="num">${s.discount > 0 ? cur + ' ' + formatPrice(s.discount) : '-'}</td>
+          <td class="num"><strong>${cur} ${formatPrice(s.net)}</strong></td>
+        </tr>`;
+      }).join('');
+      const html = `
+        <div class="print-summary-head">
+          <h1>${bizUpper} SKU SUMMARY</h1>
+          <p>For Date: <strong>${escapeHtml(dateStr)}</strong> &nbsp;|&nbsp; Area: <strong>${escapeHtml(meta.areaName)}</strong> &nbsp;|&nbsp; Booked By: <strong>${escapeHtml(meta.bookedBy)}</strong></p>
+          <p style="margin-top:2px;">Total Shops: <strong>${visible.length}</strong> &nbsp;|&nbsp; Total SKUs: <strong>${skus.length}</strong></p>
+        </div>
+        <table class="print-table">
+          <thead><tr><th class="ctr">#</th><th>Product Name</th><th class="ctr">Order Qty</th><th class="ctr">Free</th><th class="ctr">Total Pcs</th><th class="num">Item Less</th><th class="num">Net Amount</th></tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr style="background:#f0fdf4; font-weight:900;">
+              <td colspan="2">TOTAL DISPATCH & SALE</td>
+              <td class="ctr">${sQ}</td>
+              <td class="ctr">${sF}</td>
+              <td class="ctr">${sQ + sF}</td>
+              <td class="num" style="color:#dc2626;">${cur} ${formatPrice(sD)}</td>
+              <td class="num" style="color:#15803d;">${cur} ${formatPrice(sN)}</td>
+            </tr>
+          </tfoot>
+        </table>`;
+      printHtmlDocument(html, `Green-Traders-SKU-Summary-${dateStr}`);
+    }
+
+    function printCatalogueDirect() {
+      sortProductsList();
+      const selected = products.filter(p => p.included !== false);
+      if (!selected.length) { showToast('Kam az kam 1 product select karein!'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const biz = escapeHtml(settings.bizName || 'GREEN TRADERS');
+      const todayStr = new Date().toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' });
+      const cards = selected.map(p => {
+        const tp = p.oldPrice ? Number(p.oldPrice) : 0, sale = Number(p.price || 0), off = calcDiscountPercent(tp, sale);
+        const img = safeImgUrl(p.image);
+        return `
+          <div class="print-cat-card">
+            ${img ? `<div class="print-cat-img"><img src="${img}" alt="${escapeHtml(p.name)}" /></div>` : ''}
+            <div style="font-size:13px; font-weight:800; color:#0f172a;">${escapeHtml(p.name)}</div>
+            ${p.unit ? `<div style="font-size:11px; color:#475569; margin-bottom:4px;">${escapeHtml(p.unit)}</div>` : ''}
+            <div style="margin-top:auto; background:#f0fdf4; border:1px solid #86efac; border-radius:6px; padding:5px 7px;">
+              ${tp > 0 ? `<div style="font-size:11px; color:#475569;">T.P: <span style="${tp > sale ? 'text-decoration:line-through;' : ''}">${cur} ${formatPrice(tp)}</span>${off > 0 ? ` <strong style="color:#dc2626;">(${off}% OFF)</strong>` : ''}</div>` : ''}
+              <div style="font-size:14px; font-weight:900; color:#15803d;">Sale: ${cur} ${formatPrice(sale)}</div>
+            </div>
+          </div>`;
+      }).join('');
+      const html = `
+        <div class="print-summary-head">
+          <h1>${biz} — ${escapeHtml((settings.offerTitle || 'WHOLESALE CATALOGUE').toUpperCase())}</h1>
+          <p>${escapeHtml(settings.city || '')} ${settings.phone ? ' • Tel: ' + escapeHtml(settings.phone) : ''} • Date: ${escapeHtml(todayStr)}</p>
+        </div>
+        <div class="print-cat-grid">${cards}</div>`;
+      printHtmlDocument(html, `Green-Traders-Catalogue-${getTodayDateStr()}`);
     }
 
     function buildShopWiseText(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
@@ -2336,4 +2741,3 @@
   </script>
 </body>
 </html>
-
