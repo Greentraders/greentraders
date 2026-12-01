@@ -279,9 +279,22 @@
     .order-chk { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; margin-top:2px; }
 
     .print-sheet { display:none; color:#0f172a; background:#fff; }
-    .print-invoice { border:1.5px solid #0f172a; border-radius:8px; padding:14px 16px; margin-bottom:14px; background:#fff; break-inside:avoid; page-break-inside:avoid; }
+    .print-invoice { border:1.5px solid #0f172a; border-radius:8px; padding:12px 14px; margin-bottom:10px; background:#fff; break-inside:avoid; page-break-inside:avoid; }
     .print-invoice-break { page-break-after:always; break-after:page; }
     .print-invoice-break:last-child { page-break-after:auto; break-after:auto; }
+    .print-a4-page { page-break-after:always; break-after:page; display:flex; flex-direction:column; }
+    .print-a4-page:last-child { page-break-after:auto; break-after:auto; }
+    .print-a4-page.two-up .print-invoice { min-height:123mm; display:flex; flex-direction:column; padding:9px 12px; margin-bottom:0; }
+    .print-a4-page.two-up .print-inv-header { padding-bottom:6px; margin-bottom:7px; }
+    .print-a4-page.two-up .print-inv-brand img { height:40px; width:40px; }
+    .print-a4-page.two-up .print-inv-brand h1 { font-size:16px; }
+    .print-a4-page.two-up .print-inv-meta { padding:5px 8px; gap:4px 12px; font-size:11px; margin-bottom:7px; }
+    .print-a4-page.two-up .print-table { font-size:11px; margin-bottom:6px; }
+    .print-a4-page.two-up .print-table th, .print-a4-page.two-up .print-table td { padding:4px 6px; }
+    .print-a4-page.two-up .print-totals-wrap { margin-top:auto; padding-top:6px; }
+    .print-cut-gap { height:14mm; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .print-cut-line { width:100%; border-top:1.5px dashed #94a3b8; position:relative; text-align:center; }
+    .print-cut-line span { position:relative; top:-8px; background:#fff; padding:0 10px; font-size:9.5px; font-weight:700; color:#64748b; letter-spacing:0.4px; }
     .print-inv-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid #04153d; padding-bottom:10px; margin-bottom:10px; }
     .print-inv-brand { display:flex; align-items:center; gap:10px; }
     .print-inv-brand img { height:48px; width:48px; object-fit:contain; border-radius:6px; border:1px solid #cbd5e1; background:#020b24; }
@@ -310,7 +323,7 @@
     .print-cat-img img { max-width:100%; max-height:100%; object-fit:contain; }
 
     @media print {
-      @page { margin:8mm; }
+      @page { size:A4 portrait; margin:7mm; }
       body.printing-sheet { background:#fff !important; padding:0 !important; margin:0 !important; }
       body.printing-sheet > *:not(#printSheet) { display:none !important; }
       body.printing-sheet #printSheet { display:block !important; }
@@ -687,7 +700,13 @@
               <button type="button" class="btn btn-secondary btn-sm" onclick="clearSelectedOrders()">Clear</button>
               <span id="selectedOrderCountLbl" style="font-weight:700; color:#334155;">0 selected</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnPrintSelectedOrders" onclick="printSelectedOrders()">🖨️ Print Selected (0)</button>
+            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+              <select id="printBillsPerPage" style="width:auto; padding:4px 6px; font-size:0.75rem; font-weight:700;" title="A4 Page Layout">
+                <option value="2" selected>2 Bills / A4 Page</option>
+                <option value="1">1 Bill / A4 Page</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPrintSelectedOrders" onclick="printSelectedOrders()">🖨️ Print Selected (0)</button>
+            </div>
           </div>
           <div id="shopOrdersList" style="max-height:245px; overflow-y:auto;"></div>
         </div>
@@ -2131,7 +2150,33 @@
         return;
       }
       const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
-      const html = picked.map((o, i) => `<div class="print-invoice-break">${buildInvoiceHtml(o, `${i + 1} / ${picked.length}`)}</div>`).join('');
+      const perPage = parseInt(document.getElementById('printBillsPerPage')?.value || '2', 10) || 2;
+      let html = '';
+      if (perPage === 1) {
+        html = picked.map((o, i) => `<div class="print-a4-page">${buildInvoiceHtml(o, `${i + 1} / ${picked.length}`)}</div>`).join('');
+      } else {
+        const pages = [];
+        for (let i = 0; i < picked.length;) {
+          const a = picked[i];
+          const aLen = (a.items || []).length;
+          const b = picked[i + 1];
+          const bLen = b ? (b.items || []).length : 0;
+          if (aLen <= 8 && b && bLen <= 8 && (aLen + bLen) <= 15) {
+            pages.push(
+              `<div class="print-a4-page two-up">` +
+                buildInvoiceHtml(a, `${i + 1} / ${picked.length}`) +
+                `<div class="print-cut-gap"><div class="print-cut-line"><span>✂️ Cut Here — Bill Separation</span></div></div>` +
+                buildInvoiceHtml(b, `${i + 2} / ${picked.length}`) +
+              `</div>`
+            );
+            i += 2;
+          } else {
+            pages.push(`<div class="print-a4-page${aLen <= 8 ? ' two-up' : ''}">${buildInvoiceHtml(a, `${i + 1} / ${picked.length}`)}</div>`);
+            i += 1;
+          }
+        }
+        html = pages.join('');
+      }
       printHtmlDocument(html, `Green-Traders-Invoices-${picked.length}-${dateStr}`);
     }
 
