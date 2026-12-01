@@ -200,15 +200,49 @@
     .area-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:6px; padding:4px 9px; font-size:0.74rem; font-weight:700; cursor:pointer; }
     .area-chip.selected { background:#15803d; color:#fff; border-color:#15803d; }
 
-    .auth-gate { display:none; position:fixed; inset:0; z-index:300; background:linear-gradient(155deg,#020b24 0%,#04153d 55%,#064e3b 100%); align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+    .auth-gate { display:none; position:fixed; inset:0; z-index:300; background:radial-gradient(ellipse at 50% 108%, #0ea5e9 0%, #1d4ed8 20%, #071948 48%, #02081c 78%, #01030b 100%); align-items:center; justify-content:center; padding:18px; overflow-y:auto; overflow-x:hidden; }
     body.auth-locked .auth-gate { display:flex; }
     body.auth-locked .app-header, body.auth-locked main.container, body.auth-locked .bottom-bar, body.auth-locked .multi-move-bar { display:none !important; }
-    .auth-gate-card { width:100%; max-width:390px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.45); border:1.5px solid rgba(34,197,94,0.45); }
-    .auth-gate-head { background:#04153d; color:#fff; padding:18px 16px; text-align:center; border-bottom:3px solid #22c55e; }
-    .auth-gate-head img { width:58px; height:58px; border-radius:12px; object-fit:contain; background:#020b24; border:1.5px solid #22c55e; margin-bottom:8px; display:inline-block; }
-    .auth-gate-head h2 { font-size:1.15rem; font-weight:900; letter-spacing:0.4px; }
-    .auth-gate-head p { font-size:0.74rem; color:#cbd5e1; margin-top:3px; }
-    .auth-gate-body { padding:18px 16px; display:flex; flex-direction:column; gap:12px; }
+    .gate-sky-fx { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+    .gate-ground-glow { position:absolute; left:50%; bottom:-95px; transform:translateX(-50%); width:145vw; max-width:980px; height:230px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(125,211,252,0.88) 0%, rgba(14,165,233,0.58) 32%, rgba(37,99,235,0.22) 64%, transparent 78%); filter:blur(26px); animation:gtGroundPulse 5s ease-in-out infinite; }
+    .gate-beam { position:absolute; bottom:-20px; transform-origin:bottom center; pointer-events:none; filter:blur(10px); }
+    .gate-beam.b1 { left:50%; margin-left:-130px; width:260px; height:95vh; background:linear-gradient(to top, rgba(56,189,248,0.45) 0%, rgba(37,99,235,0.22) 38%, rgba(14,165,233,0.06) 72%, transparent 98%); clip-path:polygon(32% 100%, 68% 100%, 96% 0%, 4% 0%); animation:gtBeamSway 6.5s ease-in-out infinite; }
+    .gate-beam.b2 { left:26%; width:150px; height:86vh; background:linear-gradient(to top, rgba(34,211,238,0.34) 0%, rgba(59,130,246,0.12) 48%, transparent 94%); clip-path:polygon(35% 100%, 65% 100%, 100% 0%, 0% 0%); animation:gtBeamSway 8s ease-in-out infinite reverse; }
+    .gate-beam.b3 { right:22%; width:170px; height:88vh; background:linear-gradient(to top, rgba(96,165,250,0.35) 0%, rgba(14,165,233,0.12) 48%, transparent 94%); clip-path:polygon(36% 100%, 64% 100%, 100% 0%, 0% 0%); animation:gtBeamSway 7.2s ease-in-out infinite; }
+    .gate-beam.b4 { left:50%; margin-left:-34px; width:68px; height:100vh; background:linear-gradient(to top, rgba(224,242,254,0.52) 0%, rgba(56,189,248,0.22) 34%, transparent 86%); filter:blur(14px); animation:gtGroundPulse 4.2s ease-in-out infinite; }
+    .gate-motes span { position:absolute; bottom:-12px; width:4px; height:4px; border-radius:50%; background:#bae6fd; box-shadow:0 0 10px 2px rgba(56,189,248,0.9); animation:gtRiseUp linear infinite; opacity:0; }
+    .gate-motes span:nth-child(1) { left:14%; width:3px; height:3px; animation-duration:7.5s; animation-delay:0s; }
+    .gate-motes span:nth-child(2) { left:28%; width:5px; height:5px; animation-duration:9s; animation-delay:1.4s; }
+    .gate-motes span:nth-child(3) { left:41%; width:3px; height:3px; animation-duration:6.8s; animation-delay:2.6s; }
+    .gate-motes span:nth-child(4) { left:52%; width:4px; height:4px; animation-duration:8.2s; animation-delay:0.6s; }
+    .gate-motes span:nth-child(5) { left:63%; width:3px; height:3px; animation-duration:7.1s; animation-delay:3.2s; }
+    .gate-motes span:nth-child(6) { left:76%; width:5px; height:5px; animation-duration:9.5s; animation-delay:1.8s; }
+    .gate-motes span:nth-child(7) { left:87%; width:3px; height:3px; animation-duration:7.9s; animation-delay:4.1s; }
+    .gate-motes span:nth-child(8) { left:47%; width:2px; height:14px; border-radius:999px; animation-duration:5.8s; animation-delay:2.1s; }
+    @keyframes gtGroundPulse { 0%,100%{opacity:0.82; transform:translateX(-50%) scale(1);} 50%{opacity:1; transform:translateX(-50%) scale(1.06);} }
+    @keyframes gtBeamSway { 0%,100%{opacity:0.62; transform:skewX(-2deg) scaleY(1);} 50%{opacity:0.95; transform:skewX(2.5deg) scaleY(1.05);} }
+    @keyframes gtRiseUp { 0%{transform:translateY(0) scale(0.7); opacity:0;} 15%{opacity:0.95;} 80%{opacity:0.55;} 100%{transform:translateY(-102vh) scale(1.1); opacity:0;} }
+
+    .auth-gate-card { position:relative; z-index:2; width:100%; max-width:392px; background:rgba(4,14,40,0.78); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-radius:22px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,0.65), 0 0 38px rgba(14,165,233,0.28); border:1.5px solid rgba(56,189,248,0.42); }
+    .auth-gate-head { position:relative; padding:22px 18px 16px; text-align:center; background:linear-gradient(180deg, rgba(14,165,233,0.16) 0%, rgba(4,21,61,0.35) 100%); border-bottom:1px solid rgba(56,189,248,0.28); }
+    .gate-crest-wrap { width:72px; height:72px; margin:0 auto 10px; border-radius:18px; padding:3px; background:linear-gradient(135deg,#38bdf8,#22c55e,#3b82f6); box-shadow:0 0 24px rgba(56,189,248,0.48); display:flex; align-items:center; justify-content:center; }
+    .gate-crest-inner { width:100%; height:100%; border-radius:15px; background:#020b24; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .gate-crest-inner img { width:100%; height:100%; object-fit:contain; }
+    .gate-crest-fallback { font-size:1.35rem; font-weight:900; letter-spacing:1px; background:linear-gradient(135deg,#7dd3fc,#4ade80); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .auth-gate-head h2 { font-size:1.28rem; font-weight:900; letter-spacing:0.3px; color:#ffffff; text-shadow:0 2px 16px rgba(56,189,248,0.45); line-height:1.25; }
+    .gate-slogan { display:inline-flex; align-items:center; gap:8px; margin-top:7px; padding:4px 12px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.42); color:#6ee7b7; font-size:0.78rem; font-weight:800; letter-spacing:0.9px; text-transform:uppercase; }
+    .auth-gate-head p.gate-sub-city { font-size:0.71rem; color:#bae6fd; margin-top:7px; opacity:0.86; }
+    .auth-gate-body { padding:18px 18px 20px; display:flex; flex-direction:column; gap:12px; background:rgba(2,10,30,0.45); }
+    .auth-gate-body .form-group label { color:#bae6fd; font-size:0.77rem; letter-spacing:0.2px; }
+    .gate-input-wrap { position:relative; display:flex; align-items:center; }
+    .gate-input-icon { position:absolute; left:11px; font-size:0.92rem; opacity:0.8; pointer-events:none; }
+    .gate-input-wrap input { padding:10px 38px 10px 34px; border-radius:11px; border:1.5px solid rgba(56,189,248,0.34); background:rgba(255,255,255,0.96); color:#0f172a; font-weight:600; font-size:0.92rem; }
+    .gate-input-wrap input:focus { outline:none; border-color:#38bdf8; box-shadow:0 0 0 3px rgba(56,189,248,0.28); }
+    .gate-eye-btn { position:absolute; right:8px; border:none; background:transparent; cursor:pointer; font-size:1rem; padding:4px 6px; color:#475569; }
+    .btn-gate-glow { width:100%; padding:12px; font-size:0.96rem; font-weight:800; border:none; border-radius:12px; cursor:pointer; color:#fff; background:linear-gradient(135deg,#0284c7 0%,#0ea5e9 45%,#16a34a 100%); box-shadow:0 8px 24px rgba(14,165,233,0.4); letter-spacing:0.3px; }
+    .btn-gate-glow:active { transform:scale(0.98); }
+    .btn-gate-glow:disabled { opacity:0.65; cursor:not-allowed; }
+    .gate-session-note { font-size:0.71rem; color:#93c5fd; text-align:center; line-height:1.4; background:rgba(14,165,233,0.1); border:1px solid rgba(56,189,248,0.22); border-radius:9px; padding:7px 10px; }
 
     @media print {
       .app-header, .toolbar, .admin-bar, .order-top-box, .stats-bar, .bottom-bar, .multi-move-bar, .multi-move-banner, .card-actions, .card-check, .card-order-bar, .order-card-bar, .auth-gate { display:none !important; }
@@ -221,27 +255,49 @@
 </head>
 <body class="tab-customer auth-locked">
 
-  <!-- Startup 24-Hour App Login Gate -->
+  <!-- Startup 1-Hour App Login Gate -->
   <div id="appAuthGate" class="auth-gate">
+    <div class="gate-sky-fx" aria-hidden="true">
+      <div class="gate-ground-glow"></div>
+      <div class="gate-beam b1"></div>
+      <div class="gate-beam b2"></div>
+      <div class="gate-beam b3"></div>
+      <div class="gate-beam b4"></div>
+      <div class="gate-motes">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
     <div class="auth-gate-card">
       <div class="auth-gate-head">
-        <img id="gateLogoImg" style="display:none;" alt="Green Traders" />
-        <h2 id="gateBizName">GREEN TRADERS</h2>
-        <p id="gateBizSub">Shaheenabad Gujranwala Pakistan</p>
+        <div class="gate-crest-wrap">
+          <div class="gate-crest-inner">
+            <img id="gateLogoImg" style="display:none;" alt="Green Traders" />
+            <span id="gateLogoFallback" class="gate-crest-fallback">GT</span>
+          </div>
+        </div>
+        <h2 id="gateBizName">Welcome To Greentraders</h2>
+        <div class="gate-slogan">✦ Driven to Grow. ✦</div>
+        <p id="gateBizSub" class="gate-sub-city">Shaheenabad Gujranwala Pakistan</p>
       </div>
       <form class="auth-gate-body" onsubmit="verifyGateLogin(event)">
-        <div style="font-size:0.84rem; font-weight:800; color:#04153d; text-align:center;">🔐 App Login (Admin / Booker)</div>
         <div class="form-group">
           <label>User ID *</label>
-          <input type="text" id="gateUserInput" placeholder="admin ya booker ID" required autocomplete="username" />
+          <div class="gate-input-wrap">
+            <span class="gate-input-icon">👤</span>
+            <input type="text" id="gateUserInput" placeholder="admin ya booker ID" required autocomplete="username" />
+          </div>
         </div>
         <div class="form-group">
           <label>Password *</label>
-          <input type="password" id="gatePassInput" placeholder="••••" required autocomplete="current-password" />
+          <div class="gate-input-wrap">
+            <span class="gate-input-icon">🔒</span>
+            <input type="password" id="gatePassInput" placeholder="••••" required autocomplete="current-password" />
+            <button type="button" class="gate-eye-btn" onclick="toggleGatePassVis()" aria-label="Show password">👁️</button>
+          </div>
         </div>
-        <div id="gateLoginErr" class="auth-err">❌ ID ya Password galat hai (ya account block hai)!</div>
-        <button type="submit" id="btnGateLogin" class="btn btn-primary" style="width:100%; padding:11px; font-size:0.94rem;">🔓 Login Karein</button>
-        <p style="font-size:0.72rem; color:#64748b; text-align:center; line-height:1.35;">Ek dafa login karne par <strong>24 ghante</strong> tak session active rahega (jab tak Logout na karein).</p>
+        <div id="gateLoginErr" class="auth-err" style="background:rgba(220,38,38,0.22); border-color:rgba(248,113,113,0.55); color:#fecaca;">❌ ID ya Password galat hai (ya account block hai)!</div>
+        <button type="submit" id="btnGateLogin" class="btn-gate-glow">🔓 Login Karein</button>
+        <p class="gate-session-note">⏱️ Security Rule: Sab users ke liye session <strong>1 ghanta (1 Hour)</strong> baad khud auto-logout ho jayega.</p>
       </form>
     </div>
   </div>
@@ -689,7 +745,7 @@
     function dbClear(s) { return new Promise((res, rej) => { const r = db.transaction(s, 'readwrite').objectStore(s).clear(); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
 
     const AUTH_SESSION_KEY = 'gt_auth_session_v1';
-    const AUTH_TTL_MS = 24 * 60 * 60 * 1000;
+    const AUTH_TTL_MS = 60 * 60 * 1000;
     let products = [], currentFilteredList = [], currentViewIndex = 0;
     let activeTab = 'customer', isSingleCol = false;
     let isAdminUnlocked = false;
@@ -700,7 +756,8 @@
     let appInitializedAfterLogin = false;
 
     function saveAuthSession(role, bookerObj = null) {
-      const payload = { role, booker: bookerObj || null, loggedInAt: Date.now(), expiresAt: Date.now() + AUTH_TTL_MS };
+      const now = Date.now();
+      const payload = { role, booker: bookerObj || null, loggedInAt: now, expiresAt: now + AUTH_TTL_MS };
       localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(payload));
     }
     function clearAuthSession() {
@@ -715,7 +772,10 @@
         const raw = localStorage.getItem(AUTH_SESSION_KEY);
         if (!raw) return false;
         const s = JSON.parse(raw);
-        if (!s || !s.expiresAt || Date.now() >= Number(s.expiresAt)) { clearAuthSession(); return false; }
+        if (!s || !s.expiresAt) { clearAuthSession(); return false; }
+        const maxAllowedExp = s.loggedInAt ? (Number(s.loggedInAt) + AUTH_TTL_MS) : Number(s.expiresAt);
+        const effectiveExp = Math.min(Number(s.expiresAt), maxAllowedExp);
+        if (!effectiveExp || Date.now() >= effectiveExp) { clearAuthSession(); return false; }
         if (s.role === 'admin') { isAdminUnlocked = true; bookerSession = null; return true; }
         if (s.role === 'booker' && s.booker) {
           const map = getBookersMap(), latest = map[s.booker.id];
@@ -825,6 +885,7 @@
     let syncInFlight = false, lastAutoSyncAt = 0, pendingExportAction = null;
 
     function updateLiveClock() {
+      checkSessionExpiry();
       const timeEl = document.getElementById('liveClockTime');
       const dateEl = document.getElementById('liveClockDate');
       if (!timeEl) return;
@@ -1032,6 +1093,11 @@
       }
     }
 
+    function toggleGatePassVis() {
+      const inp = document.getElementById('gatePassInput');
+      if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
     function checkSessionExpiry() {
       if (document.body.classList.contains('auth-locked')) return;
       if (!restoreAuthSession()) logoutFullApp(true);
@@ -1066,8 +1132,9 @@
           saveAuthSession('admin');
           document.body.classList.remove('auth-locked');
           document.getElementById('gatePassInput').value = '';
+          document.getElementById('gatePassInput').type = 'password';
           await loadProductsAndBootUI();
-          showToast('👑 Admin Login (24h Session Active)');
+          showToast('👑 Admin Login (1 Hour Session)');
           return;
         }
 
@@ -1079,8 +1146,9 @@
           saveAuthSession('booker', bookerSession);
           document.body.classList.remove('auth-locked');
           document.getElementById('gatePassInput').value = '';
+          document.getElementById('gatePassInput').type = 'password';
           await loadProductsAndBootUI();
-          showToast(`🔓 Welcome ${found.name}! (24h Session Active)`);
+          showToast(`🔓 Welcome ${found.name}! (1 Hour Session)`);
           return;
         }
 
@@ -1101,10 +1169,10 @@
       document.body.classList.add('auth-locked');
       const uEl = document.getElementById('gateUserInput'), pEl = document.getElementById('gatePassInput'), eEl = document.getElementById('gateLoginErr');
       if (uEl) uEl.value = '';
-      if (pEl) pEl.value = '';
+      if (pEl) { pEl.value = ''; pEl.type = 'password'; }
       if (eEl) eEl.style.display = 'none';
       if (customMsg) alert(customMsg);
-      else if (expired) showToast('⏰ 24 ghante poore ho gaye — dobara login karein!', 3500);
+      else if (expired) showToast('⏰ 1 ghanta poora ho gaya — dobara login karein!', 3500);
       else showToast('🚪 Logged out!');
       setTimeout(() => { if (uEl) uEl.focus(); }, 100);
     }
@@ -1260,10 +1328,13 @@
       document.getElementById('headerBizSub').textContent = [settings.city, settings.phone].filter(Boolean).join(' | ');
       const logoEl = document.getElementById('headerLogo');
       if (settings.logo) { logoEl.src = settings.logo; logoEl.style.display = 'block'; } else logoEl.style.display = 'none';
-      const gateBiz = document.getElementById('gateBizName'), gateSub = document.getElementById('gateBizSub'), gateLogo = document.getElementById('gateLogoImg');
-      if (gateBiz) gateBiz.textContent = settings.bizName || 'GREEN TRADERS';
+      const gateBiz = document.getElementById('gateBizName'), gateSub = document.getElementById('gateBizSub'), gateLogo = document.getElementById('gateLogoImg'), gateFb = document.getElementById('gateLogoFallback');
+      if (gateBiz) gateBiz.textContent = settings.bizName && settings.bizName.toUpperCase() !== 'GREEN TRADERS' ? `Welcome To ${settings.bizName}` : 'Welcome To Greentraders';
       if (gateSub) gateSub.textContent = settings.city || 'Shaheenabad Gujranwala Pakistan';
-      if (gateLogo) { if (settings.logo) { gateLogo.src = settings.logo; gateLogo.style.display = 'inline-block'; } else gateLogo.style.display = 'none'; }
+      if (gateLogo) {
+        if (settings.logo) { gateLogo.src = settings.logo; gateLogo.style.display = 'block'; if (gateFb) gateFb.style.display = 'none'; }
+        else { gateLogo.style.display = 'none'; if (gateFb) gateFb.style.display = 'inline-block'; }
+      }
       const pill = document.getElementById('cloudStatusPill');
       if (pill) { if (getCloudUrl()) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); } else { pill.textContent = '📴 Local Only'; pill.classList.remove('live'); } }
       document.getElementById('pdfLayoutSelect').value = String(settings.pdfPerPage || 4);
@@ -2265,3 +2336,4 @@
   </script>
 </body>
 </html>
+
