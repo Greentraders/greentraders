@@ -295,14 +295,21 @@
     .print-cut-gap { height:14mm; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .print-cut-line { width:100%; border-top:1.5px dashed #94a3b8; position:relative; text-align:center; }
     .print-cut-line span { position:relative; top:-8px; background:#fff; padding:0 10px; font-size:9.5px; font-weight:700; color:#64748b; letter-spacing:0.4px; }
-    .print-inv-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid #04153d; padding-bottom:10px; margin-bottom:10px; }
-    .print-inv-brand { display:flex; align-items:center; gap:10px; }
-    .print-inv-brand img { height:48px; width:48px; object-fit:contain; border-radius:6px; border:1px solid #cbd5e1; background:#020b24; }
-    .print-inv-brand h1 { font-size:18px; color:#04153d; letter-spacing:0.3px; margin:0; }
-    .print-inv-brand p { font-size:11px; color:#475569; margin:2px 0 0; }
-    .print-inv-tag { text-align:right; }
+    .print-inv-header { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:2px solid #04153d; padding-bottom:10px; margin-bottom:10px; }
+    .print-inv-left-group { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
+    .print-inv-brand { display:flex; align-items:center; gap:9px; min-width:0; }
+    .print-inv-brand img { height:48px; width:48px; object-fit:contain; border-radius:6px; border:1px solid #cbd5e1; background:#020b24; flex-shrink:0; }
+    .print-inv-brand h1 { font-size:17px; color:#04153d; letter-spacing:0.3px; margin:0; }
+    .print-inv-brand p { font-size:10.5px; color:#475569; margin:2px 0 0; }
+    .print-inv-qr { display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid #cbd5e1; border-radius:6px; padding:3px 4px; background:#fff; flex-shrink:0; margin-left:6px; }
+    .print-inv-qr img { width:46px; height:46px; display:block; image-rendering:pixelated; }
+    .print-inv-qr span { font-size:7.5px; font-weight:800; color:#04153d; margin-top:2px; white-space:nowrap; letter-spacing:0.1px; }
+    .print-a4-page.two-up .print-inv-qr { padding:2px 3px; }
+    .print-a4-page.two-up .print-inv-qr img { width:40px; height:40px; }
+    .print-a4-page.two-up .print-inv-qr span { font-size:7px; }
+    .print-inv-tag { text-align:right; flex-shrink:0; }
     .print-inv-tag .tag-pill { display:inline-block; background:#04153d; color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px; letter-spacing:0.5px; }
-    .print-inv-tag div { font-size:11px; color:#334155; margin-top:3px; }
+    .print-inv-tag div { font-size:11px; color:#334155; margin-top:3px; white-space:nowrap; }
     .print-inv-meta { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px; font-size:12px; margin-bottom:10px; }
     .print-table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px; }
     .print-table th, .print-table td { border:1px solid #cbd5e1; padding:6px 7px; text-align:left; vertical-align:top; }
@@ -677,6 +684,10 @@
           <select id="reportAreaFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
           <button class="btn btn-secondary btn-sm" onclick="loadOrdersForDate(true)">🔄 Refresh</button>
         </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="text" id="reportInvoiceSearch" placeholder="🔍 Invoice # (e.g. GT01/011226 ya GT05) ya Shop..." oninput="onInvoiceSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();findOrderByInvoiceSearch();}" style="flex:1;" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="findOrderByInvoiceSearch()">🔍 Find</button>
+        </div>
         <div class="summary-grid">
           <div class="summary-tile"><span>Total Shops</span><strong id="deShopsCount">0</strong></div>
           <div class="summary-tile"><span>Total Qty (+ Free)</span><strong id="deQtyCount">0</strong></div>
@@ -845,6 +856,7 @@
     const DEFAULT_ADMIN_ID = 'admin';
     const DEFAULT_ADMIN_PASS = '0099';
     const DB_NAME = 'GreenTradersDB', DB_VERSION = 1;
+    const WHATSAPP_QR_DATA_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbUAAAG1AQAAAABW0VdwAAAFNklEQVR42u3czZKjNhAA4CYcuKSKNwiPwqNBVV6MW455hPiWq1I5LFUhdFD/CMmeGbu1s2RTaZ08iz8zZlrtViMvYNVYwZ27S1yANHqEDmeAcYNhP346DseHiDfgAzomd+7+PZcdPsa7buIYpzNQrNOIB46HbZoDsz4M7txd6Th81SEuzRHJHPDHfIBG4rrF5XxBd+6udzGnPjgarzgN++PJ8ez0ZHTn7ntxVHyEM5h7dOfu+3CxgqA6mR7O8EHe5fi/d1Q1Y5GvdaK4c3edS4PXcW2qJ6Y1LQVfWP+5c3eFA66MnzQgsBjS14gdifgTj4YP5MOdu4tc0MqDKgitjNNqUPP1GeJFnnfn7ps7rXfZlT/du8c6Wdq/sYlMZwp6ds36cnZ37i51Zfhy8cGRX9zv4NnR7/za7txd5YoxrWdmLlLw3BZOy41BJkGaHTTm0ulw5+4yh3yvbZd4bqXvxgcaOaDruF7rkCeudfdfdovRjeKC0U0aiO+6kPdu2S20dKOhL5ZG6VDLDZSHaYCs//gDIJsPT9xc6ZZKd6t0wey4IlvNLl7zBjerW9ntFtfyhYwOrQ4qXMcBRm42uJ5LAnLLh07ba+l+XDj+VRwcLzgFmSgAd/XLnVvoQRMDRrtwLzn+NGjiiU0uTrR4bYxuj9eA3GpylCkq3NqguM3kYh6rcp263eRufZ1bBpS/H9rc+IKjMZwp9jgwT8nNcNftVTfpNp6bpHNyQeIzZRuQFJzmw1vuOMdodj3uDb/DCjcPNa5FqHFbSxPJ6AbcOky7U25G11W4tdvrXC9utjr8Vg6lI0H1hNzkwNDL9TziO9zdCEnruLfcwH93XOxurHM8A69zS+XvuVRel1ut6+tc6Orc2la65mMXzo4E6OaxGJ8b4M8an1DUxKXjDwRO53E+7DABzQfEVKBw3w3fc79Fh/DTceIKN/94vC+r6+hCHdnJ5o58Fq9ci43d0Qej1bVU2XW7yf0aPx/ic/q9NTquHfutxi0wWB1d/wDj2lncL4ebYvkyhf4DB7qDXWN2lLj8PcY3r/smlC5cj88dUrIghzYXkxNYnK5fR6OTD57jfe0Vbq90R66QDueLTuIyNGa3jfHP0Oo27pcdpeu5s7ofoJWd48HiNgqtINvJXnDAeXejl6CwvME5Burv6j6ItLBLZXRqL1OsyfqPXpCL/Hed9JRbu2tmOBeiBjfE9zWYXUu/KlpdoPnTmd2fqP0Jm8vH/9lBtj+ylHKjbgoSscd8+JLV14XL9krs4jBz+IJbK12odIvF9aeb69wOdW6tdDeTG/K3V+N2sLk/srf3vpMnn26cJbfoAcjis7wfJ6EseV7KjaVLjWY+Cc+HJy7ozRF37r7eIUp/4rytweVGoH3pzZGauKaYdCZn68YHN2T74Bt37j7JFf1dTtIhfW9Cat421bPTehbOgyboVj5k8X4XsO6DcOfuOlem5S9UyWn4okSyFhoAd/uCsnTO88idu2/oeKhLDzPHL/iwn12fPKC2iPnGeHYv2p27C104w5XCd/wr7W6XhvEuqZu/yvnGvsp0f7p06M7dpzse6qDYH1m6iedC1nXO9lWehTfPB3Tn7mKX9d14H8Tf8Un0grx/t6xD3uoL6/fjkmvduft8d4688Xs/Hhwv8xZy2Ub3m+4Xvt8/4c7d1S5FvrpsP/tTN2T/r9+5oHzc7+bO3dc4HVnLQaP2dFkdQv8GTdr9MGb3mbnv5s7dtS6LWdDFWxrFF4VwK74P9KbjX2I+N1PO7txd76qGO3eXuH8A+MUu5Ub0uAgAAAAASUVORK5CYII=';
     let db = null;
 
     function openDB() {
@@ -1728,6 +1740,69 @@
       document.getElementById('cartNetTxt').textContent = `${cur} ${formatPrice(t.net)}`;
     }
 
+    function formatDateDDMMYY(dateStr) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || '').trim());
+      if (!m) return '000000';
+      return `${m[3]}${m[2]}${m[1].slice(-2)}`;
+    }
+    function parseDateFromInvoiceQuery(q) {
+      const m = /(?:^|\/)(\d{2})(\d{2})(\d{2})(?:\s*)$/.exec(String(q || '').trim());
+      if (!m) return '';
+      const dd = parseInt(m[1], 10), mm = parseInt(m[2], 10), yy = m[3];
+      if (dd < 1 || dd > 31 || mm < 1 || mm > 12) return '';
+      return `20${yy}-${m[2]}-${m[1]}`;
+    }
+    function extractInvoiceSeqNum(invNo) {
+      const m = /^GT(\d+)(?:\/|$)/i.exec(String(invNo || '').trim());
+      return m ? parseInt(m[1], 10) : 0;
+    }
+    function formatInvoiceCode(seq, dateStr) {
+      return `GT${String(Math.max(1, seq)).padStart(2, '0')}/${formatDateDDMMYY(dateStr)}`;
+    }
+    async function assignMissingInvoiceNumbers(list, dateStr) {
+      const sorted = [...list].sort((a, b) => ((a.createdAt || 0) - (b.createdAt || 0)) || String(a.id || '').localeCompare(String(b.id || '')));
+      let maxSeq = 0;
+      const usedSeq = new Set();
+      sorted.forEach(o => {
+        const s = extractInvoiceSeqNum(o.invoiceNo);
+        if (s > 0 && !usedSeq.has(s)) { usedSeq.add(s); if (s > maxSeq) maxSeq = s; }
+        else if (s > 0 && usedSeq.has(s)) { o.invoiceNo = ''; }
+      });
+      let nextSeq = 1;
+      for (const o of sorted) {
+        if (!o.invoiceNo) {
+          while (usedSeq.has(nextSeq)) nextSeq++;
+          o.invoiceNo = formatInvoiceCode(nextSeq, o.date || dateStr);
+          usedSeq.add(nextSeq);
+          if (nextSeq > maxSeq) maxSeq = nextSeq;
+          try { await dbPut('orders', o); } catch (_) {}
+        }
+      }
+      return sorted;
+    }
+    function getOrderInvoiceNo(order, fallbackIdx = 1) {
+      if (order && order.invoiceNo) return String(order.invoiceNo);
+      return formatInvoiceCode(fallbackIdx, (order && order.date) || getTodayDateStr());
+    }
+    async function allocateNextInvoiceNo(dateStr) {
+      if (getCloudUrl()) {
+        try {
+          await Promise.race([
+            syncOrdersForDateFromCloud(dateStr),
+            new Promise(r => setTimeout(r, 1400))
+          ]);
+        } catch (_) {}
+      }
+      const all = await dbGetAll('orders');
+      const forDate = all.filter(o => o.date === dateStr);
+      let maxSeq = forDate.length;
+      forDate.forEach(o => {
+        const s = extractInvoiceSeqNum(o.invoiceNo);
+        if (s > maxSeq) maxSeq = s;
+      });
+      return formatInvoiceCode(maxSeq + 1, dateStr);
+    }
+
     async function saveShopOrder(e) {
       e.preventDefault();
       const shopName = document.getElementById('cartShopName').value.trim(), shopArea = document.getElementById('cartShopArea').value.trim(), shopPhone = document.getElementById('cartShopPhone').value.trim();
@@ -1737,8 +1812,10 @@
       const existingOrd = currentEditingOrderId ? dayEndOrders.find(o => o.id === currentEditingOrderId) : null;
       const bDisc = parseFloat(document.getElementById('cartBillDiscount').value) || 0, paymentType = document.getElementById('cartPaymentType').value, t = calcCartTotals(items, bDisc);
       const dateStr = existingOrd ? existingOrd.date : getTodayDateStr();
+      const invoiceNo = (existingOrd && existingOrd.invoiceNo) ? existingOrd.invoiceNo : await allocateNextInvoiceNo(dateStr);
       const order = {
         id: currentEditingOrderId || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        invoiceNo,
         date: dateStr, createdAt: existingOrd ? existingOrd.createdAt : Date.now(),
         shopName, shopArea, shopPhone,
         bookerId: existingOrd ? (existingOrd.bookerId || bk.id) : bk.id,
@@ -1757,13 +1834,13 @@
       document.getElementById('cartBillDiscount').value = 0; document.getElementById('cartShopArea').value = ''; document.getElementById('cartShopPhone').value = '';
       updateCartBottomBar(); renderProducts(); refreshTodayOrdersCount();
       if (submitMode === 'wa') sendSingleOrderWhatsApp(order);
-      else if (submitMode === 'print') { showToast(`✅ Order saved! Opening Print...`); printSingleOrderInvoice(order); }
-      else showToast(`✅ Order saved for ${shopName}!`);
+      else if (submitMode === 'print') { showToast(`✅ Invoice ${invoiceNo} saved! Opening Print...`); printSingleOrderInvoice(order); }
+      else showToast(`✅ Saved (${invoiceNo}) for ${shopName}!`);
     }
 
     function sendSingleOrderWhatsApp(order) {
       const cur = settings.currency || 'Rs.';
-      let msg = `*ORDER SLIP - ${settings.bizName}*\n🏪 Shop: *${order.shopName}*\n`;
+      let msg = `*ORDER SLIP - ${settings.bizName}*\n🧾 Invoice #: *${getOrderInvoiceNo(order)}*\n🏪 Shop: *${order.shopName}*\n`;
       if (order.shopArea) msg += `📍 Area: ${order.shopArea}\n`;
       if (order.shopPhone) msg += `📞 Contact: ${order.shopPhone}\n`;
       msg += `📅 Date: ${order.date} | ${order.paymentType}\n`;
@@ -1804,24 +1881,57 @@
     }
 
     function filterOrdersForRole(ordersList) {
+      const q = (document.getElementById('reportInvoiceSearch')?.value || '').trim().toLowerCase();
       if (isAdminUnlocked) {
         const bf = document.getElementById('reportBookerFilter') ? document.getElementById('reportBookerFilter').value : 'ALL';
         const af = document.getElementById('reportAreaFilter') ? document.getElementById('reportAreaFilter').value : 'ALL';
-        return ordersList.filter(o => {
+        return ordersList.filter((o, idx) => {
           const matchB = bf === 'ALL' || (o.bookerId || o.bookerName || '') === bf;
           const matchA = af === 'ALL' || (o.shopArea || '').trim() === af;
-          return matchB && matchA;
+          if (!matchB || !matchA) return false;
+          if (!q) return true;
+          const inv = getOrderInvoiceNo(o, idx + 1).toLowerCase();
+          return inv.includes(q) || (o.shopName || '').toLowerCase().includes(q) || (o.shopArea || '').toLowerCase().includes(q) || (o.shopPhone || '').toLowerCase().includes(q);
         });
       }
       if (bookerSession) return ordersList.filter(o => o.bookerId === bookerSession.id);
       return [];
     }
 
+    function onInvoiceSearchInput() {
+      const q = (document.getElementById('reportInvoiceSearch')?.value || '').trim();
+      const targetDate = parseDateFromInvoiceQuery(q);
+      const curDate = document.getElementById('reportDateInput')?.value || getTodayDateStr();
+      if (targetDate && targetDate !== curDate && q.includes('/')) {
+        document.getElementById('reportDateInput').value = targetDate;
+        loadOrdersForDate(true);
+        return;
+      }
+      renderDayEndUI();
+    }
+
+    async function findOrderByInvoiceSearch() {
+      const q = (document.getElementById('reportInvoiceSearch')?.value || '').trim();
+      if (!q) { renderDayEndUI(); return; }
+      const targetDate = parseDateFromInvoiceQuery(q);
+      const dateInp = document.getElementById('reportDateInput');
+      if (targetDate && dateInp && dateInp.value !== targetDate) {
+        dateInp.value = targetDate;
+        await loadOrdersForDate(true);
+      } else {
+        renderDayEndUI();
+      }
+      switchReportTab('shops');
+      const found = filterOrdersForRole(dayEndOrders);
+      if (!found.length) showToast(`❌ "${q}" se koi invoice nahi mili.`);
+      else showToast(`✅ ${found.length} invoice mil gayi!`);
+    }
+
     async function refreshTodayOrdersCount() {
       const today = getTodayDateStr();
       await syncOrdersForDateFromCloud(today);
       const allLocal = await dbGetAll('orders');
-      const list = allLocal.filter(o => o.date === today);
+      const list = await assignMissingInvoiceNumbers(allLocal.filter(o => o.date === today), today);
       const visible = isAdminUnlocked ? list : (bookerSession ? list.filter(o => o.bookerId === bookerSession.id) : []);
       const b = document.getElementById('todayOrderBadge'); if (b) b.textContent = visible.length;
     }
@@ -1832,6 +1942,7 @@
         return;
       }
       const inp = document.getElementById('reportDateInput'); if (!inp.value) inp.value = getTodayDateStr();
+      const invSearch = document.getElementById('reportInvoiceSearch'); if (invSearch) invSearch.value = '';
       await loadOrdersForDate(true); openModal('dayEndModal');
     }
 
@@ -1846,7 +1957,7 @@
       const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
       if (fetchCloud) await syncOrdersForDateFromCloud(dateStr);
       const all = await dbGetAll('orders');
-      dayEndOrders = all.filter(o => o.date === dateStr).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      dayEndOrders = await assignMissingInvoiceNumbers(all.filter(o => o.date === dateStr), dateStr);
       const validIds = new Set(dayEndOrders.map(o => o.id));
       for (const id of [...selectedOrderIds]) { if (!validIds.has(id)) selectedOrderIds.delete(id); }
 
@@ -1930,7 +2041,7 @@
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px;">
             <div style="display:flex; align-items:flex-start; gap:7px; min-width:0; flex:1;">
               <input type="checkbox" class="order-chk" ${isSel ? 'checked' : ''} onchange="toggleOrderSelect('${o.id}', this.checked)" aria-label="Select invoice" />
-              <div style="min-width:0;"><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><div style="font-size:0.72rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
+              <div style="min-width:0;"><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><span style="background:#dbeafe;color:#1e40af;font-size:0.68rem;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:5px;white-space:nowrap;">${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</span><div style="font-size:0.72rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
             </div>
             <strong style="color:var(--accent); flex-shrink:0;">${cur} ${formatPrice(o.netTotal)}</strong>
           </div>
@@ -2067,7 +2178,7 @@
       }, 120);
     }
 
-    function buildInvoiceHtml(order, numLabel = '') {
+    function buildInvoiceHtml(order) {
       const cur = escapeHtml(settings.currency || 'Rs.');
       const biz = escapeHtml(settings.bizName || 'GREEN TRADERS');
       const logo = safeImgUrl(settings.logo);
@@ -2087,22 +2198,28 @@
           <td class="num"><strong>${cur} ${formatPrice(amt)}</strong></td>
         </tr>`;
       }).join('');
-      const invCode = escapeHtml((order.id || '').slice(-8).toUpperCase());
+      const invCode = escapeHtml(getOrderInvoiceNo(order));
       const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
       return `
         <div class="print-invoice">
           <div class="print-inv-header">
-            <div class="print-inv-brand">
-              ${logo ? `<img src="${logo}" alt="Logo" />` : ''}
-              <div>
-                <h1>${biz}</h1>
-                ${settings.city ? `<p>${escapeHtml(settings.city)}</p>` : ''}
-                ${settings.phone ? `<p>Tel / WhatsApp: ${escapeHtml(settings.phone)}</p>` : ''}
+            <div class="print-inv-left-group">
+              <div class="print-inv-brand">
+                ${logo ? `<img src="${logo}" alt="Logo" />` : ''}
+                <div>
+                  <h1>${biz}</h1>
+                  ${settings.city ? `<p>${escapeHtml(settings.city)}</p>` : ''}
+                  ${settings.phone ? `<p>Tel / WhatsApp: ${escapeHtml(settings.phone)}</p>` : ''}
+                </div>
+              </div>
+              <div class="print-inv-qr">
+                <img src="${WHATSAPP_QR_DATA_URL}" alt="WhatsApp QR" />
+                <span>For Orders / Info</span>
               </div>
             </div>
             <div class="print-inv-tag">
-              <span class="tag-pill">${numLabel ? `INVOICE ${escapeHtml(numLabel)}` : 'ORDER INVOICE'}</span>
-              <div><strong>Ref:</strong> #${invCode}</div>
+              <span class="tag-pill">INVOICE</span>
+              <div><strong>Ref:</strong> ${invCode}</div>
               <div><strong>Date:</strong> ${escapeHtml(order.date || getTodayDateStr())}${timeStr ? ' • ' + escapeHtml(timeStr) : ''}</div>
             </div>
           </div>
@@ -2137,8 +2254,8 @@
 
     function printSingleOrderInvoice(order) {
       if (!order) return;
-      const safeShop = (order.shopName || 'Shop').replace(/[^a-z0-9]+/gi, '-');
-      printHtmlDocument(`<div class="print-invoice-break">${buildInvoiceHtml(order)}</div>`, `Invoice-${safeShop}-${order.date || getTodayDateStr()}`);
+      const safeInv = getOrderInvoiceNo(order).replace(/[^a-z0-9]+/gi, '-');
+      printHtmlDocument(`<div class="print-a4-page">${buildInvoiceHtml(order)}</div>`, `Invoice-${safeInv}`);
     }
 
     function printSelectedOrders() {
@@ -2153,7 +2270,7 @@
       const perPage = parseInt(document.getElementById('printBillsPerPage')?.value || '2', 10) || 2;
       let html = '';
       if (perPage === 1) {
-        html = picked.map((o, i) => `<div class="print-a4-page">${buildInvoiceHtml(o, `${i + 1} / ${picked.length}`)}</div>`).join('');
+        html = picked.map(o => `<div class="print-a4-page">${buildInvoiceHtml(o)}</div>`).join('');
       } else {
         const pages = [];
         for (let i = 0; i < picked.length;) {
@@ -2164,14 +2281,14 @@
           if (aLen <= 8 && b && bLen <= 8 && (aLen + bLen) <= 15) {
             pages.push(
               `<div class="print-a4-page two-up">` +
-                buildInvoiceHtml(a, `${i + 1} / ${picked.length}`) +
-                `<div class="print-cut-gap"><div class="print-cut-line"><span>✂️ Cut Here — Bill Separation</span></div></div>` +
-                buildInvoiceHtml(b, `${i + 2} / ${picked.length}`) +
+                buildInvoiceHtml(a) +
+                `<div class="print-cut-gap"><div class="print-cut-line"><span>✂️ Cut Here</span></div></div>` +
+                buildInvoiceHtml(b) +
               `</div>`
             );
             i += 2;
           } else {
-            pages.push(`<div class="print-a4-page${aLen <= 8 ? ' two-up' : ''}">${buildInvoiceHtml(a, `${i + 1} / ${picked.length}`)}</div>`);
+            pages.push(`<div class="print-a4-page${aLen <= 8 ? ' two-up' : ''}">${buildInvoiceHtml(a)}</div>`);
             i += 1;
           }
         }
@@ -2198,7 +2315,7 @@
         return `
           <div style="border:1px solid #94a3b8; border-radius:6px; padding:8px 10px; margin-bottom:10px; break-inside:avoid; page-break-inside:avoid;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:5px; border-bottom:1px solid #cbd5e1; padding-bottom:4px;">
-              <div><strong style="font-size:13px;">${idx + 1}. ${escapeHtml(o.shopName)}</strong><div style="font-size:11px; color:#475569;">${subMeta}</div></div>
+              <div><strong style="font-size:13px;">${idx + 1}. ${escapeHtml(o.shopName)}</strong> <span style="font-size:11px;font-weight:800;color:#1e40af;">[${escapeHtml(getOrderInvoiceNo(o, idx + 1))}]</span><div style="font-size:11px; color:#475569;">${subMeta}</div></div>
               <strong style="font-size:13px; color:#15803d;">Net: ${cur} ${formatPrice(o.netTotal)}</strong>
             </div>
             <table class="print-table" style="margin-bottom:4px;">
@@ -2302,7 +2419,7 @@
       let txt = `${bizUpper} - SHOP-WISE SUMMARY\nFor Date: ${dateStr} | Area: ${meta.areaName} | Booked By: ${meta.bookedBy}\nTotal Shops: ${visible.length}\n========================================\n\n`, gD = 0, gN = 0;
       visible.forEach((o, idx) => {
         gD += Number(o.totalDiscount || 0); gN += Number(o.netTotal || 0);
-        txt += `${idx + 1}. SHOP: ${o.shopName} [${o.paymentType || 'Cash'}]`;
+        txt += `${idx + 1}. [${getOrderInvoiceNo(o, idx + 1)}] SHOP: ${o.shopName} [${o.paymentType || 'Cash'}]`;
         if (o.shopArea) txt += ` | Area: ${o.shopArea}`;
         if (o.shopPhone) txt += ` | Tel: ${o.shopPhone}`;
         if (o.bookerName) txt += ` (Booker: ${o.bookerName})`;
@@ -2350,7 +2467,7 @@
         const subMeta = [o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).join(' • ');
         doc.setFillColor(240, 253, 244); doc.setDrawColor(134, 239, 172); doc.roundedRect(10, y, 190, 12, 1.5, 1.5, 'FD');
         doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
-        doc.text(`${idx + 1}. ${o.shopName}`.slice(0, 52), 13, y + 5.2);
+        doc.text(`${idx + 1}. ${o.shopName} [${getOrderInvoiceNo(o, idx + 1)}]`.slice(0, 56), 13, y + 5.2);
         doc.setTextColor(r, g, b); doc.text(`Net: ${cur} ${formatPrice(o.netTotal)}`, 197, y + 5.2, { align: 'right' });
         doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(71, 85, 105); doc.text(subMeta.slice(0, 90), 13, y + 10); y += 16;
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(51, 65, 85);
