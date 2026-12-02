@@ -10,7 +10,7 @@
     :root { --primary:#04153d; --accent:#15803d; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1; --danger:#dc2626; --whatsapp:#16a34a; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
     body { background:var(--bg); color:var(--text); padding-bottom:92px; }
-    body.tab-reports { padding-bottom:24px; }
+    body.tab-reports, body.tab-hisab { padding-bottom:24px; }
     body.multi-move-active { padding-bottom:130px; }
 
     .app-header { background:var(--primary); color:#fff; padding:8px 10px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
@@ -23,9 +23,9 @@
     .header-actions { display:flex; align-items:center; gap:5px; flex-shrink:0; }
     .btn-sync-compact { padding:4px 7px !important; font-size:0.68rem !important; border-radius:6px !important; line-height:1.15; white-space:nowrap; }
 
-    .top-tabs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; max-width:1100px; margin:0 auto; }
+    .top-tabs { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:4px; max-width:1100px; margin:0 auto; }
     .top-tabs.two-cols { grid-template-columns:1fr 1fr; }
-    .top-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.9); padding:9px 4px; font-size:0.78rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; }
+    .top-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.9); padding:9px 3px; font-size:0.73rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .top-tab.active { background:var(--bg); color:var(--primary); box-shadow:0 -2px 6px rgba(0,0,0,0.1); }
 
     .btn { border:none; border-radius:8px; padding:9px 12px; font-size:0.85rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px; }
@@ -40,11 +40,13 @@
     .btn-danger { background:#fee2e2; color:var(--danger); }
     .btn-sm { padding:6px 9px; font-size:0.76rem; border-radius:6px; }
 
-    body.tab-customer .admin-only, body.tab-customer .order-only, body.tab-customer .reports-only { display:none !important; }
-    body.tab-order .admin-only, body.tab-order .reports-only, body.tab-order .catalogue-bottom-bar { display:none !important; }
-    body.tab-admin .order-only, body.tab-admin .reports-only { display:none !important; }
-    body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
+    body.tab-customer .admin-only, body.tab-customer .order-only, body.tab-customer .reports-only, body.tab-customer .hisab-only { display:none !important; }
+    body.tab-order .admin-only, body.tab-order .reports-only, body.tab-order .hisab-only, body.tab-order .catalogue-bottom-bar { display:none !important; }
+    body.tab-admin .order-only, body.tab-admin .reports-only, body.tab-admin .hisab-only { display:none !important; }
+    body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .hisab-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
+    body.tab-hisab .admin-only, body.tab-hisab .order-only, body.tab-hisab .catalogue-only, body.tab-hisab .reports-only, body.tab-hisab .catalogue-bottom-bar { display:none !important; }
     body:not(.tab-reports) .reports-only { display:none !important; }
+    body:not(.tab-hisab) .hisab-only { display:none !important; }
     body:not(.tab-admin) .product-card.excluded { display:none !important; }
     body.multi-move-active .bottom-bar { display:none !important; }
 
@@ -208,6 +210,75 @@
     .area-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
     .area-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:6px; padding:4px 9px; font-size:0.74rem; font-weight:700; cursor:pointer; }
     .area-chip.selected { background:#15803d; color:#fff; border-color:#15803d; }
+
+    /* Hisab Tab Styles */
+    .hisab-header-card { background:linear-gradient(135deg,#04153d 0%,#064e3b 100%); color:#fff; border-radius:13px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; box-shadow:0 3px 10px rgba(4,21,61,0.16); }
+    .hisab-header-card h2 { font-size:1.05rem; margin:0; letter-spacing:0.2px; }
+    .hisab-header-card p { font-size:0.72rem; color:#bbf7d0; margin-top:2px; }
+    .hisab-filter-card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:10px; box-shadow:0 1px 4px rgba(0,0,0,0.05); }
+    .hisab-filters-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    @media (min-width:720px) { .hisab-filters-grid { grid-template-columns:1.1fr 1fr 1fr 1.4fr auto; align-items:end; } }
+    .hisab-filters-grid label { display:block; font-size:0.71rem; font-weight:700; color:#475569; margin-bottom:3px; }
+    .hisab-table-card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; box-shadow:0 1px 5px rgba(0,0,0,0.06); margin-bottom:12px; }
+    .hisab-table-scroll { overflow-x:auto; }
+    .hisab-table { width:100%; border-collapse:collapse; font-size:0.82rem; font-variant-numeric:tabular-nums; }
+    .hisab-table th { background:#f1f5f9; color:#334155; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.2px; padding:9px 8px; border-bottom:1.5px solid #cbd5e1; text-align:left; white-space:nowrap; }
+    .hisab-table td { padding:8px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+    .hisab-table tr:last-child td { border-bottom:none; }
+    .hisab-table tr.row-closed { background:#fef2f2; }
+    .hisab-table tr.row-returned { background:#fffbeb; }
+    .hisab-table th.num, .hisab-table td.num { text-align:right; }
+    .hisab-mobile-list { display:flex; flex-direction:column; gap:8px; padding:8px; }
+    .hisab-bill-card { border:1.5px solid #cbd5e1; border-radius:11px; padding:10px; background:#fff; font-variant-numeric:tabular-nums; }
+    .hisab-bill-card.row-closed { border-color:#fca5a5; background:#fef2f2; }
+    .hisab-bill-card.row-returned { border-color:#fcd34d; background:#fffbeb; }
+    .hisab-bill-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding-bottom:7px; border-bottom:1px dashed #cbd5e1; margin-bottom:8px; }
+    .hisab-inv-badge { display:inline-block; background:#dbeafe; color:#1e40af; font-size:0.68rem; font-weight:800; padding:1px 6px; border-radius:4px; margin-right:4px; }
+    .hisab-status-tag { display:inline-block; font-size:0.66rem; font-weight:800; padding:2px 6px; border-radius:999px; white-space:nowrap; }
+    .hisab-status-tag.closed { background:#dc2626; color:#fff; }
+    .hisab-status-tag.ret { background:#f59e0b; color:#fff; }
+    .hisab-status-tag.paid { background:#dcfce7; color:#15803d; }
+    .hisab-metrics-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; }
+    .hisab-metric-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:5px 7px; }
+    .hisab-metric-box span { display:block; font-size:0.66rem; color:#64748b; font-weight:600; }
+    .hisab-metric-box strong { font-size:0.86rem; color:#0f172a; }
+    .hisab-inputs-row { display:grid; grid-template-columns:1fr 1fr auto; gap:6px; align-items:end; }
+    .hisab-inputs-row label { display:block; font-size:0.69rem; font-weight:700; color:#334155; margin-bottom:2px; }
+    .hisab-num-input { width:100%; min-width:86px; padding:7px 8px; border:1.5px solid #94a3b8; border-radius:8px; font-size:0.88rem; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; background:#fff; }
+    .hisab-num-input.cash { border-color:#16a34a; color:#15803d; }
+    .hisab-num-input.credit { border-color:#ea580c; color:#c2410c; background:#fff7ed; }
+    .hisab-desktop-only { display:none; }
+    .hisab-mobile-only { display:block; }
+    @media (min-width:820px) { .hisab-desktop-only { display:block; } .hisab-mobile-only { display:none; } }
+    .hisab-summary-card { background:#fff; border:2px solid var(--primary); border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(4,21,61,0.1); }
+    .hisab-summary-head { background:var(--primary); color:#fff; padding:9px 13px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .hisab-summary-head h3 { font-size:0.95rem; margin:0; }
+    .hisab-summary-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; padding:11px; }
+    @media (min-width:720px) { .hisab-summary-grid { grid-template-columns:repeat(4,1fr); } }
+    .hisab-sum-tile { border-radius:10px; padding:8px 10px; border:1px solid #cbd5e1; background:#f8fafc; font-variant-numeric:tabular-nums; }
+    .hisab-sum-tile span { display:block; font-size:0.69rem; font-weight:700; color:#475569; margin-bottom:2px; }
+    .hisab-sum-tile strong { font-size:1.02rem; font-weight:900; color:#0f172a; display:block; }
+    .hisab-sum-tile small { font-size:0.66rem; color:#64748b; font-weight:600; }
+    .hisab-summary-actions { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; padding:0 11px 11px; }
+    @media (min-width:640px) { .hisab-summary-actions { grid-template-columns:repeat(5,1fr); } }
+    .hisab-shop-closed-banner { border:1.5px solid #cbd5e1; border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; background:#f8fafc; cursor:pointer; }
+    .hisab-shop-closed-banner.active { border-color:#dc2626; background:#fef2f2; }
+    .hr-sku-row { border:1px solid #cbd5e1; border-radius:9px; padding:8px; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .hr-sku-row.disabled { opacity:0.5; pointer-events:none; background:#f1f5f9; }
+    .hr-qty-ctrl { display:flex; align-items:center; gap:4px; }
+    .hr-qty-ctrl button { width:28px; height:28px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; font-weight:800; cursor:pointer; }
+    .hr-qty-ctrl input { width:48px; padding:4px; text-align:center; font-weight:800; font-size:0.86rem; }
+    .picks-strip { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:7px 9px; margin-bottom:9px; }
+    .pick-chip { border:1.5px solid #cbd5e1; background:#fff; color:#1e293b; border-radius:8px; padding:4px 9px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; }
+    .pick-chip.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .reason-pill { display:inline-block; font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:6px; background:#fef3c7; color:#92400e; margin-left:3px; }
+    .profit-pill { display:inline-block; font-size:0.68rem; font-weight:800; padding:2px 6px; border-radius:6px; background:#dcfce7; color:#15803d; }
+    .profit-pill.loss { background:#fee2e2; color:#dc2626; }
+    .date-range-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .ops-list-box { max-height:290px; overflow-y:auto; display:flex; flex-direction:column; gap:7px; }
+    .ops-card { border:1px solid #cbd5e1; border-radius:10px; padding:9px 10px; background:#fff; }
+    .ops-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px; }
+    .ops-actions-row { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:4px; }
 
     .auth-gate { display:none; position:fixed; inset:0; z-index:300; background:radial-gradient(ellipse at 50% 108%, #0ea5e9 0%, #1d4ed8 20%, #071948 48%, #02081c 78%, #01030b 100%); align-items:center; justify-content:center; padding:18px; overflow-y:auto; overflow-x:hidden; }
     body.auth-locked .auth-gate { display:flex; }
@@ -472,10 +543,15 @@
     <div class="admin-bar admin-only">
       <div class="admin-bar-btns">
         <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Item</button>
-        <button class="btn btn-whatsapp btn-sm" onclick="openUsersModal()">👥 Add / Manage Team (<span id="bookersCountLbl">0</span>)</button>
+        <button class="btn btn-whatsapp btn-sm" onclick="openUsersModal()">👥 Team (<span id="bookersCountLbl">0</span>)</button>
         <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Multi-Move</button>
         <button class="btn btn-gold btn-sm" id="btnUploadBannerQuick" onclick="openSettingsModal()">⚙️ Shop & Cloud</button>
         <button class="btn btn-secondary btn-sm" onclick="openDayEndModal()">🧾 Invoices</button>
+        <button class="btn btn-primary btn-sm" onclick="openAdminHisab()">🧮 Hisab & P&amp;L</button>
+        <button class="btn btn-gold btn-sm" onclick="openExpensesModal()">💸 Expenses</button>
+        <button class="btn btn-whatsapp btn-sm" onclick="openCounterSaleModal()">🛒 Counter Sale</button>
+        <button class="btn btn-secondary btn-sm" onclick="openPendingBillsModal()">⏳ Pending Bills</button>
+        <button class="btn btn-primary btn-sm" onclick="openPurchasesModal()">📥 Purchases</button>
         <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Lock Admin</button>
       </div>
       <div class="admin-bar-status-row">
@@ -553,6 +629,117 @@
             <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="printUserInvoicesSummary()">🖨️ Print List</button>
           </div>
           <div id="userRepInvoicesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Hisab, Returns, Picks & Profit/Loss Section (Strictly Admin Only) -->
+    <section id="hisabSection" class="hisab-only">
+      <div class="hisab-header-card">
+        <div>
+          <h2>🧮 Admin Hisab, Returns &amp; Profit/Loss</h2>
+          <p>Original booked bills safe rehti hain — Picks, Returns, Expenses &amp; Daily P&amp;L sirf Admin ke liye.</p>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline-white btn-sm" onclick="switchTab('admin')">← Admin &amp; PDF</button>
+          <button type="button" class="btn btn-outline-white btn-sm" id="btnHisabSync" onclick="syncHisabNow()">🔄 Sync</button>
+        </div>
+      </div>
+
+      <div class="hisab-filter-card">
+        <div class="hisab-filters-grid">
+          <div class="date-range-row" style="grid-column:span 2;">
+            <div>
+              <label for="hisabFromDate">📅 From Date</label>
+              <input type="date" id="hisabFromDate" onchange="loadHisabForDate(true)" />
+            </div>
+            <div>
+              <label for="hisabToDate">📅 To Date</label>
+              <input type="date" id="hisabToDate" onchange="loadHisabForDate(true)" />
+            </div>
+          </div>
+          <div>
+            <label for="hisabAreaFilter">📍 Area</label>
+            <select id="hisabAreaFilter" onchange="onHisabFilterChange()">
+              <option value="ALL">All Areas</option>
+            </select>
+          </div>
+          <div id="hisabBookerFilterWrap">
+            <label for="hisabBookerFilter">👤 Booker / Delivery</label>
+            <select id="hisabBookerFilter" onchange="onHisabFilterChange()">
+              <option value="ALL">All Bookers</option>
+            </select>
+          </div>
+          <div>
+            <label for="hisabSearchInput">🔍 Invoice # / Shop</label>
+            <input type="text" id="hisabSearchInput" placeholder="GT01 ya Shop..." oninput="renderHisabUI()" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%; height:36px;" onclick="loadHisabForDate(true)">🔄 Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="hisabPicksStrip" class="picks-strip"></div>
+
+      <div class="hisab-table-card">
+        <div id="hisabBillsDesktopWrap" class="hisab-table-scroll hisab-desktop-only"></div>
+        <div id="hisabBillsMobileWrap" class="hisab-mobile-list hisab-mobile-only"></div>
+      </div>
+
+      <div class="hisab-summary-card" id="hisabSummaryCard">
+        <div class="hisab-summary-head">
+          <h3>📊 Daily Closing &amp; Profit/Loss Summary</h3>
+          <span style="font-size:0.74rem; color:#bbf7d0; font-weight:700;" id="hsContextLbl">Today • All Areas</span>
+        </div>
+        <div class="hisab-summary-grid">
+          <div class="hisab-sum-tile" style="background:#eff6ff; border-color:#bfdbfe;">
+            <span>Total Booked</span>
+            <strong id="hsBookedAmount" style="color:#1e3a8a;">Rs. 0</strong>
+            <small id="hsBookedCount">0 Bills</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#fef2f2; border-color:#fecaca;">
+            <span>Return / Closed</span>
+            <strong id="hsReturnAmount" style="color:#dc2626;">Rs. 0</strong>
+            <small id="hsReturnMeta">0 Shops</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#f0fdf4; border-color:#86efac;">
+            <span>Net Route Supply</span>
+            <strong id="hsNetSupply" style="color:#04153d;">Rs. 0</strong>
+            <small>Booked − Return</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#dcfce7; border-color:#4ade80;">
+            <span>Route Cash Collected</span>
+            <strong id="hsCashTotal" style="color:#15803d;">Rs. 0</strong>
+            <small id="hsCashPct">0% Recovered</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#fff7ed; border-color:#fdba74;">
+            <span>Credit / Balance</span>
+            <strong id="hsCreditTotal" style="color:#c2410c;">Rs. 0</strong>
+            <small id="hsCreditMeta">Remaining Udhaar</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#ecfeff; border-color:#67e8f9;">
+            <span>Counter Sale (+Profit)</span>
+            <strong id="hsCounterTotal" style="color:#0e7490;">Rs. 0</strong>
+            <small id="hsCounterProfitMeta">0 Bills • Profit: Rs. 0</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#fef9c3; border-color:#facc15;">
+            <span>Daily Expenses</span>
+            <strong id="hsExpenseTotal" style="color:#a16207;">Rs. 0</strong>
+            <small id="hsExpenseMeta">0 Entries</small>
+          </div>
+          <div class="hisab-sum-tile" id="hsNetProfitTile" style="background:#dcfce7; border-color:#16a34a;">
+            <span>Overall Net Profit / Loss</span>
+            <strong id="hsNetProfitTotal" style="color:#15803d;">Rs. 0</strong>
+            <small id="hsNetProfitMeta">Route + Counter − Expense</small>
+          </div>
+        </div>
+        <div class="hisab-summary-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveHisabToPickAction()">💾 Save to Pick</button>
+          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportHisabPDF()">📕 Save PDF</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareHisabWhatsApp()">📲 WhatsApp</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printHisabSummary()">🖨️ Print</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyHisabSummary()">📋 Copy</button>
         </div>
       </div>
     </section>
@@ -788,24 +975,30 @@
 
   <!-- Invoices & Reports Modal -->
   <div class="modal-backdrop" id="dayEndModal">
-    <div class="modal" style="max-width:560px;">
-      <div class="modal-header"><h2>🧾 Invoices & Reports</h2><button class="close-btn" onclick="closeModal('dayEndModal')">&times;</button></div>
+    <div class="modal" style="max-width:590px;">
+      <div class="modal-header"><h2>🧾 Invoices, Picks &amp; Reports</h2><button class="close-btn" onclick="closeModal('dayEndModal')">&times;</button></div>
       <div class="modal-body">
+        <div class="date-range-row">
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="reportFromDate" onchange="loadOrdersForDate(true)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="reportToDate" onchange="loadOrdersForDate(true)" /></div>
+        </div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <input type="date" id="reportDateInput" style="flex:1; min-width:125px;" onchange="loadOrdersForDate(true)" />
           <select id="reportBookerFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Bookers</option></select>
           <select id="reportAreaFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
           <button class="btn btn-secondary btn-sm" onclick="loadOrdersForDate(true)">🔄 Refresh</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openSavePickModal('dayEnd')">📦 Save Section / Pick</button>
         </div>
+        <div id="dayEndPicksStrip" class="picks-strip" style="margin-bottom:0;"></div>
         <div style="display:flex; gap:6px; align-items:center;">
           <input type="text" id="reportInvoiceSearch" placeholder="🔍 Invoice # (e.g. GT01/011226 ya GT05) ya Shop..." oninput="onInvoiceSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();findOrderByInvoiceSearch();}" style="flex:1;" />
           <button type="button" class="btn btn-primary btn-sm" onclick="findOrderByInvoiceSearch()">🔍 Find</button>
         </div>
-        <div class="summary-grid">
+        <div class="summary-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">
           <div class="summary-tile"><span>Total Shops</span><strong id="deShopsCount">0</strong></div>
           <div class="summary-tile"><span>Total Qty (+ Free)</span><strong id="deQtyCount">0</strong></div>
-          <div class="summary-tile"><span>Total Discount Given</span><strong id="deDiscTotal" style="color:#dc2626;">Rs. 0</strong></div>
+          <div class="summary-tile"><span>Total Discount</span><strong id="deDiscTotal" style="color:#dc2626;">Rs. 0</strong></div>
           <div class="summary-tile"><span>Grand Net Sale</span><strong id="deNetTotal">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Est. Gross Profit</span><strong id="deProfitTotal" style="color:#15803d;">Rs. 0</strong></div>
         </div>
         <div class="report-tabs">
           <button class="report-tab active" id="rtabShops" onclick="switchReportTab('shops')">🏪 Shop-Wise List</button>
@@ -844,6 +1037,76 @@
           <div id="skuSummaryTableWrap" style="max-height:260px; overflow-y:auto;"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Hisab Return / Shop Closed Modal -->
+  <div class="modal-backdrop" id="hisabReturnModal">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <h2>↩️ Return / Shop Closed</h2>
+        <button class="close-btn" onclick="closeModal('hisabReturnModal')">&times;</button>
+      </div>
+      <form onsubmit="saveHisabReturnModal(event)">
+        <div class="modal-body">
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:9px 11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <span class="hisab-inv-badge" id="hrInvNo">GT01</span>
+                <strong id="hrShopName" style="font-size:0.95rem;">Shop</strong>
+                <div id="hrShopMeta" style="font-size:0.74rem; color:#64748b; margin-top:2px;"></div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <div style="font-size:0.68rem; color:#64748b;">Booked Bill</div>
+                <strong id="hrBookedAmt" style="color:var(--primary); font-size:0.98rem;">Rs. 0</strong>
+              </div>
+            </div>
+          </div>
+
+          <label class="hisab-shop-closed-banner" id="hrShopClosedBanner" for="hrShopClosedChk">
+            <div>
+              <strong style="font-size:0.88rem; color:#0f172a; display:block;">🏪 Shop Closed (Full Bill Return)</strong>
+              <span style="font-size:0.73rem; color:#64748b;">Dukan band ho toh tick karein — poora bill return ho jayega.</span>
+            </div>
+            <input type="checkbox" id="hrShopClosedChk" style="width:22px; height:22px; accent-color:#dc2626; flex-shrink:0;" onchange="toggleHisabShopClosed()" />
+          </label>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hrReturnReason">Return Reason (Wajah) *</label>
+              <select id="hrReturnReason" onchange="onHisabReasonChange()">
+                <option value="">Select Reason...</option>
+                <option value="Shop Closed">🏪 Shop Closed (Dukan Band)</option>
+                <option value="No Cash">💵 No Cash (Paise Nahi The)</option>
+                <option value="Stock Issue">📦 Stock Already Available</option>
+                <option value="Rate Difference">🏷️ Rate Difference</option>
+                <option value="Other">📝 Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hrReturnNote">Reason Note (Optional)</label>
+              <input type="text" id="hrReturnNote" placeholder="e.g. Owner bahar gaye the..." />
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.8rem; color:#334155;">SKU-Wise Return Qty (Original Bill Items)</strong>
+            <span style="font-size:0.7rem; color:#64748b;">Max = Billed Qty</span>
+          </div>
+          <div id="hrSkuList" style="max-height:220px; overflow-y:auto;"></div>
+
+          <div style="background:#f0fdf4; border:1.5px solid var(--accent); border-radius:10px; padding:9px 11px; font-size:0.84rem; font-variant-numeric:tabular-nums;">
+            <div style="display:flex; justify-content:space-between;"><span>Original Booked:</span><strong id="hrFootBooked">Rs. 0</strong></div>
+            <div style="display:flex; justify-content:space-between; color:#dc2626;"><span>Return / Closed Amount:</span><strong id="hrFootReturn">- Rs. 0</strong></div>
+            <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:900; color:var(--accent); border-top:1px solid #86efac; margin-top:4px; padding-top:4px;"><span>Net Bill After Return:</span><span id="hrFootNet">Rs. 0</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearHisabReturnDraft()">🗑️ Clear Return</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('hisabReturnModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">✅ Save Return</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -890,6 +1153,10 @@
               <div class="form-group"><label>T.P. Price (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" id="prodTpPrice" placeholder="1500" oninput="onTpOrDiscountInput()" /></div>
               <div class="form-group"><label>Discount %</label><input type="number" step="any" id="prodDiscountPct" placeholder="10" oninput="onTpOrDiscountInput()" /></div>
               <div class="form-group"><label>Sale Price (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" id="prodSalePrice" placeholder="1350" required oninput="onSalePriceInput()" /></div>
+            </div>
+            <div class="form-row" style="margin-top:8px; align-items:end;">
+              <div class="form-group"><label>🔒 Purchase Rate (<span class="currencyLabel">Rs.</span>) — Admin Only</label><input type="number" step="any" min="0" id="prodPurchasePrice" placeholder="e.g. 1220" oninput="updateProdProfitHint()" /></div>
+              <div id="prodProfitHint" style="background:#dcfce7; border:1px solid #86efac; border-radius:8px; padding:7px 9px; font-size:0.78rem; font-weight:800; color:#15803d;">💡 Purchase Rate daalein profit dekhne ke liye</div>
             </div>
             <div class="calc-hint" id="calcHintText">💡 T.P aur Discount % likhein, Sale Price khud adjust ho jayegi!</div>
           </div>
@@ -960,15 +1227,215 @@
     </div>
   </div>
 
+  <!-- Save Section / Generate Pick ID Modal -->
+  <div class="modal-backdrop" id="savePickModal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header"><h2>📦 Save Section &amp; Generate Pick ID</h2><button class="close-btn" onclick="closeModal('savePickModal')">&times;</button></div>
+      <form onsubmit="confirmSavePickModal(event)">
+        <div class="modal-body">
+          <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:9px 11px; font-size:0.82rem;">
+            <strong id="spBillsInfo" style="color:var(--primary); display:block;">0 Invoices selected</strong>
+            <span id="spMoneyInfo" style="color:#15803d; font-weight:700;">Rs. 0</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Pick Date *</label><input type="date" id="spDate" required oninput="previewNextPickCode()" /></div>
+            <div class="form-group"><label>Auto Pick ID *</label><input type="text" id="spPickCode" readonly style="background:#f1f5f9; font-weight:800; color:#1e40af;" /></div>
+          </div>
+          <div class="form-group"><label>Section / Route / Area Name *</label><input type="text" id="spSectionName" placeholder="e.g. Shaheenabad Morning / Nowshera Road" required /></div>
+          <div class="form-group"><label>Notes (Optional)</label><input type="text" id="spNotes" placeholder="e.g. 10 shops assigned to Ali" /></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('savePickModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">✅ Save Section &amp; Pick ID</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Expenses Modal -->
+  <div class="modal-backdrop" id="expensesModal">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header"><h2>💸 Daily Expenses (Admin Only)</h2><button class="close-btn" onclick="closeModal('expensesModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="date-range-row">
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="expFromDate" onchange="loadExpensesRange(true)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="expToDate" onchange="loadExpensesRange(true)" /></div>
+        </div>
+        <form onsubmit="saveExpenseEntry(event)" style="background:#fefce8; border:1px solid #fde047; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+          <input type="hidden" id="expEditId" />
+          <strong style="font-size:0.84rem; color:#854d0e;" id="expFormTitle">+ Add Expense</strong>
+          <div class="form-row">
+            <div class="form-group"><label>Date *</label><input type="date" id="expDate" required /></div>
+            <div class="form-group"><label>Category *</label>
+              <select id="expCategory">
+                <option value="Fuel / Petrol">⛽ Fuel / Petrol</option>
+                <option value="Loader / Freight">🚚 Loader / Freight</option>
+                <option value="Tea / Food">☕ Tea / Food</option>
+                <option value="Shop Rent / Bills">🏪 Shop Rent / Bills</option>
+                <option value="Salary / Commission">👷 Salary / Commission</option>
+                <option value="Misc / Other">📝 Misc / Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Description / Note *</label><input type="text" id="expDesc" placeholder="e.g. Van petrol / Mazdoori" required /></div>
+            <div class="form-group"><label>Amount (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" min="1" id="expAmount" placeholder="1500" required /></div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">✅ Save Expense</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExpCancelEdit" style="display:none;" onclick="resetExpenseForm()">Cancel Edit</button>
+          </div>
+        </form>
+        <div class="summary-grid">
+          <div class="summary-tile" style="background:#fef9c3; border-color:#facc15;"><span>Total Expenses</span><strong id="expTotalAmt" style="color:#a16207;">Rs. 0</strong></div>
+          <div class="summary-tile"><span>Entries Count</span><strong id="expCountLbl">0</strong></div>
+        </div>
+        <div class="ops-actions-row">
+          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportExpensesPDF()">📕 Save PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printExpensesSummary()">🖨️ Print</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareExpensesWhatsApp()">📲 WhatsApp</button>
+        </div>
+        <div id="expensesListWrap" class="ops-list-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Counter Sale Modal -->
+  <div class="modal-backdrop" id="counterSaleModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header"><h2>🛒 Counter Sale (Walk-in Customers)</h2><button class="close-btn" onclick="closeModal('counterSaleModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="date-range-row">
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="csFromDate" onchange="loadCounterSalesRange(true)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="csToDate" onchange="loadCounterSalesRange(true)" /></div>
+        </div>
+        <div class="summary-grid" style="grid-template-columns:repeat(auto-fit,minmax(115px,1fr));">
+          <div class="summary-tile"><span>Counter Bills</span><strong id="csCountLbl">0</strong></div>
+          <div class="summary-tile" style="background:#ecfeff; border-color:#67e8f9;"><span>Net Sale</span><strong id="csNetTotalLbl" style="color:#0e7490;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Cash Received</span><strong id="csCashTotalLbl" style="color:#15803d;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#f0fdf4; border-color:#22c55e;"><span>Counter Profit</span><strong id="csProfitTotalLbl" style="color:#15803d;">Rs. 0</strong></div>
+        </div>
+        <form onsubmit="saveCounterSaleBill(event)" style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.84rem; color:var(--primary);">+ New Counter Bill (<span id="csNextBillBadge">CS01</span>)</strong>
+            <input type="date" id="csDate" style="width:auto; padding:4px 7px; font-size:0.78rem;" onchange="refreshCounterNextSerial()" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Customer / Shop Name *</label><input type="text" id="csCustomerName" placeholder="e.g. Walk-in Customer / Haji Sahab" required /></div>
+            <div class="form-group"><label>Phone (Optional)</label><input type="tel" id="csCustomerPhone" placeholder="0300-..." /></div>
+          </div>
+          <div>
+            <input type="text" id="csProdSearch" placeholder="🔍 Search product to add to counter bill..." oninput="renderCounterProdSearch()" style="font-size:0.82rem; margin-bottom:5px;" />
+            <div id="csProdResults" style="max-height:115px; overflow-y:auto; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:2px 6px;"></div>
+          </div>
+          <div id="csCartLinesWrap" style="max-height:145px; overflow-y:auto;"></div>
+          <div class="form-row-3">
+            <div class="form-group"><label>Extra Discount</label><input type="number" step="any" min="0" id="csBillDiscount" value="0" oninput="recalcCounterCartTotals()" /></div>
+            <div class="form-group"><label>Payment Type</label><select id="csPaymentType" onchange="onCounterPayTypeChange()"><option value="Cash">Cash</option><option value="Pending">Pending</option><option value="Credit (Udhaar)">Credit (Udhaar)</option></select></div>
+            <div class="form-group"><label>Cash Received</label><input type="number" step="any" min="0" id="csCashReceived" value="0" oninput="recalcCounterCartTotals()" /></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #86efac; border-radius:8px; padding:7px 9px; font-size:0.82rem;">
+            <span>Net Bill: <strong id="csDraftNet" style="color:var(--primary);">Rs. 0</strong></span>
+            <span>Balance: <strong id="csDraftBal" style="color:#c2410c;">Rs. 0</strong></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">✅ Save Counter Bill</button>
+        </form>
+        <div class="ops-actions-row">
+          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportCounterSummaryPDF()">📕 Save Summary PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printCounterSummary()">🖨️ Print Summary</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareCounterSummaryWA()">📲 WhatsApp</button>
+        </div>
+        <div id="counterSalesListWrap" class="ops-list-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Pending Bills Modal -->
+  <div class="modal-backdrop" id="pendingBillsModal">
+    <div class="modal" style="max-width:580px;">
+      <div class="modal-header"><h2>⏳ Pending &amp; Unpaid Bills</h2><button class="close-btn" onclick="closeModal('pendingBillsModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="date-range-row">
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="pbFromDate" onchange="loadPendingBillsRange(true)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="pbToDate" onchange="loadPendingBillsRange(true)" /></div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="text" id="pbSearchInput" placeholder="🔍 Invoice # / Counter # / Shop / Customer..." oninput="renderPendingBillsUI()" style="flex:1;" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadPendingBillsRange(true)">🔄 Refresh</button>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-tile" style="background:#fff7ed; border-color:#fdba74;"><span>Pending Bills</span><strong id="pbCountLbl" style="color:#c2410c;">0</strong></div>
+          <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Total Receivable Balance</span><strong id="pbTotalAmtLbl" style="color:#dc2626;">Rs. 0</strong></div>
+        </div>
+        <div class="ops-actions-row">
+          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportPendingBillsPDF()">📕 Save PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printPendingBillsSummary()">🖨️ Print</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="sharePendingBillsWA()">📲 WhatsApp</button>
+        </div>
+        <div id="pendingBillsListWrap" class="ops-list-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Stock Purchases Modal -->
+  <div class="modal-backdrop" id="purchasesModal">
+    <div class="modal" style="max-width:580px;">
+      <div class="modal-header"><h2>📥 Stock Purchases (Inventory Cost)</h2><button class="close-btn" onclick="closeModal('purchasesModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="date-range-row">
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="purFromDate" onchange="loadPurchasesRange(true)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="purToDate" onchange="loadPurchasesRange(true)" /></div>
+        </div>
+        <form onsubmit="savePurchaseEntry(event)" style="background:#eff6ff; border:1px solid #93c5fd; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+          <input type="hidden" id="purEditId" />
+          <strong style="font-size:0.84rem; color:#1e3a8a;" id="purFormTitle">+ Add Stock Purchase</strong>
+          <div class="form-row-3">
+            <div class="form-group"><label>Date *</label><input type="date" id="purDate" required /></div>
+            <div class="form-group"><label>Supplier / Company *</label><input type="text" id="purSupplier" placeholder="e.g. Unilever / Metro" required /></div>
+            <div class="form-group"><label>Supplier Bill #</label><input type="text" id="purBillNo" placeholder="e.g. INV-441" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Link Product (Optional)</label><select id="purProductSelect" onchange="onPurProductSelect()"><option value="">-- Custom / Multiple Items --</option></select></div>
+            <div class="form-group"><label>Items / Qty Description *</label><input type="text" id="purQtyDesc" placeholder="e.g. 20 Cartons Danedar" required /></div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group"><label>Total Purchase (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" min="1" id="purTotalAmt" placeholder="50000" required /></div>
+            <div class="form-group"><label>Paid Cash (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="purPaidAmt" value="0" /></div>
+            <div class="form-group"><label>Unit Cost Rate (Optional)</label><input type="number" step="any" min="0" id="purUnitCost" placeholder="e.g. 1420" /></div>
+          </div>
+          <label style="display:flex; align-items:center; gap:7px; font-size:0.78rem; font-weight:700; color:#1e3a8a; cursor:pointer;">
+            <input type="checkbox" id="purUpdateProdRate" style="width:18px; height:18px;" />
+            Selected Product ki Purchase Rate auto update karein
+          </label>
+          <div style="display:flex; gap:6px;">
+            <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">✅ Save Purchase</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnPurCancelEdit" style="display:none;" onclick="resetPurchaseForm()">Cancel Edit</button>
+          </div>
+        </form>
+        <div class="summary-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="summary-tile" style="background:#eff6ff; border-color:#bfdbfe;"><span>Total Purchased</span><strong id="purTotalLbl" style="color:#1e3a8a;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Paid Amount</span><strong id="purPaidLbl" style="color:#15803d;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#fff7ed; border-color:#fdba74;"><span>Payable Balance</span><strong id="purBalLbl" style="color:#c2410c;">Rs. 0</strong></div>
+        </div>
+        <div class="ops-actions-row">
+          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportPurchasesPDF()">📕 Save PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printPurchasesSummary()">🖨️ Print</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="sharePurchasesWA()">📲 WhatsApp</button>
+        </div>
+        <div id="purchasesListWrap" class="ops-list-box"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
   <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 
   <script>
     // Optional: Paste your NEW Firebase Realtime DB URL inside quotes below after creating it!
-    const DEFAULT_CLOUD_URL = '';
+    const DEFAULT_CLOUD_URL = "https://greentraders-b5272-default-rtdb.firebaseio.com";
     const DEFAULT_ADMIN_ID = 'admin';
     const DEFAULT_ADMIN_PASS = '0099';
-    const DB_NAME = 'GreenTradersDB', DB_VERSION = 1;
+    const DB_NAME = 'GreenTradersDB', DB_VERSION = 3;
     const WHATSAPP_QR_DATA_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbUAAAG1AQAAAABW0VdwAAAFNklEQVR42u3czZKjNhAA4CYcuKSKNwiPwqNBVV6MW455hPiWq1I5LFUhdFD/CMmeGbu1s2RTaZ08iz8zZlrtViMvYNVYwZ27S1yANHqEDmeAcYNhP346DseHiDfgAzomd+7+PZcdPsa7buIYpzNQrNOIB46HbZoDsz4M7txd6Th81SEuzRHJHPDHfIBG4rrF5XxBd+6udzGnPjgarzgN++PJ8ez0ZHTn7ntxVHyEM5h7dOfu+3CxgqA6mR7O8EHe5fi/d1Q1Y5GvdaK4c3edS4PXcW2qJ6Y1LQVfWP+5c3eFA66MnzQgsBjS14gdifgTj4YP5MOdu4tc0MqDKgitjNNqUPP1GeJFnnfn7ps7rXfZlT/du8c6Wdq/sYlMZwp6ds36cnZ37i51Zfhy8cGRX9zv4NnR7/za7txd5YoxrWdmLlLw3BZOy41BJkGaHTTm0ulw5+4yh3yvbZd4bqXvxgcaOaDruF7rkCeudfdfdovRjeKC0U0aiO+6kPdu2S20dKOhL5ZG6VDLDZSHaYCs//gDIJsPT9xc6ZZKd6t0wey4IlvNLl7zBjerW9ntFtfyhYwOrQ4qXMcBRm42uJ5LAnLLh07ba+l+XDj+VRwcLzgFmSgAd/XLnVvoQRMDRrtwLzn+NGjiiU0uTrR4bYxuj9eA3GpylCkq3NqguM3kYh6rcp263eRufZ1bBpS/H9rc+IKjMZwp9jgwT8nNcNftVTfpNp6bpHNyQeIzZRuQFJzmw1vuOMdodj3uDb/DCjcPNa5FqHFbSxPJ6AbcOky7U25G11W4tdvrXC9utjr8Vg6lI0H1hNzkwNDL9TziO9zdCEnruLfcwH93XOxurHM8A69zS+XvuVRel1ut6+tc6Orc2la65mMXzo4E6OaxGJ8b4M8an1DUxKXjDwRO53E+7DABzQfEVKBw3w3fc79Fh/DTceIKN/94vC+r6+hCHdnJ5o58Fq9ci43d0Qej1bVU2XW7yf0aPx/ic/q9NTquHfutxi0wWB1d/wDj2lncL4ebYvkyhf4DB7qDXWN2lLj8PcY3r/smlC5cj88dUrIghzYXkxNYnK5fR6OTD57jfe0Vbq90R66QDueLTuIyNGa3jfHP0Oo27pcdpeu5s7ofoJWd48HiNgqtINvJXnDAeXejl6CwvME5Burv6j6ItLBLZXRqL1OsyfqPXpCL/Hed9JRbu2tmOBeiBjfE9zWYXUu/KlpdoPnTmd2fqP0Jm8vH/9lBtj+ylHKjbgoSscd8+JLV14XL9krs4jBz+IJbK12odIvF9aeb69wOdW6tdDeTG/K3V+N2sLk/srf3vpMnn26cJbfoAcjis7wfJ6EseV7KjaVLjWY+Cc+HJy7ozRF37r7eIUp/4rytweVGoH3pzZGauKaYdCZn68YHN2T74Bt37j7JFf1dTtIhfW9Cat421bPTehbOgyboVj5k8X4XsO6DcOfuOlem5S9UyWn4okSyFhoAd/uCsnTO88idu2/oeKhLDzPHL/iwn12fPKC2iPnGeHYv2p27C104w5XCd/wr7W6XhvEuqZu/yvnGvsp0f7p06M7dpzse6qDYH1m6iedC1nXO9lWehTfPB3Tn7mKX9d14H8Tf8Un0grx/t6xD3uoL6/fjkmvduft8d4688Xs/Hhwv8xZy2Ub3m+4Xvt8/4c7d1S5FvrpsP/tTN2T/r9+5oHzc7+bO3dc4HVnLQaP2dFkdQv8GTdr9MGb3mbnv5s7dtS6LWdDFWxrFF4VwK74P9KbjX2I+N1PO7txd76qGO3eXuH8A+MUu5Ub0uAgAAAAASUVORK5CYII=';
     let db = null;
 
@@ -980,6 +1447,11 @@
           if (!d.objectStoreNames.contains('products')) d.createObjectStore('products', { keyPath: 'id' });
           if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
           if (!d.objectStoreNames.contains('orders')) d.createObjectStore('orders', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('hisab')) d.createObjectStore('hisab', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('picks')) d.createObjectStore('picks', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('expenses')) d.createObjectStore('expenses', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('counterSales')) d.createObjectStore('counterSales', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('purchases')) d.createObjectStore('purchases', { keyPath: 'id' });
         };
         req.onsuccess = () => { db = req.result; resolve(db); };
         req.onerror = () => reject(req.error);
@@ -1001,6 +1473,10 @@
     let cartItems = {}, currentEditingOrderId = '', dayEndOrders = [], submitMode = 'save';
     let selectedOrderIds = new Set(), gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
+    let hisabOrders = [], hisabEntriesMap = {}, editingHisabOrderId = '';
+    let hisabReturnDraft = { shopClosed: false, returnReason: '', returnNote: '', returnedItems: {} };
+    let picksList = [], hisabPicksList = [], activeDayEndPickId = '', activeHisabPickId = '', savePickContext = 'dayEnd', savePickOrderIds = [];
+    let expensesList = [], hisabExpensesList = [], counterSalesList = [], hisabCounterSalesList = [], purchasesList = [], counterCartItems = {}, pendingOrdersList = [], pendingHisabMap = {};
 
     function saveAuthSession(role, bookerObj = null) {
       const now = Date.now();
@@ -1202,6 +1678,9 @@
         if (activeTab === 'reports' && !isAdminUnlocked) {
           await loadUserReportsForDate(true);
         }
+        if (activeTab === 'hisab' && isAdminUnlocked) {
+          await loadHisabForDate(true);
+        }
         lastAutoSyncAt = Date.now();
         if (pill) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); }
         if (!silent) showToast(`✅ Synced ${products.length} items!`);
@@ -1350,14 +1829,20 @@
           cartPaymentType: document.getElementById('cartPaymentType')?.value || 'Cash',
           openModalId: topModal,
           viewProductId: viewProd,
-          reportDate: document.getElementById('reportDateInput')?.value || '',
+          reportFromDate: document.getElementById('reportFromDate')?.value || '',
+          reportToDate: document.getElementById('reportToDate')?.value || '',
           reportTab: getActiveReportTab(),
           reportBookerFilter: document.getElementById('reportBookerFilter')?.value || 'ALL',
           reportAreaFilter: document.getElementById('reportAreaFilter')?.value || 'ALL',
           reportInvoiceSearch: document.getElementById('reportInvoiceSearch')?.value || '',
           userReportDate: document.getElementById('userReportDate')?.value || '',
           userReportSubTab: getActiveUserReportSubTab(),
-          userReportSearch: document.getElementById('userReportSearch')?.value || ''
+          userReportSearch: document.getElementById('userReportSearch')?.value || '',
+          hisabFromDate: document.getElementById('hisabFromDate')?.value || '',
+          hisabToDate: document.getElementById('hisabToDate')?.value || '',
+          hisabAreaFilter: document.getElementById('hisabAreaFilter')?.value || 'ALL',
+          hisabBookerFilter: document.getElementById('hisabBookerFilter')?.value || 'ALL',
+          hisabSearch: document.getElementById('hisabSearchInput')?.value || ''
         };
         localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
       } catch (_) {}
@@ -1379,7 +1864,7 @@
         if (aShop && typeof st.activeShopName === 'string') aShop.value = st.activeShopName;
 
         let targetTab = st.activeTab || 'customer';
-        if (targetTab === 'admin' && !isAdminUnlocked) targetTab = 'customer';
+        if ((targetTab === 'admin' || targetTab === 'hisab') && !isAdminUnlocked) targetTab = 'customer';
         if (targetTab === 'reports' && isAdminUnlocked) targetTab = 'customer';
         switchTab(targetTab);
 
@@ -1390,6 +1875,20 @@
           if (usInp && typeof st.userReportSearch === 'string') usInp.value = st.userReportSearch;
           switchUserReportSubTab(st.userReportSubTab === 'invoices' ? 'invoices' : 'skus');
           await loadUserReportsForDate(true);
+        }
+        if (targetTab === 'hisab' && isAdminUnlocked) {
+          const hfInp = document.getElementById('hisabFromDate');
+          const htInp = document.getElementById('hisabToDate');
+          if (hfInp) hfInp.value = st.hisabFromDate || st.hisabDate || getTodayDateStr();
+          if (htInp) htInp.value = st.hisabToDate || st.hisabDate || getTodayDateStr();
+          const hsInp = document.getElementById('hisabSearchInput');
+          if (hsInp && typeof st.hisabSearch === 'string') hsInp.value = st.hisabSearch;
+          await loadHisabForDate(true);
+          const haSel = document.getElementById('hisabAreaFilter');
+          if (haSel && st.hisabAreaFilter && [...haSel.options].some(o => o.value === st.hisabAreaFilter)) haSel.value = st.hisabAreaFilter;
+          const hbSel = document.getElementById('hisabBookerFilter');
+          if (hbSel && st.hisabBookerFilter && [...hbSel.options].some(o => o.value === st.hisabBookerFilter)) hbSel.value = st.hisabBookerFilter;
+          renderHisabUI();
         }
 
         if (st.isSingleCol && targetTab !== 'customer' && targetTab !== 'reports') {
@@ -1407,8 +1906,10 @@
         }
 
         if (st.openModalId === 'dayEndModal' && isAdminUnlocked) {
-          const dInp = document.getElementById('reportDateInput');
-          if (dInp) dInp.value = st.reportDate || getTodayDateStr();
+          const dfInp = document.getElementById('reportFromDate');
+          const dtInp = document.getElementById('reportToDate');
+          if (dfInp) dfInp.value = st.reportFromDate || st.reportDate || getTodayDateStr();
+          if (dtInp) dtInp.value = st.reportToDate || st.reportDate || getTodayDateStr();
           await loadOrdersForDate(true);
           const bSel = document.getElementById('reportBookerFilter');
           if (bSel && st.reportBookerFilter && [...bSel.options].some(o => o.value === st.reportBookerFilter)) bSel.value = st.reportBookerFilter;
@@ -1593,6 +2094,19 @@
       currentEditingOrderId = '';
       dayEndOrders = [];
       userReportOrders = [];
+      hisabOrders = [];
+      hisabEntriesMap = {};
+      editingHisabOrderId = '';
+      picksList = [];
+      hisabPicksList = [];
+      activeDayEndPickId = '';
+      activeHisabPickId = '';
+      expensesList = [];
+      hisabExpensesList = [];
+      counterSalesList = [];
+      hisabCounterSalesList = [];
+      purchasesList = [];
+      counterCartItems = {};
       pendingSharePdf = null;
       if (isMultiMoveMode) toggleMultiMoveMode(true);
       [...document.querySelectorAll('.modal-backdrop.open')].forEach(m => m.classList.remove('open'));
@@ -1659,8 +2173,8 @@
 
     function switchTab(mode) {
       if (document.body.classList.contains('auth-locked')) return;
-      if (mode === 'admin' && !isAdminUnlocked) {
-        showToast('🔒 Admin tab sirf Admin login ke liye hai!');
+      if ((mode === 'admin' || mode === 'hisab') && !isAdminUnlocked) {
+        showToast('🔒 Yeh option sirf Admin login ke liye hai!');
         return;
       }
       if (mode === 'reports' && isAdminUnlocked) {
@@ -1673,19 +2187,25 @@
       if (mode !== 'admin' && isMultiMoveMode) toggleMultiMoveMode(true);
 
       activeTab = mode;
-      document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin', 'tab-reports');
+      document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin', 'tab-reports', 'tab-hisab');
       document.body.classList.add('tab-' + mode);
       document.getElementById('tabCustomer').classList.toggle('active', mode === 'customer');
       document.getElementById('tabOrder').classList.toggle('active', mode === 'order');
       const tr = document.getElementById('tabReports');
       if (tr) tr.classList.toggle('active', mode === 'reports');
-      document.getElementById('tabAdmin').classList.toggle('active', mode === 'admin');
+      document.getElementById('tabAdmin').classList.toggle('active', mode === 'admin' || mode === 'hisab');
       if (mode === 'customer') { isSingleCol = false; document.getElementById('productGrid').classList.remove('single-col'); document.getElementById('btnGridToggle').textContent = '📱 1-Col Big'; }
       applyRoleAccessUI(); updateLoggedBookerUI(); renderProducts(); updateCartBottomBar(); refreshTodayOrdersCount();
       if (mode === 'reports' && !isAdminUnlocked && !isRestoringUIState) {
         const dInp = document.getElementById('userReportDate');
         if (dInp && !dInp.value) dInp.value = getTodayDateStr();
         loadUserReportsForDate(true);
+      }
+      if (mode === 'hisab' && isAdminUnlocked && !isRestoringUIState) {
+        const hfInp = document.getElementById('hisabFromDate'), htInp = document.getElementById('hisabToDate');
+        if (hfInp && !hfInp.value) hfInp.value = getTodayDateStr();
+        if (htInp && !htInp.value) htInp.value = hfInp ? hfInp.value : getTodayDateStr();
+        loadHisabForDate(true);
       }
       saveUIState();
     }
@@ -2001,7 +2521,7 @@
 
     function addToCart(id, delta) {
       const p = products.find(x => x.id === id); if (!p) return;
-      if (!cartItems[id]) cartItems[id] = { productId: id, name: p.name, unit: p.unit || '', basePrice: Number(p.price), lessPerUnit: 0, qty: 0, freeQty: 0 };
+      if (!cartItems[id]) cartItems[id] = { productId: id, name: p.name, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: 0, freeQty: 0 };
       cartItems[id].qty = Math.max(0, (Number(cartItems[id].qty) || 0) + delta);
       if (cartItems[id].qty === 0) delete cartItems[id];
       updateCartBottomBar(); renderProducts();
@@ -2081,7 +2601,7 @@
       const p = products.find(x => x.id === productId);
       if (!p) return;
       if (!cartItems[productId]) {
-        cartItems[productId] = { productId, name: p.name, unit: p.unit || '', basePrice: Number(p.price), lessPerUnit: 0, qty: 1, freeQty: 0 };
+        cartItems[productId] = { productId, name: p.name, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: 1, freeQty: 0 };
       } else {
         cartItems[productId].qty = (Number(cartItems[productId].qty) || 0) + 1;
       }
@@ -2284,12 +2804,91 @@
       } catch (_) {}
     }
 
+    function enumerateDateRange(fromStr, toStr, maxDays = 62) {
+      let a = (fromStr || getTodayDateStr()).trim(), b = (toStr || a).trim();
+      if (a > b) { const t = a; a = b; b = t; }
+      const out = [], d = new Date(a + 'T12:00:00Z'), end = new Date(b + 'T12:00:00Z');
+      while (d <= end && out.length < maxDays) {
+        out.push(d.toISOString().slice(0, 10));
+        d.setUTCDate(d.getUTCDate() + 1);
+      }
+      if (!out.length) out.push(getTodayDateStr());
+      return out;
+    }
+
+    function getRangeLabel(fromStr, toStr) {
+      let a = fromStr || getTodayDateStr(), b = toStr || a;
+      if (a > b) { const t = a; a = b; b = t; }
+      return a === b ? a : `${a} to ${b}`;
+    }
+
+    function getReportRangeLabel() {
+      return getRangeLabel(document.getElementById('reportFromDate')?.value, document.getElementById('reportToDate')?.value);
+    }
+
+    function getHisabRangeLabel() {
+      return getRangeLabel(document.getElementById('hisabFromDate')?.value, document.getElementById('hisabToDate')?.value);
+    }
+
+    function getProductUnitCost(item) {
+      if (item && item.purchasePrice !== undefined && item.purchasePrice !== '' && !isNaN(Number(item.purchasePrice))) {
+        return Math.max(0, Number(item.purchasePrice));
+      }
+      const p = products.find(x => (item?.productId && x.id === item.productId) || (item?.name && x.name === item.name));
+      return (p && p.purchasePrice !== undefined && p.purchasePrice !== '' && !isNaN(Number(p.purchasePrice))) ? Math.max(0, Number(p.purchasePrice)) : 0;
+    }
+
+    function calcOrderProfitMetrics(order, entry = null) {
+      const m = computeBillHisabMetrics(order, entry);
+      if (m.shopClosed) return { revenue: 0, cost: 0, profit: 0 };
+      const retMap = entry?.returnedItems || {};
+      let cost = 0;
+      for (const it of (order?.items || [])) {
+        const key = it.productId || it.name;
+        const maxQ = Math.max(0, Number(it.qty) || 0);
+        const rQ = entry ? Math.min(maxQ, Math.max(0, Number(retMap[key]) || 0)) : 0;
+        const supQ = Math.max(0, maxQ - rQ);
+        cost += supQ * getProductUnitCost(it);
+      }
+      const revenue = entry ? m.netBill : Math.max(0, Number(order?.netTotal) || 0);
+      return { revenue, cost: Math.round(cost * 100) / 100, profit: Math.round((revenue - cost) * 100) / 100 };
+    }
+
+    async function syncStoreForDateFromCloud(cloudRoot, storeName, dateStr, extraFilterFn = null) {
+      if (!getCloudUrl()) return;
+      try {
+        const cm = await cloudRequest(`${cloudRoot}/${dateStr}`);
+        const cloudMap = (cm && typeof cm === 'object') ? cm : {};
+        const allLocal = await dbGetAll(storeName);
+        const localForDate = allLocal.filter(x => x && x.date === dateStr && (!extraFilterFn || extraFilterFn(x)));
+        for (const loc of localForDate) {
+          if (!cloudMap[loc.id]) {
+            if (loc.pendingSync) {
+              try {
+                await cloudRequest(`${cloudRoot}/${dateStr}/${loc.id}`, 'PUT', { ...loc, pendingSync: false });
+                loc.pendingSync = false;
+                await dbPut(storeName, loc);
+              } catch (_) {}
+            } else {
+              await dbDelete(storeName, loc.id);
+            }
+          }
+        }
+        for (const co of Object.values(cloudMap)) {
+          if (co && co.id) await dbPut(storeName, { ...co, pendingSync: false });
+        }
+      } catch (_) {}
+    }
+
     function filterOrdersForRole(ordersList) {
       const q = (document.getElementById('reportInvoiceSearch')?.value || '').trim().toLowerCase();
       if (isAdminUnlocked) {
         const bf = document.getElementById('reportBookerFilter') ? document.getElementById('reportBookerFilter').value : 'ALL';
         const af = document.getElementById('reportAreaFilter') ? document.getElementById('reportAreaFilter').value : 'ALL';
+        const activePick = activeDayEndPickId ? picksList.find(p => p.id === activeDayEndPickId) : null;
+        const pickSet = activePick ? new Set(activePick.orderIds || []) : null;
         return ordersList.filter((o, idx) => {
+          if (pickSet && !pickSet.has(o.id)) return false;
           const matchB = bf === 'ALL' || (o.bookerId || o.bookerName || '') === bf;
           const matchA = af === 'ALL' || (o.shopArea || '').trim() === af;
           if (!matchB || !matchA) return false;
@@ -2305,9 +2904,9 @@
     function onInvoiceSearchInput() {
       const q = (document.getElementById('reportInvoiceSearch')?.value || '').trim();
       const targetDate = parseDateFromInvoiceQuery(q);
-      const curDate = document.getElementById('reportDateInput')?.value || getTodayDateStr();
-      if (targetDate && targetDate !== curDate && q.includes('/')) {
-        document.getElementById('reportDateInput').value = targetDate;
+      const fInp = document.getElementById('reportFromDate'), tInp = document.getElementById('reportToDate');
+      if (targetDate && q.includes('/') && fInp && tInp && (fInp.value !== targetDate || tInp.value !== targetDate)) {
+        fInp.value = targetDate; tInp.value = targetDate;
         loadOrdersForDate(true);
         return;
       }
@@ -2318,9 +2917,9 @@
       const q = (document.getElementById('reportInvoiceSearch')?.value || '').trim();
       if (!q) { renderDayEndUI(); return; }
       const targetDate = parseDateFromInvoiceQuery(q);
-      const dateInp = document.getElementById('reportDateInput');
-      if (targetDate && dateInp && dateInp.value !== targetDate) {
-        dateInp.value = targetDate;
+      const fInp = document.getElementById('reportFromDate'), tInp = document.getElementById('reportToDate');
+      if (targetDate && fInp && tInp && (fInp.value !== targetDate || tInp.value !== targetDate)) {
+        fInp.value = targetDate; tInp.value = targetDate;
         await loadOrdersForDate(true);
       } else {
         renderDayEndUI();
@@ -2345,7 +2944,10 @@
         showToast('🔒 Booking & Customer Data sirf Admin dekh sakta hai!', 3000);
         return;
       }
-      const inp = document.getElementById('reportDateInput'); if (!inp.value) inp.value = getTodayDateStr();
+      const fInp = document.getElementById('reportFromDate'), tInp = document.getElementById('reportToDate');
+      if (fInp && !fInp.value) fInp.value = getTodayDateStr();
+      if (tInp && !tInp.value) tInp.value = fInp ? fInp.value : getTodayDateStr();
+      activeDayEndPickId = '';
       const invSearch = document.getElementById('reportInvoiceSearch'); if (invSearch) invSearch.value = '';
       await loadOrdersForDate(true); openModal('dayEndModal');
     }
@@ -2358,15 +2960,31 @@
     }
 
     async function loadOrdersForDate(fetchCloud = false) {
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
-      if (fetchCloud) await syncOrdersForDateFromCloud(dateStr);
-      const all = await dbGetAll('orders');
-      dayEndOrders = await assignMissingInvoiceNumbers(all.filter(o => o.date === dateStr), dateStr);
+      const fInp = document.getElementById('reportFromDate'), tInp = document.getElementById('reportToDate');
+      const fromStr = (fInp && fInp.value) ? fInp.value : getTodayDateStr();
+      const toStr = (tInp && tInp.value) ? tInp.value : fromStr;
+      if (fInp && !fInp.value) fInp.value = fromStr;
+      if (tInp && !tInp.value) tInp.value = toStr;
+      const dates = enumerateDateRange(fromStr, toStr);
+      if (fetchCloud) {
+        await Promise.all(dates.flatMap(d => [syncOrdersForDateFromCloud(d), syncStoreForDateFromCloud('picks', 'picks', d)]));
+      }
+      const [all, allPicks] = await Promise.all([dbGetAll('orders'), dbGetAll('picks')]);
+      const merged = [];
+      for (const d of dates) {
+        const assigned = await assignMissingInvoiceNumbers(all.filter(o => o.date === d), d);
+        merged.push(...assigned);
+      }
+      dayEndOrders = merged.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
+      const dateSet = new Set(dates);
+      picksList = allPicks.filter(p => p && dateSet.has(p.date)).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      if (activeDayEndPickId && !picksList.some(p => p.id === activeDayEndPickId)) activeDayEndPickId = '';
       const validIds = new Set(dayEndOrders.map(o => o.id));
       for (const id of [...selectedOrderIds]) { if (!validIds.has(id)) selectedOrderIds.delete(id); }
 
-      if (dateStr === getTodayDateStr()) {
-        const badgeCount = isAdminUnlocked ? dayEndOrders.length : (bookerSession ? dayEndOrders.filter(o => o.bookerId === bookerSession.id).length : 0);
+      if (dates.includes(getTodayDateStr())) {
+        const todayList = dayEndOrders.filter(o => o.date === getTodayDateStr());
+        const badgeCount = isAdminUnlocked ? todayList.length : (bookerSession ? todayList.filter(o => o.bookerId === bookerSession.id).length : 0);
         const b = document.getElementById('todayOrderBadge'); if (b) b.textContent = badgeCount;
       }
 
@@ -2390,8 +3008,21 @@
         if (afSel) afSel.style.display = 'none';
       }
 
+      renderDayEndPicksStrip();
       renderDayEndUI();
     }
+
+    function renderDayEndPicksStrip() {
+      const box = document.getElementById('dayEndPicksStrip');
+      if (!box) return;
+      if (!picksList.length) {
+        box.innerHTML = '<span style="font-size:0.74rem; color:#64748b;">📦 Koi Section/Pick saved nahi hai — Area/Booker filter laga kar "Save Section / Pick" dabayein.</span>';
+        return;
+      }
+      box.innerHTML = `<button type="button" class="pick-chip ${!activeDayEndPickId ? 'active' : ''}" onclick="selectDayEndPick('')">All Bills (${dayEndOrders.length})</button>` +
+        picksList.map(pk => `<button type="button" class="pick-chip ${activeDayEndPickId === pk.id ? 'active' : ''}" onclick="selectDayEndPick('${escapeHtml(pk.id)}')">📦 ${escapeHtml(pk.pickCode)} • ${escapeHtml(pk.sectionName)} (${(pk.orderIds || []).length})</button>`).join('');
+    }
+    function selectDayEndPick(id) { activeDayEndPickId = id; renderDayEndPicksStrip(); renderDayEndUI(); }
 
     function buildSkuSummaryList(list) {
       const map = {};
@@ -2430,12 +3061,18 @@
 
     function renderDayEndUI() {
       const visible = filterOrdersForRole(dayEndOrders), cur = escapeHtml(settings.currency || 'Rs.');
-      let tQ = 0, tF = 0, tD = 0, tN = 0;
-      for (const o of visible) { tD += Number(o.totalDiscount || 0); tN += Number(o.netTotal || 0); for (const it of (o.items || [])) { tQ += Number(it.qty || 0); tF += Number(it.freeQty || 0); } }
+      let tQ = 0, tF = 0, tD = 0, tN = 0, tProfit = 0;
+      for (const o of visible) {
+        tD += Number(o.totalDiscount || 0); tN += Number(o.netTotal || 0);
+        tProfit += calcOrderProfitMetrics(o, null).profit;
+        for (const it of (o.items || [])) { tQ += Number(it.qty || 0); tF += Number(it.freeQty || 0); }
+      }
       document.getElementById('deShopsCount').textContent = visible.length;
       document.getElementById('deQtyCount').textContent = tF > 0 ? `${tQ} (+${tF} Free)` : tQ;
       document.getElementById('deDiscTotal').textContent = `${cur} ${formatPrice(tD)}`;
       document.getElementById('deNetTotal').textContent = `${cur} ${formatPrice(tN)}`;
+      const dpEl = document.getElementById('deProfitTotal');
+      if (dpEl) { dpEl.textContent = `${cur} ${formatPrice(tProfit)}`; dpEl.style.color = tProfit < 0 ? '#dc2626' : '#15803d'; }
 
       const shopBox = document.getElementById('shopOrdersList');
       shopBox.innerHTML = visible.length === 0 ? '<p style="text-align:center;color:var(--muted);padding:20px;">Is date par koi order save nahi hai.</p>' : visible.map((o, idx) => {
@@ -2501,7 +3138,1548 @@
       if (getCloudUrl()) cloudRequest(`orders/${o.date}/${id}`, 'DELETE').catch(() => {});
       if (isAdminUnlocked) await loadOrdersForDate(false);
       if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
+      if (activeTab === 'hisab') await loadHisabForDate(false);
       refreshTodayOrdersCount(); showToast('Order deleted.');
+    }
+
+    // ---- Daily Hisab & Recovery Module (Never modifies original orders!) ----
+    function calcOrderReturnAmount(order, entry) {
+      const booked = Math.max(0, Number(order?.netTotal) || 0);
+      if (!entry) return 0;
+      if (entry.shopClosed) return booked;
+      const retMap = entry.returnedItems || {};
+      let rawRet = 0;
+      for (const it of (order?.items || [])) {
+        const key = it.productId || it.name;
+        const maxQ = Math.max(0, Number(it.qty) || 0);
+        const rQ = Math.min(maxQ, Math.max(0, Number(retMap[key]) || 0));
+        if (rQ > 0) {
+          const unitNet = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
+          rawRet += rQ * unitNet;
+        }
+      }
+      return Math.min(booked, Math.round(rawRet * 100) / 100);
+    }
+
+    function computeBillHisabMetrics(order, entry) {
+      const booked = Math.max(0, Number(order?.netTotal) || 0);
+      const returnAmt = calcOrderReturnAmount(order, entry);
+      const netBill = Math.max(0, Math.round((booked - returnAmt) * 100) / 100);
+      const cash = entry ? Math.max(0, Number(entry.cashCollected) || 0) : 0;
+      const hasManualBal = entry && entry.manualBalance !== null && entry.manualBalance !== undefined && entry.manualBalance !== '';
+      const credit = hasManualBal
+        ? Math.max(0, Number(entry.manualBalance) || 0)
+        : Math.max(0, Math.round((netBill - cash) * 100) / 100);
+      return { booked, returnAmt, netBill, cash, credit, hasManualBal, shopClosed: Boolean(entry?.shopClosed) };
+    }
+
+    async function syncHisabForDateFromCloud(dateStr) {
+      if (!getCloudUrl()) return;
+      try {
+        const cm = await cloudRequest(`hisab/${dateStr}`);
+        const cloudMap = (cm && typeof cm === 'object') ? cm : {};
+        const allLocal = await dbGetAll('hisab');
+        const localForDate = allLocal.filter(h => h.date === dateStr);
+        for (const loc of localForDate) {
+          if (!cloudMap[loc.id]) {
+            if (loc.pendingSync) {
+              try {
+                await cloudRequest(`hisab/${dateStr}/${loc.id}`, 'PUT', { ...loc, pendingSync: false });
+                loc.pendingSync = false;
+                await dbPut('hisab', loc);
+              } catch (_) {}
+            } else {
+              await dbDelete('hisab', loc.id);
+            }
+          }
+        }
+        for (const ch of Object.values(cloudMap)) {
+          if (ch && ch.id) {
+            const existingLoc = localForDate.find(x => x.id === ch.id);
+            if (existingLoc && existingLoc.pendingSync && (Number(existingLoc.updatedAt) || 0) > (Number(ch.updatedAt) || 0)) {
+              try {
+                await cloudRequest(`hisab/${dateStr}/${existingLoc.id}`, 'PUT', { ...existingLoc, pendingSync: false });
+                existingLoc.pendingSync = false;
+                await dbPut('hisab', existingLoc);
+              } catch (_) {}
+            } else {
+              await dbPut('hisab', { ...ch, pendingSync: false });
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    function openAdminHisab() {
+      if (!isAdminUnlocked) { showToast('🔒 Hisab & P&L sirf Admin ke liye hai!'); return; }
+      switchTab('hisab');
+    }
+
+    let hisabCloudSaveTimers = {};
+    async function persistHisabEntry(entry, syncNow = false) {
+      if (!isAdminUnlocked || !entry || !entry.id || !entry.date) return;
+      const info = getActiveBookerInfo() || { name: 'Admin' };
+      const cleanEntry = {
+        id: entry.id,
+        orderId: entry.orderId || entry.id,
+        date: entry.date,
+        shopClosed: Boolean(entry.shopClosed),
+        returnReason: entry.returnReason || '',
+        returnNote: entry.returnNote || '',
+        returnedItems: entry.returnedItems || {},
+        returnAmount: Number(entry.returnAmount) || 0,
+        cashCollected: Math.max(0, Number(entry.cashCollected) || 0),
+        manualBalance: (entry.manualBalance !== null && entry.manualBalance !== undefined && entry.manualBalance !== '') ? Math.max(0, Number(entry.manualBalance)) : null,
+        updatedAt: Date.now(),
+        updatedBy: info.name,
+        pendingSync: Boolean(getCloudUrl())
+      };
+      hisabEntriesMap[cleanEntry.id] = cleanEntry;
+      await dbPut('hisab', cleanEntry);
+      if (getCloudUrl()) {
+        const sendCloud = () => {
+          cloudRequest(`hisab/${cleanEntry.date}/${cleanEntry.id}`, 'PUT', { ...cleanEntry, pendingSync: false })
+            .then(async () => { cleanEntry.pendingSync = false; await dbPut('hisab', cleanEntry); })
+            .catch(() => {});
+        };
+        clearTimeout(hisabCloudSaveTimers[cleanEntry.id]);
+        if (syncNow) sendCloud();
+        else hisabCloudSaveTimers[cleanEntry.id] = setTimeout(sendCloud, 550);
+      }
+    }
+
+    async function syncHisabNow() {
+      if (!isAdminUnlocked) return;
+      const btn = document.getElementById('btnHisabSync');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        await syncFromCloud(false);
+        await loadHisabForDate(true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync'; }
+      }
+    }
+
+    async function loadHisabForDate(fetchCloud = false) {
+      if (!isAdminUnlocked) return;
+      const fInp = document.getElementById('hisabFromDate'), tInp = document.getElementById('hisabToDate');
+      const fromStr = (fInp && fInp.value) ? fInp.value : getTodayDateStr();
+      const toStr = (tInp && tInp.value) ? tInp.value : fromStr;
+      if (fInp && !fInp.value) fInp.value = fromStr;
+      if (tInp && !tInp.value) tInp.value = toStr;
+      const dates = enumerateDateRange(fromStr, toStr);
+      if (fetchCloud) {
+        await Promise.all(dates.flatMap(d => [
+          syncOrdersForDateFromCloud(d),
+          syncHisabForDateFromCloud(d),
+          syncStoreForDateFromCloud('picks', 'picks', d),
+          syncStoreForDateFromCloud('expenses', 'expenses', d),
+          syncStoreForDateFromCloud('counterSales', 'counterSales', d)
+        ]));
+      }
+      const [allOrd, allHisab, allPicks, allExp, allCS] = await Promise.all([
+        dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('picks'), dbGetAll('expenses'), dbGetAll('counterSales')
+      ]);
+      const dateSet = new Set(dates);
+      const mergedOrd = [];
+      for (const d of dates) {
+        const assigned = await assignMissingInvoiceNumbers(allOrd.filter(o => o.date === d), d);
+        mergedOrd.push(...assigned);
+      }
+      hisabOrders = mergedOrd.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
+      hisabEntriesMap = {};
+      for (const h of allHisab) { if (h && dateSet.has(h.date) && h.id) hisabEntriesMap[h.id] = h; }
+      hisabPicksList = allPicks.filter(p => p && dateSet.has(p.date)).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      if (activeHisabPickId && !hisabPicksList.some(p => p.id === activeHisabPickId)) activeHisabPickId = '';
+      hisabExpensesList = allExp.filter(e => e && dateSet.has(e.date));
+      hisabCounterSalesList = allCS.filter(c => c && dateSet.has(c.date));
+
+      const bfWrap = document.getElementById('hisabBookerFilterWrap');
+      const bfSel = document.getElementById('hisabBookerFilter');
+      if (bfWrap && bfSel) {
+        bfWrap.style.display = 'block';
+        const curB = bfSel.value, seenB = {};
+        hisabOrders.forEach(o => { const k = o.bookerId || o.bookerName || 'admin'; seenB[k] = o.bookerName || 'Admin'; });
+        bfSel.innerHTML = '<option value="ALL">All Bookers / Delivery</option>' + Object.entries(seenB).map(([k, n]) => `<option value="${escapeHtml(k)}">${escapeHtml(n)}</option>`).join('');
+        if (seenB[curB]) bfSel.value = curB;
+      }
+
+      const afSel = document.getElementById('hisabAreaFilter');
+      if (afSel) {
+        const curA = afSel.value;
+        const areas = [...new Set(hisabOrders.map(o => (o.shopArea || '').trim()).filter(Boolean))].sort();
+        afSel.innerHTML = '<option value="ALL">All Areas</option>' + areas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+        if (areas.includes(curA)) afSel.value = curA;
+      }
+
+      renderHisabPicksStrip();
+      renderHisabUI();
+    }
+
+    function onHisabFilterChange() { activeHisabPickId = ''; renderHisabPicksStrip(); renderHisabUI(); }
+
+    function renderHisabPicksStrip() {
+      const box = document.getElementById('hisabPicksStrip');
+      if (!box) return;
+      const chips = hisabPicksList.map(pk => `<button type="button" class="pick-chip ${activeHisabPickId === pk.id ? 'active' : ''}" onclick="selectHisabPick('${escapeHtml(pk.id)}')">📦 ${escapeHtml(pk.pickCode)} • ${escapeHtml(pk.sectionName)} (${(pk.orderIds || []).length})</button>`).join('');
+      box.innerHTML = `<button type="button" class="pick-chip ${!activeHisabPickId ? 'active' : ''}" onclick="selectHisabPick('')">All Bills (${hisabOrders.length})</button>${chips}<button type="button" class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="openSavePickModal('hisab')">+ New Pick ID</button>`;
+    }
+
+    function selectHisabPick(id) { activeHisabPickId = id; renderHisabPicksStrip(); renderHisabUI(); }
+
+    function getFilteredHisabOrders() {
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bf = document.getElementById('hisabBookerFilter')?.value || 'ALL';
+      const q = (document.getElementById('hisabSearchInput')?.value || '').trim().toLowerCase();
+      const activePick = activeHisabPickId ? hisabPicksList.find(p => p.id === activeHisabPickId) : null;
+      const pickSet = activePick ? new Set(activePick.orderIds || []) : null;
+      return hisabOrders.filter((o, idx) => {
+        if (pickSet && !pickSet.has(o.id)) return false;
+        if (af !== 'ALL' && (o.shopArea || '').trim() !== af) return false;
+        if (bf !== 'ALL' && (o.bookerId || o.bookerName || 'admin') !== bf) return false;
+        if (!q) return true;
+        const inv = getOrderInvoiceNo(o, idx + 1).toLowerCase();
+        return inv.includes(q) || (o.shopName || '').toLowerCase().includes(q) || (o.shopArea || '').toLowerCase().includes(q);
+      });
+    }
+
+    function calcHisabTotals(list) {
+      let bookedCount = list.length, bookedAmt = 0, returnAmt = 0, netSupply = 0, cashTotal = 0, creditTotal = 0, closedShops = 0, partialShops = 0, routeProfit = 0;
+      list.forEach(o => {
+        const entry = hisabEntriesMap[o.id];
+        const m = computeBillHisabMetrics(o, entry);
+        const pm = calcOrderProfitMetrics(o, entry);
+        bookedAmt += m.booked; returnAmt += m.returnAmt; netSupply += m.netBill;
+        cashTotal += m.cash; creditTotal += m.credit; routeProfit += pm.profit;
+        if (m.shopClosed) closedShops++; else if (m.returnAmt > 0) partialShops++;
+      });
+      const expTotal = hisabExpensesList.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const csNet = hisabCounterSalesList.reduce((s, c) => s + (Number(c.netTotal) || 0), 0);
+      const csCash = hisabCounterSalesList.reduce((s, c) => s + (Number(c.cashReceived) || 0), 0);
+      const csProfit = hisabCounterSalesList.reduce((s, c) => s + (Number(c.profit) || 0), 0);
+      const overallNetProfit = Math.round((routeProfit + csProfit - expTotal) * 100) / 100;
+      return { bookedCount, bookedAmt, returnAmt, netSupply, cashTotal, creditTotal, closedShops, partialShops, routeProfit, expTotal, expCount: hisabExpensesList.length, csNet, csCash, csProfit, csCount: hisabCounterSalesList.length, overallNetProfit };
+    }
+
+    function updateHisabSummaryDisplay(visible) {
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const tot = calcHisabTotals(visible);
+      document.getElementById('hsBookedAmount').textContent = `${cur} ${formatPrice(tot.bookedAmt)}`;
+      document.getElementById('hsBookedCount').textContent = `${tot.bookedCount} Bill${tot.bookedCount === 1 ? '' : 's'}`;
+      document.getElementById('hsReturnAmount').textContent = `${cur} ${formatPrice(tot.returnAmt)}`;
+      document.getElementById('hsReturnMeta').textContent = `${tot.closedShops} Closed • ${tot.partialShops} Partial`;
+      document.getElementById('hsNetSupply').textContent = `${cur} ${formatPrice(tot.netSupply)}`;
+      document.getElementById('hsCashTotal').textContent = `${cur} ${formatPrice(tot.cashTotal)}`;
+      const pct = tot.netSupply > 0 ? Math.round((tot.cashTotal / tot.netSupply) * 100) : 0;
+      document.getElementById('hsCashPct').textContent = `${pct}% Recovered`;
+      document.getElementById('hsCreditTotal').textContent = `${cur} ${formatPrice(tot.creditTotal)}`;
+
+      const csEl = document.getElementById('hsCounterTotal'), csMeta = document.getElementById('hsCounterProfitMeta');
+      if (csEl) csEl.textContent = `${cur} ${formatPrice(tot.csNet)}`;
+      if (csMeta) csMeta.textContent = `${tot.csCount} Bills • Profit: ${cur} ${formatPrice(tot.csProfit)}`;
+      const exEl = document.getElementById('hsExpenseTotal'), exMeta = document.getElementById('hsExpenseMeta');
+      if (exEl) exEl.textContent = `${cur} ${formatPrice(tot.expTotal)}`;
+      if (exMeta) exMeta.textContent = `${tot.expCount} Entries`;
+      const npEl = document.getElementById('hsNetProfitTotal'), npTile = document.getElementById('hsNetProfitTile'), npMeta = document.getElementById('hsNetProfitMeta');
+      if (npEl) { npEl.textContent = `${cur} ${formatPrice(tot.overallNetProfit)}`; npEl.style.color = tot.overallNetProfit < 0 ? '#dc2626' : '#15803d'; }
+      if (npTile) { npTile.style.background = tot.overallNetProfit < 0 ? '#fef2f2' : '#dcfce7'; npTile.style.borderColor = tot.overallNetProfit < 0 ? '#fca5a5' : '#16a34a'; }
+      if (npMeta) npMeta.textContent = `Route: ${formatPrice(tot.routeProfit)} + Cnt: ${formatPrice(tot.csProfit)} − Exp: ${formatPrice(tot.expTotal)}`;
+
+      const activePk = activeHisabPickId ? hisabPicksList.find(p => p.id === activeHisabPickId) : null;
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bfSel = document.getElementById('hisabBookerFilter');
+      const bfLbl = (bfSel && bfSel.value !== 'ALL') ? (bfSel.options[bfSel.selectedIndex]?.textContent || 'Booker') : 'All Bookers';
+      const ctxEl = document.getElementById('hsContextLbl');
+      if (ctxEl) ctxEl.textContent = `${getHisabRangeLabel()} • ${activePk ? activePk.pickCode + ' (' + activePk.sectionName + ')' : (af === 'ALL' ? 'All Areas' : af)} • ${bfLbl}`;
+    }
+
+    function onHisabCashInput(orderId, rawVal) {
+      if (!isAdminUnlocked) return;
+      const ord = hisabOrders.find(o => o.id === orderId); if (!ord) return;
+      const curEntry = hisabEntriesMap[orderId] || { id: orderId, orderId, date: ord.date, shopClosed: false, returnReason: '', returnNote: '', returnedItems: {}, returnAmount: 0, cashCollected: 0, manualBalance: null };
+      const cashVal = Math.max(0, parseFloat(rawVal) || 0);
+      curEntry.cashCollected = cashVal;
+      curEntry.manualBalance = null;
+      curEntry.returnAmount = calcOrderReturnAmount(ord, curEntry);
+      persistHisabEntry(curEntry);
+
+      const m = computeBillHisabMetrics(ord, curEntry);
+      document.querySelectorAll(`[data-hisab-credit="${orderId}"]`).forEach(el => { if (document.activeElement !== el) el.value = m.credit; });
+      document.querySelectorAll(`[data-hisab-cash="${orderId}"]`).forEach(el => { if (document.activeElement !== el) el.value = rawVal === '' ? '' : cashVal; });
+      updateHisabSummaryDisplay(getFilteredHisabOrders());
+    }
+
+    function onHisabCreditInput(orderId, rawVal) {
+      if (!isAdminUnlocked) return;
+      const ord = hisabOrders.find(o => o.id === orderId); if (!ord) return;
+      const curEntry = hisabEntriesMap[orderId] || { id: orderId, orderId, date: ord.date, shopClosed: false, returnReason: '', returnNote: '', returnedItems: {}, returnAmount: 0, cashCollected: 0, manualBalance: null };
+      curEntry.manualBalance = rawVal === '' ? null : Math.max(0, parseFloat(rawVal) || 0);
+      curEntry.returnAmount = calcOrderReturnAmount(ord, curEntry);
+      persistHisabEntry(curEntry);
+
+      const m = computeBillHisabMetrics(ord, curEntry);
+      document.querySelectorAll(`[data-hisab-credit="${orderId}"]`).forEach(el => { if (document.activeElement !== el) el.value = m.credit; });
+      updateHisabSummaryDisplay(getFilteredHisabOrders());
+    }
+
+    function renderHisabUI() {
+      const visible = getFilteredHisabOrders();
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const deskWrap = document.getElementById('hisabBillsDesktopWrap');
+      const mobWrap = document.getElementById('hisabBillsMobileWrap');
+
+      if (!visible.length) {
+        const emptyHtml = '<div style="text-align:center; padding:32px 14px; color:#64748b; font-size:0.88rem;">Is date range / area / pick ke liye koi booked invoice nahi mili.</div>';
+        if (deskWrap) deskWrap.innerHTML = emptyHtml;
+        if (mobWrap) mobWrap.innerHTML = emptyHtml;
+        updateHisabSummaryDisplay(visible);
+        return;
+      }
+
+      if (deskWrap) {
+        deskWrap.innerHTML = `
+          <table class="hisab-table">
+            <thead>
+              <tr>
+                <th>Invoice # &amp; Shop</th>
+                <th class="num">Booked</th>
+                <th class="num">Return</th>
+                <th class="num">Net Bill</th>
+                <th class="num">Profit</th>
+                <th class="num">Cash Collection</th>
+                <th class="num">Credit / Bal</th>
+                <th style="text-align:center;">Return</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${visible.map((o, idx) => {
+                const entry = hisabEntriesMap[o.id];
+                const m = computeBillHisabMetrics(o, entry);
+                const pm = calcOrderProfitMetrics(o, entry);
+                const invNo = escapeHtml(getOrderInvoiceNo(o, idx + 1));
+                const rowCls = m.shopClosed ? 'row-closed' : (m.returnAmt > 0 ? 'row-returned' : '');
+                const statusTag = m.shopClosed
+                  ? '<span class="hisab-status-tag closed">Shop Closed</span>'
+                  : (m.returnAmt > 0 ? '<span class="hisab-status-tag ret">Return</span>' : (m.netBill > 0 && m.credit === 0 ? '<span class="hisab-status-tag paid">Paid</span>' : ''));
+                const rTag = (entry?.returnReason && m.returnAmt > 0) ? `<span class="reason-pill">${escapeHtml(entry.returnReason)}</span>` : '';
+                const cashValStr = entry && rawHasEntryCash(entry) ? String(m.cash) : '';
+                return `
+                  <tr class="${rowCls}">
+                    <td>
+                      <div><span class="hisab-inv-badge">${invNo}</span><strong>${escapeHtml(o.shopName)}</strong> ${statusTag}${rTag}</div>
+                      <div style="font-size:0.71rem; color:#64748b; margin-top:2px;">${[o.date, o.shopArea, o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}${entry?.returnNote ? ' • 📝 ' + escapeHtml(entry.returnNote) : ''}</div>
+                    </td>
+                    <td class="num"><strong>${cur} ${formatPrice(m.booked)}</strong></td>
+                    <td class="num" style="color:${m.returnAmt > 0 ? '#dc2626' : '#64748b'}; font-weight:700;">${m.returnAmt > 0 ? '- ' + cur + ' ' + formatPrice(m.returnAmt) : '—'}</td>
+                    <td class="num"><strong style="color:#04153d;">${cur} ${formatPrice(m.netBill)}</strong></td>
+                    <td class="num"><span class="profit-pill ${pm.profit < 0 ? 'loss' : ''}">${cur} ${formatPrice(pm.profit)}</span></td>
+                    <td class="num" style="width:120px;"><input type="number" step="any" min="0" class="hisab-num-input cash" data-hisab-cash="${escapeHtml(o.id)}" value="${cashValStr}" placeholder="0" oninput="onHisabCashInput('${o.id}', this.value)" /></td>
+                    <td class="num" style="width:120px;"><input type="number" step="any" min="0" class="hisab-num-input credit" data-hisab-credit="${escapeHtml(o.id)}" value="${m.credit}" placeholder="0" oninput="onHisabCreditInput('${o.id}', this.value)" /></td>
+                    <td style="text-align:center; white-space:nowrap;"><button type="button" class="btn ${m.returnAmt > 0 ? 'btn-gold' : 'btn-secondary'} btn-sm" onclick="openHisabReturnModal('${o.id}')">${m.returnAmt > 0 ? '✏️ Return' : '+ Return'}</button></td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      if (mobWrap) {
+        mobWrap.innerHTML = visible.map((o, idx) => {
+          const entry = hisabEntriesMap[o.id];
+          const m = computeBillHisabMetrics(o, entry);
+          const pm = calcOrderProfitMetrics(o, entry);
+          const invNo = escapeHtml(getOrderInvoiceNo(o, idx + 1));
+          const rowCls = m.shopClosed ? 'row-closed' : (m.returnAmt > 0 ? 'row-returned' : '');
+          const statusTag = m.shopClosed
+            ? '<span class="hisab-status-tag closed">🏪 Shop Closed</span>'
+            : (m.returnAmt > 0 ? '<span class="hisab-status-tag ret">↩️ Partial Return</span>' : (m.netBill > 0 && m.credit === 0 ? '<span class="hisab-status-tag paid">✅ Paid</span>' : ''));
+          const rTag = (entry?.returnReason && m.returnAmt > 0) ? `<div style="margin-top:3px;"><span class="reason-pill">Wajah: ${escapeHtml(entry.returnReason)}${entry.returnNote ? ' — ' + escapeHtml(entry.returnNote) : ''}</span></div>` : '';
+          const cashValStr = entry && rawHasEntryCash(entry) ? String(m.cash) : '';
+          return `
+            <div class="hisab-bill-card ${rowCls}">
+              <div class="hisab-bill-top">
+                <div style="min-width:0;">
+                  <div><span class="hisab-inv-badge">${invNo}</span><strong style="font-size:0.94rem;">${escapeHtml(o.shopName)}</strong></div>
+                  <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">${[o.date, o.shopArea, o.bookerName, o.paymentType].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+                  ${rTag}
+                </div>
+                <div style="text-align:right;">${statusTag}<div style="margin-top:3px;"><span class="profit-pill ${pm.profit < 0 ? 'loss' : ''}">P&amp;L: ${cur} ${formatPrice(pm.profit)}</span></div></div>
+              </div>
+              <div class="hisab-metrics-3">
+                <div class="hisab-metric-box"><span>Booked</span><strong>${cur} ${formatPrice(m.booked)}</strong></div>
+                <div class="hisab-metric-box"><span>Return / Closed</span><strong style="color:${m.returnAmt > 0 ? '#dc2626' : '#64748b'};">${m.returnAmt > 0 ? '-' + formatPrice(m.returnAmt) : '0'}</strong></div>
+                <div class="hisab-metric-box" style="background:#f0fdf4; border-color:#86efac;"><span>Net Bill</span><strong style="color:#15803d;">${cur} ${formatPrice(m.netBill)}</strong></div>
+              </div>
+              <div class="hisab-inputs-row">
+                <div><label>💵 Cash Collection</label><input type="number" step="any" min="0" class="hisab-num-input cash" data-hisab-cash="${escapeHtml(o.id)}" value="${cashValStr}" placeholder="0" oninput="onHisabCashInput('${o.id}', this.value)" /></div>
+                <div><label>📝 Credit / Balance</label><input type="number" step="any" min="0" class="hisab-num-input credit" data-hisab-credit="${escapeHtml(o.id)}" value="${m.credit}" placeholder="0" oninput="onHisabCreditInput('${o.id}', this.value)" /></div>
+                <button type="button" class="btn ${m.returnAmt > 0 ? 'btn-gold' : 'btn-secondary'} btn-sm" style="height:38px; white-space:nowrap;" onclick="openHisabReturnModal('${o.id}')">${m.returnAmt > 0 ? '✏️ Return' : '+ Return'}</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      updateHisabSummaryDisplay(visible);
+    }
+
+    function rawHasEntryCash(entry) {
+      return Boolean(entry && entry.cashCollected !== undefined && entry.cashCollected !== null && Number(entry.cashCollected) > 0);
+    }
+
+    function openHisabReturnModal(orderId) {
+      if (!isAdminUnlocked) return;
+      const ord = hisabOrders.find(o => o.id === orderId);
+      if (!ord) return;
+      editingHisabOrderId = orderId;
+      const entry = hisabEntriesMap[orderId];
+      hisabReturnDraft = {
+        shopClosed: Boolean(entry?.shopClosed),
+        returnReason: entry?.returnReason || (entry?.shopClosed ? 'Shop Closed' : ''),
+        returnNote: entry?.returnNote || '',
+        returnedItems: { ...(entry?.returnedItems || {}) }
+      };
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      document.getElementById('hrInvNo').textContent = getOrderInvoiceNo(ord);
+      document.getElementById('hrShopName').textContent = ord.shopName;
+      document.getElementById('hrShopMeta').textContent = [ord.shopArea, ord.bookerName, ord.date].filter(Boolean).join(' • ');
+      document.getElementById('hrBookedAmt').textContent = `${cur} ${formatPrice(ord.netTotal)}`;
+      const chk = document.getElementById('hrShopClosedChk');
+      if (chk) chk.checked = hisabReturnDraft.shopClosed;
+      const rSel = document.getElementById('hrReturnReason');
+      if (rSel) rSel.value = hisabReturnDraft.returnReason;
+      const rNote = document.getElementById('hrReturnNote');
+      if (rNote) rNote.value = hisabReturnDraft.returnNote;
+      renderHisabReturnModalBody();
+      openModal('hisabReturnModal');
+    }
+
+    function toggleHisabShopClosed() {
+      const chk = document.getElementById('hrShopClosedChk');
+      hisabReturnDraft.shopClosed = Boolean(chk && chk.checked);
+      const rSel = document.getElementById('hrReturnReason');
+      if (hisabReturnDraft.shopClosed && rSel && !rSel.value) { rSel.value = 'Shop Closed'; hisabReturnDraft.returnReason = 'Shop Closed'; }
+      renderHisabReturnModalBody();
+    }
+
+    function onHisabReasonChange() {
+      const rSel = document.getElementById('hrReturnReason');
+      hisabReturnDraft.returnReason = rSel ? rSel.value : '';
+      if (hisabReturnDraft.returnReason === 'Shop Closed') {
+        const chk = document.getElementById('hrShopClosedChk');
+        if (chk && !chk.checked) { chk.checked = true; hisabReturnDraft.shopClosed = true; renderHisabReturnModalBody(); }
+      }
+    }
+
+    function stepHisabReturnQty(itemKey, delta, maxQty) {
+      const curQ = Math.max(0, Number(hisabReturnDraft.returnedItems[itemKey]) || 0);
+      hisabReturnDraft.returnedItems[itemKey] = Math.max(0, Math.min(maxQty, curQ + delta));
+      renderHisabReturnModalBody();
+    }
+
+    function setHisabReturnQty(itemKey, rawVal, maxQty) {
+      hisabReturnDraft.returnedItems[itemKey] = Math.max(0, Math.min(maxQty, Math.round(parseFloat(rawVal) || 0)));
+      renderHisabReturnModalBody(false);
+    }
+
+    function clearHisabReturnDraft() {
+      hisabReturnDraft = { shopClosed: false, returnReason: '', returnNote: '', returnedItems: {} };
+      const chk = document.getElementById('hrShopClosedChk'); if (chk) chk.checked = false;
+      const rSel = document.getElementById('hrReturnReason'); if (rSel) rSel.value = '';
+      const rNote = document.getElementById('hrReturnNote'); if (rNote) rNote.value = '';
+      renderHisabReturnModalBody();
+    }
+
+    function renderHisabReturnModalBody(rebuildInputs = true) {
+      const ord = hisabOrders.find(o => o.id === editingHisabOrderId);
+      if (!ord) return;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const banner = document.getElementById('hrShopClosedBanner');
+      if (banner) banner.classList.toggle('active', hisabReturnDraft.shopClosed);
+
+      const retAmt = calcOrderReturnAmount(ord, hisabReturnDraft);
+      const booked = Math.max(0, Number(ord.netTotal) || 0);
+      const netBill = Math.max(0, Math.round((booked - retAmt) * 100) / 100);
+
+      document.getElementById('hrFootBooked').textContent = `${cur} ${formatPrice(booked)}`;
+      document.getElementById('hrFootReturn').textContent = `- ${cur} ${formatPrice(retAmt)}`;
+      document.getElementById('hrFootNet').textContent = `${cur} ${formatPrice(netBill)}`;
+
+      const listEl = document.getElementById('hrSkuList');
+      if (!listEl || !rebuildInputs) {
+        if (listEl) {
+          (ord.items || []).forEach((it, i) => {
+            const key = it.productId || it.name;
+            const maxQ = Math.max(0, Number(it.qty) || 0);
+            const rQ = Math.min(maxQ, Math.max(0, Number(hisabReturnDraft.returnedItems[key]) || 0));
+            const unitNet = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
+            const subEl = document.getElementById(`hrSub_${i}`);
+            if (subEl) subEl.textContent = `${cur} ${formatPrice(rQ * unitNet)}`;
+          });
+        }
+        return;
+      }
+
+      listEl.innerHTML = (ord.items || []).map((it, i) => {
+        const key = it.productId || it.name;
+        const maxQ = Math.max(0, Number(it.qty) || 0);
+        const rQ = hisabReturnDraft.shopClosed ? maxQ : Math.min(maxQ, Math.max(0, Number(hisabReturnDraft.returnedItems[key]) || 0));
+        const unitNet = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
+        const escKey = escapeHtml(key).replace(/'/g, "\\'");
+        return `
+          <div class="hr-sku-row ${hisabReturnDraft.shopClosed ? 'disabled' : ''}">
+            <div style="min-width:0; flex:1;">
+              <strong style="font-size:0.84rem; display:block;">${escapeHtml(it.name)}</strong>
+              <div style="font-size:0.71rem; color:#64748b;">Billed: <strong>${maxQ}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} • Rate: ${cur} ${formatPrice(unitNet)}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+              <div class="hr-qty-ctrl">
+                <button type="button" onclick="stepHisabReturnQty('${escKey}', -1, ${maxQ})">−</button>
+                <input type="number" min="0" max="${maxQ}" value="${rQ}" oninput="setHisabReturnQty('${escKey}', this.value, ${maxQ})" />
+                <button type="button" onclick="stepHisabReturnQty('${escKey}', 1, ${maxQ})">+</button>
+                <button type="button" style="width:auto; padding:0 6px; font-size:0.68rem; background:#fee2e2; color:#dc2626;" onclick="setHisabReturnQty('${escKey}', ${maxQ}, ${maxQ}); renderHisabReturnModalBody();">Full</button>
+              </div>
+              <div style="font-size:0.72rem; font-weight:800; color:#dc2626;" id="hrSub_${i}">${cur} ${formatPrice(rQ * unitNet)}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function saveHisabReturnModal(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const ord = hisabOrders.find(o => o.id === editingHisabOrderId);
+      if (!ord) { closeModal('hisabReturnModal'); return; }
+      const prev = hisabEntriesMap[ord.id] || { id: ord.id, orderId: ord.id, date: ord.date, cashCollected: 0, manualBalance: null };
+      const cleanedItems = {};
+      if (!hisabReturnDraft.shopClosed) {
+        for (const it of (ord.items || [])) {
+          const k = it.productId || it.name;
+          const q = Math.min(Math.max(0, Number(it.qty) || 0), Math.max(0, Number(hisabReturnDraft.returnedItems[k]) || 0));
+          if (q > 0) cleanedItems[k] = q;
+        }
+      }
+      const rSel = document.getElementById('hrReturnReason'), rNote = document.getElementById('hrReturnNote');
+      const hasReturn = hisabReturnDraft.shopClosed || Object.keys(cleanedItems).length > 0;
+      const nextEntry = {
+        ...prev,
+        id: ord.id,
+        orderId: ord.id,
+        date: ord.date,
+        shopClosed: Boolean(hisabReturnDraft.shopClosed),
+        returnReason: hasReturn ? ((rSel?.value || '') || (hisabReturnDraft.shopClosed ? 'Shop Closed' : 'Other')) : '',
+        returnNote: hasReturn ? (rNote?.value || '').trim() : '',
+        returnedItems: cleanedItems
+      };
+      nextEntry.returnAmount = calcOrderReturnAmount(ord, nextEntry);
+      if (nextEntry.shopClosed) { nextEntry.cashCollected = 0; nextEntry.manualBalance = null; }
+      else nextEntry.manualBalance = null;
+      await persistHisabEntry(nextEntry, true);
+      closeModal('hisabReturnModal');
+      renderHisabUI();
+      showToast(nextEntry.shopClosed ? '🏪 Shop Closed saved!' : '✅ Return entry saved!');
+    }
+
+    function buildHisabSummaryText() {
+      const visible = getFilteredHisabOrders();
+      const rangeLbl = getHisabRangeLabel();
+      const activePk = activeHisabPickId ? hisabPicksList.find(p => p.id === activeHisabPickId) : null;
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bfSel = document.getElementById('hisabBookerFilter');
+      const bfName = (bfSel && bfSel.value !== 'ALL') ? (bfSel.options[bfSel.selectedIndex]?.textContent || 'All') : 'All Bookers';
+      const cur = settings.currency || 'Rs.';
+      const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
+      const tot = calcHisabTotals(visible);
+
+      let txt = `*${bizUpper} - ADMIN HISAB & P&L*\n📅 Period: *${rangeLbl}*${activePk ? ` | 📦 Pick: *${activePk.pickCode} (${activePk.sectionName})*` : ''}\n📍 Area: *${af === 'ALL' ? 'All Areas' : af}* | 👤 *${bfName}*\n================================\n`;
+      visible.forEach((o, idx) => {
+        const entry = hisabEntriesMap[o.id];
+        const m = computeBillHisabMetrics(o, entry);
+        const pm = calcOrderProfitMetrics(o, entry);
+        const inv = getOrderInvoiceNo(o, idx + 1);
+        txt += `${idx + 1}. *[${inv}] ${o.shopName}*`;
+        if (m.shopClosed) txt += ` (SHOP CLOSED${entry?.returnReason ? ' - ' + entry.returnReason : ''})`;
+        else if (m.returnAmt > 0) txt += ` (Return: ${cur} ${formatPrice(m.returnAmt)}${entry?.returnReason ? ' - ' + entry.returnReason : ''})`;
+        txt += `\n   Booked: ${cur} ${formatPrice(m.booked)} | Net: ${cur} ${formatPrice(m.netBill)} | Cash: *${cur} ${formatPrice(m.cash)}* | Bal: ${cur} ${formatPrice(m.credit)} | Profit: ${cur} ${formatPrice(pm.profit)}\n`;
+      });
+      txt += `================================\n`;
+      txt += `🧾 Total Booked: *${tot.bookedCount} Bills — ${cur} ${formatPrice(tot.bookedAmt)}*\n`;
+      txt += `↩️ Return / Closed: *${cur} ${formatPrice(tot.returnAmt)}* (${tot.closedShops} Closed, ${tot.partialShops} Partial)\n`;
+      txt += `📦 Net Route Supply: *${cur} ${formatPrice(tot.netSupply)}*\n`;
+      txt += `💵 Route Cash Collected: *${cur} ${formatPrice(tot.cashTotal)}*\n`;
+      txt += `📝 Credit / Balance: *${cur} ${formatPrice(tot.creditTotal)}*\n`;
+      txt += `🛒 Counter Sale (${tot.csCount}): *${cur} ${formatPrice(tot.csNet)}* (Profit: ${cur} ${formatPrice(tot.csProfit)})\n`;
+      txt += `💸 Daily Expenses (${tot.expCount}): *-${cur} ${formatPrice(tot.expTotal)}*\n`;
+      txt += `💰 *OVERALL NET PROFIT: ${cur} ${formatPrice(tot.overallNetProfit)}*\n`;
+      return txt;
+    }
+
+    function shareHisabWhatsApp() {
+      if (!isAdminUnlocked) return;
+      const visible = getFilteredHisabOrders();
+      if (!visible.length && !hisabCounterSalesList.length && !hisabExpensesList.length) { showToast('Koi record nahi hai share karne ke liye.'); return; }
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildHisabSummaryText())}`, '_blank');
+    }
+
+    function copyHisabSummary() {
+      if (!isAdminUnlocked) return;
+      const txt = buildHisabSummaryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('✅ Hisab summary copied!')).catch(() => prompt('Copy summary:', txt));
+      } else { prompt('Copy summary:', txt); }
+    }
+
+    function printHisabSummary() {
+      if (!isAdminUnlocked) return;
+      const visible = getFilteredHisabOrders();
+      if (!visible.length && !hisabCounterSalesList.length && !hisabExpensesList.length) { showToast('Koi record nahi hai print karne ke liye.'); return; }
+      const rangeLbl = getHisabRangeLabel();
+      const activePk = activeHisabPickId ? hisabPicksList.find(p => p.id === activeHisabPickId) : null;
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bfSel = document.getElementById('hisabBookerFilter');
+      const bfName = (bfSel && bfSel.value !== 'ALL') ? (bfSel.options[bfSel.selectedIndex]?.textContent || 'All') : 'All Bookers';
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const bizUpper = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
+      const tot = calcHisabTotals(visible);
+
+      const rows = visible.map((o, idx) => {
+        const entry = hisabEntriesMap[o.id];
+        const m = computeBillHisabMetrics(o, entry);
+        const pm = calcOrderProfitMetrics(o, entry);
+        const note = m.shopClosed ? 'SHOP CLOSED' : (m.returnAmt > 0 ? (entry?.returnReason || 'Partial Return') : '');
+        return `<tr>
+          <td class="ctr">${idx + 1}</td>
+          <td><strong>${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</strong></td>
+          <td><strong>${escapeHtml(o.shopName)}</strong>${o.shopArea ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(o.shopArea)})</span>` : ''}${note ? ` <span style="font-size:10px;font-weight:800;color:#dc2626;">[${escapeHtml(note)}]</span>` : ''}</td>
+          <td class="num">${cur} ${formatPrice(m.booked)}</td>
+          <td class="num" style="color:${m.returnAmt > 0 ? '#dc2626' : '#475569'};">${m.returnAmt > 0 ? '- ' + cur + ' ' + formatPrice(m.returnAmt) : '-'}</td>
+          <td class="num"><strong>${cur} ${formatPrice(m.netBill)}</strong></td>
+          <td class="num" style="color:${pm.profit < 0 ? '#dc2626' : '#15803d'};">${cur} ${formatPrice(pm.profit)}</td>
+          <td class="num" style="color:#15803d;font-weight:700;">${cur} ${formatPrice(m.cash)}</td>
+          <td class="num" style="color:#c2410c;font-weight:700;">${cur} ${formatPrice(m.credit)}</td>
+        </tr>`;
+      }).join('');
+
+      const html = `
+        <div class="print-summary-head">
+          <h1>${bizUpper} — ADMIN HISAB &amp; PROFIT/LOSS</h1>
+          <p>Period: <strong>${escapeHtml(rangeLbl)}</strong>${activePk ? ` &nbsp;|&nbsp; Pick: <strong>${escapeHtml(activePk.pickCode)} (${escapeHtml(activePk.sectionName)})</strong>` : ''} &nbsp;|&nbsp; Area: <strong>${escapeHtml(af === 'ALL' ? 'All Areas' : af)}</strong> &nbsp;|&nbsp; Booker: <strong>${escapeHtml(bfName)}</strong></p>
+        </div>
+        <table class="print-table">
+          <thead><tr><th class="ctr">#</th><th>Invoice #</th><th>Shop Name</th><th class="num">Booked</th><th class="num">Return</th><th class="num">Net Bill</th><th class="num">Profit</th><th class="num">Cash</th><th class="num">Credit</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="9" class="ctr">No route invoices</td></tr>'}</tbody>
+          <tfoot>
+            <tr style="background:#f0fdf4; font-weight:900;">
+              <td colspan="3">ROUTE CLOSING (${tot.bookedCount} Bills)</td>
+              <td class="num">${cur} ${formatPrice(tot.bookedAmt)}</td>
+              <td class="num" style="color:#dc2626;">- ${cur} ${formatPrice(tot.returnAmt)}</td>
+              <td class="num">${cur} ${formatPrice(tot.netSupply)}</td>
+              <td class="num" style="color:#15803d;">${cur} ${formatPrice(tot.routeProfit)}</td>
+              <td class="num" style="color:#15803d;">${cur} ${formatPrice(tot.cashTotal)}</td>
+              <td class="num" style="color:#c2410c;">${cur} ${formatPrice(tot.creditTotal)}</td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="print-totals-box" style="margin-top:8px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:100%;">
+          <div><div style="font-size:10px;color:#0e7490;">Counter Sale (${tot.csCount})</div><strong>${cur} ${formatPrice(tot.csNet)} (P: ${formatPrice(tot.csProfit)})</strong></div>
+          <div><div style="font-size:10px;color:#a16207;">Expenses (${tot.expCount})</div><strong style="color:#dc2626;">- ${cur} ${formatPrice(tot.expTotal)}</strong></div>
+          <div><div style="font-size:10px;color:#c2410c;">Remaining Credit</div><strong style="color:#c2410c;">${cur} ${formatPrice(tot.creditTotal)}</strong></div>
+          <div><div style="font-size:10px;color:#15803d;">OVERALL NET PROFIT</div><strong style="color:${tot.overallNetProfit < 0 ? '#dc2626' : '#15803d'};">${cur} ${formatPrice(tot.overallNetProfit)}</strong></div>
+        </div>`;
+      printHtmlDocument(html, `Green-Traders-Hisab-${rangeLbl}`);
+    }
+
+    async function exportHisabPDF() {
+      if (!isAdminUnlocked) return;
+      const visible = getFilteredHisabOrders();
+      if (!visible.length && !hisabCounterSalesList.length && !hisabExpensesList.length) { showToast('Koi record nahi hai PDF ke liye.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor), rangeLbl = getHisabRangeLabel();
+      const activePk = activeHisabPickId ? hisabPicksList.find(p => p.id === activeHisabPickId) : null;
+      const tot = calcHisabTotals(visible);
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 28, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - HISAB & PROFIT/LOSS`, 10, 10);
+      doc.setFontSize(9); doc.setTextColor(220, 252, 231);
+      doc.text(`Period: ${rangeLbl}${activePk ? '  |  Pick: ' + activePk.pickCode + ' (' + activePk.sectionName + ')' : ''}`.slice(0, 95), 10, 18);
+      let y = 34;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.2);
+      doc.text('#', 12, y + 5); doc.text('Invoice & Shop', 20, y + 5); doc.text('Booked', 96, y + 5, { align: 'right' }); doc.text('Return', 118, y + 5, { align: 'right' }); doc.text('Net', 142, y + 5, { align: 'right' }); doc.text('Cash', 166, y + 5, { align: 'right' }); doc.text('Profit', 198, y + 5, { align: 'right' });
+      y += 10.5; doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2);
+      visible.forEach((o, idx) => {
+        if (y > 268) { doc.addPage(); y = 16; }
+        const entry = hisabEntriesMap[o.id], m = computeBillHisabMetrics(o, entry), pm = calcOrderProfitMetrics(o, entry);
+        const tag = m.shopClosed ? ' [CLOSED]' : (entry?.returnReason && m.returnAmt > 0 ? ` [${entry.returnReason}]` : '');
+        doc.setTextColor(15, 23, 42);
+        doc.text(String(idx + 1), 12, y);
+        doc.text(`${getOrderInvoiceNo(o, idx + 1)} ${o.shopName}${tag}`.slice(0, 38), 20, y);
+        doc.text(formatPrice(m.booked), 96, y, { align: 'right' });
+        doc.text(m.returnAmt > 0 ? '-' + formatPrice(m.returnAmt) : '-', 118, y, { align: 'right' });
+        doc.text(formatPrice(m.netBill), 142, y, { align: 'right' });
+        doc.text(formatPrice(m.cash), 166, y, { align: 'right' });
+        doc.text(formatPrice(pm.profit), 198, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.5;
+      });
+      if (y > 252) { doc.addPage(); y = 18; }
+      doc.setFillColor(r, g, b); doc.roundedRect(10, y + 2, 190, 22, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text(`Booked: ${cur} ${formatPrice(tot.bookedAmt)}   |   Return: -${cur} ${formatPrice(tot.returnAmt)}   |   Net Supply: ${cur} ${formatPrice(tot.netSupply)}`, 14, y + 8.5);
+      doc.text(`Route Cash: ${cur} ${formatPrice(tot.cashTotal)}   |   Credit: ${cur} ${formatPrice(tot.creditTotal)}   |   Counter Sale: ${cur} ${formatPrice(tot.csNet)}`, 14, y + 14.5);
+      doc.text(`Expenses: -${cur} ${formatPrice(tot.expTotal)}   |   OVERALL NET PROFIT: ${cur} ${formatPrice(tot.overallNetProfit)}`, 14, y + 20.5);
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Hisab-${rangeLbl.replace(/[^a-z0-9-]+/gi, '-')}.pdf`);
+      showToast('📕 Hisab & P&L PDF saved!');
+    }
+
+    // ---- Section / Pick ID Grouping (PK01/DDMMYY) ----
+    async function previewNextPickCode() {
+      const dateStr = document.getElementById('spDate')?.value || getTodayDateStr();
+      const all = await dbGetAll('picks');
+      const forDate = all.filter(p => p && p.date === dateStr);
+      let maxSeq = forDate.length;
+      forDate.forEach(p => {
+        const m = /^PK(\d+)/i.exec(String(p.pickCode || ''));
+        if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+      });
+      const code = `PK${String(maxSeq + 1).padStart(2, '0')}/${formatDateDDMMYY(dateStr)}`;
+      const inp = document.getElementById('spPickCode');
+      if (inp) inp.value = code;
+      return code;
+    }
+
+    async function openSavePickModal(ctx = 'dayEnd') {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      savePickContext = ctx;
+      const list = ctx === 'hisab' ? getFilteredHisabOrders() : filterOrdersForRole(dayEndOrders);
+      if (!list.length) { showToast('Is filter par koi invoice nahi hai!'); return; }
+      savePickOrderIds = list.map(o => o.id);
+      const totalAmt = list.reduce((s, o) => s + (Number(o.netTotal) || 0), 0);
+      const cur = settings.currency || 'Rs.';
+      document.getElementById('spBillsInfo').textContent = `${list.length} Invoice${list.length === 1 ? '' : 's'} selected`;
+      document.getElementById('spMoneyInfo').textContent = `Booked Value: ${cur} ${formatPrice(totalAmt)}`;
+      const defDate = ctx === 'hisab'
+        ? (document.getElementById('hisabFromDate')?.value || getTodayDateStr())
+        : (document.getElementById('reportFromDate')?.value || getTodayDateStr());
+      document.getElementById('spDate').value = defDate;
+      const afVal = ctx === 'hisab'
+        ? (document.getElementById('hisabAreaFilter')?.value || 'ALL')
+        : (document.getElementById('reportAreaFilter')?.value || 'ALL');
+      document.getElementById('spSectionName').value = afVal !== 'ALL' ? afVal : '';
+      document.getElementById('spNotes').value = '';
+      await previewNextPickCode();
+      openModal('savePickModal');
+      setTimeout(() => document.getElementById('spSectionName')?.focus(), 80);
+    }
+
+    async function confirmSavePickModal(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const dateStr = document.getElementById('spDate').value || getTodayDateStr();
+      const sectionName = document.getElementById('spSectionName').value.trim();
+      if (!sectionName) { showToast('Section / Area name likhein!'); return; }
+      const pickCode = document.getElementById('spPickCode').value.trim() || await previewNextPickCode();
+      const notes = document.getElementById('spNotes').value.trim();
+      const targetList = (savePickContext === 'hisab' ? hisabOrders : dayEndOrders).filter(o => savePickOrderIds.includes(o.id));
+      const bookedTotal = targetList.reduce((s, o) => s + (Number(o.netTotal) || 0), 0);
+      const tot = savePickContext === 'hisab' ? calcHisabTotals(targetList) : null;
+      const pickObj = {
+        id: 'pk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        pickCode, date: dateStr, sectionName, notes,
+        orderIds: [...savePickOrderIds],
+        invoiceNos: targetList.map((o, i) => getOrderInvoiceNo(o, i + 1)),
+        billCount: targetList.length,
+        bookedTotal,
+        summarySnapshot: tot ? {
+          bookedAmt: tot.bookedAmt, returnAmt: tot.returnAmt, netSupply: tot.netSupply,
+          cashTotal: tot.cashTotal, creditTotal: tot.creditTotal, routeProfit: tot.routeProfit, savedAt: Date.now()
+        } : null,
+        createdAt: Date.now(), updatedAt: Date.now(),
+        pendingSync: Boolean(getCloudUrl())
+      };
+      await dbPut('picks', pickObj);
+      if (getCloudUrl()) {
+        cloudRequest(`picks/${dateStr}/${pickObj.id}`, 'PUT', { ...pickObj, pendingSync: false })
+          .then(async () => { pickObj.pendingSync = false; await dbPut('picks', pickObj); })
+          .catch(() => {});
+      }
+      closeModal('savePickModal');
+      if (savePickContext === 'hisab') { activeHisabPickId = pickObj.id; await loadHisabForDate(false); }
+      else { activeDayEndPickId = pickObj.id; await loadOrdersForDate(false); }
+      showToast(`✅ Section saved! Pick ID: ${pickCode}`);
+    }
+
+    async function saveHisabToPickAction() {
+      if (!isAdminUnlocked) return;
+      if (!activeHisabPickId) { await openSavePickModal('hisab'); return; }
+      const pk = hisabPicksList.find(p => p.id === activeHisabPickId);
+      if (!pk) { await openSavePickModal('hisab'); return; }
+      const visible = getFilteredHisabOrders();
+      const tot = calcHisabTotals(visible);
+      const updated = {
+        ...pk,
+        summarySnapshot: {
+          bookedAmt: tot.bookedAmt, returnAmt: tot.returnAmt, netSupply: tot.netSupply,
+          cashTotal: tot.cashTotal, creditTotal: tot.creditTotal, routeProfit: tot.routeProfit, savedAt: Date.now()
+        },
+        updatedAt: Date.now(),
+        pendingSync: Boolean(getCloudUrl())
+      };
+      await dbPut('picks', updated);
+      if (getCloudUrl()) {
+        cloudRequest(`picks/${updated.date}/${updated.id}`, 'PUT', { ...updated, pendingSync: false })
+          .then(async () => { updated.pendingSync = false; await dbPut('picks', updated); })
+          .catch(() => {});
+      }
+      await loadHisabForDate(false);
+      showToast(`💾 Hisab & Return summary saved to ${updated.pickCode}!`);
+    }
+
+    // ---- Admin Daily Expenses Module ----
+    async function openExpensesModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const f = document.getElementById('expFromDate'), t = document.getElementById('expToDate'), d = document.getElementById('expDate');
+      if (f && !f.value) f.value = getTodayDateStr();
+      if (t && !t.value) t.value = f.value;
+      if (d && !d.value) d.value = getTodayDateStr();
+      resetExpenseForm();
+      await loadExpensesRange(true);
+      openModal('expensesModal');
+    }
+
+    async function loadExpensesRange(fetchCloud = false) {
+      if (!isAdminUnlocked) return;
+      const f = document.getElementById('expFromDate'), t = document.getElementById('expToDate');
+      const fromStr = f?.value || getTodayDateStr(), toStr = t?.value || fromStr;
+      if (f && !f.value) f.value = fromStr; if (t && !t.value) t.value = toStr;
+      const dates = enumerateDateRange(fromStr, toStr);
+      if (fetchCloud) await Promise.all(dates.map(d => syncStoreForDateFromCloud('expenses', 'expenses', d)));
+      const dateSet = new Set(dates);
+      const all = await dbGetAll('expenses');
+      expensesList = all.filter(x => x && dateSet.has(x.date)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      renderExpensesUI();
+    }
+
+    function resetExpenseForm() {
+      document.getElementById('expEditId').value = '';
+      document.getElementById('expFormTitle').textContent = '+ Add Expense';
+      document.getElementById('expDate').value = document.getElementById('expToDate')?.value || getTodayDateStr();
+      document.getElementById('expDesc').value = '';
+      document.getElementById('expAmount').value = '';
+      document.getElementById('btnExpCancelEdit').style.display = 'none';
+    }
+
+    async function saveExpenseEntry(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const editId = document.getElementById('expEditId').value.trim();
+      const dateStr = document.getElementById('expDate').value || getTodayDateStr();
+      const category = document.getElementById('expCategory').value;
+      const description = document.getElementById('expDesc').value.trim();
+      const amount = Math.max(0, parseFloat(document.getElementById('expAmount').value) || 0);
+      if (!description || amount <= 0) { showToast('Description aur valid amount likhein!'); return; }
+      const existing = editId ? expensesList.find(x => x.id === editId) : null;
+      if (existing && existing.date !== dateStr && getCloudUrl()) {
+        cloudRequest(`expenses/${existing.date}/${existing.id}`, 'DELETE').catch(() => {});
+      }
+      const entry = {
+        id: editId || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        date: dateStr, category, description, amount,
+        createdAt: existing ? existing.createdAt : Date.now(), updatedAt: Date.now(),
+        pendingSync: Boolean(getCloudUrl())
+      };
+      await dbPut('expenses', entry);
+      if (getCloudUrl()) {
+        cloudRequest(`expenses/${dateStr}/${entry.id}`, 'PUT', { ...entry, pendingSync: false })
+          .then(async () => { entry.pendingSync = false; await dbPut('expenses', entry); })
+          .catch(() => {});
+      }
+      resetExpenseForm();
+      await loadExpensesRange(false);
+      if (activeTab === 'hisab') await loadHisabForDate(false);
+      showToast('✅ Expense saved!');
+    }
+
+    function editExpenseEntry(id) {
+      const ex = expensesList.find(x => x.id === id); if (!ex) return;
+      document.getElementById('expEditId').value = ex.id;
+      document.getElementById('expFormTitle').textContent = '✏️ Edit Expense';
+      document.getElementById('expDate').value = ex.date;
+      document.getElementById('expCategory').value = ex.category || 'Misc / Other';
+      document.getElementById('expDesc').value = ex.description || '';
+      document.getElementById('expAmount').value = ex.amount || '';
+      document.getElementById('btnExpCancelEdit').style.display = 'inline-flex';
+    }
+
+    async function deleteExpenseEntry(id) {
+      const ex = expensesList.find(x => x.id === id); if (!ex) return;
+      if (!confirm(`Delete expense "${ex.description}"?`)) return;
+      await dbDelete('expenses', id);
+      if (getCloudUrl()) cloudRequest(`expenses/${ex.date}/${id}`, 'DELETE').catch(() => {});
+      await loadExpensesRange(false);
+      if (activeTab === 'hisab') await loadHisabForDate(false);
+      showToast('Expense deleted.');
+    }
+
+    function renderExpensesUI() {
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const tot = expensesList.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      document.getElementById('expTotalAmt').textContent = `${cur} ${formatPrice(tot)}`;
+      document.getElementById('expCountLbl').textContent = expensesList.length;
+      const wrap = document.getElementById('expensesListWrap');
+      if (!expensesList.length) { wrap.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Is date range mein koi expense entry nahi hai.</p>'; return; }
+      wrap.innerHTML = expensesList.map((ex, i) => `
+        <div class="ops-card">
+          <div class="ops-card-head">
+            <div><strong>${i + 1}. ${escapeHtml(ex.description)}</strong><div style="font-size:0.72rem;color:#64748b;">${escapeHtml(ex.date)} • ${escapeHtml(ex.category)}</div></div>
+            <strong style="color:#dc2626;">-${cur} ${formatPrice(ex.amount)}</strong>
+          </div>
+          <div style="display:flex;gap:5px;margin-top:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="editExpenseEntry('${ex.id}')">✏️ Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteExpenseEntry('${ex.id}')">🗑️</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function exportExpensesPDF() {
+      if (!expensesList.length) { showToast('Koi expense nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const rangeLbl = getRangeLabel(document.getElementById('expFromDate')?.value, document.getElementById('expToDate')?.value);
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - EXPENSES REPORT`, 10, 10);
+      doc.setFontSize(9); doc.text(`Period: ${rangeLbl}  |  Entries: ${expensesList.length}`, 10, 18);
+      let y = 34, tot = 0;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.5);
+      doc.text('#', 12, y + 5); doc.text('Date', 21, y + 5); doc.text('Category', 46, y + 5); doc.text('Description', 88, y + 5); doc.text('Amount', 197, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      expensesList.forEach((ex, i) => {
+        if (y > 274) { doc.addPage(); y = 16; }
+        tot += Number(ex.amount) || 0;
+        doc.text(String(i + 1), 12, y); doc.text(ex.date, 21, y); doc.text(String(ex.category || '').slice(0, 20), 46, y); doc.text(String(ex.description || '').slice(0, 42), 88, y);
+        doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(ex.amount)}`, 197, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
+      });
+      doc.setFillColor(r, g, b); doc.roundedRect(10, Math.min(274, y + 3), 190, 10, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
+      doc.text(`TOTAL EXPENSES: ${cur} ${formatPrice(tot)}`, 196, Math.min(274, y + 3) + 6.5, { align: 'right' });
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Expenses-${rangeLbl}.pdf`); showToast('📕 Expenses PDF saved!');
+    }
+
+    function printExpensesSummary() {
+      if (!expensesList.length) { showToast('Koi expense nahi hai.'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.'), rangeLbl = getRangeLabel(document.getElementById('expFromDate')?.value, document.getElementById('expToDate')?.value);
+      const tot = expensesList.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — EXPENSES</h1><p>Period: <strong>${escapeHtml(rangeLbl)}</strong></p></div>
+        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th></tr></thead><tbody>
+        ${expensesList.map((ex, i) => `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(ex.date)}</td><td>${escapeHtml(ex.category)}</td><td>${escapeHtml(ex.description)}</td><td class="num"><strong>${cur} ${formatPrice(ex.amount)}</strong></td></tr>`).join('')}
+        </tbody><tfoot><tr style="background:#fef9c3;font-weight:900;"><td colspan="4">TOTAL EXPENSES</td><td class="num">${cur} ${formatPrice(tot)}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Expenses-${rangeLbl}`);
+    }
+
+    function shareExpensesWhatsApp() {
+      if (!expensesList.length) { showToast('Koi expense nahi hai.'); return; }
+      const cur = settings.currency || 'Rs.', rangeLbl = getRangeLabel(document.getElementById('expFromDate')?.value, document.getElementById('expToDate')?.value);
+      const tot = expensesList.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      let txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - EXPENSES*\n📅 Period: *${rangeLbl}*\n====================\n`;
+      expensesList.forEach((ex, i) => { txt += `${i + 1}. ${ex.description} (${ex.category}, ${ex.date}): *${cur} ${formatPrice(ex.amount)}*\n`; });
+      txt += `====================\n💸 *TOTAL EXPENSES: ${cur} ${formatPrice(tot)}*`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    // ---- Admin Counter Sale Module (CS01/DDMMYY) ----
+    async function openCounterSaleModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const f = document.getElementById('csFromDate'), t = document.getElementById('csToDate'), d = document.getElementById('csDate');
+      if (f && !f.value) f.value = getTodayDateStr();
+      if (t && !t.value) t.value = f.value;
+      if (d && !d.value) d.value = getTodayDateStr();
+      counterCartItems = {};
+      document.getElementById('csCustomerName').value = '';
+      document.getElementById('csCustomerPhone').value = '';
+      document.getElementById('csBillDiscount').value = 0;
+      document.getElementById('csPaymentType').value = 'Cash';
+      document.getElementById('csCashReceived').value = 0;
+      document.getElementById('csProdSearch').value = '';
+      renderCounterProdSearch();
+      renderCounterCartLines();
+      await loadCounterSalesRange(true);
+      await refreshCounterNextSerial();
+      openModal('counterSaleModal');
+    }
+
+    async function refreshCounterNextSerial() {
+      const dateStr = document.getElementById('csDate')?.value || getTodayDateStr();
+      const all = await dbGetAll('counterSales');
+      const forDate = all.filter(c => c && c.date === dateStr);
+      let maxSeq = forDate.length;
+      forDate.forEach(c => { const m = /^CS(\d+)/i.exec(String(c.serialNo || '')); if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10)); });
+      const code = `CS${String(maxSeq + 1).padStart(2, '0')}/${formatDateDDMMYY(dateStr)}`;
+      const badge = document.getElementById('csNextBillBadge');
+      if (badge) badge.textContent = code;
+      return code;
+    }
+
+    async function loadCounterSalesRange(fetchCloud = false) {
+      if (!isAdminUnlocked) return;
+      const f = document.getElementById('csFromDate'), t = document.getElementById('csToDate');
+      const fromStr = f?.value || getTodayDateStr(), toStr = t?.value || fromStr;
+      if (f && !f.value) f.value = fromStr; if (t && !t.value) t.value = toStr;
+      const dates = enumerateDateRange(fromStr, toStr);
+      if (fetchCloud) await Promise.all(dates.map(d => syncStoreForDateFromCloud('counterSales', 'counterSales', d)));
+      const dateSet = new Set(dates);
+      const all = await dbGetAll('counterSales');
+      counterSalesList = all.filter(x => x && dateSet.has(x.date)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      renderCounterSalesUI();
+    }
+
+    function renderCounterProdSearch() {
+      const box = document.getElementById('csProdResults'); if (!box) return;
+      const q = (document.getElementById('csProdSearch')?.value || '').trim().toLowerCase(), cur = escapeHtml(settings.currency || 'Rs.');
+      sortProductsList();
+      const list = products.filter(p => !q || (p.name + ' ' + (p.unit || '') + ' ' + (p.category || '')).toLowerCase().includes(q));
+      box.innerHTML = !list.length ? '<p style="font-size:0.75rem;color:#64748b;text-align:center;padding:6px;">Koi product nahi mili.</p>' : list.slice(0, 30).map(p => {
+        const qty = counterCartItems[p.id]?.qty || 0;
+        return `<div class="cart-add-item"><div style="min-width:0;flex:1;"><strong style="font-size:0.8rem;">${escapeHtml(p.name)}</strong><div style="font-size:0.7rem;color:#64748b;">Sale: ${cur} ${formatPrice(p.price)}${qty > 0 ? ` • <strong style="color:#15803d;">(${qty})</strong>` : ''}</div></div><button type="button" class="btn btn-primary btn-sm" onclick="addCounterProd('${p.id}')">+ Add</button></div>`;
+      }).join('');
+    }
+
+    function addCounterProd(id) {
+      const p = products.find(x => x.id === id); if (!p) return;
+      if (!counterCartItems[id]) counterCartItems[id] = { productId: id, name: p.name, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: 1, freeQty: 0 };
+      else counterCartItems[id].qty += 1;
+      renderCounterProdSearch();
+      renderCounterCartLines();
+    }
+
+    function stepCounterCart(id, d) {
+      if (!counterCartItems[id]) return;
+      counterCartItems[id].qty = Math.max(0, (Number(counterCartItems[id].qty) || 0) + d);
+      if (counterCartItems[id].qty === 0) delete counterCartItems[id];
+      renderCounterProdSearch(); renderCounterCartLines();
+    }
+    function setCounterCartQty(id, v) { if (!counterCartItems[id]) return; const q = Math.max(0, Math.round(parseFloat(v) || 0)); if (q === 0) delete counterCartItems[id]; else counterCartItems[id].qty = q; renderCounterCartLines(); }
+    function setCounterCartLess(id, v) { if (!counterCartItems[id]) return; counterCartItems[id].lessPerUnit = Math.max(0, parseFloat(v) || 0); recalcCounterCartTotals(); }
+
+    function onCounterPayTypeChange() {
+      const t = calcCartTotals(Object.values(counterCartItems), parseFloat(document.getElementById('csBillDiscount')?.value) || 0);
+      const pt = document.getElementById('csPaymentType')?.value;
+      const cInp = document.getElementById('csCashReceived');
+      if (cInp) cInp.value = pt === 'Cash' ? t.net : 0;
+      recalcCounterCartTotals();
+    }
+
+    function renderCounterCartLines() {
+      const wrap = document.getElementById('csCartLinesWrap'), cur = escapeHtml(settings.currency || 'Rs.');
+      const arr = Object.values(counterCartItems);
+      if (!arr.length) { wrap.innerHTML = '<p style="font-size:0.75rem;color:#64748b;text-align:center;padding:8px;">Upar se product add karein counter bill ke liye.</p>'; recalcCounterCartTotals(); return; }
+      wrap.innerHTML = arr.map(it => {
+        const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0));
+        return `<div class="cart-line" style="padding:7px;margin-bottom:5px;"><div class="cart-line-top"><strong style="font-size:0.8rem;">${escapeHtml(it.name)}</strong><div style="display:flex;gap:4px;align-items:center;"><button type="button" class="btn btn-secondary btn-sm" onclick="stepCounterCart('${it.productId}',-1)">−</button><input type="number" min="1" value="${it.qty}" style="width:46px;padding:3px;text-align:center;" onchange="setCounterCartQty('${it.productId}',this.value)" /><button type="button" class="btn btn-secondary btn-sm" onclick="stepCounterCart('${it.productId}',1)">+</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;margin-top:4px;gap:6px;"><span>Less/pc: <input type="number" step="any" min="0" value="${it.lessPerUnit || 0}" style="width:65px;padding:2px 5px;" oninput="setCounterCartLess('${it.productId}',this.value)" /></span><strong>Net: ${cur} ${formatPrice(nr * it.qty)}</strong></div></div>`;
+      }).join('');
+      const pt = document.getElementById('csPaymentType')?.value;
+      if (pt === 'Cash') {
+        const t = calcCartTotals(arr, parseFloat(document.getElementById('csBillDiscount')?.value) || 0);
+        document.getElementById('csCashReceived').value = t.net;
+      }
+      recalcCounterCartTotals();
+    }
+
+    function recalcCounterCartTotals() {
+      const arr = Object.values(counterCartItems), cur = escapeHtml(settings.currency || 'Rs.');
+      const t = calcCartTotals(arr, parseFloat(document.getElementById('csBillDiscount')?.value) || 0);
+      const cash = Math.max(0, parseFloat(document.getElementById('csCashReceived')?.value) || 0);
+      const bal = Math.max(0, Math.round((t.net - cash) * 100) / 100);
+      document.getElementById('csDraftNet').textContent = `${cur} ${formatPrice(t.net)}`;
+      document.getElementById('csDraftBal').textContent = `${cur} ${formatPrice(bal)}`;
+    }
+
+    async function saveCounterSaleBill(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const items = Object.values(counterCartItems).map(x => ({ ...x }));
+      if (!items.length) { showToast('Kam az kam 1 item add karein!'); return; }
+      const customerName = document.getElementById('csCustomerName').value.trim();
+      if (!customerName) { showToast('Customer name likhein!'); return; }
+      const dateStr = document.getElementById('csDate').value || getTodayDateStr();
+      const serialNo = await refreshCounterNextSerial();
+      const bDisc = parseFloat(document.getElementById('csBillDiscount').value) || 0;
+      const t = calcCartTotals(items, bDisc);
+      const paymentType = document.getElementById('csPaymentType').value;
+      const cashReceived = Math.max(0, parseFloat(document.getElementById('csCashReceived').value) || 0);
+      const balance = Math.max(0, Math.round((t.net - cashReceived) * 100) / 100);
+      const cost = items.reduce((s, it) => s + (Number(it.qty) || 0) * getProductUnitCost(it), 0);
+      const profit = Math.round((t.net - cost) * 100) / 100;
+      const bill = {
+        id: 'cs-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        serialNo, date: dateStr, customerName,
+        customerPhone: document.getElementById('csCustomerPhone').value.trim(),
+        paymentType, billDiscount: bDisc, items,
+        grossTotal: t.gross, totalDiscount: t.totalDisc, netTotal: t.net,
+        cashReceived, balance, cost: Math.round(cost * 100) / 100, profit,
+        createdAt: Date.now(), pendingSync: Boolean(getCloudUrl())
+      };
+      await dbPut('counterSales', bill);
+      if (getCloudUrl()) {
+        cloudRequest(`counterSales/${dateStr}/${bill.id}`, 'PUT', { ...bill, pendingSync: false })
+          .then(async () => { bill.pendingSync = false; await dbPut('counterSales', bill); })
+          .catch(() => {});
+      }
+      counterCartItems = {};
+      document.getElementById('csCustomerName').value = '';
+      document.getElementById('csCustomerPhone').value = '';
+      document.getElementById('csBillDiscount').value = 0;
+      document.getElementById('csCashReceived').value = 0;
+      renderCounterProdSearch(); renderCounterCartLines();
+      await loadCounterSalesRange(false); await refreshCounterNextSerial();
+      if (activeTab === 'hisab') await loadHisabForDate(false);
+      showToast(`✅ Counter Bill ${serialNo} saved!`);
+    }
+
+    function renderCounterSalesUI() {
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      let net = 0, cash = 0, prof = 0;
+      counterSalesList.forEach(c => { net += Number(c.netTotal) || 0; cash += Number(c.cashReceived) || 0; prof += Number(c.profit) || 0; });
+      document.getElementById('csCountLbl').textContent = counterSalesList.length;
+      document.getElementById('csNetTotalLbl').textContent = `${cur} ${formatPrice(net)}`;
+      document.getElementById('csCashTotalLbl').textContent = `${cur} ${formatPrice(cash)}`;
+      document.getElementById('csProfitTotalLbl').textContent = `${cur} ${formatPrice(prof)}`;
+      const wrap = document.getElementById('counterSalesListWrap');
+      if (!counterSalesList.length) { wrap.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Is date range mein koi counter sale nahi hai.</p>'; return; }
+      wrap.innerHTML = counterSalesList.map(c => `
+        <div class="ops-card">
+          <div class="ops-card-head">
+            <div><span class="hisab-inv-badge">${escapeHtml(c.serialNo)}</span><strong>${escapeHtml(c.customerName)}</strong><div style="font-size:0.72rem;color:#64748b;">${escapeHtml(c.date)} • ${escapeHtml(c.paymentType)} • Cash: ${cur} ${formatPrice(c.cashReceived)}${Number(c.balance) > 0 ? ` • <strong style="color:#c2410c;">Bal: ${cur} ${formatPrice(c.balance)}</strong>` : ''}</div></div>
+            <div style="text-align:right;"><strong style="color:var(--accent);">${cur} ${formatPrice(c.netTotal)}</strong><div><span class="profit-pill ${Number(c.profit) < 0 ? 'loss' : ''}">P: ${cur} ${formatPrice(c.profit)}</span></div></div>
+          </div>
+          <div style="font-size:0.74rem;color:#475569;margin-top:4px;">${(c.items || []).map(it => `${escapeHtml(it.name)} × ${it.qty}`).join(', ')}</div>
+          <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="printCounterBill('${c.id}')">🖨️ Print</button>
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareCounterBillPDF('${c.id}')">📤 PDF Share</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCounterSale('${c.id}')">🗑️</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function printCounterBill(id) {
+      const c = counterSalesList.find(x => x.id === id); if (!c) return;
+      printSingleOrderInvoice({ ...c, invoiceNo: c.serialNo, shopName: c.customerName, shopArea: 'Counter Sale', shopPhone: c.customerPhone || '', bookerName: 'Counter (Admin)' });
+    }
+    async function shareCounterBillPDF(id) {
+      const c = counterSalesList.find(x => x.id === id); if (!c) return;
+      await shareSingleOrderInvoicePDF({ ...c, invoiceNo: c.serialNo, shopName: c.customerName, shopArea: 'Counter Sale', shopPhone: c.customerPhone || '', bookerName: 'Counter (Admin)' });
+    }
+    async function deleteCounterSale(id) {
+      const c = counterSalesList.find(x => x.id === id); if (!c) return;
+      if (!confirm(`Delete counter bill ${c.serialNo}?`)) return;
+      await dbDelete('counterSales', id);
+      if (getCloudUrl()) cloudRequest(`counterSales/${c.date}/${id}`, 'DELETE').catch(() => {});
+      await loadCounterSalesRange(false);
+      if (activeTab === 'hisab') await loadHisabForDate(false);
+      showToast('Counter bill deleted.');
+    }
+
+    async function exportCounterSummaryPDF() {
+      if (!counterSalesList.length) { showToast('Koi counter bill nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const rangeLbl = getRangeLabel(document.getElementById('csFromDate')?.value, document.getElementById('csToDate')?.value);
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - COUNTER SALE SUMMARY`, 10, 10);
+      doc.setFontSize(9); doc.text(`Period: ${rangeLbl}  |  Bills: ${counterSalesList.length}`, 10, 18);
+      let y = 34, tN = 0, tC = 0, tP = 0;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.5);
+      doc.text('Bill #', 12, y + 5); doc.text('Customer', 44, y + 5); doc.text('Net Bill', 132, y + 5, { align: 'right' }); doc.text('Cash', 164, y + 5, { align: 'right' }); doc.text('Profit', 197, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      counterSalesList.forEach(c => {
+        if (y > 272) { doc.addPage(); y = 16; }
+        tN += Number(c.netTotal) || 0; tC += Number(c.cashReceived) || 0; tP += Number(c.profit) || 0;
+        doc.text(String(c.serialNo || ''), 12, y); doc.text(String(c.customerName || '').slice(0, 36), 44, y);
+        doc.text(`${cur} ${formatPrice(c.netTotal)}`, 132, y, { align: 'right' }); doc.text(`${cur} ${formatPrice(c.cashReceived)}`, 164, y, { align: 'right' }); doc.text(`${cur} ${formatPrice(c.profit)}`, 197, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
+      });
+      doc.setFillColor(r, g, b); doc.roundedRect(10, Math.min(272, y + 3), 190, 11, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text(`Total Net: ${cur} ${formatPrice(tN)}  |  Cash: ${cur} ${formatPrice(tC)}  |  Profit: ${cur} ${formatPrice(tP)}`, 14, Math.min(272, y + 3) + 7);
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Counter-Sale-${rangeLbl}.pdf`); showToast('📕 Counter Sale PDF saved!');
+    }
+
+    function printCounterSummary() {
+      if (!counterSalesList.length) { showToast('Koi counter bill nahi hai.'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.'), rangeLbl = getRangeLabel(document.getElementById('csFromDate')?.value, document.getElementById('csToDate')?.value);
+      let tN = 0, tC = 0, tP = 0; counterSalesList.forEach(c => { tN += Number(c.netTotal) || 0; tC += Number(c.cashReceived) || 0; tP += Number(c.profit) || 0; });
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — COUNTER SALE</h1><p>Period: <strong>${escapeHtml(rangeLbl)}</strong></p></div>
+        <table class="print-table"><thead><tr><th>Bill #</th><th>Date</th><th>Customer</th><th class="num">Net</th><th class="num">Cash</th><th class="num">Balance</th><th class="num">Profit</th></tr></thead><tbody>
+        ${counterSalesList.map(c => `<tr><td><strong>${escapeHtml(c.serialNo)}</strong></td><td>${escapeHtml(c.date)}</td><td>${escapeHtml(c.customerName)}</td><td class="num">${cur} ${formatPrice(c.netTotal)}</td><td class="num">${cur} ${formatPrice(c.cashReceived)}</td><td class="num">${cur} ${formatPrice(c.balance)}</td><td class="num">${cur} ${formatPrice(c.profit)}</td></tr>`).join('')}
+        </tbody><tfoot><tr style="background:#f0fdf4;font-weight:900;"><td colspan="3">TOTAL (${counterSalesList.length})</td><td class="num">${cur} ${formatPrice(tN)}</td><td class="num">${cur} ${formatPrice(tC)}</td><td class="num">${cur} ${formatPrice(Math.max(0, tN - tC))}</td><td class="num">${cur} ${formatPrice(tP)}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Counter-Sale-${rangeLbl}`);
+    }
+
+    function shareCounterSummaryWA() {
+      if (!counterSalesList.length) { showToast('Koi counter bill nahi hai.'); return; }
+      const cur = settings.currency || 'Rs.', rangeLbl = getRangeLabel(document.getElementById('csFromDate')?.value, document.getElementById('csToDate')?.value);
+      let tN = 0, tC = 0, tP = 0, txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - COUNTER SALE*\n📅 Period: *${rangeLbl}*\n====================\n`;
+      counterSalesList.forEach(c => { tN += Number(c.netTotal) || 0; tC += Number(c.cashReceived) || 0; tP += Number(c.profit) || 0; txt += `• *[${c.serialNo}] ${c.customerName}*: ${cur} ${formatPrice(c.netTotal)} (Cash: ${formatPrice(c.cashReceived)})\n`; });
+      txt += `====================\n🛒 Total Sale: *${cur} ${formatPrice(tN)}*\n💵 Cash: *${cur} ${formatPrice(tC)}*\n💰 Profit: *${cur} ${formatPrice(tP)}*`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    // ---- Admin Pending Bills Module ----
+    async function openPendingBillsModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const f = document.getElementById('pbFromDate'), t = document.getElementById('pbToDate');
+      if (f && !f.value) {
+        const d = new Date(); d.setDate(d.getDate() - 30);
+        f.value = d.toISOString().slice(0, 10);
+      }
+      if (t && !t.value) t.value = getTodayDateStr();
+      document.getElementById('pbSearchInput').value = '';
+      await loadPendingBillsRange(true);
+      openModal('pendingBillsModal');
+    }
+
+    async function loadPendingBillsRange(fetchCloud = false) {
+      if (!isAdminUnlocked) return;
+      const f = document.getElementById('pbFromDate'), t = document.getElementById('pbToDate');
+      const fromStr = f?.value || getTodayDateStr(), toStr = t?.value || fromStr;
+      if (f && !f.value) f.value = fromStr; if (t && !t.value) t.value = toStr;
+      const dates = enumerateDateRange(fromStr, toStr, 62);
+      if (fetchCloud) {
+        await Promise.all(dates.flatMap(d => [
+          syncOrdersForDateFromCloud(d),
+          syncHisabForDateFromCloud(d),
+          syncStoreForDateFromCloud('counterSales', 'counterSales', d)
+        ]));
+      }
+      const dateSet = new Set(dates);
+      const [allOrd, allHisab, allCS] = await Promise.all([dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('counterSales')]);
+      pendingHisabMap = {};
+      for (const h of allHisab) { if (h && h.id) pendingHisabMap[h.id] = h; }
+      const routeItems = [];
+      for (const d of dates) {
+        const assigned = await assignMissingInvoiceNumbers(allOrd.filter(o => o.date === d), d);
+        routeItems.push(...assigned);
+      }
+      const csItems = allCS.filter(c => c && dateSet.has(c.date));
+
+      pendingOrdersList = [];
+      routeItems.forEach((o, i) => {
+        const entry = pendingHisabMap[o.id];
+        const m = computeBillHisabMetrics(o, entry);
+        if (m.shopClosed) return;
+        const isPendingPay = (o.paymentType || '').toLowerCase().includes('pending') || (o.paymentType || '').toLowerCase().includes('credit') || (o.paymentType || '').toLowerCase().includes('udhaar');
+        if (m.credit > 0 && (isPendingPay || entry || m.credit > 0)) {
+          pendingOrdersList.push({
+            kind: 'route', id: o.id, date: o.date, code: getOrderInvoiceNo(o, i + 1),
+            name: o.shopName, sub: [o.shopArea, o.paymentType, o.bookerName].filter(Boolean).join(' • '),
+            net: m.netBill, cash: m.cash, balance: m.credit, orderRef: o
+          });
+        }
+      });
+      csItems.forEach(c => {
+        const bal = Math.max(0, Number(c.balance) || 0);
+        if (bal > 0) {
+          pendingOrdersList.push({
+            kind: 'counter', id: c.id, date: c.date, code: c.serialNo,
+            name: c.customerName, sub: `Counter Sale • ${c.paymentType || 'Pending'}`,
+            net: Number(c.netTotal) || 0, cash: Number(c.cashReceived) || 0, balance: bal, csRef: c
+          });
+        }
+      });
+      pendingOrdersList.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      renderPendingBillsUI();
+    }
+
+    function getFilteredPendingList() {
+      const q = (document.getElementById('pbSearchInput')?.value || '').trim().toLowerCase();
+      if (!q) return pendingOrdersList;
+      return pendingOrdersList.filter(p => (p.code || '').toLowerCase().includes(q) || (p.name || '').toLowerCase().includes(q) || (p.sub || '').toLowerCase().includes(q));
+    }
+
+    function renderPendingBillsUI() {
+      const list = getFilteredPendingList(), cur = escapeHtml(settings.currency || 'Rs.');
+      const totBal = list.reduce((s, x) => s + (Number(x.balance) || 0), 0);
+      document.getElementById('pbCountLbl').textContent = list.length;
+      document.getElementById('pbTotalAmtLbl').textContent = `${cur} ${formatPrice(totBal)}`;
+      const wrap = document.getElementById('pendingBillsListWrap');
+      if (!list.length) { wrap.innerHTML = '<p style="text-align:center;color:#15803d;font-weight:700;padding:24px;">✅ Koi pending bill baqi nahi hai!</p>'; return; }
+      wrap.innerHTML = list.map(p => `
+        <div class="ops-card">
+          <div class="ops-card-head">
+            <div><span class="hisab-inv-badge">${escapeHtml(p.code)}</span><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.72rem;color:#64748b;">${escapeHtml(p.date)} • ${escapeHtml(p.sub)}</div></div>
+            <div style="text-align:right;"><strong style="color:#dc2626;">Bal: ${cur} ${formatPrice(p.balance)}</strong><div style="font-size:0.7rem;color:#64748b;">Net: ${formatPrice(p.net)} | Recv: ${formatPrice(p.cash)}</div></div>
+          </div>
+          <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;align-items:center;">
+            <input type="number" step="any" min="0" id="pbPay_${escapeHtml(p.id)}" value="${p.balance}" style="width:110px;padding:4px 7px;font-size:0.8rem;" />
+            ${p.kind === 'route'
+              ? `<button type="button" class="btn btn-primary btn-sm" onclick="collectPendingRouteBill('${p.id}')">💵 Receive Cash (Hisab)</button>`
+              : `<button type="button" class="btn btn-primary btn-sm" onclick="collectPendingCounterBill('${p.id}')">💵 Receive Counter Cash</button>`}
+          </div>
+        </div>`).join('');
+    }
+
+    async function collectPendingRouteBill(orderId) {
+      if (!isAdminUnlocked) return;
+      const item = pendingOrdersList.find(x => x.kind === 'route' && x.id === orderId); if (!item) return;
+      const addAmt = Math.max(0, parseFloat(document.getElementById(`pbPay_${orderId}`)?.value) || 0);
+      if (addAmt <= 0) { showToast('Amount likhein!'); return; }
+      const prev = pendingHisabMap[orderId] || { id: orderId, orderId, date: item.date, shopClosed: false, returnReason: '', returnNote: '', returnedItems: {}, returnAmount: 0, cashCollected: 0, manualBalance: null };
+      const nextCash = Math.round(((Number(prev.cashCollected) || 0) + addAmt) * 100) / 100;
+      const nextEntry = { ...prev, cashCollected: nextCash, manualBalance: null };
+      await persistHisabEntry(nextEntry, true);
+      await loadPendingBillsRange(false);
+      if (activeTab === 'hisab') await loadHisabForDate(false);
+      showToast(`✅ ${item.code} par ${settings.currency || 'Rs.'} ${formatPrice(addAmt)} wasool saved in Hisab!`);
+    }
+
+    async function collectPendingCounterBill(csId) {
+      if (!isAdminUnlocked) return;
+      const item = pendingOrdersList.find(x => x.kind === 'counter' && x.id === csId); if (!item || !item.csRef) return;
+      const addAmt = Math.max(0, parseFloat(document.getElementById(`pbPay_${csId}`)?.value) || 0);
+      if (addAmt <= 0) { showToast('Amount likhein!'); return; }
+      const bill = { ...item.csRef };
+      bill.cashReceived = Math.round(((Number(bill.cashReceived) || 0) + addAmt) * 100) / 100;
+      bill.balance = Math.max(0, Math.round(((Number(bill.netTotal) || 0) - bill.cashReceived) * 100) / 100);
+      if (bill.balance === 0) bill.paymentType = 'Cash';
+      bill.pendingSync = Boolean(getCloudUrl());
+      await dbPut('counterSales', bill);
+      if (getCloudUrl()) {
+        cloudRequest(`counterSales/${bill.date}/${bill.id}`, 'PUT', { ...bill, pendingSync: false })
+          .then(async () => { bill.pendingSync = false; await dbPut('counterSales', bill); })
+          .catch(() => {});
+      }
+      await loadPendingBillsRange(false);
+      if (activeTab === 'hisab') await loadHisabForDate(false);
+      showToast(`✅ ${bill.serialNo} cash updated!`);
+    }
+
+    async function exportPendingBillsPDF() {
+      const list = getFilteredPendingList();
+      if (!list.length) { showToast('Koi pending bill nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const rangeLbl = getRangeLabel(document.getElementById('pbFromDate')?.value, document.getElementById('pbToDate')?.value);
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - PENDING BILLS`, 10, 10);
+      doc.setFontSize(9); doc.text(`Period: ${rangeLbl}  |  Pending Bills: ${list.length}`, 10, 18);
+      let y = 34, tot = 0;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.5);
+      doc.text('Bill #', 12, y + 5); doc.text('Date', 44, y + 5); doc.text('Shop / Customer', 68, y + 5); doc.text('Net', 162, y + 5, { align: 'right' }); doc.text('Balance', 197, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      list.forEach(p => {
+        if (y > 272) { doc.addPage(); y = 16; }
+        tot += Number(p.balance) || 0;
+        doc.text(String(p.code || ''), 12, y); doc.text(p.date, 44, y); doc.text(String(p.name || '').slice(0, 34), 68, y);
+        doc.text(`${cur} ${formatPrice(p.net)}`, 162, y, { align: 'right' }); doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(p.balance)}`, 197, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
+      });
+      doc.setFillColor(r, g, b); doc.roundedRect(10, Math.min(272, y + 3), 190, 10, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+      doc.text(`TOTAL RECEIVABLE BALANCE: ${cur} ${formatPrice(tot)}`, 196, Math.min(272, y + 3) + 6.5, { align: 'right' });
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Pending-Bills-${rangeLbl}.pdf`); showToast('📕 Pending Bills PDF saved!');
+    }
+
+    function printPendingBillsSummary() {
+      const list = getFilteredPendingList(); if (!list.length) { showToast('Koi pending bill nahi hai.'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.'), rangeLbl = getRangeLabel(document.getElementById('pbFromDate')?.value, document.getElementById('pbToDate')?.value);
+      const tot = list.reduce((s, x) => s + (Number(x.balance) || 0), 0);
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — PENDING BILLS</h1><p>Period: <strong>${escapeHtml(rangeLbl)}</strong></p></div>
+        <table class="print-table"><thead><tr><th>Bill #</th><th>Date</th><th>Shop / Customer</th><th class="num">Net Bill</th><th class="num">Received</th><th class="num">Balance</th></tr></thead><tbody>
+        ${list.map(p => `<tr><td><strong>${escapeHtml(p.code)}</strong></td><td>${escapeHtml(p.date)}</td><td>${escapeHtml(p.name)}</td><td class="num">${cur} ${formatPrice(p.net)}</td><td class="num">${cur} ${formatPrice(p.cash)}</td><td class="num" style="color:#dc2626;"><strong>${cur} ${formatPrice(p.balance)}</strong></td></tr>`).join('')}
+        </tbody><tfoot><tr style="background:#fff7ed;font-weight:900;"><td colspan="5">TOTAL RECEIVABLE (${list.length} Bills)</td><td class="num">${cur} ${formatPrice(tot)}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Pending-Bills-${rangeLbl}`);
+    }
+
+    function sharePendingBillsWA() {
+      const list = getFilteredPendingList(); if (!list.length) { showToast('Koi pending bill nahi hai.'); return; }
+      const cur = settings.currency || 'Rs.', rangeLbl = getRangeLabel(document.getElementById('pbFromDate')?.value, document.getElementById('pbToDate')?.value);
+      let tot = 0, txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - PENDING BILLS*\n📅 Period: *${rangeLbl}*\n====================\n`;
+      list.forEach(p => { tot += Number(p.balance) || 0; txt += `• *[${p.code}] ${p.name}* (${p.date}): Bal *${cur} ${formatPrice(p.balance)}*\n`; });
+      txt += `====================\n⏳ *TOTAL RECEIVABLE: ${cur} ${formatPrice(tot)}*`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    // ---- Admin Stock Purchases Module ----
+    async function openPurchasesModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const f = document.getElementById('purFromDate'), t = document.getElementById('purToDate'), d = document.getElementById('purDate');
+      if (f && !f.value) f.value = getTodayDateStr();
+      if (t && !t.value) t.value = f.value;
+      if (d && !d.value) d.value = getTodayDateStr();
+      const sel = document.getElementById('purProductSelect');
+      if (sel) {
+        sortProductsList();
+        sel.innerHTML = '<option value="">-- Custom / Multiple Items --</option>' + products.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}${p.purchasePrice ? ` (Cost: ${p.purchasePrice})` : ''}</option>`).join('');
+      }
+      resetPurchaseForm();
+      await loadPurchasesRange(true);
+      openModal('purchasesModal');
+    }
+
+    function onPurProductSelect() {
+      const pid = document.getElementById('purProductSelect')?.value;
+      const p = pid ? products.find(x => x.id === pid) : null;
+      if (p) {
+        if (!document.getElementById('purQtyDesc').value.trim()) document.getElementById('purQtyDesc').value = p.name;
+        if (p.purchasePrice && !document.getElementById('purUnitCost').value) document.getElementById('purUnitCost').value = p.purchasePrice;
+        document.getElementById('purUpdateProdRate').checked = true;
+      }
+    }
+
+    async function loadPurchasesRange(fetchCloud = false) {
+      if (!isAdminUnlocked) return;
+      const f = document.getElementById('purFromDate'), t = document.getElementById('purToDate');
+      const fromStr = f?.value || getTodayDateStr(), toStr = t?.value || fromStr;
+      if (f && !f.value) f.value = fromStr; if (t && !t.value) t.value = toStr;
+      const dates = enumerateDateRange(fromStr, toStr);
+      if (fetchCloud) await Promise.all(dates.map(d => syncStoreForDateFromCloud('purchases', 'purchases', d)));
+      const dateSet = new Set(dates);
+      const all = await dbGetAll('purchases');
+      purchasesList = all.filter(x => x && dateSet.has(x.date)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      renderPurchasesUI();
+    }
+
+    function resetPurchaseForm() {
+      document.getElementById('purEditId').value = '';
+      document.getElementById('purFormTitle').textContent = '+ Add Stock Purchase';
+      document.getElementById('purDate').value = document.getElementById('purToDate')?.value || getTodayDateStr();
+      document.getElementById('purSupplier').value = '';
+      document.getElementById('purBillNo').value = '';
+      document.getElementById('purProductSelect').value = '';
+      document.getElementById('purQtyDesc').value = '';
+      document.getElementById('purTotalAmt').value = '';
+      document.getElementById('purPaidAmt').value = 0;
+      document.getElementById('purUnitCost').value = '';
+      document.getElementById('purUpdateProdRate').checked = false;
+      document.getElementById('btnPurCancelEdit').style.display = 'none';
+    }
+
+    async function savePurchaseEntry(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const editId = document.getElementById('purEditId').value.trim();
+      const dateStr = document.getElementById('purDate').value || getTodayDateStr();
+      const supplier = document.getElementById('purSupplier').value.trim();
+      const billNo = document.getElementById('purBillNo').value.trim();
+      const productId = document.getElementById('purProductSelect').value;
+      const qtyDesc = document.getElementById('purQtyDesc').value.trim();
+      const totalAmt = Math.max(0, parseFloat(document.getElementById('purTotalAmt').value) || 0);
+      const paidAmt = Math.max(0, parseFloat(document.getElementById('purPaidAmt').value) || 0);
+      const unitCost = Math.max(0, parseFloat(document.getElementById('purUnitCost').value) || 0);
+      const updProd = document.getElementById('purUpdateProdRate').checked;
+      if (!supplier || !qtyDesc || totalAmt <= 0) { showToast('Supplier, Item aur Total Amount likhein!'); return; }
+      const existing = editId ? purchasesList.find(x => x.id === editId) : null;
+      if (existing && existing.date !== dateStr && getCloudUrl()) {
+        cloudRequest(`purchases/${existing.date}/${existing.id}`, 'DELETE').catch(() => {});
+      }
+      const pObj = productId ? products.find(x => x.id === productId) : null;
+      const entry = {
+        id: editId || ('pur-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        date: dateStr, supplier, billNo, productId, productName: pObj ? pObj.name : '',
+        qtyDesc, totalAmt, paidAmt, payable: Math.max(0, Math.round((totalAmt - paidAmt) * 100) / 100), unitCost,
+        createdAt: existing ? existing.createdAt : Date.now(), updatedAt: Date.now(),
+        pendingSync: Boolean(getCloudUrl())
+      };
+      await dbPut('purchases', entry);
+      if (getCloudUrl()) {
+        cloudRequest(`purchases/${dateStr}/${entry.id}`, 'PUT', { ...entry, pendingSync: false })
+          .then(async () => { entry.pendingSync = false; await dbPut('purchases', entry); })
+          .catch(() => {});
+      }
+      if (updProd && pObj && unitCost > 0) {
+        pObj.purchasePrice = unitCost;
+        await dbPut('products', pObj);
+        cloudSaveProduct(pObj);
+      }
+      resetPurchaseForm();
+      await loadPurchasesRange(false);
+      showToast(updProd && pObj && unitCost > 0 ? `✅ Purchase saved & ${pObj.name} purchase rate updated!` : '✅ Purchase saved!');
+    }
+
+    function editPurchaseEntry(id) {
+      const pu = purchasesList.find(x => x.id === id); if (!pu) return;
+      document.getElementById('purEditId').value = pu.id;
+      document.getElementById('purFormTitle').textContent = '✏️ Edit Purchase';
+      document.getElementById('purDate').value = pu.date;
+      document.getElementById('purSupplier').value = pu.supplier || '';
+      document.getElementById('purBillNo').value = pu.billNo || '';
+      document.getElementById('purProductSelect').value = pu.productId || '';
+      document.getElementById('purQtyDesc').value = pu.qtyDesc || '';
+      document.getElementById('purTotalAmt').value = pu.totalAmt || '';
+      document.getElementById('purPaidAmt').value = pu.paidAmt || 0;
+      document.getElementById('purUnitCost').value = pu.unitCost || '';
+      document.getElementById('btnPurCancelEdit').style.display = 'inline-flex';
+    }
+
+    async function deletePurchaseEntry(id) {
+      const pu = purchasesList.find(x => x.id === id); if (!pu) return;
+      if (!confirm(`Delete purchase from "${pu.supplier}"?`)) return;
+      await dbDelete('purchases', id);
+      if (getCloudUrl()) cloudRequest(`purchases/${pu.date}/${id}`, 'DELETE').catch(() => {});
+      await loadPurchasesRange(false);
+      showToast('Purchase deleted.');
+    }
+
+    function renderPurchasesUI() {
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      let tot = 0, paid = 0, bal = 0;
+      purchasesList.forEach(p => { tot += Number(p.totalAmt) || 0; paid += Number(p.paidAmt) || 0; bal += Math.max(0, (Number(p.totalAmt) || 0) - (Number(p.paidAmt) || 0)); });
+      document.getElementById('purTotalLbl').textContent = `${cur} ${formatPrice(tot)}`;
+      document.getElementById('purPaidLbl').textContent = `${cur} ${formatPrice(paid)}`;
+      document.getElementById('purBalLbl').textContent = `${cur} ${formatPrice(bal)}`;
+      const wrap = document.getElementById('purchasesListWrap');
+      if (!purchasesList.length) { wrap.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Is date range mein koi purchase entry nahi hai.</p>'; return; }
+      wrap.innerHTML = purchasesList.map((p, i) => `
+        <div class="ops-card">
+          <div class="ops-card-head">
+            <div><strong>${i + 1}. ${escapeHtml(p.supplier)}</strong>${p.billNo ? ` <span class="hisab-inv-badge">${escapeHtml(p.billNo)}</span>` : ''}<div style="font-size:0.74rem;color:#334155;">${escapeHtml(p.qtyDesc)}</div><div style="font-size:0.71rem;color:#64748b;">${escapeHtml(p.date)} • Paid: ${cur} ${formatPrice(p.paidAmt)}${p.unitCost > 0 ? ` • Unit Cost: ${cur} ${formatPrice(p.unitCost)}` : ''}</div></div>
+            <div style="text-align:right;"><strong style="color:#1e3a8a;">${cur} ${formatPrice(p.totalAmt)}</strong>${p.payable > 0 ? `<div style="font-size:0.71rem;color:#c2410c;font-weight:700;">Bal: ${cur} ${formatPrice(p.payable)}</div>` : ''}</div>
+          </div>
+          <div style="display:flex;gap:5px;margin-top:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="editPurchaseEntry('${p.id}')">✏️ Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePurchaseEntry('${p.id}')">🗑️</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function exportPurchasesPDF() {
+      if (!purchasesList.length) { showToast('Koi purchase nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const rangeLbl = getRangeLabel(document.getElementById('purFromDate')?.value, document.getElementById('purToDate')?.value);
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - STOCK PURCHASES`, 10, 10);
+      doc.setFontSize(9); doc.text(`Period: ${rangeLbl}  |  Bills: ${purchasesList.length}`, 10, 18);
+      let y = 34, tA = 0, tP = 0;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.5);
+      doc.text('Date', 12, y + 5); doc.text('Supplier', 36, y + 5); doc.text('Items', 86, y + 5); doc.text('Total', 165, y + 5, { align: 'right' }); doc.text('Paid', 197, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      purchasesList.forEach(p => {
+        if (y > 272) { doc.addPage(); y = 16; }
+        tA += Number(p.totalAmt) || 0; tP += Number(p.paidAmt) || 0;
+        doc.text(p.date, 12, y); doc.text(String(p.supplier || '').slice(0, 22), 36, y); doc.text(String(p.qtyDesc || '').slice(0, 30), 86, y);
+        doc.text(`${cur} ${formatPrice(p.totalAmt)}`, 165, y, { align: 'right' }); doc.text(`${cur} ${formatPrice(p.paidAmt)}`, 197, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
+      });
+      doc.setFillColor(r, g, b); doc.roundedRect(10, Math.min(272, y + 3), 190, 10, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text(`Total: ${cur} ${formatPrice(tA)}  |  Paid: ${cur} ${formatPrice(tP)}  |  Payable: ${cur} ${formatPrice(Math.max(0, tA - tP))}`, 14, Math.min(272, y + 3) + 6.5);
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Purchases-${rangeLbl}.pdf`); showToast('📕 Purchases PDF saved!');
+    }
+
+    function printPurchasesSummary() {
+      if (!purchasesList.length) { showToast('Koi purchase nahi hai.'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.'), rangeLbl = getRangeLabel(document.getElementById('purFromDate')?.value, document.getElementById('purToDate')?.value);
+      let tA = 0, tP = 0; purchasesList.forEach(p => { tA += Number(p.totalAmt) || 0; tP += Number(p.paidAmt) || 0; });
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — PURCHASES</h1><p>Period: <strong>${escapeHtml(rangeLbl)}</strong></p></div>
+        <table class="print-table"><thead><tr><th>Date</th><th>Supplier</th><th>Bill #</th><th>Items</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Payable</th></tr></thead><tbody>
+        ${purchasesList.map(p => `<tr><td>${escapeHtml(p.date)}</td><td><strong>${escapeHtml(p.supplier)}</strong></td><td>${escapeHtml(p.billNo || '-')}</td><td>${escapeHtml(p.qtyDesc)}</td><td class="num">${cur} ${formatPrice(p.totalAmt)}</td><td class="num">${cur} ${formatPrice(p.paidAmt)}</td><td class="num">${cur} ${formatPrice(p.payable)}</td></tr>`).join('')}
+        </tbody><tfoot><tr style="background:#eff6ff;font-weight:900;"><td colspan="4">TOTAL (${purchasesList.length})</td><td class="num">${cur} ${formatPrice(tA)}</td><td class="num">${cur} ${formatPrice(tP)}</td><td class="num">${cur} ${formatPrice(Math.max(0, tA - tP))}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Purchases-${rangeLbl}`);
+    }
+
+    function sharePurchasesWA() {
+      if (!purchasesList.length) { showToast('Koi purchase nahi hai.'); return; }
+      const cur = settings.currency || 'Rs.', rangeLbl = getRangeLabel(document.getElementById('purFromDate')?.value, document.getElementById('purToDate')?.value);
+      let tA = 0, tP = 0, txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - STOCK PURCHASES*\n📅 Period: *${rangeLbl}*\n====================\n`;
+      purchasesList.forEach((p, i) => { tA += Number(p.totalAmt) || 0; tP += Number(p.paidAmt) || 0; txt += `${i + 1}. *${p.supplier}* (${p.date}): ${p.qtyDesc} — *${cur} ${formatPrice(p.totalAmt)}*\n`; });
+      txt += `====================\n📥 Total Purchased: *${cur} ${formatPrice(tA)}*\n💵 Paid: *${cur} ${formatPrice(tP)}*\n📝 Payable: *${cur} ${formatPrice(Math.max(0, tA - tP))}*`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
     // ---- Non-Admin Team User Reports Section ----
@@ -2838,7 +5016,7 @@
         showToast('Pehle kam az kam 1 invoice select karein (ya Select All dabayein)!', 3000);
         return;
       }
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const dateStr = getReportRangeLabel();
       const perPage = parseInt(document.getElementById('printBillsPerPage')?.value || '2', 10) || 2;
       let html = '';
       if (perPage === 1) {
@@ -2871,7 +5049,7 @@
 
     function printShopWiseReport(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
       const visible = filterOrdersForRole(dayEndOrders);
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const dateStr = getReportRangeLabel();
       printShopWiseReportFromList(visible, dateStr, meta);
     }
     function printShopWiseReportFromList(visible, dateStr, meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
@@ -2916,7 +5094,7 @@
 
     function printSkuWiseReport(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
       const visible = filterOrdersForRole(dayEndOrders);
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const dateStr = getReportRangeLabel();
       printSkuWiseReportFromList(visible, dateStr, meta);
     }
     function printSkuWiseReportFromList(visible, dateStr, meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
@@ -2992,7 +5170,7 @@
     }
 
     function buildShopWiseText(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders), dateStr = document.getElementById('reportDateInput').value || getTodayDateStr(), cur = settings.currency || 'Rs.';
+      const visible = filterOrdersForRole(dayEndOrders), dateStr = getReportRangeLabel(), cur = settings.currency || 'Rs.';
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       let txt = `${bizUpper} - SHOP-WISE SUMMARY\nFor Date: ${dateStr} | Area: ${meta.areaName} | Booked By: ${meta.bookedBy}\nTotal Shops: ${visible.length}\n========================================\n\n`, gD = 0, gN = 0;
       visible.forEach((o, idx) => {
@@ -3011,7 +5189,7 @@
     }
 
     function buildSkuWiseText(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders), dateStr = document.getElementById('reportDateInput').value || getTodayDateStr(), cur = settings.currency || 'Rs.', skus = buildSkuSummaryList(visible);
+      const visible = filterOrdersForRole(dayEndOrders), dateStr = getReportRangeLabel(), cur = settings.currency || 'Rs.', skus = buildSkuSummaryList(visible);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       let tQ = 0, tF = 0, tN = 0, tD = 0; visible.forEach(o => { tN += Number(o.netTotal || 0); tD += Number(o.totalDiscount || 0); });
       let txt = `${bizUpper} SKU SUMMARY\nFor Date: ${dateStr} | Area: ${meta.areaName} | Booked By: ${meta.bookedBy}\nTotal Shops: ${visible.length} | Total SKUs: ${skus.length}\n========================================\n\n`;
@@ -3028,7 +5206,7 @@
 
     async function downloadShopWisePDF(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
       const visible = filterOrdersForRole(dayEndOrders);
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const dateStr = getReportRangeLabel();
       await downloadShopWisePDFFromList(visible, dateStr, meta);
     }
     async function downloadShopWisePDFFromList(visible, dateStr, meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
@@ -3101,7 +5279,7 @@
 
     async function downloadSkuPDF(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
       const visible = filterOrdersForRole(dayEndOrders);
-      const dateStr = document.getElementById('reportDateInput').value || getTodayDateStr();
+      const dateStr = getReportRangeLabel();
       const res = await buildSkuSummaryPDFDoc(visible, dateStr, meta);
       if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('SKU Summary PDF saved!'); }
     }
@@ -3226,6 +5404,33 @@
       reader.readAsDataURL(file);
     }
 
+    function updateProdProfitHint() {
+      const hint = document.getElementById('prodProfitHint');
+      if (!hint) return;
+      const sale = parseFloat(document.getElementById('prodSalePrice')?.value);
+      const pur = parseFloat(document.getElementById('prodPurchasePrice')?.value);
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      if (isNaN(pur) || pur <= 0) {
+        hint.style.background = '#f1f5f9'; hint.style.borderColor = '#cbd5e1'; hint.style.color = '#475569';
+        hint.textContent = '💡 Purchase Rate daalein profit dekhne ke liye';
+        return;
+      }
+      if (isNaN(sale) || sale <= 0) {
+        hint.style.background = '#fef9c3'; hint.style.borderColor = '#facc15'; hint.style.color = '#854d0e';
+        hint.textContent = 'Sale Price likhein margin nikalne ke liye';
+        return;
+      }
+      const diff = Math.round((sale - pur) * 100) / 100;
+      const pct = Math.round((diff / sale) * 1000) / 10;
+      if (diff >= 0) {
+        hint.style.background = '#dcfce7'; hint.style.borderColor = '#86efac'; hint.style.color = '#15803d';
+        hint.textContent = `💰 Profit: ${cur} ${formatPrice(diff)} / unit (${pct}%)`;
+      } else {
+        hint.style.background = '#fee2e2'; hint.style.borderColor = '#fca5a5'; hint.style.color = '#dc2626';
+        hint.textContent = `⚠️ Loss: -${cur} ${formatPrice(Math.abs(diff))} / unit`;
+      }
+    }
+
     function onTpOrDiscountInput() {
       const tp = parseFloat(document.getElementById('prodTpPrice').value), pctRaw = document.getElementById('prodDiscountPct').value;
       const saleInput = document.getElementById('prodSalePrice'), hint = document.getElementById('calcHintText');
@@ -3233,6 +5438,7 @@
         const pct = pctRaw === '' ? 0 : parseFloat(pctRaw);
         if (!isNaN(pct) && pct >= 0 && pct <= 100) { const calc = Math.round(tp * (1 - pct / 100)); saleInput.value = calc; hint.textContent = pct > 0 ? `✅ T.P ${formatPrice(tp)} - ${pct}% = Sale Price ${formatPrice(calc)}` : `💡 Discount % likhein ya direct Sale Price likh dein.`; }
       }
+      updateProdProfitHint();
     }
 
     function onSalePriceInput() {
@@ -3242,6 +5448,7 @@
         const pct = ((tp - sale) / tp) * 100; pctInput.value = pct > 0 ? Number(pct.toFixed(1)) : 0;
         hint.textContent = pct > 0 ? `✅ ${Number(pct.toFixed(1))}% discount (Bachat: ${formatPrice(tp - sale)})` : `💡 T.P aur Sale Price barabar hain.`;
       } else pctInput.value = '';
+      updateProdProfitHint();
     }
 
     function openProductModal(id = null) {
@@ -3253,10 +5460,15 @@
         const p = products.find(x => x.id === id); if (!p) return;
         document.getElementById('productModalTitle').textContent = 'Edit Product'; document.getElementById('prodId').value = p.id;
         document.getElementById('prodName').value = p.name; document.getElementById('prodTpPrice').value = p.oldPrice || ''; document.getElementById('prodSalePrice').value = p.price;
+        document.getElementById('prodPurchasePrice').value = (p.purchasePrice !== undefined && p.purchasePrice !== '') ? p.purchasePrice : '';
         document.getElementById('prodDiscountPct').value = (p.oldPrice && Number(p.oldPrice) > Number(p.price)) ? Number((((Number(p.oldPrice) - Number(p.price)) / Number(p.oldPrice)) * 100).toFixed(1)) : '';
         document.getElementById('prodUnit').value = p.unit || ''; document.getElementById('prodCategory').value = p.category || ''; document.getElementById('prodBadge').value = p.badge || '';
         if (p.image) { tempProductImage = p.image; document.getElementById('prodImgPreviewBox').innerHTML = `<img src="${p.image}" />`; }
-      } else document.getElementById('productModalTitle').textContent = 'Add New Product';
+      } else {
+        document.getElementById('productModalTitle').textContent = 'Add New Product';
+        document.getElementById('prodPurchasePrice').value = '';
+      }
+      updateProdProfitHint();
       openModal('productModal');
     }
 
@@ -3265,8 +5477,10 @@
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       const id = document.getElementById('prodId').value || ('p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
       const existing = products.find(x => x.id === id), tpVal = document.getElementById('prodTpPrice').value ? parseFloat(document.getElementById('prodTpPrice').value) : '', saleVal = parseFloat(document.getElementById('prodSalePrice').value);
+      const purRaw = document.getElementById('prodPurchasePrice').value;
+      const purchasePrice = purRaw !== '' ? Math.max(0, parseFloat(purRaw) || 0) : '';
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
-      const item = { id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), createdAt: existing ? existing.createdAt : Date.now() };
+      const item = { id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), createdAt: existing ? existing.createdAt : Date.now() };
       await dbPut('products', item); const idx = products.findIndex(x => x.id === id);
       if (idx >= 0) products[idx] = item; else products.push(item);
       closeModal('productModal'); populateCategoryFilter(); renderProducts(); await cloudSaveProduct(item);
@@ -3332,14 +5546,20 @@
       populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast('Cleared.');
     }
 
-    function exportBackup() { sortProductsList(); triggerBlobDownload(new Blob([JSON.stringify({ settings, products, bookers: getBookersMap(), shops: getSavedShopsMap(), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }), `Green-Traders-backup-${getTodayDateStr()}.json`); showToast('Backup downloaded!'); }
+    async function exportBackup() {
+      sortProductsList();
+      const [orders, hisab, picks, expenses, counterSales, purchases] = await Promise.all([
+        dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('picks'), dbGetAll('expenses'), dbGetAll('counterSales'), dbGetAll('purchases')
+      ]);
+      triggerBlobDownload(new Blob([JSON.stringify({ settings, products, bookers: getBookersMap(), shops: getSavedShopsMap(), orders, hisab, picks, expenses, counterSales, purchases, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }), `Green-Traders-backup-${getTodayDateStr()}.json`);
+      showToast('Full Backup downloaded!');
+    }
     function importBackup(event) {
       const file = event.target.files[0]; if (!file) return; const reader = new FileReader();
       reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
           if (data.settings) {
-            // Preserve GREEN TRADERS name, admin/0099 login, new logo & new cloudUrl when restoring old backup!
             if (data.settings.city) settings.city = data.settings.city;
             if (data.settings.phone) settings.phone = data.settings.phone;
             if (data.settings.currency) settings.currency = data.settings.currency;
@@ -3350,7 +5570,13 @@
           if (data.bookers) saveBookersMap(data.bookers);
           if (data.shops) { localStorage.setItem('gt_saved_shops_v1', JSON.stringify(data.shops)); renderShopsDatalist(); }
           if (Array.isArray(data.products)) { await dbClear('products'); for (const p of data.products) await dbPut('products', p); products = data.products; }
-          applySettingsUI(); populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast(`✅ Restored ${products.length} products! (Green Traders & admin/0099 safe)`);
+          if (Array.isArray(data.orders)) { for (const x of data.orders) if (x && x.id) await dbPut('orders', x); }
+          if (Array.isArray(data.hisab)) { for (const x of data.hisab) if (x && x.id) await dbPut('hisab', x); }
+          if (Array.isArray(data.picks)) { for (const x of data.picks) if (x && x.id) await dbPut('picks', x); }
+          if (Array.isArray(data.expenses)) { for (const x of data.expenses) if (x && x.id) await dbPut('expenses', x); }
+          if (Array.isArray(data.counterSales)) { for (const x of data.counterSales) if (x && x.id) await dbPut('counterSales', x); }
+          if (Array.isArray(data.purchases)) { for (const x of data.purchases) if (x && x.id) await dbPut('purchases', x); }
+          applySettingsUI(); populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast(`✅ Restored ${products.length} products & records!`);
         } catch (_) { alert('Invalid backup file.'); }
       };
       reader.readAsText(file);
