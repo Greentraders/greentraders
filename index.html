@@ -10,7 +10,7 @@
     :root { --primary:#04153d; --accent:#15803d; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1; --danger:#dc2626; --whatsapp:#16a34a; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
     body { background:var(--bg); color:var(--text); padding-bottom:92px; }
-    body.tab-reports { padding-bottom:24px; }
+    body.tab-reports, body.tab-hisab { padding-bottom:24px; }
     body.multi-move-active { padding-bottom:130px; }
 
     .app-header { background:var(--primary); color:#fff; padding:8px 10px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
@@ -23,9 +23,9 @@
     .header-actions { display:flex; align-items:center; gap:5px; flex-shrink:0; }
     .btn-sync-compact { padding:4px 7px !important; font-size:0.68rem !important; border-radius:6px !important; line-height:1.15; white-space:nowrap; }
 
-    .top-tabs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; max-width:1100px; margin:0 auto; }
+    .top-tabs { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:4px; max-width:1100px; margin:0 auto; }
     .top-tabs.two-cols { grid-template-columns:1fr 1fr; }
-    .top-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.9); padding:9px 4px; font-size:0.78rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; }
+    .top-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.9); padding:9px 3px; font-size:0.73rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .top-tab.active { background:var(--bg); color:var(--primary); box-shadow:0 -2px 6px rgba(0,0,0,0.1); }
 
     .btn { border:none; border-radius:8px; padding:9px 12px; font-size:0.85rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px; }
@@ -40,11 +40,13 @@
     .btn-danger { background:#fee2e2; color:var(--danger); }
     .btn-sm { padding:6px 9px; font-size:0.76rem; border-radius:6px; }
 
-    body.tab-customer .admin-only, body.tab-customer .order-only, body.tab-customer .reports-only { display:none !important; }
-    body.tab-order .admin-only, body.tab-order .reports-only, body.tab-order .catalogue-bottom-bar { display:none !important; }
-    body.tab-admin .order-only, body.tab-admin .reports-only { display:none !important; }
-    body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
+    body.tab-customer .admin-only, body.tab-customer .order-only, body.tab-customer .reports-only, body.tab-customer .hisab-only { display:none !important; }
+    body.tab-order .admin-only, body.tab-order .reports-only, body.tab-order .hisab-only, body.tab-order .catalogue-bottom-bar { display:none !important; }
+    body.tab-admin .order-only, body.tab-admin .reports-only, body.tab-admin .hisab-only { display:none !important; }
+    body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .hisab-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
+    body.tab-hisab .admin-only, body.tab-hisab .order-only, body.tab-hisab .catalogue-only, body.tab-hisab .reports-only, body.tab-hisab .catalogue-bottom-bar { display:none !important; }
     body:not(.tab-reports) .reports-only { display:none !important; }
+    body:not(.tab-hisab) .hisab-only { display:none !important; }
     body:not(.tab-admin) .product-card.excluded { display:none !important; }
     body.multi-move-active .bottom-bar { display:none !important; }
 
@@ -208,6 +210,63 @@
     .area-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
     .area-chip { border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:6px; padding:4px 9px; font-size:0.74rem; font-weight:700; cursor:pointer; }
     .area-chip.selected { background:#15803d; color:#fff; border-color:#15803d; }
+
+    /* Hisab Tab Styles */
+    .hisab-header-card { background:linear-gradient(135deg,#04153d 0%,#064e3b 100%); color:#fff; border-radius:13px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; box-shadow:0 3px 10px rgba(4,21,61,0.16); }
+    .hisab-header-card h2 { font-size:1.05rem; margin:0; letter-spacing:0.2px; }
+    .hisab-header-card p { font-size:0.72rem; color:#bbf7d0; margin-top:2px; }
+    .hisab-filter-card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:10px; box-shadow:0 1px 4px rgba(0,0,0,0.05); }
+    .hisab-filters-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    @media (min-width:720px) { .hisab-filters-grid { grid-template-columns:1.1fr 1fr 1fr 1.4fr auto; align-items:end; } }
+    .hisab-filters-grid label { display:block; font-size:0.71rem; font-weight:700; color:#475569; margin-bottom:3px; }
+    .hisab-table-card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; box-shadow:0 1px 5px rgba(0,0,0,0.06); margin-bottom:12px; }
+    .hisab-table-scroll { overflow-x:auto; }
+    .hisab-table { width:100%; border-collapse:collapse; font-size:0.82rem; font-variant-numeric:tabular-nums; }
+    .hisab-table th { background:#f1f5f9; color:#334155; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.2px; padding:9px 8px; border-bottom:1.5px solid #cbd5e1; text-align:left; white-space:nowrap; }
+    .hisab-table td { padding:8px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+    .hisab-table tr:last-child td { border-bottom:none; }
+    .hisab-table tr.row-closed { background:#fef2f2; }
+    .hisab-table tr.row-returned { background:#fffbeb; }
+    .hisab-table th.num, .hisab-table td.num { text-align:right; }
+    .hisab-mobile-list { display:flex; flex-direction:column; gap:8px; padding:8px; }
+    .hisab-bill-card { border:1.5px solid #cbd5e1; border-radius:11px; padding:10px; background:#fff; font-variant-numeric:tabular-nums; }
+    .hisab-bill-card.row-closed { border-color:#fca5a5; background:#fef2f2; }
+    .hisab-bill-card.row-returned { border-color:#fcd34d; background:#fffbeb; }
+    .hisab-bill-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding-bottom:7px; border-bottom:1px dashed #cbd5e1; margin-bottom:8px; }
+    .hisab-inv-badge { display:inline-block; background:#dbeafe; color:#1e40af; font-size:0.68rem; font-weight:800; padding:1px 6px; border-radius:4px; margin-right:4px; }
+    .hisab-status-tag { display:inline-block; font-size:0.66rem; font-weight:800; padding:2px 6px; border-radius:999px; white-space:nowrap; }
+    .hisab-status-tag.closed { background:#dc2626; color:#fff; }
+    .hisab-status-tag.ret { background:#f59e0b; color:#fff; }
+    .hisab-status-tag.paid { background:#dcfce7; color:#15803d; }
+    .hisab-metrics-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; }
+    .hisab-metric-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:5px 7px; }
+    .hisab-metric-box span { display:block; font-size:0.66rem; color:#64748b; font-weight:600; }
+    .hisab-metric-box strong { font-size:0.86rem; color:#0f172a; }
+    .hisab-inputs-row { display:grid; grid-template-columns:1fr 1fr auto; gap:6px; align-items:end; }
+    .hisab-inputs-row label { display:block; font-size:0.69rem; font-weight:700; color:#334155; margin-bottom:2px; }
+    .hisab-num-input { width:100%; min-width:86px; padding:7px 8px; border:1.5px solid #94a3b8; border-radius:8px; font-size:0.88rem; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; background:#fff; }
+    .hisab-num-input.cash { border-color:#16a34a; color:#15803d; }
+    .hisab-num-input.credit { border-color:#ea580c; color:#c2410c; background:#fff7ed; }
+    .hisab-desktop-only { display:none; }
+    .hisab-mobile-only { display:block; }
+    @media (min-width:820px) { .hisab-desktop-only { display:block; } .hisab-mobile-only { display:none; } }
+    .hisab-summary-card { background:#fff; border:2px solid var(--primary); border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(4,21,61,0.1); }
+    .hisab-summary-head { background:var(--primary); color:#fff; padding:9px 13px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .hisab-summary-head h3 { font-size:0.95rem; margin:0; }
+    .hisab-summary-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; padding:11px; }
+    @media (min-width:720px) { .hisab-summary-grid { grid-template-columns:repeat(5,1fr); } }
+    .hisab-sum-tile { border-radius:10px; padding:8px 10px; border:1px solid #cbd5e1; background:#f8fafc; font-variant-numeric:tabular-nums; }
+    .hisab-sum-tile span { display:block; font-size:0.69rem; font-weight:700; color:#475569; margin-bottom:2px; }
+    .hisab-sum-tile strong { font-size:1.02rem; font-weight:900; color:#0f172a; display:block; }
+    .hisab-sum-tile small { font-size:0.66rem; color:#64748b; font-weight:600; }
+    .hisab-summary-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; padding:0 11px 11px; }
+    .hisab-shop-closed-banner { border:1.5px solid #cbd5e1; border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; background:#f8fafc; cursor:pointer; }
+    .hisab-shop-closed-banner.active { border-color:#dc2626; background:#fef2f2; }
+    .hr-sku-row { border:1px solid #cbd5e1; border-radius:9px; padding:8px; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .hr-sku-row.disabled { opacity:0.5; pointer-events:none; background:#f1f5f9; }
+    .hr-qty-ctrl { display:flex; align-items:center; gap:4px; }
+    .hr-qty-ctrl button { width:28px; height:28px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; font-weight:800; cursor:pointer; }
+    .hr-qty-ctrl input { width:48px; padding:4px; text-align:center; font-weight:800; font-size:0.86rem; }
 
     .auth-gate { display:none; position:fixed; inset:0; z-index:300; background:radial-gradient(ellipse at 50% 108%, #0ea5e9 0%, #1d4ed8 20%, #071948 48%, #02081c 78%, #01030b 100%); align-items:center; justify-content:center; padding:18px; overflow-y:auto; overflow-x:hidden; }
     body.auth-locked .auth-gate { display:flex; }
@@ -443,6 +502,7 @@
       <button class="top-tab active" id="tabCustomer" onclick="switchTab('customer')">🛍️ Catalogue</button>
       <button class="top-tab" id="tabOrder" onclick="switchTab('order')">🛒 Order</button>
       <button class="top-tab" id="tabReports" onclick="switchTab('reports')" style="display:none;">📊 Reports</button>
+      <button class="top-tab" id="tabHisab" onclick="switchTab('hisab')">🧮 Hisab</button>
       <button class="top-tab" id="tabAdmin" onclick="switchTab('admin')">👑 Admin & PDF</button>
     </div>
   </header>
@@ -553,6 +613,89 @@
             <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="printUserInvoicesSummary()">🖨️ Print List</button>
           </div>
           <div id="userRepInvoicesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Hisab & Recovery Section (Non-Destructive Returns & Cash/Credit Collection) -->
+    <section id="hisabSection" class="hisab-only">
+      <div class="hisab-header-card">
+        <div>
+          <h2>🧮 Daily Hisab &amp; Recovery</h2>
+          <p>Original booked bills safe rehti hain — returns &amp; cash/credit entry alag save hoti hai.</p>
+        </div>
+        <button type="button" class="btn btn-outline-white btn-sm" id="btnHisabSync" onclick="syncHisabNow()">🔄 Sync</button>
+      </div>
+
+      <div class="hisab-filter-card">
+        <div class="hisab-filters-grid">
+          <div>
+            <label for="hisabDateInput">📅 Date</label>
+            <input type="date" id="hisabDateInput" onchange="loadHisabForDate(true)" />
+          </div>
+          <div>
+            <label for="hisabAreaFilter">📍 Area</label>
+            <select id="hisabAreaFilter" onchange="renderHisabUI()">
+              <option value="ALL">All Areas</option>
+            </select>
+          </div>
+          <div id="hisabBookerFilterWrap">
+            <label for="hisabBookerFilter">👤 Booker / Delivery</label>
+            <select id="hisabBookerFilter" onchange="renderHisabUI()">
+              <option value="ALL">All Bookers</option>
+            </select>
+          </div>
+          <div>
+            <label for="hisabSearchInput">🔍 Invoice # / Shop</label>
+            <input type="text" id="hisabSearchInput" placeholder="GT01 ya Shop Name..." oninput="renderHisabUI()" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%; height:36px;" onclick="loadHisabForDate(true)">🔄 Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hisab-table-card">
+        <div id="hisabBillsDesktopWrap" class="hisab-table-scroll hisab-desktop-only"></div>
+        <div id="hisabBillsMobileWrap" class="hisab-mobile-list hisab-mobile-only"></div>
+      </div>
+
+      <div class="hisab-summary-card" id="hisabSummaryCard">
+        <div class="hisab-summary-head">
+          <h3>📊 Closing Summary</h3>
+          <span style="font-size:0.74rem; color:#bbf7d0; font-weight:700;" id="hsContextLbl">Today • All Areas</span>
+        </div>
+        <div class="hisab-summary-grid">
+          <div class="hisab-sum-tile" style="background:#eff6ff; border-color:#bfdbfe;">
+            <span>Total Booked</span>
+            <strong id="hsBookedAmount" style="color:#1e3a8a;">Rs. 0</strong>
+            <small id="hsBookedCount">0 Bills</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#fef2f2; border-color:#fecaca;">
+            <span>Return / Closed</span>
+            <strong id="hsReturnAmount" style="color:#dc2626;">Rs. 0</strong>
+            <small id="hsReturnMeta">0 Shops</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#f0fdf4; border-color:#86efac;">
+            <span>Net Supply / Payable</span>
+            <strong id="hsNetSupply" style="color:#04153d;">Rs. 0</strong>
+            <small>Booked − Return</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#dcfce7; border-color:#4ade80;">
+            <span>Total Cash Collection</span>
+            <strong id="hsCashTotal" style="color:#15803d;">Rs. 0</strong>
+            <small id="hsCashPct">0% Recovered</small>
+          </div>
+          <div class="hisab-sum-tile" style="background:#fff7ed; border-color:#fdba74;">
+            <span>Credit / Balance</span>
+            <strong id="hsCreditTotal" style="color:#c2410c;">Rs. 0</strong>
+            <small id="hsCreditMeta">Remaining Udhaar</small>
+          </div>
+        </div>
+        <div class="hisab-summary-actions">
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareHisabWhatsApp()">📲 WhatsApp</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printHisabSummary()">🖨️ Print Hisab</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyHisabSummary()">📋 Copy</button>
         </div>
       </div>
     </section>
@@ -847,6 +990,58 @@
     </div>
   </div>
 
+  <!-- Hisab Return / Shop Closed Modal -->
+  <div class="modal-backdrop" id="hisabReturnModal">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <h2>↩️ Return / Shop Closed</h2>
+        <button class="close-btn" onclick="closeModal('hisabReturnModal')">&times;</button>
+      </div>
+      <form onsubmit="saveHisabReturnModal(event)">
+        <div class="modal-body">
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:9px 11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <span class="hisab-inv-badge" id="hrInvNo">GT01</span>
+                <strong id="hrShopName" style="font-size:0.95rem;">Shop</strong>
+                <div id="hrShopMeta" style="font-size:0.74rem; color:#64748b; margin-top:2px;"></div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <div style="font-size:0.68rem; color:#64748b;">Booked Bill</div>
+                <strong id="hrBookedAmt" style="color:var(--primary); font-size:0.98rem;">Rs. 0</strong>
+              </div>
+            </div>
+          </div>
+
+          <label class="hisab-shop-closed-banner" id="hrShopClosedBanner" for="hrShopClosedChk">
+            <div>
+              <strong style="font-size:0.88rem; color:#0f172a; display:block;">🏪 Shop Closed (Full Bill Return)</strong>
+              <span style="font-size:0.73rem; color:#64748b;">Dukan band ho toh tick karein — poora bill return ho jayega.</span>
+            </div>
+            <input type="checkbox" id="hrShopClosedChk" style="width:22px; height:22px; accent-color:#dc2626; flex-shrink:0;" onchange="toggleHisabShopClosed()" />
+          </label>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.8rem; color:#334155;">SKU-Wise Return Qty (Original Bill Items)</strong>
+            <span style="font-size:0.7rem; color:#64748b;">Max = Billed Qty</span>
+          </div>
+          <div id="hrSkuList" style="max-height:245px; overflow-y:auto;"></div>
+
+          <div style="background:#f0fdf4; border:1.5px solid var(--accent); border-radius:10px; padding:9px 11px; font-size:0.84rem; font-variant-numeric:tabular-nums;">
+            <div style="display:flex; justify-content:space-between;"><span>Original Booked:</span><strong id="hrFootBooked">Rs. 0</strong></div>
+            <div style="display:flex; justify-content:space-between; color:#dc2626;"><span>Return / Closed Amount:</span><strong id="hrFootReturn">- Rs. 0</strong></div>
+            <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:900; color:var(--accent); border-top:1px solid #86efac; margin-top:4px; padding-top:4px;"><span>Net Bill After Return:</span><span id="hrFootNet">Rs. 0</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearHisabReturnDraft()">🗑️ Clear Return</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('hisabReturnModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">✅ Save Return</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Export Summary Details Prompt Modal -->
   <div class="modal-backdrop" id="exportPromptModal">
     <div class="modal" style="max-width:430px;">
@@ -968,7 +1163,7 @@
     const DEFAULT_CLOUD_URL = '';
     const DEFAULT_ADMIN_ID = 'admin';
     const DEFAULT_ADMIN_PASS = '0099';
-    const DB_NAME = 'GreenTradersDB', DB_VERSION = 1;
+    const DB_NAME = 'GreenTradersDB', DB_VERSION = 2;
     const WHATSAPP_QR_DATA_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbUAAAG1AQAAAABW0VdwAAAFNklEQVR42u3czZKjNhAA4CYcuKSKNwiPwqNBVV6MW455hPiWq1I5LFUhdFD/CMmeGbu1s2RTaZ08iz8zZlrtViMvYNVYwZ27S1yANHqEDmeAcYNhP346DseHiDfgAzomd+7+PZcdPsa7buIYpzNQrNOIB46HbZoDsz4M7txd6Th81SEuzRHJHPDHfIBG4rrF5XxBd+6udzGnPjgarzgN++PJ8ez0ZHTn7ntxVHyEM5h7dOfu+3CxgqA6mR7O8EHe5fi/d1Q1Y5GvdaK4c3edS4PXcW2qJ6Y1LQVfWP+5c3eFA66MnzQgsBjS14gdifgTj4YP5MOdu4tc0MqDKgitjNNqUPP1GeJFnnfn7ps7rXfZlT/du8c6Wdq/sYlMZwp6ds36cnZ37i51Zfhy8cGRX9zv4NnR7/za7txd5YoxrWdmLlLw3BZOy41BJkGaHTTm0ulw5+4yh3yvbZd4bqXvxgcaOaDruF7rkCeudfdfdovRjeKC0U0aiO+6kPdu2S20dKOhL5ZG6VDLDZSHaYCs//gDIJsPT9xc6ZZKd6t0wey4IlvNLl7zBjerW9ntFtfyhYwOrQ4qXMcBRm42uJ5LAnLLh07ba+l+XDj+VRwcLzgFmSgAd/XLnVvoQRMDRrtwLzn+NGjiiU0uTrR4bYxuj9eA3GpylCkq3NqguM3kYh6rcp263eRufZ1bBpS/H9rc+IKjMZwp9jgwT8nNcNftVTfpNp6bpHNyQeIzZRuQFJzmw1vuOMdodj3uDb/DCjcPNa5FqHFbSxPJ6AbcOky7U25G11W4tdvrXC9utjr8Vg6lI0H1hNzkwNDL9TziO9zdCEnruLfcwH93XOxurHM8A69zS+XvuVRel1ut6+tc6Orc2la65mMXzo4E6OaxGJ8b4M8an1DUxKXjDwRO53E+7DABzQfEVKBw3w3fc79Fh/DTceIKN/94vC+r6+hCHdnJ5o58Fq9ci43d0Qej1bVU2XW7yf0aPx/ic/q9NTquHfutxi0wWB1d/wDj2lncL4ebYvkyhf4DB7qDXWN2lLj8PcY3r/smlC5cj88dUrIghzYXkxNYnK5fR6OTD57jfe0Vbq90R66QDueLTuIyNGa3jfHP0Oo27pcdpeu5s7ofoJWd48HiNgqtINvJXnDAeXejl6CwvME5Burv6j6ItLBLZXRqL1OsyfqPXpCL/Hed9JRbu2tmOBeiBjfE9zWYXUu/KlpdoPnTmd2fqP0Jm8vH/9lBtj+ylHKjbgoSscd8+JLV14XL9krs4jBz+IJbK12odIvF9aeb69wOdW6tdDeTG/K3V+N2sLk/srf3vpMnn26cJbfoAcjis7wfJ6EseV7KjaVLjWY+Cc+HJy7ozRF37r7eIUp/4rytweVGoH3pzZGauKaYdCZn68YHN2T74Bt37j7JFf1dTtIhfW9Cat421bPTehbOgyboVj5k8X4XsO6DcOfuOlem5S9UyWn4okSyFhoAd/uCsnTO88idu2/oeKhLDzPHL/iwn12fPKC2iPnGeHYv2p27C104w5XCd/wr7W6XhvEuqZu/yvnGvsp0f7p06M7dpzse6qDYH1m6iedC1nXO9lWehTfPB3Tn7mKX9d14H8Tf8Un0grx/t6xD3uoL6/fjkmvduft8d4688Xs/Hhwv8xZy2Ub3m+4Xvt8/4c7d1S5FvrpsP/tTN2T/r9+5oHzc7+bO3dc4HVnLQaP2dFkdQv8GTdr9MGb3mbnv5s7dtS6LWdDFWxrFF4VwK74P9KbjX2I+N1PO7txd76qGO3eXuH8A+MUu5Ub0uAgAAAAASUVORK5CYII=';
     let db = null;
 
@@ -980,6 +1175,7 @@
           if (!d.objectStoreNames.contains('products')) d.createObjectStore('products', { keyPath: 'id' });
           if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
           if (!d.objectStoreNames.contains('orders')) d.createObjectStore('orders', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('hisab')) d.createObjectStore('hisab', { keyPath: 'id' });
         };
         req.onsuccess = () => { db = req.result; resolve(db); };
         req.onerror = () => reject(req.error);
@@ -1001,6 +1197,8 @@
     let cartItems = {}, currentEditingOrderId = '', dayEndOrders = [], submitMode = 'save';
     let selectedOrderIds = new Set(), gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
+    let hisabOrders = [], hisabEntriesMap = {}, editingHisabOrderId = '';
+    let hisabReturnDraft = { shopClosed: false, returnedItems: {} };
 
     function saveAuthSession(role, bookerObj = null) {
       const now = Date.now();
@@ -1202,6 +1400,9 @@
         if (activeTab === 'reports' && !isAdminUnlocked) {
           await loadUserReportsForDate(true);
         }
+        if (activeTab === 'hisab') {
+          await loadHisabForDate(true);
+        }
         lastAutoSyncAt = Date.now();
         if (pill) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); }
         if (!silent) showToast(`✅ Synced ${products.length} items!`);
@@ -1357,7 +1558,11 @@
           reportInvoiceSearch: document.getElementById('reportInvoiceSearch')?.value || '',
           userReportDate: document.getElementById('userReportDate')?.value || '',
           userReportSubTab: getActiveUserReportSubTab(),
-          userReportSearch: document.getElementById('userReportSearch')?.value || ''
+          userReportSearch: document.getElementById('userReportSearch')?.value || '',
+          hisabDate: document.getElementById('hisabDateInput')?.value || '',
+          hisabAreaFilter: document.getElementById('hisabAreaFilter')?.value || 'ALL',
+          hisabBookerFilter: document.getElementById('hisabBookerFilter')?.value || 'ALL',
+          hisabSearch: document.getElementById('hisabSearchInput')?.value || ''
         };
         localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
       } catch (_) {}
@@ -1390,6 +1595,18 @@
           if (usInp && typeof st.userReportSearch === 'string') usInp.value = st.userReportSearch;
           switchUserReportSubTab(st.userReportSubTab === 'invoices' ? 'invoices' : 'skus');
           await loadUserReportsForDate(true);
+        }
+        if (targetTab === 'hisab') {
+          const hdInp = document.getElementById('hisabDateInput');
+          if (hdInp) hdInp.value = st.hisabDate || getTodayDateStr();
+          const hsInp = document.getElementById('hisabSearchInput');
+          if (hsInp && typeof st.hisabSearch === 'string') hsInp.value = st.hisabSearch;
+          await loadHisabForDate(true);
+          const haSel = document.getElementById('hisabAreaFilter');
+          if (haSel && st.hisabAreaFilter && [...haSel.options].some(o => o.value === st.hisabAreaFilter)) haSel.value = st.hisabAreaFilter;
+          const hbSel = document.getElementById('hisabBookerFilter');
+          if (hbSel && st.hisabBookerFilter && [...hbSel.options].some(o => o.value === st.hisabBookerFilter)) hbSel.value = st.hisabBookerFilter;
+          renderHisabUI();
         }
 
         if (st.isSingleCol && targetTab !== 'customer' && targetTab !== 'reports') {
@@ -1593,6 +1810,9 @@
       currentEditingOrderId = '';
       dayEndOrders = [];
       userReportOrders = [];
+      hisabOrders = [];
+      hisabEntriesMap = {};
+      editingHisabOrderId = '';
       pendingSharePdf = null;
       if (isMultiMoveMode) toggleMultiMoveMode(true);
       [...document.querySelectorAll('.modal-backdrop.open')].forEach(m => m.classList.remove('open'));
@@ -1667,18 +1887,20 @@
         openDayEndModal();
         return;
       }
-      if ((mode === 'order' || mode === 'reports') && !bookerSession && !isAdminUnlocked) {
+      if ((mode === 'order' || mode === 'reports' || mode === 'hisab') && !bookerSession && !isAdminUnlocked) {
         logoutFullApp(); return;
       }
       if (mode !== 'admin' && isMultiMoveMode) toggleMultiMoveMode(true);
 
       activeTab = mode;
-      document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin', 'tab-reports');
+      document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin', 'tab-reports', 'tab-hisab');
       document.body.classList.add('tab-' + mode);
       document.getElementById('tabCustomer').classList.toggle('active', mode === 'customer');
       document.getElementById('tabOrder').classList.toggle('active', mode === 'order');
       const tr = document.getElementById('tabReports');
       if (tr) tr.classList.toggle('active', mode === 'reports');
+      const th = document.getElementById('tabHisab');
+      if (th) th.classList.toggle('active', mode === 'hisab');
       document.getElementById('tabAdmin').classList.toggle('active', mode === 'admin');
       if (mode === 'customer') { isSingleCol = false; document.getElementById('productGrid').classList.remove('single-col'); document.getElementById('btnGridToggle').textContent = '📱 1-Col Big'; }
       applyRoleAccessUI(); updateLoggedBookerUI(); renderProducts(); updateCartBottomBar(); refreshTodayOrdersCount();
@@ -1686,6 +1908,11 @@
         const dInp = document.getElementById('userReportDate');
         if (dInp && !dInp.value) dInp.value = getTodayDateStr();
         loadUserReportsForDate(true);
+      }
+      if (mode === 'hisab' && !isRestoringUIState) {
+        const hdInp = document.getElementById('hisabDateInput');
+        if (hdInp && !hdInp.value) hdInp.value = getTodayDateStr();
+        loadHisabForDate(true);
       }
       saveUIState();
     }
@@ -2501,7 +2728,584 @@
       if (getCloudUrl()) cloudRequest(`orders/${o.date}/${id}`, 'DELETE').catch(() => {});
       if (isAdminUnlocked) await loadOrdersForDate(false);
       if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
+      if (activeTab === 'hisab') await loadHisabForDate(false);
       refreshTodayOrdersCount(); showToast('Order deleted.');
+    }
+
+    // ---- Daily Hisab & Recovery Module (Never modifies original orders!) ----
+    function calcOrderReturnAmount(order, entry) {
+      const booked = Math.max(0, Number(order?.netTotal) || 0);
+      if (!entry) return 0;
+      if (entry.shopClosed) return booked;
+      const retMap = entry.returnedItems || {};
+      let rawRet = 0;
+      for (const it of (order?.items || [])) {
+        const key = it.productId || it.name;
+        const maxQ = Math.max(0, Number(it.qty) || 0);
+        const rQ = Math.min(maxQ, Math.max(0, Number(retMap[key]) || 0));
+        if (rQ > 0) {
+          const unitNet = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
+          rawRet += rQ * unitNet;
+        }
+      }
+      return Math.min(booked, Math.round(rawRet * 100) / 100);
+    }
+
+    function computeBillHisabMetrics(order, entry) {
+      const booked = Math.max(0, Number(order?.netTotal) || 0);
+      const returnAmt = calcOrderReturnAmount(order, entry);
+      const netBill = Math.max(0, Math.round((booked - returnAmt) * 100) / 100);
+      const cash = entry ? Math.max(0, Number(entry.cashCollected) || 0) : 0;
+      const hasManualBal = entry && entry.manualBalance !== null && entry.manualBalance !== undefined && entry.manualBalance !== '';
+      const credit = hasManualBal
+        ? Math.max(0, Number(entry.manualBalance) || 0)
+        : Math.max(0, Math.round((netBill - cash) * 100) / 100);
+      return { booked, returnAmt, netBill, cash, credit, hasManualBal, shopClosed: Boolean(entry?.shopClosed) };
+    }
+
+    async function syncHisabForDateFromCloud(dateStr) {
+      if (!getCloudUrl()) return;
+      try {
+        const cm = await cloudRequest(`hisab/${dateStr}`);
+        const cloudMap = (cm && typeof cm === 'object') ? cm : {};
+        const allLocal = await dbGetAll('hisab');
+        const localForDate = allLocal.filter(h => h.date === dateStr);
+        for (const loc of localForDate) {
+          if (!cloudMap[loc.id]) {
+            if (loc.pendingSync) {
+              try {
+                await cloudRequest(`hisab/${dateStr}/${loc.id}`, 'PUT', { ...loc, pendingSync: false });
+                loc.pendingSync = false;
+                await dbPut('hisab', loc);
+              } catch (_) {}
+            } else {
+              await dbDelete('hisab', loc.id);
+            }
+          }
+        }
+        for (const ch of Object.values(cloudMap)) {
+          if (ch && ch.id) {
+            const existingLoc = localForDate.find(x => x.id === ch.id);
+            if (existingLoc && existingLoc.pendingSync && (Number(existingLoc.updatedAt) || 0) > (Number(ch.updatedAt) || 0)) {
+              try {
+                await cloudRequest(`hisab/${dateStr}/${existingLoc.id}`, 'PUT', { ...existingLoc, pendingSync: false });
+                existingLoc.pendingSync = false;
+                await dbPut('hisab', existingLoc);
+              } catch (_) {}
+            } else {
+              await dbPut('hisab', { ...ch, pendingSync: false });
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    let hisabCloudSaveTimers = {};
+    async function persistHisabEntry(entry, syncNow = false) {
+      if (!entry || !entry.id || !entry.date) return;
+      const info = getActiveBookerInfo() || { name: 'Admin' };
+      const cleanEntry = {
+        id: entry.id,
+        orderId: entry.orderId || entry.id,
+        date: entry.date,
+        shopClosed: Boolean(entry.shopClosed),
+        returnedItems: entry.returnedItems || {},
+        returnAmount: Number(entry.returnAmount) || 0,
+        cashCollected: Math.max(0, Number(entry.cashCollected) || 0),
+        manualBalance: (entry.manualBalance !== null && entry.manualBalance !== undefined && entry.manualBalance !== '') ? Math.max(0, Number(entry.manualBalance)) : null,
+        updatedAt: Date.now(),
+        updatedBy: info.name,
+        pendingSync: Boolean(getCloudUrl())
+      };
+      hisabEntriesMap[cleanEntry.id] = cleanEntry;
+      await dbPut('hisab', cleanEntry);
+      if (getCloudUrl()) {
+        const sendCloud = () => {
+          cloudRequest(`hisab/${cleanEntry.date}/${cleanEntry.id}`, 'PUT', { ...cleanEntry, pendingSync: false })
+            .then(async () => { cleanEntry.pendingSync = false; await dbPut('hisab', cleanEntry); })
+            .catch(() => {});
+        };
+        clearTimeout(hisabCloudSaveTimers[cleanEntry.id]);
+        if (syncNow) sendCloud();
+        else hisabCloudSaveTimers[cleanEntry.id] = setTimeout(sendCloud, 550);
+      }
+    }
+
+    async function syncHisabNow() {
+      const btn = document.getElementById('btnHisabSync');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        await syncFromCloud(false);
+        await loadHisabForDate(true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync'; }
+      }
+    }
+
+    async function loadHisabForDate(fetchCloud = false) {
+      const dInp = document.getElementById('hisabDateInput');
+      const dateStr = (dInp && dInp.value) ? dInp.value : getTodayDateStr();
+      if (dInp && !dInp.value) dInp.value = dateStr;
+      if (fetchCloud) {
+        await Promise.all([syncOrdersForDateFromCloud(dateStr), syncHisabForDateFromCloud(dateStr)]);
+      }
+      const [allOrd, allHisab] = await Promise.all([dbGetAll('orders'), dbGetAll('hisab')]);
+      const dateOrders = await assignMissingInvoiceNumbers(allOrd.filter(o => o.date === dateStr), dateStr);
+      hisabOrders = isAdminUnlocked ? dateOrders : (bookerSession ? dateOrders.filter(o => o.bookerId === bookerSession.id) : []);
+      hisabEntriesMap = {};
+      for (const h of allHisab) {
+        if (h && h.date === dateStr && h.id) hisabEntriesMap[h.id] = h;
+      }
+
+      const bfWrap = document.getElementById('hisabBookerFilterWrap');
+      const bfSel = document.getElementById('hisabBookerFilter');
+      if (bfWrap && bfSel) {
+        if (isAdminUnlocked) {
+          bfWrap.style.display = 'block';
+          const curB = bfSel.value, seenB = {};
+          hisabOrders.forEach(o => { const k = o.bookerId || o.bookerName || 'admin'; seenB[k] = o.bookerName || 'Admin'; });
+          bfSel.innerHTML = '<option value="ALL">All Bookers / Delivery</option>' + Object.entries(seenB).map(([k, n]) => `<option value="${escapeHtml(k)}">${escapeHtml(n)}</option>`).join('');
+          if (seenB[curB]) bfSel.value = curB;
+        } else {
+          bfWrap.style.display = 'none';
+          bfSel.value = 'ALL';
+        }
+      }
+
+      const afSel = document.getElementById('hisabAreaFilter');
+      if (afSel) {
+        const curA = afSel.value;
+        const areas = [...new Set(hisabOrders.map(o => (o.shopArea || '').trim()).filter(Boolean))].sort();
+        afSel.innerHTML = '<option value="ALL">All Areas</option>' + areas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+        if (areas.includes(curA)) afSel.value = curA;
+      }
+
+      renderHisabUI();
+    }
+
+    function getFilteredHisabOrders() {
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bf = isAdminUnlocked ? (document.getElementById('hisabBookerFilter')?.value || 'ALL') : 'ALL';
+      const q = (document.getElementById('hisabSearchInput')?.value || '').trim().toLowerCase();
+      return hisabOrders.filter((o, idx) => {
+        if (af !== 'ALL' && (o.shopArea || '').trim() !== af) return false;
+        if (bf !== 'ALL' && (o.bookerId || o.bookerName || 'admin') !== bf) return false;
+        if (!q) return true;
+        const inv = getOrderInvoiceNo(o, idx + 1).toLowerCase();
+        return inv.includes(q) || (o.shopName || '').toLowerCase().includes(q) || (o.shopArea || '').toLowerCase().includes(q);
+      });
+    }
+
+    function calcHisabTotals(list) {
+      let bookedCount = list.length, bookedAmt = 0, returnAmt = 0, netSupply = 0, cashTotal = 0, creditTotal = 0, closedShops = 0, partialShops = 0;
+      list.forEach(o => {
+        const m = computeBillHisabMetrics(o, hisabEntriesMap[o.id]);
+        bookedAmt += m.booked;
+        returnAmt += m.returnAmt;
+        netSupply += m.netBill;
+        cashTotal += m.cash;
+        creditTotal += m.credit;
+        if (m.shopClosed) closedShops++;
+        else if (m.returnAmt > 0) partialShops++;
+      });
+      return { bookedCount, bookedAmt, returnAmt, netSupply, cashTotal, creditTotal, closedShops, partialShops };
+    }
+
+    function updateHisabSummaryDisplay(visible) {
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const tot = calcHisabTotals(visible);
+      document.getElementById('hsBookedAmount').textContent = `${cur} ${formatPrice(tot.bookedAmt)}`;
+      document.getElementById('hsBookedCount').textContent = `${tot.bookedCount} Bill${tot.bookedCount === 1 ? '' : 's'}`;
+      document.getElementById('hsReturnAmount').textContent = `${cur} ${formatPrice(tot.returnAmt)}`;
+      document.getElementById('hsReturnMeta').textContent = `${tot.closedShops} Closed • ${tot.partialShops} Partial`;
+      document.getElementById('hsNetSupply').textContent = `${cur} ${formatPrice(tot.netSupply)}`;
+      document.getElementById('hsCashTotal').textContent = `${cur} ${formatPrice(tot.cashTotal)}`;
+      const pct = tot.netSupply > 0 ? Math.round((tot.cashTotal / tot.netSupply) * 100) : 0;
+      document.getElementById('hsCashPct').textContent = `${pct}% Recovered`;
+      document.getElementById('hsCreditTotal').textContent = `${cur} ${formatPrice(tot.creditTotal)}`;
+
+      const dateStr = document.getElementById('hisabDateInput')?.value || getTodayDateStr();
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bfSel = document.getElementById('hisabBookerFilter');
+      const bfLbl = (isAdminUnlocked && bfSel && bfSel.value !== 'ALL') ? (bfSel.options[bfSel.selectedIndex]?.textContent || 'Booker') : (isAdminUnlocked ? 'All Bookers' : (bookerSession?.name || 'My Bills'));
+      const ctxEl = document.getElementById('hsContextLbl');
+      if (ctxEl) ctxEl.textContent = `${dateStr} • ${af === 'ALL' ? 'All Areas' : af} • ${bfLbl}`;
+    }
+
+    function onHisabCashInput(orderId, rawVal) {
+      const ord = hisabOrders.find(o => o.id === orderId); if (!ord) return;
+      const curEntry = hisabEntriesMap[orderId] || { id: orderId, orderId, date: ord.date, shopClosed: false, returnedItems: {}, returnAmount: 0, cashCollected: 0, manualBalance: null };
+      const cashVal = Math.max(0, parseFloat(rawVal) || 0);
+      curEntry.cashCollected = cashVal;
+      curEntry.manualBalance = null;
+      curEntry.returnAmount = calcOrderReturnAmount(ord, curEntry);
+      persistHisabEntry(curEntry);
+
+      const m = computeBillHisabMetrics(ord, curEntry);
+      document.querySelectorAll(`[data-hisab-credit="${orderId}"]`).forEach(el => { if (document.activeElement !== el) el.value = m.credit; });
+      document.querySelectorAll(`[data-hisab-cash="${orderId}"]`).forEach(el => { if (document.activeElement !== el) el.value = rawVal === '' ? '' : cashVal; });
+      updateHisabSummaryDisplay(getFilteredHisabOrders());
+    }
+
+    function onHisabCreditInput(orderId, rawVal) {
+      const ord = hisabOrders.find(o => o.id === orderId); if (!ord) return;
+      const curEntry = hisabEntriesMap[orderId] || { id: orderId, orderId, date: ord.date, shopClosed: false, returnedItems: {}, returnAmount: 0, cashCollected: 0, manualBalance: null };
+      if (rawVal === '') {
+        curEntry.manualBalance = null;
+      } else {
+        curEntry.manualBalance = Math.max(0, parseFloat(rawVal) || 0);
+      }
+      curEntry.returnAmount = calcOrderReturnAmount(ord, curEntry);
+      persistHisabEntry(curEntry);
+
+      const m = computeBillHisabMetrics(ord, curEntry);
+      document.querySelectorAll(`[data-hisab-credit="${orderId}"]`).forEach(el => { if (document.activeElement !== el) el.value = m.credit; });
+      updateHisabSummaryDisplay(getFilteredHisabOrders());
+    }
+
+    function renderHisabUI() {
+      const visible = getFilteredHisabOrders();
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const deskWrap = document.getElementById('hisabBillsDesktopWrap');
+      const mobWrap = document.getElementById('hisabBillsMobileWrap');
+
+      if (!visible.length) {
+        const emptyHtml = '<div style="text-align:center; padding:32px 14px; color:#64748b; font-size:0.88rem;">Is date / area ke liye koi booked invoice nahi mili.</div>';
+        if (deskWrap) deskWrap.innerHTML = emptyHtml;
+        if (mobWrap) mobWrap.innerHTML = emptyHtml;
+        updateHisabSummaryDisplay(visible);
+        return;
+      }
+
+      if (deskWrap) {
+        deskWrap.innerHTML = `
+          <table class="hisab-table">
+            <thead>
+              <tr>
+                <th>Invoice # &amp; Shop</th>
+                <th class="num">Booked Amt</th>
+                <th class="num">Return / Closed</th>
+                <th class="num">Net Bill</th>
+                <th class="num">Cash Collection</th>
+                <th class="num">Credit / Balance</th>
+                <th style="text-align:center;">Return</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${visible.map((o, idx) => {
+                const entry = hisabEntriesMap[o.id];
+                const m = computeBillHisabMetrics(o, entry);
+                const invNo = escapeHtml(getOrderInvoiceNo(o, idx + 1));
+                const rowCls = m.shopClosed ? 'row-closed' : (m.returnAmt > 0 ? 'row-returned' : '');
+                const statusTag = m.shopClosed
+                  ? '<span class="hisab-status-tag closed">Shop Closed</span>'
+                  : (m.returnAmt > 0 ? '<span class="hisab-status-tag ret">Return</span>' : (m.netBill > 0 && m.credit === 0 ? '<span class="hisab-status-tag paid">Paid</span>' : ''));
+                const cashValStr = entry && (entry.cashCollected > 0 || entry.cashCollected === 0 && rawHasEntryCash(entry)) ? String(m.cash) : '';
+                return `
+                  <tr class="${rowCls}">
+                    <td>
+                      <div><span class="hisab-inv-badge">${invNo}</span><strong>${escapeHtml(o.shopName)}</strong> ${statusTag}</div>
+                      <div style="font-size:0.71rem; color:#64748b; margin-top:2px;">${[o.shopArea, o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+                    </td>
+                    <td class="num"><strong>${cur} ${formatPrice(m.booked)}</strong></td>
+                    <td class="num" style="color:${m.returnAmt > 0 ? '#dc2626' : '#64748b'}; font-weight:700;">${m.returnAmt > 0 ? '- ' + cur + ' ' + formatPrice(m.returnAmt) : '—'}</td>
+                    <td class="num"><strong style="color:#04153d;">${cur} ${formatPrice(m.netBill)}</strong></td>
+                    <td class="num" style="width:128px;">
+                      <input type="number" step="any" min="0" class="hisab-num-input cash" data-hisab-cash="${escapeHtml(o.id)}" value="${cashValStr}" placeholder="0" oninput="onHisabCashInput('${o.id}', this.value)" />
+                    </td>
+                    <td class="num" style="width:128px;">
+                      <input type="number" step="any" min="0" class="hisab-num-input credit" data-hisab-credit="${escapeHtml(o.id)}" value="${m.credit}" placeholder="0" oninput="onHisabCreditInput('${o.id}', this.value)" />
+                    </td>
+                    <td style="text-align:center; white-space:nowrap;">
+                      <button type="button" class="btn ${m.returnAmt > 0 ? 'btn-gold' : 'btn-secondary'} btn-sm" onclick="openHisabReturnModal('${o.id}')">${m.returnAmt > 0 ? '✏️ Return' : '+ Return'}</button>
+                    </td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      if (mobWrap) {
+        mobWrap.innerHTML = visible.map((o, idx) => {
+          const entry = hisabEntriesMap[o.id];
+          const m = computeBillHisabMetrics(o, entry);
+          const invNo = escapeHtml(getOrderInvoiceNo(o, idx + 1));
+          const rowCls = m.shopClosed ? 'row-closed' : (m.returnAmt > 0 ? 'row-returned' : '');
+          const statusTag = m.shopClosed
+            ? '<span class="hisab-status-tag closed">🏪 Shop Closed</span>'
+            : (m.returnAmt > 0 ? '<span class="hisab-status-tag ret">↩️ Partial Return</span>' : (m.netBill > 0 && m.credit === 0 ? '<span class="hisab-status-tag paid">✅ Paid</span>' : ''));
+          const cashValStr = entry && rawHasEntryCash(entry) ? String(m.cash) : '';
+          return `
+            <div class="hisab-bill-card ${rowCls}">
+              <div class="hisab-bill-top">
+                <div style="min-width:0;">
+                  <div><span class="hisab-inv-badge">${invNo}</span><strong style="font-size:0.94rem;">${escapeHtml(o.shopName)}</strong></div>
+                  <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">${[o.shopArea, o.bookerName, o.paymentType].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+                </div>
+                <div>${statusTag}</div>
+              </div>
+              <div class="hisab-metrics-3">
+                <div class="hisab-metric-box"><span>Booked</span><strong>${cur} ${formatPrice(m.booked)}</strong></div>
+                <div class="hisab-metric-box"><span>Return / Closed</span><strong style="color:${m.returnAmt > 0 ? '#dc2626' : '#64748b'};">${m.returnAmt > 0 ? '-' + formatPrice(m.returnAmt) : '0'}</strong></div>
+                <div class="hisab-metric-box" style="background:#f0fdf4; border-color:#86efac;"><span>Net Bill</span><strong style="color:#15803d;">${cur} ${formatPrice(m.netBill)}</strong></div>
+              </div>
+              <div class="hisab-inputs-row">
+                <div>
+                  <label>💵 Cash Collection</label>
+                  <input type="number" step="any" min="0" class="hisab-num-input cash" data-hisab-cash="${escapeHtml(o.id)}" value="${cashValStr}" placeholder="0" oninput="onHisabCashInput('${o.id}', this.value)" />
+                </div>
+                <div>
+                  <label>📝 Credit / Balance</label>
+                  <input type="number" step="any" min="0" class="hisab-num-input credit" data-hisab-credit="${escapeHtml(o.id)}" value="${m.credit}" placeholder="0" oninput="onHisabCreditInput('${o.id}', this.value)" />
+                </div>
+                <button type="button" class="btn ${m.returnAmt > 0 ? 'btn-gold' : 'btn-secondary'} btn-sm" style="height:38px; white-space:nowrap;" onclick="openHisabReturnModal('${o.id}')">${m.returnAmt > 0 ? '✏️ Return' : '+ Return'}</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      updateHisabSummaryDisplay(visible);
+    }
+
+    function rawHasEntryCash(entry) {
+      return Boolean(entry && entry.cashCollected !== undefined && entry.cashCollected !== null && Number(entry.cashCollected) > 0);
+    }
+
+    function openHisabReturnModal(orderId) {
+      const ord = hisabOrders.find(o => o.id === orderId);
+      if (!ord) return;
+      editingHisabOrderId = orderId;
+      const entry = hisabEntriesMap[orderId];
+      hisabReturnDraft = {
+        shopClosed: Boolean(entry?.shopClosed),
+        returnedItems: { ...(entry?.returnedItems || {}) }
+      };
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      document.getElementById('hrInvNo').textContent = getOrderInvoiceNo(ord);
+      document.getElementById('hrShopName').textContent = ord.shopName;
+      document.getElementById('hrShopMeta').textContent = [ord.shopArea, ord.bookerName, ord.date].filter(Boolean).join(' • ');
+      document.getElementById('hrBookedAmt').textContent = `${cur} ${formatPrice(ord.netTotal)}`;
+      const chk = document.getElementById('hrShopClosedChk');
+      if (chk) chk.checked = hisabReturnDraft.shopClosed;
+      renderHisabReturnModalBody();
+      openModal('hisabReturnModal');
+    }
+
+    function toggleHisabShopClosed() {
+      const chk = document.getElementById('hrShopClosedChk');
+      hisabReturnDraft.shopClosed = Boolean(chk && chk.checked);
+      renderHisabReturnModalBody();
+    }
+
+    function stepHisabReturnQty(itemKey, delta, maxQty) {
+      const curQ = Math.max(0, Number(hisabReturnDraft.returnedItems[itemKey]) || 0);
+      const nextQ = Math.max(0, Math.min(maxQty, curQ + delta));
+      hisabReturnDraft.returnedItems[itemKey] = nextQ;
+      renderHisabReturnModalBody();
+    }
+
+    function setHisabReturnQty(itemKey, rawVal, maxQty) {
+      const nextQ = Math.max(0, Math.min(maxQty, Math.round(parseFloat(rawVal) || 0)));
+      hisabReturnDraft.returnedItems[itemKey] = nextQ;
+      renderHisabReturnModalBody(false);
+    }
+
+    function clearHisabReturnDraft() {
+      hisabReturnDraft = { shopClosed: false, returnedItems: {} };
+      const chk = document.getElementById('hrShopClosedChk');
+      if (chk) chk.checked = false;
+      renderHisabReturnModalBody();
+    }
+
+    function renderHisabReturnModalBody(rebuildInputs = true) {
+      const ord = hisabOrders.find(o => o.id === editingHisabOrderId);
+      if (!ord) return;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const banner = document.getElementById('hrShopClosedBanner');
+      if (banner) banner.classList.toggle('active', hisabReturnDraft.shopClosed);
+
+      const retAmt = calcOrderReturnAmount(ord, hisabReturnDraft);
+      const booked = Math.max(0, Number(ord.netTotal) || 0);
+      const netBill = Math.max(0, Math.round((booked - retAmt) * 100) / 100);
+
+      document.getElementById('hrFootBooked').textContent = `${cur} ${formatPrice(booked)}`;
+      document.getElementById('hrFootReturn').textContent = `- ${cur} ${formatPrice(retAmt)}`;
+      document.getElementById('hrFootNet').textContent = `${cur} ${formatPrice(netBill)}`;
+
+      const listEl = document.getElementById('hrSkuList');
+      if (!listEl || !rebuildInputs) {
+        if (listEl) {
+          (ord.items || []).forEach((it, i) => {
+            const key = it.productId || it.name;
+            const maxQ = Math.max(0, Number(it.qty) || 0);
+            const rQ = Math.min(maxQ, Math.max(0, Number(hisabReturnDraft.returnedItems[key]) || 0));
+            const unitNet = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
+            const subEl = document.getElementById(`hrSub_${i}`);
+            if (subEl) subEl.textContent = `${cur} ${formatPrice(rQ * unitNet)}`;
+          });
+        }
+        return;
+      }
+
+      listEl.innerHTML = (ord.items || []).map((it, i) => {
+        const key = it.productId || it.name;
+        const maxQ = Math.max(0, Number(it.qty) || 0);
+        const rQ = hisabReturnDraft.shopClosed ? maxQ : Math.min(maxQ, Math.max(0, Number(hisabReturnDraft.returnedItems[key]) || 0));
+        const unitNet = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
+        const escKey = escapeHtml(key).replace(/'/g, "\\'");
+        return `
+          <div class="hr-sku-row ${hisabReturnDraft.shopClosed ? 'disabled' : ''}">
+            <div style="min-width:0; flex:1;">
+              <strong style="font-size:0.84rem; display:block;">${escapeHtml(it.name)}</strong>
+              <div style="font-size:0.71rem; color:#64748b;">Billed: <strong>${maxQ}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} • Rate: ${cur} ${formatPrice(unitNet)}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+              <div class="hr-qty-ctrl">
+                <button type="button" onclick="stepHisabReturnQty('${escKey}', -1, ${maxQ})">−</button>
+                <input type="number" min="0" max="${maxQ}" value="${rQ}" oninput="setHisabReturnQty('${escKey}', this.value, ${maxQ})" />
+                <button type="button" onclick="stepHisabReturnQty('${escKey}', 1, ${maxQ})">+</button>
+                <button type="button" style="width:auto; padding:0 6px; font-size:0.68rem; background:#fee2e2; color:#dc2626;" onclick="setHisabReturnQty('${escKey}', ${maxQ}, ${maxQ}); renderHisabReturnModalBody();">Full</button>
+              </div>
+              <div style="font-size:0.72rem; font-weight:800; color:#dc2626;" id="hrSub_${i}">${cur} ${formatPrice(rQ * unitNet)}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function saveHisabReturnModal(e) {
+      e.preventDefault();
+      const ord = hisabOrders.find(o => o.id === editingHisabOrderId);
+      if (!ord) { closeModal('hisabReturnModal'); return; }
+      const prev = hisabEntriesMap[ord.id] || { id: ord.id, orderId: ord.id, date: ord.date, cashCollected: 0, manualBalance: null };
+      const cleanedItems = {};
+      if (!hisabReturnDraft.shopClosed) {
+        for (const it of (ord.items || [])) {
+          const k = it.productId || it.name;
+          const q = Math.min(Math.max(0, Number(it.qty) || 0), Math.max(0, Number(hisabReturnDraft.returnedItems[k]) || 0));
+          if (q > 0) cleanedItems[k] = q;
+        }
+      }
+      const nextEntry = {
+        ...prev,
+        id: ord.id,
+        orderId: ord.id,
+        date: ord.date,
+        shopClosed: Boolean(hisabReturnDraft.shopClosed),
+        returnedItems: cleanedItems
+      };
+      nextEntry.returnAmount = calcOrderReturnAmount(ord, nextEntry);
+      if (nextEntry.shopClosed) {
+        nextEntry.cashCollected = 0;
+        nextEntry.manualBalance = null;
+      } else {
+        nextEntry.manualBalance = null;
+      }
+      await persistHisabEntry(nextEntry, true);
+      closeModal('hisabReturnModal');
+      renderHisabUI();
+      showToast(nextEntry.shopClosed ? '🏪 Shop Closed saved!' : '✅ Return entry saved!');
+    }
+
+    function buildHisabSummaryText() {
+      const visible = getFilteredHisabOrders();
+      const dateStr = document.getElementById('hisabDateInput')?.value || getTodayDateStr();
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bfSel = document.getElementById('hisabBookerFilter');
+      const bfName = (isAdminUnlocked && bfSel && bfSel.value !== 'ALL') ? (bfSel.options[bfSel.selectedIndex]?.textContent || 'All') : (isAdminUnlocked ? 'All Bookers' : (bookerSession?.name || 'Booker'));
+      const cur = settings.currency || 'Rs.';
+      const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
+      const tot = calcHisabTotals(visible);
+
+      let txt = `*${bizUpper} - DAILY HISAB & RECOVERY*\n📅 Date: *${dateStr}*\n📍 Area: *${af === 'ALL' ? 'All Areas' : af}* | 👤 *${bfName}*\n================================\n`;
+      visible.forEach((o, idx) => {
+        const m = computeBillHisabMetrics(o, hisabEntriesMap[o.id]);
+        const inv = getOrderInvoiceNo(o, idx + 1);
+        txt += `${idx + 1}. *[${inv}] ${o.shopName}*`;
+        if (m.shopClosed) txt += ` (SHOP CLOSED)`;
+        else if (m.returnAmt > 0) txt += ` (Return: ${cur} ${formatPrice(m.returnAmt)})`;
+        txt += `\n   Booked: ${cur} ${formatPrice(m.booked)} | Net: ${cur} ${formatPrice(m.netBill)} | Cash: *${cur} ${formatPrice(m.cash)}* | Bal: ${cur} ${formatPrice(m.credit)}\n`;
+      });
+      txt += `================================\n`;
+      txt += `🧾 Total Booked: *${tot.bookedCount} Bills — ${cur} ${formatPrice(tot.bookedAmt)}*\n`;
+      txt += `↩️ Return / Closed: *${cur} ${formatPrice(tot.returnAmt)}* (${tot.closedShops} Closed, ${tot.partialShops} Partial)\n`;
+      txt += `📦 Net Supply: *${cur} ${formatPrice(tot.netSupply)}*\n`;
+      txt += `💵 Total Cash Collection: *${cur} ${formatPrice(tot.cashTotal)}*\n`;
+      txt += `📝 Total Credit / Balance: *${cur} ${formatPrice(tot.creditTotal)}*\n`;
+      return txt;
+    }
+
+    function shareHisabWhatsApp() {
+      const visible = getFilteredHisabOrders();
+      if (!visible.length) { showToast('Koi invoice nahi hai share karne ke liye.'); return; }
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildHisabSummaryText())}`, '_blank');
+    }
+
+    function copyHisabSummary() {
+      const visible = getFilteredHisabOrders();
+      if (!visible.length) { showToast('Koi invoice nahi hai copy karne ke liye.'); return; }
+      const txt = buildHisabSummaryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('✅ Hisab summary copied!')).catch(() => prompt('Copy summary:', txt));
+      } else {
+        prompt('Copy summary:', txt);
+      }
+    }
+
+    function printHisabSummary() {
+      const visible = getFilteredHisabOrders();
+      if (!visible.length) { showToast('Koi invoice nahi hai print karne ke liye.'); return; }
+      const dateStr = document.getElementById('hisabDateInput')?.value || getTodayDateStr();
+      const af = document.getElementById('hisabAreaFilter')?.value || 'ALL';
+      const bfSel = document.getElementById('hisabBookerFilter');
+      const bfName = (isAdminUnlocked && bfSel && bfSel.value !== 'ALL') ? (bfSel.options[bfSel.selectedIndex]?.textContent || 'All') : (isAdminUnlocked ? 'All Bookers' : (bookerSession?.name || 'Booker'));
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const bizUpper = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
+      const tot = calcHisabTotals(visible);
+
+      const rows = visible.map((o, idx) => {
+        const m = computeBillHisabMetrics(o, hisabEntriesMap[o.id]);
+        const note = m.shopClosed ? 'SHOP CLOSED' : (m.returnAmt > 0 ? 'Partial Return' : '');
+        return `<tr>
+          <td class="ctr">${idx + 1}</td>
+          <td><strong>${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</strong></td>
+          <td><strong>${escapeHtml(o.shopName)}</strong>${o.shopArea ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(o.shopArea)})</span>` : ''}${note ? ` <span style="font-size:10px;font-weight:800;color:#dc2626;">[${note}]</span>` : ''}</td>
+          <td class="num">${cur} ${formatPrice(m.booked)}</td>
+          <td class="num" style="color:${m.returnAmt > 0 ? '#dc2626' : '#475569'};">${m.returnAmt > 0 ? '- ' + cur + ' ' + formatPrice(m.returnAmt) : '-'}</td>
+          <td class="num"><strong>${cur} ${formatPrice(m.netBill)}</strong></td>
+          <td class="num" style="color:#15803d;font-weight:700;">${cur} ${formatPrice(m.cash)}</td>
+          <td class="num" style="color:#c2410c;font-weight:700;">${cur} ${formatPrice(m.credit)}</td>
+        </tr>`;
+      }).join('');
+
+      const html = `
+        <div class="print-summary-head">
+          <h1>${bizUpper} — DAILY HISAB &amp; RECOVERY</h1>
+          <p>Date: <strong>${escapeHtml(dateStr)}</strong> &nbsp;|&nbsp; Area: <strong>${escapeHtml(af === 'ALL' ? 'All Areas' : af)}</strong> &nbsp;|&nbsp; Booker / Delivery: <strong>${escapeHtml(bfName)}</strong></p>
+        </div>
+        <table class="print-table">
+          <thead>
+            <tr><th class="ctr">#</th><th>Invoice #</th><th>Shop Name</th><th class="num">Booked</th><th class="num">Return/Closed</th><th class="num">Net Bill</th><th class="num">Cash</th><th class="num">Credit / Bal</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr style="background:#f0fdf4; font-weight:900;">
+              <td colspan="3">CLOSING TOTAL (${tot.bookedCount} Bills)</td>
+              <td class="num">${cur} ${formatPrice(tot.bookedAmt)}</td>
+              <td class="num" style="color:#dc2626;">- ${cur} ${formatPrice(tot.returnAmt)}</td>
+              <td class="num">${cur} ${formatPrice(tot.netSupply)}</td>
+              <td class="num" style="color:#15803d;">${cur} ${formatPrice(tot.cashTotal)}</td>
+              <td class="num" style="color:#c2410c;">${cur} ${formatPrice(tot.creditTotal)}</td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="print-totals-box" style="margin-top:8px; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; width:100%;">
+          <div><div style="font-size:10px;color:#475569;">Booked (${tot.bookedCount})</div><strong>${cur} ${formatPrice(tot.bookedAmt)}</strong></div>
+          <div><div style="font-size:10px;color:#dc2626;">Return / Closed</div><strong style="color:#dc2626;">${cur} ${formatPrice(tot.returnAmt)}</strong></div>
+          <div><div style="font-size:10px;color:#04153d;">Net Supply</div><strong>${cur} ${formatPrice(tot.netSupply)}</strong></div>
+          <div><div style="font-size:10px;color:#15803d;">Cash Collected</div><strong style="color:#15803d;">${cur} ${formatPrice(tot.cashTotal)}</strong></div>
+          <div><div style="font-size:10px;color:#c2410c;">Credit / Balance</div><strong style="color:#c2410c;">${cur} ${formatPrice(tot.creditTotal)}</strong></div>
+        </div>`;
+      printHtmlDocument(html, `Green-Traders-Hisab-${dateStr}`);
     }
 
     // ---- Non-Admin Team User Reports Section ----
