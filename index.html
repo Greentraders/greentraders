@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -467,7 +467,7 @@
       </div>
       <div class="header-actions">
         <button class="btn btn-gold btn-sync-compact" id="btnPwaInstall" style="display:none;" onclick="triggerPwaInstall()">📲 Install</button>
-        <button class="btn btn-outline-white btn-sync-compact" id="btnSyncNow" onclick="manualSync()">🔄 Sync</button>
+        <button class="btn btn-outline-white btn-sync-compact" id="btnSyncNow" onclick="manualSync()">🔄 Sync Now</button>
         <div class="live-clock-box" id="liveClockBox">
           <div class="live-clock-top"><span class="live-clock-dot"></span><span id="liveClockTime">--:--:--</span></div>
           <div class="live-clock-date" id="liveClockDate">---</div>
@@ -518,8 +518,9 @@
         <button class="btn btn-gold btn-sm" onclick="openExpensesModal()">💸 Expenses</button>
         <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Lock Admin</button>
       </div>
-      <div class="admin-bar-status-row">
+      <div class="admin-bar-status-row" style="gap:8px; flex-wrap:wrap;">
         <span class="cloud-pill" id="cloudStatusPill">📴 Local Only</span>
+        <span id="lastSyncedAdminLbl" style="font-size:0.72rem; font-weight:700; color:#334155;">Last synced: Not yet</span>
       </div>
     </div>
 
@@ -543,6 +544,7 @@
 
     <div class="catalog-clock-strip catalogue-only">
       <span id="catalogLiveCount" style="font-size:0.78rem; font-weight:700; color:#475569;">Catalogue</span>
+      <span id="lastSyncedCatalogLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Last synced: Not yet</span>
     </div>
     <div id="productGrid" class="product-grid catalogue-only"></div>
 
@@ -554,7 +556,7 @@
           <div style="font-size:0.74rem; color:#15803d; font-weight:700;" id="userRepProfileSub">My Booking Summary & Invoices</div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnUserRepSync" onclick="syncUserReportsNow()">🔄 Sync</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnUserRepSync" onclick="syncUserReportsNow()">🔄 Sync Now</button>
           <button type="button" class="btn btn-gold btn-sm" onclick="openUserPassModal()">🔑 Change Password</button>
         </div>
       </div>
@@ -972,6 +974,7 @@
             <input type="url" id="setCloudUrl" placeholder="https://your-new-project-default-rtdb.firebaseio.com" />
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;">
               <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="pushAllToCloud()">⬆️ Upload All to Cloud</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="forceFullSyncFromSettings()">🔄 Force Reload Catalogue</button>
               <button type="button" class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="copyColleagueLink()">🔗 Share App Link</button>
             </div>
           </div>
@@ -1370,7 +1373,56 @@
       ];
     }
 
-    let syncInFlight = false, lastAutoSyncAt = 0, pendingExportAction = null;
+    let syncInFlight = false, pendingExportAction = null;
+    const LAST_SYNC_AT_KEY = 'gt_last_synced_at_v1';
+    const LAST_PROD_VER_KEY = 'gt_last_products_ver_v1';
+    const LAST_SET_VER_KEY = 'gt_last_settings_ver_v1';
+    const syncedDatesSession = new Set();
+
+    function getLastSyncedAt() {
+      const v = Number(localStorage.getItem(LAST_SYNC_AT_KEY) || 0);
+      return Number.isFinite(v) && v > 0 ? v : 0;
+    }
+
+    function formatLastSyncedLabel(ts) {
+      if (!ts) return 'Not synced yet';
+      const d = new Date(ts);
+      const today = getTodayDateStr();
+      const dStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const tStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      if (dStr === today) return `Today ${tStr}`;
+      return `${d.toLocaleDateString('en-PK', { day: '2-digit', month: 'short' })} ${tStr}`;
+    }
+
+    function markSyncedNow() {
+      localStorage.setItem(LAST_SYNC_AT_KEY, String(Date.now()));
+      updateLastSyncedUI();
+    }
+
+    function updateLastSyncedUI() {
+      const hasCloud = Boolean(getCloudUrl());
+      const ts = getLastSyncedAt();
+      const formatted = formatLastSyncedLabel(ts);
+      const catLbl = document.getElementById('lastSyncedCatalogLbl');
+      const admLbl = document.getElementById('lastSyncedAdminLbl');
+      const pill = document.getElementById('cloudStatusPill');
+      if (catLbl) {
+        catLbl.textContent = hasCloud ? `Last synced: ${formatted}` : 'Local Cache Only';
+      }
+      if (admLbl) {
+        admLbl.textContent = hasCloud ? `Last synced: ${formatted}` : 'Local Mode';
+      }
+      if (pill) {
+        if (hasCloud) {
+          pill.textContent = ts ? '☁️ Cached • Manual Sync' : '☁️ Cloud Ready';
+          pill.classList.add('live');
+        } else {
+          pill.textContent = '📴 Local Only';
+          pill.classList.remove('live');
+        }
+      }
+      if (typeof updateLoggedBookerUI === 'function') updateLoggedBookerUI();
+    }
 
     function updateLiveClock() {
       checkSessionExpiry();
@@ -1394,24 +1446,50 @@
       return await res.json();
     }
 
-    async function syncFromCloud(silent = true) {
+    async function syncFromCloud(silent = true, forceCatalog = false) {
       const base = getCloudUrl(), pill = document.getElementById('cloudStatusPill');
-      if (!base) { if (pill) { pill.textContent = '📴 Local Only'; pill.classList.remove('live'); } return false; }
+      if (!base) { updateLastSyncedUI(); return false; }
       if (syncInFlight && silent) return false;
       syncInFlight = true;
       try {
         if (pill) pill.textContent = '⏳ Syncing...';
-        const [meta, cloudSettings, cloudProducts, cloudShops, cloudBookers] = await Promise.all([
-          cloudRequest('meta'), cloudRequest('settings'), cloudRequest('products'), cloudRequest('shops'), cloudRequest('bookers')
-        ]);
-        if (!meta && !cloudProducts) {
-          if (pill) { pill.textContent = '☁️ Cloud Empty'; pill.classList.add('live'); }
-          if (!silent) showToast('Cloud khali hai — Admin mein "Upload All to Cloud" dabayein!', 3500);
-          return false;
+        const meta = await cloudRequest('meta');
+        if (!meta && products.length === 0) {
+          const fallbackProd = await cloudRequest('products');
+          if (!fallbackProd) {
+            if (pill) { pill.textContent = '☁️ Cloud Empty'; pill.classList.add('live'); }
+            if (!silent) showToast('Cloud khali hai — Admin mein "Upload All to Cloud" dabayein!', 3500);
+            return false;
+          }
+          const fallbackList = Object.values(fallbackProd);
+          await dbClear('products');
+          for (const p of fallbackList) await dbPut('products', p);
+          products = fallbackList; localStorage.setItem('gt_seeded', '1');
+          sortProductsList(); populateCategoryFilter(); renderProducts();
+          markSyncedNow();
+          if (!silent) showToast(`✅ Synced ${products.length} items!`);
+          return true;
         }
+
+        const remoteProdVer = String(meta?.productsUpdatedAt ?? meta?.updatedAt ?? '');
+        const remoteSetVer = String(meta?.settingsUpdatedAt ?? meta?.updatedAt ?? '');
+        const cachedProdVer = localStorage.getItem(LAST_PROD_VER_KEY) || '';
+        const cachedSetVer = localStorage.getItem(LAST_SET_VER_KEY) || '';
+
+        const needProducts = forceCatalog || products.length === 0 || !remoteProdVer || remoteProdVer !== cachedProdVer;
+        const needSettings = forceCatalog || !settings.bizName || !remoteSetVer || remoteSetVer !== cachedSetVer;
+
+        const [cloudSettings, cloudProducts, cloudShops, cloudBookers] = await Promise.all([
+          needSettings ? cloudRequest('settings') : Promise.resolve(null),
+          needProducts ? cloudRequest('products') : Promise.resolve(null),
+          cloudRequest('shops'),
+          cloudRequest('bookers')
+        ]);
+
         if (cloudSettings && typeof cloudSettings === 'object') {
           settings = { ...settings, ...cloudSettings, key: 'appSettings', cloudUrl: base };
           await dbPut('settings', settings); applySettingsUI();
+          if (remoteSetVer) localStorage.setItem(LAST_SET_VER_KEY, remoteSetVer);
         }
         if (cloudShops && typeof cloudShops === 'object') {
           localStorage.setItem('gt_saved_shops_v1', JSON.stringify({ ...getSavedShopsMap(), ...cloudShops }));
@@ -1422,26 +1500,33 @@
           validateActiveBookerSession(cloudBookers);
           if (isAdminUnlocked && document.getElementById('usersModal')?.classList.contains('open')) renderBookersList();
         }
-        const list = cloudProducts ? Object.values(cloudProducts) : [];
-        await dbClear('products');
-        for (const p of list) await dbPut('products', p);
-        const prevScrollY = window.scrollY;
-        const shopBox = document.getElementById('shopOrdersList');
-        const prevShopScroll = shopBox ? shopBox.scrollTop : 0;
-        products = list; localStorage.setItem('gt_seeded', '1');
-        sortProductsList(); populateCategoryFilter(); renderProducts();
-        requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
-        await refreshTodayOrdersCount();
+        if (needProducts && cloudProducts && typeof cloudProducts === 'object') {
+          const list = Object.values(cloudProducts);
+          await dbClear('products');
+          for (const p of list) await dbPut('products', p);
+          const prevScrollY = window.scrollY;
+          products = list; localStorage.setItem('gt_seeded', '1');
+          sortProductsList(); populateCategoryFilter(); renderProducts();
+          requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
+          if (remoteProdVer) localStorage.setItem(LAST_PROD_VER_KEY, remoteProdVer);
+        } else if (needProducts && cloudProducts === null && forceCatalog) {
+          await dbClear('products');
+          products = [];
+          populateCategoryFilter(); renderProducts();
+        }
+
         if (document.getElementById('dayEndModal')?.classList.contains('open')) {
           await loadOrdersForDate(true);
-          if (shopBox) shopBox.scrollTop = prevShopScroll;
         }
         if (activeTab === 'reports' && !isAdminUnlocked) {
           await loadUserReportsForDate(true);
         }
-        lastAutoSyncAt = Date.now();
-        if (pill) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); }
-        if (!silent) showToast(`✅ Synced ${products.length} items!`);
+        markSyncedNow();
+        if (!silent) {
+          showToast(needProducts
+            ? `✅ Synced ${products.length} items!`
+            : `✅ Up to date (${products.length} cached items)`);
+        }
         return true;
       } catch (err) {
         if (pill) { pill.textContent = '⚠️ Offline'; pill.classList.remove('live'); }
@@ -1453,22 +1538,13 @@
     }
 
     function startAutoSync() {
-      setInterval(() => {
-        checkSessionExpiry();
-        if (!document.body.classList.contains('auth-locked') && getCloudUrl() && document.visibilityState === 'visible' && !syncInFlight) {
-          syncFromCloud(true);
-        }
-      }, 15000);
-      window.addEventListener('focus', () => {
-        checkSessionExpiry();
-        if (!document.body.classList.contains('auth-locked') && getCloudUrl() && Date.now() - lastAutoSyncAt > 4000) syncFromCloud(true);
-      });
+      // On-demand manual sync only: no background polling intervals or tab-focus loops.
+      setInterval(() => { checkSessionExpiry(); }, 30000);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           if (typeof saveUIState === 'function') saveUIState();
         } else if (document.visibilityState === 'visible') {
           checkSessionExpiry();
-          if (!document.body.classList.contains('auth-locked') && getCloudUrl() && Date.now() - lastAutoSyncAt > 4000) syncFromCloud(true);
         }
       });
       window.addEventListener('pagehide', () => { if (typeof saveUIState === 'function') saveUIState(); });
@@ -1489,16 +1565,32 @@
         bookerSession.name = b.name;
         bookerSession.designation = b.designation || 'Order Booker';
         bookerSession.area = b.area || '';
-        const raw = localStorage.getItem(AUTH_SESSION_KEY);
-        if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
+        const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+        if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
         updateLoggedBookerUI();
       }
     }
 
-    async function cloudSaveProduct(item) { if (!getCloudUrl()) return; try { await cloudRequest(`products/${item.id}`, 'PUT', item); await cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() }); } catch (_) {} }
-    async function cloudDeleteProduct(id) { if (!getCloudUrl()) return; try { await cloudRequest(`products/${id}`, 'DELETE'); } catch (_) {} }
-    async function cloudPatchOrder() { if (!getCloudUrl()) return; try { const p = {}; for (let i = 0; i < products.length; i++) p[`${products[i].id}/sortOrder`] = products[i].sortOrder; await cloudRequest('products', 'PATCH', p); } catch (_) {} }
-    async function cloudSaveSettings() { if (!getCloudUrl()) return; try { await cloudRequest('settings', 'PUT', settings); await cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() }); } catch (_) {} }
+    async function touchCloudMeta(kind = 'all') {
+      if (!getCloudUrl()) return;
+      const now = Date.now();
+      const patch = { initialized: true, updatedAt: now };
+      if (kind === 'products' || kind === 'all') {
+        patch.productsUpdatedAt = now;
+        localStorage.setItem(LAST_PROD_VER_KEY, String(now));
+      }
+      if (kind === 'settings' || kind === 'all') {
+        patch.settingsUpdatedAt = now;
+        localStorage.setItem(LAST_SET_VER_KEY, String(now));
+      }
+      try { await cloudRequest('meta', 'PATCH', patch); } catch (_) {}
+      markSyncedNow();
+    }
+
+    async function cloudSaveProduct(item) { if (!getCloudUrl()) return; try { await cloudRequest(`products/${item.id}`, 'PUT', item); await touchCloudMeta('products'); } catch (_) {} }
+    async function cloudDeleteProduct(id) { if (!getCloudUrl()) return; try { await cloudRequest(`products/${id}`, 'DELETE'); await touchCloudMeta('products'); } catch (_) {} }
+    async function cloudPatchOrder() { if (!getCloudUrl()) return; try { const p = {}; for (let i = 0; i < products.length; i++) p[`${products[i].id}/sortOrder`] = products[i].sortOrder; await cloudRequest('products', 'PATCH', p); await touchCloudMeta('products'); } catch (_) {} }
+    async function cloudSaveSettings() { if (!getCloudUrl()) return; try { await cloudRequest('settings', 'PUT', settings); await touchCloudMeta('settings'); } catch (_) {} }
 
     async function pushAllToCloud() {
       const inputUrl = cleanCloudUrl(document.getElementById('setCloudUrl').value || DEFAULT_CLOUD_URL);
@@ -1511,7 +1603,7 @@
         await cloudRequest('products', 'PUT', prodMap);
         await cloudRequest('shops', 'PUT', getSavedShopsMap());
         await cloudRequest('bookers', 'PUT', getBookersMap());
-        await cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() });
+        await touchCloudMeta('all');
         applySettingsUI(); showToast(`✅ ${products.length} products & Bookers Cloud par upload ho gaye!`);
       } catch (err) { alert('Upload Failed: ' + (err.message || err)); }
     }
@@ -1525,7 +1617,20 @@
 
     async function manualSync() {
       const btn = document.getElementById('btnSyncNow'); btn.disabled = true; btn.textContent = '⏳';
-      try { await syncFromCloud(false); } finally { btn.disabled = false; btn.textContent = '🔄 Sync'; }
+      try {
+        const ok = await syncFromCloud(false, false);
+        if (ok) {
+          const today = getTodayDateStr();
+          await syncOrdersForDateFromCloud(today);
+          await refreshTodayOrdersCount();
+        }
+      } finally { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
+    }
+
+    async function forceFullSyncFromSettings() {
+      if (!isAdminUnlocked) return;
+      if (!getCloudUrl()) { alert('Pehle Firebase Cloud URL save karein!'); return; }
+      await syncFromCloud(false, true);
     }
 
     function getSavedShopsMap() { try { return JSON.parse(localStorage.getItem('gt_saved_shops_v1') || '{}'); } catch (_) { return {}; } }
@@ -1713,7 +1818,8 @@
       if (!restored) switchTab('customer');
       if (!appInitializedAfterLogin) { initDragAndDrop(); initViewerSwipe(); appInitializedAfterLogin = true; }
       refreshTodayOrdersCount();
-      if (getCloudUrl()) syncFromCloud(true);
+      updateLastSyncedUI();
+      if (products.length === 0 && getCloudUrl()) syncFromCloud(true, true);
     }
 
     async function init() {
@@ -1728,6 +1834,7 @@
 
       updateLiveClock(); setInterval(updateLiveClock, 1000);
       applySettingsUI();
+      updateLastSyncedUI();
       initPwaSupport();
       startAutoSync();
 
@@ -1736,12 +1843,6 @@
         await loadProductsAndBootUI(true);
       } else {
         document.body.classList.add('auth-locked');
-        if (getCloudUrl()) {
-          Promise.all([cloudRequest('settings').catch(() => null), cloudRequest('bookers').catch(() => null)]).then(async ([cs, cb]) => {
-            if (cs && typeof cs === 'object') { settings = { ...settings, ...cs, key: 'appSettings', cloudUrl: getCloudUrl() }; await dbPut('settings', settings); applySettingsUI(); }
-            if (cb && typeof cb === 'object') saveBookersMap(cb);
-          });
-        }
         setTimeout(() => { const el = document.getElementById('gateUserInput'); if (el) el.focus(); }, 120);
       }
     }
@@ -1763,8 +1864,8 @@
         if (btn) btn.style.display = 'none';
         showToast('✅ Green Traders App installed!');
       });
-      window.addEventListener('offline', () => showToast('📴 Offline Mode — Local data active', 3000));
-      window.addEventListener('online', () => showToast('🌐 Online! Syncing...', 2000));
+      window.addEventListener('offline', () => showToast('📴 Offline Mode — Local cache active', 3000));
+      window.addEventListener('online', () => showToast('🌐 Back online! Tap "Sync Now" to update.', 2500));
     }
 
     async function triggerPwaInstall() {
@@ -1822,20 +1923,26 @@
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking...'; }
 
       try {
-        if (getCloudUrl()) {
-          const [cs, cb] = await Promise.all([
-            cloudRequest('settings').catch(() => null),
+        let adminId = String(settings.adminId || DEFAULT_ADMIN_ID).trim().toLowerCase();
+        let adminPin = String(settings.adminPin || DEFAULT_ADMIN_PASS).trim();
+        let map = getBookersMap();
+        let foundLocal = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
+
+        if (getCloudUrl() && u !== adminId && !foundLocal) {
+          const [remoteAdminId, remoteAdminPin, cb] = await Promise.all([
+            cloudRequest('settings/adminId').catch(() => null),
+            cloudRequest('settings/adminPin').catch(() => null),
             cloudRequest('bookers').catch(() => null)
           ]);
-          if (cs && typeof cs === 'object') {
-            settings = { ...settings, ...cs, key: 'appSettings', cloudUrl: getCloudUrl() };
-            await dbPut('settings', settings);
-          }
-          if (cb && typeof cb === 'object') saveBookersMap(cb);
+          if (remoteAdminId) { settings.adminId = String(remoteAdminId); adminId = settings.adminId.trim().toLowerCase(); }
+          if (remoteAdminPin) { settings.adminPin = String(remoteAdminPin); adminPin = settings.adminPin.trim(); }
+          if (remoteAdminId || remoteAdminPin) await dbPut('settings', settings);
+          if (cb && typeof cb === 'object') { saveBookersMap(cb); map = cb; }
+        } else if (getCloudUrl() && u === adminId && p !== adminPin) {
+          const remoteAdminPin = await cloudRequest('settings/adminPin').catch(() => null);
+          if (remoteAdminPin) { settings.adminPin = String(remoteAdminPin); adminPin = settings.adminPin.trim(); await dbPut('settings', settings); }
         }
 
-        const adminId = String(settings.adminId || DEFAULT_ADMIN_ID).trim().toLowerCase();
-        const adminPin = String(settings.adminPin || DEFAULT_ADMIN_PASS).trim();
         if (u === adminId && p === adminPin) {
           isAdminUnlocked = true; bookerSession = null;
           saveAuthSession('admin');
@@ -1848,7 +1955,6 @@
           return;
         }
 
-        const map = getBookersMap();
         const found = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
         if (found) {
           isAdminUnlocked = false;
@@ -1956,9 +2062,12 @@
       const repName = document.getElementById('userRepProfileName');
       const repSub = document.getElementById('userRepProfileSub');
       if (repName && info) repName.textContent = `👤 ${info.name} (${info.designation})`;
-      if (repSub) repSub.textContent = bookerSession
-        ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username} • Auto-Sync Active`
-        : 'My Booking Summary & Invoices';
+      if (repSub) {
+        const tsText = formatLastSyncedLabel(getLastSyncedAt());
+        repSub.textContent = bookerSession
+          ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username} • Last Synced: ${tsText}`
+          : `Last Synced: ${tsText}`;
+      }
     }
 
     function switchTab(mode) {
@@ -1989,7 +2098,8 @@
       if (mode === 'reports' && !isAdminUnlocked && !isRestoringUIState) {
         const dInp = document.getElementById('userReportDate');
         if (dInp && !dInp.value) dInp.value = getTodayDateStr();
-        loadUserReportsForDate(true);
+        const rDate = dInp ? dInp.value : getTodayDateStr();
+        loadUserReportsForDate(!syncedDatesSession.has('orders:' + rDate));
       }
       saveUIState();
     }
@@ -2022,7 +2132,10 @@
 
     async function openUsersModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
-      if (getCloudUrl()) { try { const cb = await cloudRequest('bookers'); if (cb && typeof cb === 'object') saveBookersMap(cb); } catch (_) {} }
+      const localMap = getBookersMap();
+      if (getCloudUrl() && Object.keys(localMap).length === 0) {
+        try { const cb = await cloudRequest('bookers'); if (cb && typeof cb === 'object') saveBookersMap(cb); } catch (_) {}
+      }
       renderBookersList(); openModal('usersModal');
     }
 
@@ -2042,7 +2155,7 @@
       if (getCloudUrl()) {
         try {
           await cloudRequest(`bookers/${id}`, 'PUT', userObj);
-          await cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() });
+          await touchCloudMeta('bookers');
         } catch (_) { showToast('Saved locally (Cloud offline)'); }
       }
       e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${designation}) ready!`);
@@ -2074,7 +2187,7 @@
       b.designation = nd.trim(); map[id] = b; saveBookersMap(map);
       if (getCloudUrl()) {
         cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
-        cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() }).catch(() => {});
+        touchCloudMeta('bookers').catch(() => {});
       }
       renderBookersList(); showToast(`✅ Designation updated: ${b.designation}`);
     }
@@ -2086,7 +2199,7 @@
       b.password = np.trim(); map[id] = b; saveBookersMap(map);
       if (getCloudUrl()) {
         cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
-        cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() }).catch(() => {});
+        touchCloudMeta('bookers').catch(() => {});
       }
       renderBookersList(); showToast('Password updated!');
     }
@@ -2151,18 +2264,18 @@
 
         bookerSession.password = newP;
         try {
-          const raw = localStorage.getItem(AUTH_SESSION_KEY);
+          const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
           if (raw) {
             const s = JSON.parse(raw);
             s.booker = bookerSession;
-            localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
+            sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
           }
         } catch (_) {}
 
         if (getCloudUrl()) {
           try {
             await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', latest);
-            await cloudRequest('meta', 'PUT', { initialized: true, updatedAt: Date.now() });
+            await touchCloudMeta('bookers');
           } catch (_) {
             showToast('Password locally save hua (Cloud offline)');
             closeModal('userPassModal');
@@ -2640,6 +2753,7 @@
         for (const co of Object.values(cloudMap)) {
           if (co && co.id) await dbPut('orders', { ...co, pendingSync: false });
         }
+        syncedDatesSession.add('orders:' + dateStr);
       } catch (_) {}
     }
 
@@ -2720,6 +2834,7 @@
         for (const co of Object.values(cloudMap)) {
           if (co && co.id) await dbPut(storeName, { ...co, pendingSync: false });
         }
+        syncedDatesSession.add(`${cloudRoot}:${dateStr}`);
       } catch (_) {}
     }
 
@@ -2772,7 +2887,6 @@
 
     async function refreshTodayOrdersCount() {
       const today = getTodayDateStr();
-      await syncOrdersForDateFromCloud(today);
       const allLocal = await dbGetAll('orders');
       const list = await assignMissingInvoiceNumbers(allLocal.filter(o => o.date === today), today);
       const visible = isAdminUnlocked ? list : (bookerSession ? list.filter(o => o.bookerId === bookerSession.id) : []);
@@ -2788,7 +2902,9 @@
       if (fInp && !fInp.value) fInp.value = getTodayDateStr();
       if (tInp && !tInp.value) tInp.value = fInp ? fInp.value : getTodayDateStr();
       const invSearch = document.getElementById('reportInvoiceSearch'); if (invSearch) invSearch.value = '';
-      await loadOrdersForDate(true); openModal('dayEndModal');
+      const dates = enumerateDateRange(fInp.value, tInp.value);
+      const needFetch = dates.some(d => !syncedDatesSession.has('orders:' + d));
+      await loadOrdersForDate(needFetch); openModal('dayEndModal');
     }
 
     function switchReportTab(tab) {
@@ -2807,6 +2923,7 @@
       const dates = enumerateDateRange(fromStr, toStr);
       if (fetchCloud) {
         await Promise.all(dates.map(d => syncOrdersForDateFromCloud(d)));
+        if (getCloudUrl()) markSyncedNow();
       }
       const all = await dbGetAll('orders');
       const merged = [];
@@ -2984,7 +3101,9 @@
       if (t && !t.value) t.value = f.value;
       if (pf && !pf.value) pf.value = f.value;
       if (pt && !pt.value) pt.value = t.value;
-      await loadHisabData(true);
+      const dates = enumerateDateRange(f.value, t.value);
+      const needFetch = dates.some(d => !syncedDatesSession.has('orders:' + d) || !syncedDatesSession.has('hisab:' + d));
+      await loadHisabData(needFetch);
       switchHisabSubTab(hisabActiveSubTab);
       setHisabPendingScope(hisabPendingScope);
       openModal('hisabModal');
@@ -3016,6 +3135,11 @@
       await loadHisabData(true);
     }
 
+    async function syncHisabForDatesFromCloud(dates) {
+      if (!getCloudUrl()) return;
+      await Promise.all(dates.map(d => syncStoreForDateFromCloud('hisab', 'hisab', d)));
+    }
+
     async function syncAllHisabFromCloud() {
       if (!getCloudUrl()) return;
       try {
@@ -3024,6 +3148,7 @@
           const neededOrderDates = new Set();
           for (const [dateKey, dateMap] of Object.entries(tree)) {
             if (!dateMap || typeof dateMap !== 'object') continue;
+            syncedDatesSession.add('hisab:' + dateKey);
             for (const entry of Object.values(dateMap)) {
               if (entry && entry.id) {
                 const normalized = { ...entry, date: entry.orderDate || entry.date || dateKey, pendingSync: false };
@@ -3052,7 +3177,9 @@
       if (fetchCloud) {
         await Promise.all([
           ...dates.map(d => syncOrdersForDateFromCloud(d)),
-          syncAllHisabFromCloud()
+          hisabActiveSubTab === 'pending' && hisabPendingScope === 'all'
+            ? syncAllHisabFromCloud()
+            : syncHisabForDatesFromCloud(dates)
         ]);
       }
       const [allOrd, allHisab] = await Promise.all([dbGetAll('orders'), dbGetAll('hisab')]);
@@ -3825,7 +3952,9 @@
       if (t && !t.value) t.value = f.value;
       if (d && !d.value) d.value = getTodayDateStr();
       resetExpenseForm();
-      await loadExpensesRange(true);
+      const expDates = enumerateDateRange(f.value, t.value);
+      const needExp = expDates.some(d => !syncedDatesSession.has('expenses:' + d));
+      await loadExpensesRange(needExp);
       openModal('expensesModal');
     }
 
@@ -3981,10 +4110,10 @@
       const btn = document.getElementById('btnUserRepSync');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
       try {
-        await syncFromCloud(false);
+        await syncFromCloud(false, false);
         await loadUserReportsForDate(true);
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync'; }
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
       }
     }
 
@@ -4002,7 +4131,10 @@
       const dInp = document.getElementById('userReportDate');
       const dateStr = (dInp && dInp.value) ? dInp.value : getTodayDateStr();
       if (dInp && !dInp.value) dInp.value = dateStr;
-      if (fetchCloud) await syncOrdersForDateFromCloud(dateStr);
+      if (fetchCloud) {
+        await syncOrdersForDateFromCloud(dateStr);
+        if (getCloudUrl()) markSyncedNow();
+      }
       const all = await dbGetAll('orders');
       const allForDate = await assignMissingInvoiceNumbers(all.filter(o => o.date === dateStr), dateStr);
       userReportOrders = allForDate.filter(o => o.bookerId === bookerSession.id);
@@ -4792,7 +4924,7 @@
       if (!isAdminUnlocked) return;
       const next = !products.every(p => p.included !== false);
       for (const p of products) { p.included = next; await dbPut('products', p); }
-      renderProducts(); if (getCloudUrl()) { const patch = {}; for (const p of products) patch[`${p.id}/included`] = p.included; cloudRequest('products', 'PATCH', patch).catch(() => {}); }
+      renderProducts(); if (getCloudUrl()) { const patch = {}; for (const p of products) patch[`${p.id}/included`] = p.included; cloudRequest('products', 'PATCH', patch).then(() => touchCloudMeta('products')).catch(() => {}); }
     }
 
     function openSettingsModal() {
@@ -4827,7 +4959,7 @@
       if (!isAdminUnlocked) return;
       if (!confirm('Delete ALL products?')) return;
       await dbClear('products'); products = []; selectedForMove.clear(); updateMultiMoveBar(); localStorage.setItem('gt_seeded', '1');
-      if (getCloudUrl()) cloudRequest('products', 'DELETE').catch(() => {});
+      if (getCloudUrl()) cloudRequest('products', 'DELETE').then(() => touchCloudMeta('products')).catch(() => {});
       populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast('Cleared.');
     }
 
