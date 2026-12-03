@@ -3044,12 +3044,11 @@
           ? Math.min(bookedTotal, Math.max(0, Math.round(Number(hEntry.returnTotal || 0))))
           : 0;
       const netSupply = Math.max(0, bookedTotal - returnTotal);
-      const defaultPending = (order?.paymentType || 'Cash') !== 'Cash';
       const cashCollected = netSupply === 0
         ? 0
         : hEntry
           ? Math.min(netSupply, Math.max(0, Math.round(Number(hEntry.cashCollected || 0))))
-          : (defaultPending ? 0 : netSupply);
+          : 0;
       const pendingAmount = Math.max(0, netSupply - cashCollected);
       const pm = calcOrderProfitMetrics(order, hEntry);
       const status = netSupply === 0 ? 'Returned' : (pendingAmount > 0 ? 'Pending' : 'Settled');
@@ -3195,7 +3194,7 @@
                 </div>
                 ${retTxt ? `<div style="font-size:0.73rem; color:#b91c1c; background:#fee2e2; border-radius:6px; padding:4px 7px; margin-bottom:5px;">↩️ Return: ${retTxt}${r.returnReason && !r.shopClosed ? ` (${escapeHtml(r.returnReason)})` : ''}</div>` : ''}
                 <div class="hisab-pay-row">
-                  <div class="form-group"><label>💵 Collected Cash (${cur})</label><input type="number" min="0" max="${r.netSupply}" value="${escapeHtml(curCash)}" oninput="onHisabCashInput('${o.id}', this.value, ${r.netSupply})" ${(r.netSupply === 0 || r.locked) ? 'disabled' : ''} /></div>
+                  <div class="form-group"><label>💵 Collected Cash (${cur})</label><input type="number" min="0" max="${r.netSupply}" value="${escapeHtml(curCash)}" onfocus="if(this.value==='0')this.select()" oninput="onHisabCashInput('${o.id}', this.value, ${r.netSupply})" ${(r.netSupply === 0 || r.locked) ? 'disabled' : ''} /></div>
                   <div class="form-group"><label>⏳ Pending Balance</label><input type="text" id="hPendInp_${escapeHtml(o.id)}" readonly value="${cur} ${formatPrice(livePend)}" style="background:#f8fafc; font-weight:800; color:${livePend > 0 ? '#b45309' : '#15803d'};" /></div>
                 </div>
                 <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
