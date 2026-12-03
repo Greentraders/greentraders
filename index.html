@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#064e3b" />
+  <meta name="theme-color" content="#04153d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GreenTraders" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="pwa-192x192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>GREEN TRADERS - Catalogue & Orders</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
   <style>
@@ -418,8 +425,8 @@
       <div class="auth-gate-head">
         <div class="gate-crest-wrap">
           <div class="gate-crest-inner">
-            <img id="gateLogoImg" style="display:none;" alt="Green Traders" />
-            <span id="gateLogoFallback" class="gate-crest-fallback">GT</span>
+            <img id="gateLogoImg" src="pwa-192x192.png" onerror="this.style.display='none';document.getElementById('gateLogoFallback').style.display='inline-block';" alt="Green Traders" />
+            <span id="gateLogoFallback" class="gate-crest-fallback" style="display:none;">GT</span>
           </div>
         </div>
         <h2 id="gateBizName">Welcome To Green Traders</h2>
@@ -444,7 +451,7 @@
         </div>
         <div id="gateLoginErr" class="auth-err" style="background:rgba(220,38,38,0.22); border-color:rgba(248,113,113,0.55); color:#fecaca;">❌ ID ya Password galat hai (ya account block hai)!</div>
         <button type="submit" id="btnGateLogin" class="btn-gate-glow">🔓 Login Karein</button>
-        <p class="gate-session-note">⏱️ Security Rule: Sab users ke liye session <strong>1 ghanta (1 Hour)</strong> baad khud auto-logout ho jayega.</p>
+        <p class="gate-session-note">🔒 Security Rule: App open hote hi Admin ya User ID &amp; Password laazmi darj karein (1 Hour Active Session).</p>
       </form>
     </div>
   </div>
@@ -452,13 +459,14 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand-info">
-        <img id="headerLogo" class="brand-logo" style="display:none;" alt="Green Traders Logo" />
+        <img id="headerLogo" class="brand-logo" src="pwa-192x192.png" onerror="this.style.display='none';" alt="Green Traders Logo" />
         <div class="brand-text">
           <h1 id="headerBizName">GREEN TRADERS</h1>
           <p id="headerBizSub">Shaheenabad Gujranwala Pakistan | 03015140572 / 03030930726 / 03016460454</p>
         </div>
       </div>
       <div class="header-actions">
+        <button class="btn btn-gold btn-sync-compact" id="btnPwaInstall" style="display:none;" onclick="triggerPwaInstall()">📲 Install</button>
         <button class="btn btn-outline-white btn-sync-compact" id="btnSyncNow" onclick="manualSync()">🔄 Sync</button>
         <div class="live-clock-box" id="liveClockBox">
           <div class="live-clock-top"><span class="live-clock-dot"></span><span id="liveClockTime">--:--:--</span></div>
@@ -1233,18 +1241,19 @@
     function saveAuthSession(role, bookerObj = null) {
       const now = Date.now();
       const payload = { role, booker: bookerObj || null, loggedInAt: now, expiresAt: now + AUTH_TTL_MS };
-      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(payload));
+      sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(payload));
     }
     function clearAuthSession() {
       isAdminUnlocked = false;
       bookerSession = null;
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
       localStorage.removeItem(AUTH_SESSION_KEY);
       localStorage.removeItem('gt_admin_session');
       localStorage.removeItem('gt_booker_session');
     }
     function restoreAuthSession() {
       try {
-        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
         if (!raw) return false;
         const s = JSON.parse(raw);
         if (!s || !s.expiresAt) { clearAuthSession(); return false; }
@@ -1719,6 +1728,7 @@
 
       updateLiveClock(); setInterval(updateLiveClock, 1000);
       applySettingsUI();
+      initPwaSupport();
       startAutoSync();
 
       if (restoreAuthSession()) {
@@ -1733,6 +1743,41 @@
           });
         }
         setTimeout(() => { const el = document.getElementById('gateUserInput'); if (el) el.focus(); }, 120);
+      }
+    }
+
+    let deferredPwaPrompt = null;
+    function initPwaSupport() {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const btn = document.getElementById('btnPwaInstall');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        if (btn && !isStandalone) btn.style.display = 'inline-flex';
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPwaPrompt = null;
+        if (btn) btn.style.display = 'none';
+        showToast('✅ Green Traders App installed!');
+      });
+      window.addEventListener('offline', () => showToast('📴 Offline Mode — Local data active', 3000));
+      window.addEventListener('online', () => showToast('🌐 Online! Syncing...', 2000));
+    }
+
+    async function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        await deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredPwaPrompt = null;
+          const btn = document.getElementById('btnPwaInstall');
+          if (btn) btn.style.display = 'none';
+        }
+      } else {
+        showToast('Chrome menu (⋮) → Install App / Add to Home Screen dabayein', 3500);
       }
     }
 
@@ -2143,15 +2188,19 @@
       document.getElementById('headerBizName').textContent = settings.bizName;
       document.getElementById('headerBizSub').textContent = [settings.city, settings.phone].filter(Boolean).join(' | ');
       const logoEl = document.getElementById('headerLogo');
-      if (settings.logo) { logoEl.src = settings.logo; logoEl.style.display = 'block'; } else logoEl.style.display = 'none';
+      if (logoEl) {
+        logoEl.src = settings.logo || 'pwa-192x192.png';
+        logoEl.style.display = 'block';
+      }
       const gateBiz = document.getElementById('gateBizName'), gateSub = document.getElementById('gateBizSub'), gateLogo = document.getElementById('gateLogoImg'), gateFb = document.getElementById('gateLogoFallback');
       const rawBiz = (settings.bizName || '').trim();
       const displayBiz = (!rawBiz || rawBiz.replace(/\s+/g, '').toLowerCase() === 'greentraders') ? 'Green Traders' : rawBiz;
       if (gateBiz) gateBiz.textContent = `Welcome To ${displayBiz}`;
       if (gateSub) gateSub.textContent = settings.city || 'Shaheenabad Gujranwala Pakistan';
       if (gateLogo) {
-        if (settings.logo) { gateLogo.src = settings.logo; gateLogo.style.display = 'block'; if (gateFb) gateFb.style.display = 'none'; }
-        else { gateLogo.style.display = 'none'; if (gateFb) gateFb.style.display = 'inline-block'; }
+        gateLogo.src = settings.logo || 'pwa-192x192.png';
+        gateLogo.style.display = 'block';
+        if (gateFb) gateFb.style.display = 'none';
       }
       const pill = document.getElementById('cloudStatusPill');
       if (pill) { if (getCloudUrl()) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); } else { pill.textContent = '📴 Local Only'; pill.classList.remove('live'); } }
