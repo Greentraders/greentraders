@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.greentraders.twa",
-        "sha256_cert_fingerprints": ["E0:9A:96:93:3C:62:92:52:CC:AE:AE:79:37:AF:D9:83:B1:0A:20:7C:3B:47:F9:13:D2:D1:3F:A9:E3:71:0A:76"]
-      }
-    }]
