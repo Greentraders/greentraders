@@ -204,6 +204,23 @@
     .empty-state { text-align:center; padding:48px 16px; background:#fff; border-radius:12px; color:var(--muted); }
 
     .catalog-clock-strip { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .sync-status-card { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+    .sync-status-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .sync-pending-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+    .sync-pending-tile { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:6px 8px; text-align:center; }
+    .sync-pending-tile span { display:block; font-size:0.66rem; color:#64748b; font-weight:700; }
+    .sync-pending-tile strong { font-size:0.95rem; color:#04153d; font-weight:900; }
+    .sync-choice-btn { width:100%; text-align:left; border:1.5px solid #cbd5e1; border-radius:12px; padding:11px 12px; background:#fff; cursor:pointer; display:flex; flex-direction:column; gap:3px; transition:border-color 0.14s, background 0.14s; }
+    .sync-choice-btn.primary { border-color:#16a34a; background:#f0fdf4; }
+    .sync-choice-btn.secondary { border-color:#93c5fd; background:#eff6ff; }
+    .sync-choice-btn:active { transform:scale(0.99); }
+    .sync-choice-title { font-size:0.92rem; font-weight:800; color:#0f172a; display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .sync-choice-sub { font-size:0.74rem; color:#475569; line-height:1.35; }
+    .sync-history-box { max-height:175px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:10px; background:#f8fafc; padding:6px; display:flex; flex-direction:column; gap:5px; }
+    .sync-history-item { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:7px 9px; font-size:0.74rem; }
+    .sync-history-head { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px; font-weight:800; color:#0f172a; }
+    .sync-mode-badge { font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:999px; background:#dcfce7; color:#15803d; }
+    .sync-mode-badge.all { background:#dbeafe; color:#1d4ed8; }
     .live-clock-box { display:inline-flex; flex-direction:column; align-items:flex-end; justify-content:center; background:rgba(2,11,36,0.82); color:#dcfce7; border:1px solid rgba(34,197,94,0.75); border-radius:7px; padding:3px 7px; line-height:1.1; font-variant-numeric:tabular-nums; white-space:nowrap; }
     .live-clock-top { display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:#86efac; }
     .live-clock-date { font-size:0.58rem; font-weight:600; color:#cbd5e1; margin-top:1px; }
@@ -518,10 +535,6 @@
         <button class="btn btn-gold btn-sm" onclick="openExpensesModal()">💸 Expenses</button>
         <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Lock Admin</button>
       </div>
-      <div class="admin-bar-status-row" style="gap:8px; flex-wrap:wrap;">
-        <span class="cloud-pill" id="cloudStatusPill">📴 Offline Mode</span>
-        <span id="lastSyncedAdminLbl" style="font-size:0.72rem; font-weight:700; color:#334155;">Offline Mode • Last synced: Not yet</span>
-      </div>
     </div>
 
     <div class="multi-move-banner admin-only">
@@ -544,7 +557,6 @@
 
     <div class="catalog-clock-strip catalogue-only">
       <span id="catalogLiveCount" style="font-size:0.78rem; font-weight:700; color:#475569;">Catalogue</span>
-      <span id="lastSyncedCatalogLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Offline Mode • Last synced: Not yet</span>
     </div>
     <div id="productGrid" class="product-grid catalogue-only"></div>
 
@@ -1194,6 +1206,44 @@
       </div>
     </div>
   </div>
+  <!-- Sync Choice & History Modal -->
+  <div class="modal-backdrop" id="syncMenuModal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header"><h2>🔄 Cloud Sync &amp; Status</h2><button class="close-btn" onclick="closeModal('syncMenuModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="sync-status-card">
+          <div class="sync-status-top">
+            <span class="cloud-pill" id="syncModalStatusPill">📴 Offline Mode</span>
+            <span id="syncModalLastSyncedLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Offline Mode • Last synced: Not yet</span>
+          </div>
+          <div class="sync-pending-grid">
+            <div class="sync-pending-tile"><span>Products (New/Edit)</span><strong id="syncPendProdCount">0</strong></div>
+            <div class="sync-pending-tile"><span>Today Pending</span><strong id="syncPendTodayCount">0</strong></div>
+            <div class="sync-pending-tile" style="background:#fffbeb;border-color:#fde68a;"><span>Past-Date Edits</span><strong id="syncPendPastCount" style="color:#b45309;">0</strong></div>
+          </div>
+        </div>
+
+        <button type="button" class="sync-choice-btn primary" id="btnSyncChoiceNeeded" onclick="runSyncChoice('needed')">
+          <div class="sync-choice-title"><span>⚡ Sync Needed (Today &amp; New Changes)</span><span style="font-size:0.76rem;color:#15803d;">Fast</span></div>
+          <div class="sync-choice-sub" id="syncNeededDesc">Sirf aaj ke orders/hisab/expenses aur naye ya edited products sync karein — purani dates re-upload nahi hongi.</div>
+        </button>
+
+        <button type="button" class="sync-choice-btn secondary" id="btnSyncChoiceAll" onclick="runSyncChoice('all')">
+          <div class="sync-choice-title"><span>🗂️ Sync All (Include Past Edits)</span><span style="font-size:0.76rem;color:#1d4ed8;">Full Check</span></div>
+          <div class="sync-choice-sub">Aaj ke sath pichli dates par ki gayi modifications aur pending records bhi check aur Firebase par sync karein.</div>
+        </button>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+          <strong style="font-size:0.8rem; color:#334155;">🕒 Sync History</strong>
+          <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="clearSyncHistory()">Clear</button>
+        </div>
+        <div id="syncHistoryList" class="sync-history-box">
+          <p style="text-align:center;color:#64748b;font-size:0.76rem;padding:12px;">Abhi koi sync record nahi hai.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Sync Now Password Modal -->
   <div class="modal-backdrop" id="syncPassModal">
     <div class="modal" style="max-width:360px;">
@@ -1403,8 +1453,16 @@
     const LAST_SYNC_AT_KEY = 'gt_last_synced_at_v1';
     const LAST_PROD_VER_KEY = 'gt_last_products_ver_v1';
     const LAST_SET_VER_KEY = 'gt_last_settings_ver_v1';
+    const LAST_SHOPS_VER_KEY = 'gt_last_shops_ver_v1';
+    const LAST_BOOKERS_VER_KEY = 'gt_last_bookers_ver_v1';
     const PENDING_DELETES_KEY = 'gt_pending_deletes_v1';
     const PENDING_FLAGS_KEY = 'gt_pending_sync_flags_v1';
+    const PENDING_PROD_IDS_KEY = 'gt_pending_product_ids_v1';
+    const PENDING_PROD_PATCHES_KEY = 'gt_pending_prod_patches_v1';
+    const PENDING_SHOP_KEYS_KEY = 'gt_pending_shop_keys_v1';
+    const PENDING_BOOKER_IDS_KEY = 'gt_pending_booker_ids_v1';
+    const SYNC_HISTORY_KEY = 'gt_sync_history_v1';
+    const DATE_SYNC_MAP_KEY = 'gt_date_sync_map_v1';
     const syncedDatesSession = new Set();
 
     function getPendingDeletes() {
@@ -1436,6 +1494,73 @@
       const f = getPendingSyncFlags();
       if (val) f[name] = true; else delete f[name];
       localStorage.setItem(PENDING_FLAGS_KEY, JSON.stringify(f));
+    }
+
+    function getPendingIdList(key) {
+      try { const a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+    }
+    function setPendingIdList(key, arr) { localStorage.setItem(key, JSON.stringify([...new Set(arr.filter(Boolean))])); }
+    function queuePendingProductId(id) {
+      if (!id) return;
+      const list = getPendingIdList(PENDING_PROD_IDS_KEY);
+      if (!list.includes(id)) { list.push(id); setPendingIdList(PENDING_PROD_IDS_KEY, list); }
+      const d = getPendingDeletes();
+      if (d.products.includes(id)) { d.products = d.products.filter(x => x !== id); savePendingDeletes(d); }
+    }
+    function unqueuePendingProductId(id) {
+      const list = getPendingIdList(PENDING_PROD_IDS_KEY).filter(x => x !== id);
+      setPendingIdList(PENDING_PROD_IDS_KEY, list);
+      const patches = getPendingProdPatches();
+      delete patches[`${id}/included`];
+      delete patches[`${id}/sortOrder`];
+      localStorage.setItem(PENDING_PROD_PATCHES_KEY, JSON.stringify(patches));
+    }
+    function getPendingProdPatches() {
+      try { const o = JSON.parse(localStorage.getItem(PENDING_PROD_PATCHES_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (_) { return {}; }
+    }
+    function queuePendingProductPatch(id, field, val) {
+      if (!id) return;
+      const patches = getPendingProdPatches();
+      patches[`${id}/${field}`] = val;
+      localStorage.setItem(PENDING_PROD_PATCHES_KEY, JSON.stringify(patches));
+    }
+    function queuePendingShopKey(key) {
+      if (!key) return;
+      const list = getPendingIdList(PENDING_SHOP_KEYS_KEY);
+      if (!list.includes(key)) { list.push(key); setPendingIdList(PENDING_SHOP_KEYS_KEY, list); }
+    }
+    function queuePendingBookerId(id) {
+      if (!id) return;
+      const list = getPendingIdList(PENDING_BOOKER_IDS_KEY);
+      if (!list.includes(id)) { list.push(id); setPendingIdList(PENDING_BOOKER_IDS_KEY, list); }
+      const d = getPendingDeletes();
+      if (d.bookers.includes(id)) { d.bookers = d.bookers.filter(x => x !== id); savePendingDeletes(d); }
+    }
+    function unqueuePendingBookerId(id) {
+      setPendingIdList(PENDING_BOOKER_IDS_KEY, getPendingIdList(PENDING_BOOKER_IDS_KEY).filter(x => x !== id));
+    }
+
+    function getDateSyncMap() {
+      try { const o = JSON.parse(localStorage.getItem(DATE_SYNC_MAP_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (_) { return {}; }
+    }
+    function markDateSynced(dateStr) {
+      if (!dateStr) return;
+      const m = getDateSyncMap();
+      m[dateStr] = Date.now();
+      localStorage.setItem(DATE_SYNC_MAP_KEY, JSON.stringify(m));
+    }
+    function getSyncHistory() {
+      try { const a = JSON.parse(localStorage.getItem(SYNC_HISTORY_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+    }
+    function addSyncHistoryEntry(mode, summary) {
+      const list = getSyncHistory();
+      list.unshift({ id: 'sh-' + Date.now(), at: Date.now(), mode, summary });
+      localStorage.setItem(SYNC_HISTORY_KEY, JSON.stringify(list.slice(0, 15)));
+      renderSyncMenuStatusAndHistory();
+    }
+    function clearSyncHistory() {
+      localStorage.removeItem(SYNC_HISTORY_KEY);
+      renderSyncMenuStatusAndHistory();
     }
 
     function toggleSyncPassVis() {
@@ -1493,28 +1618,85 @@
     }
 
     function updateLastSyncedUI() {
+      renderSyncMenuStatusAndHistory();
+      if (typeof updateLoggedBookerUI === 'function') updateLoggedBookerUI();
+    }
+
+    async function refreshSyncPendingCounters() {
+      const today = getTodayDateStr();
+      const dels = getPendingDeletes();
+      const pIds = new Set(getPendingIdList(PENDING_PROD_IDS_KEY));
+      for (const p of products) { if (p && p.pendingSync) pIds.add(p.id); }
+      const patchKeys = Object.keys(getPendingProdPatches());
+      const prodCount = pIds.size + dels.products.length + (dels.clearAllProducts ? 1 : 0) + (patchKeys.length ? 1 : 0);
+
+      let todayCount = 0, pastCount = 0;
+      try {
+        const [allOrders, allHisab, allExpenses] = await Promise.all([
+          dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses')
+        ]);
+        for (const o of allOrders) {
+          if (o && o.pendingSync) { if ((o.date || today) >= today) todayCount++; else pastCount++; }
+        }
+        if (isAdminUnlocked) {
+          for (const h of allHisab) {
+            const hd = h?.date || h?.orderDate || today;
+            if (h && h.pendingSync) { if (hd >= today) todayCount++; else pastCount++; }
+          }
+          for (const ex of allExpenses) {
+            if (ex && ex.pendingSync) { if ((ex.date || today) >= today) todayCount++; else pastCount++; }
+          }
+        }
+      } catch (_) {}
+      for (const od of dels.orders) { if ((od.date || today) >= today) todayCount++; else pastCount++; }
+      if (isAdminUnlocked) {
+        for (const ed of dels.expenses) { if ((ed.date || today) >= today) todayCount++; else pastCount++; }
+      }
+      const pEl = document.getElementById('syncPendProdCount');
+      const tEl = document.getElementById('syncPendTodayCount');
+      const paEl = document.getElementById('syncPendPastCount');
+      if (pEl) pEl.textContent = prodCount;
+      if (tEl) tEl.textContent = todayCount;
+      if (paEl) paEl.textContent = pastCount;
+      const desc = document.getElementById('syncNeededDesc');
+      if (desc) desc.textContent = `Sirf aaj (${today}) ke orders/hisab/expenses aur naye ya edited products sync karein — purani dates re-upload nahi hongi.`;
+    }
+
+    function renderSyncMenuStatusAndHistory() {
       const hasCloud = Boolean(getCloudUrl());
       const ts = getLastSyncedAt();
       const formatted = formatLastSyncedLabel(ts);
-      const catLbl = document.getElementById('lastSyncedCatalogLbl');
-      const admLbl = document.getElementById('lastSyncedAdminLbl');
-      const pill = document.getElementById('cloudStatusPill');
-      if (catLbl) {
-        catLbl.textContent = hasCloud ? `Offline Mode • Last synced: ${formatted}` : 'Local Cache Only';
-      }
-      if (admLbl) {
-        admLbl.textContent = hasCloud ? `Offline Mode • Last synced: ${formatted}` : 'Local Mode';
-      }
+      const pill = document.getElementById('syncModalStatusPill');
+      const lbl = document.getElementById('syncModalLastSyncedLbl');
       if (pill) {
-        if (hasCloud) {
-          pill.textContent = ts ? '📴 Offline Mode • Manual Sync' : '📴 Offline Mode';
-          pill.classList.remove('live');
+        pill.textContent = hasCloud ? '📴 Offline Mode • Manual Sync' : '📴 Local Only';
+        pill.classList.remove('live');
+      }
+      if (lbl) {
+        lbl.textContent = hasCloud ? `Offline Mode • Last synced: ${formatted}` : 'Local Cache Only';
+      }
+      const box = document.getElementById('syncHistoryList');
+      if (box) {
+        const list = getSyncHistory();
+        if (!list.length) {
+          box.innerHTML = '<p style="text-align:center;color:#64748b;font-size:0.76rem;padding:12px;">Abhi koi sync record nahi hai.</p>';
         } else {
-          pill.textContent = '📴 Local Only';
-          pill.classList.remove('live');
+          box.innerHTML = list.map(item => {
+            const mLbl = item.mode === 'all' ? 'Sync All' : (item.mode === 'upload-all' ? 'Upload All' : (item.mode === 'refresh' ? 'Date Refresh' : 'Sync Needed'));
+            const badgeCls = (item.mode === 'all' || item.mode === 'upload-all') ? 'sync-mode-badge all' : 'sync-mode-badge';
+            return `<div class="sync-history-item">
+              <div class="sync-history-head"><span>${escapeHtml(formatLastSyncedLabel(item.at))}</span><span class="${badgeCls}">${escapeHtml(mLbl)}</span></div>
+              <div style="color:#475569;">${escapeHtml(item.summary)}</div>
+            </div>`;
+          }).join('');
         }
       }
-      if (typeof updateLoggedBookerUI === 'function') updateLoggedBookerUI();
+    }
+
+    async function openSyncMenuModal() {
+      renderSyncMenuStatusAndHistory();
+      await refreshSyncPendingCounters();
+      openModal('syncMenuModal');
     }
 
     function updateLiveClock() {
@@ -1539,44 +1721,51 @@
       return await res.json();
     }
 
-    async function syncFromCloud(silent = true, forceCatalog = false) {
-      const base = getCloudUrl(), pill = document.getElementById('cloudStatusPill');
-      if (!base) { updateLastSyncedUI(); return false; }
-      if (syncInFlight && silent) return false;
+    async function syncFromCloud(silent = true, forceCatalog = false, prefetchedMeta = null) {
+      const base = getCloudUrl(), pill = document.getElementById('syncModalStatusPill');
+      if (!base) { updateLastSyncedUI(); return { ok: false, prodDownloaded: 0 }; }
+      if (syncInFlight && silent) return { ok: false, prodDownloaded: 0 };
       syncInFlight = true;
+      let prodDownloaded = 0;
       try {
         if (pill) pill.textContent = '⏳ Syncing...';
-        const meta = await cloudRequest('meta');
+        const meta = prefetchedMeta !== null ? prefetchedMeta : await cloudRequest('meta');
         if (!meta && products.length === 0) {
           const fallbackProd = await cloudRequest('products');
           if (!fallbackProd) {
             if (pill) { pill.textContent = '☁️ Cloud Empty'; pill.classList.add('live'); }
             if (!silent) showToast('Cloud khali hai — Admin mein "Upload All to Cloud" dabayein!', 3500);
-            return false;
+            return { ok: false, prodDownloaded: 0 };
           }
-          const fallbackList = Object.values(fallbackProd);
+          const fallbackList = Object.values(fallbackProd).map(p => ({ ...p, pendingSync: false }));
           await dbClear('products');
           for (const p of fallbackList) await dbPut('products', p);
           products = fallbackList; localStorage.setItem('gt_seeded', '1');
           sortProductsList(); populateCategoryFilter(); renderProducts();
           markSyncedNow();
           if (!silent) showToast(`✅ Synced ${products.length} items!`);
-          return true;
+          return { ok: true, prodDownloaded: products.length };
         }
 
         const remoteProdVer = String(meta?.productsUpdatedAt ?? meta?.updatedAt ?? '');
         const remoteSetVer = String(meta?.settingsUpdatedAt ?? meta?.updatedAt ?? '');
+        const remoteShopsVer = String(meta?.shopsUpdatedAt ?? meta?.updatedAt ?? '');
+        const remoteBookersVer = String(meta?.bookersUpdatedAt ?? meta?.updatedAt ?? '');
         const cachedProdVer = localStorage.getItem(LAST_PROD_VER_KEY) || '';
         const cachedSetVer = localStorage.getItem(LAST_SET_VER_KEY) || '';
+        const cachedShopsVer = localStorage.getItem(LAST_SHOPS_VER_KEY) || '';
+        const cachedBookersVer = localStorage.getItem(LAST_BOOKERS_VER_KEY) || '';
 
-        const needProducts = forceCatalog || products.length === 0 || !remoteProdVer || remoteProdVer !== cachedProdVer;
-        const needSettings = forceCatalog || !settings.bizName || !remoteSetVer || remoteSetVer !== cachedSetVer;
+        const needProducts = forceCatalog || products.length === 0 || (remoteProdVer && remoteProdVer !== cachedProdVer);
+        const needSettings = forceCatalog || !settings.bizName || (remoteSetVer && remoteSetVer !== cachedSetVer);
+        const needShops = forceCatalog || Object.keys(getSavedShopsMap()).length === 0 || !remoteShopsVer || remoteShopsVer !== cachedShopsVer;
+        const needBookers = forceCatalog || Object.keys(getBookersMap()).length === 0 || !remoteBookersVer || remoteBookersVer !== cachedBookersVer;
 
         const [cloudSettings, cloudProducts, cloudShops, cloudBookers] = await Promise.all([
           needSettings ? cloudRequest('settings') : Promise.resolve(null),
           needProducts ? cloudRequest('products') : Promise.resolve(null),
-          cloudRequest('shops'),
-          cloudRequest('bookers')
+          needShops ? cloudRequest('shops') : Promise.resolve(null),
+          needBookers ? cloudRequest('bookers') : Promise.resolve(null)
         ]);
 
         if (cloudSettings && typeof cloudSettings === 'object') {
@@ -1587,14 +1776,16 @@
         if (cloudShops && typeof cloudShops === 'object') {
           localStorage.setItem('gt_saved_shops_v1', JSON.stringify({ ...getSavedShopsMap(), ...cloudShops }));
           renderShopsDatalist();
+          if (remoteShopsVer) localStorage.setItem(LAST_SHOPS_VER_KEY, remoteShopsVer);
         }
         if (cloudBookers && typeof cloudBookers === 'object') {
           saveBookersMap(cloudBookers);
           validateActiveBookerSession(cloudBookers);
           if (isAdminUnlocked && document.getElementById('usersModal')?.classList.contains('open')) renderBookersList();
+          if (remoteBookersVer) localStorage.setItem(LAST_BOOKERS_VER_KEY, remoteBookersVer);
         }
         if (needProducts && cloudProducts && typeof cloudProducts === 'object') {
-          const list = Object.values(cloudProducts);
+          const list = Object.values(cloudProducts).map(p => ({ ...p, pendingSync: false }));
           await dbClear('products');
           for (const p of list) await dbPut('products', p);
           const prevScrollY = window.scrollY;
@@ -1602,122 +1793,187 @@
           sortProductsList(); populateCategoryFilter(); renderProducts();
           requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
           if (remoteProdVer) localStorage.setItem(LAST_PROD_VER_KEY, remoteProdVer);
+          prodDownloaded = list.length;
         } else if (needProducts && cloudProducts === null && forceCatalog) {
           await dbClear('products');
           products = [];
           populateCategoryFilter(); renderProducts();
         }
 
-        if (document.getElementById('dayEndModal')?.classList.contains('open')) {
-          await loadOrdersForDate(true);
-        }
-        if (activeTab === 'reports' && !isAdminUnlocked) {
-          await loadUserReportsForDate(true);
-        }
         markSyncedNow();
         if (!silent) {
           showToast(needProducts
-            ? `✅ Synced ${products.length} items!`
-            : `✅ Up to date (${products.length} cached items)`);
+            ? `✅ Synced ${products.length} catalogue items!`
+            : `✅ Catalogue up to date (${products.length} cached)`);
         }
-        return true;
+        return { ok: true, prodDownloaded };
       } catch (err) {
         if (pill) { pill.textContent = '📴 Offline Mode'; pill.classList.remove('live'); }
         if (!silent) alert('Cloud Sync Error: ' + (err.message || err));
-        return false;
+        return { ok: false, prodDownloaded: 0 };
       } finally {
         syncInFlight = false;
       }
     }
 
-    async function pushPendingOfflineChanges() {
-      if (!activeSyncAuthorized || !getCloudUrl()) return;
+    async function pushPendingOfflineChanges(scope = 'needed') {
+      const stats = { prodUp: 0, prodPatch: 0, prodDel: 0, ordersUp: 0, hisabUp: 0, expUp: 0, dels: 0, shopsUp: 0, bookersUp: 0, touchedDates: new Set() };
+      if (!activeSyncAuthorized || !getCloudUrl()) return stats;
+      const today = getTodayDateStr();
+      const dateAllowed = (d) => scope === 'all' ? true : ((d || today) >= today);
+
       const dels = getPendingDeletes();
-      if (dels.clearAllProducts) {
+      const remainingOrderDels = [], remainingExpDels = [];
+      let prodChanged = false, settingsChanged = false, shopsChanged = false, bookersChanged = false;
+
+      if (isAdminUnlocked && dels.clearAllProducts) {
         await cloudRequest('products', 'DELETE').catch(() => {});
-        await touchCloudMeta('products');
-      } else if (dels.products.length && isAdminUnlocked) {
-        for (const pid of dels.products) await cloudRequest(`products/${pid}`, 'DELETE').catch(() => {});
-        await touchCloudMeta('products');
+        dels.clearAllProducts = false; dels.products = [];
+        setPendingIdList(PENDING_PROD_IDS_KEY, []);
+        localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
+        prodChanged = true; stats.prodDel++;
+      } else if (isAdminUnlocked && dels.products.length) {
+        const leftProdDels = [];
+        for (const pid of dels.products) {
+          try { await cloudRequest(`products/${pid}`, 'DELETE'); stats.prodDel++; prodChanged = true; }
+          catch (_) { leftProdDels.push(pid); }
+        }
+        dels.products = leftProdDels;
       }
       for (const ordDel of dels.orders) {
-        await cloudRequest(`orders/${ordDel.date}/${ordDel.id}`, 'DELETE').catch(() => {});
+        if (dateAllowed(ordDel.date)) {
+          try { await cloudRequest(`orders/${ordDel.date}/${ordDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(ordDel.date); }
+          catch (_) { remainingOrderDels.push(ordDel); }
+        } else remainingOrderDels.push(ordDel);
       }
+      dels.orders = remainingOrderDels;
       if (isAdminUnlocked) {
         for (const expDel of dels.expenses) {
-          await cloudRequest(`expenses/${expDel.date}/${expDel.id}`, 'DELETE').catch(() => {});
+          if (dateAllowed(expDel.date)) {
+            try { await cloudRequest(`expenses/${expDel.date}/${expDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(expDel.date); }
+            catch (_) { remainingExpDels.push(expDel); }
+          } else remainingExpDels.push(expDel);
         }
+        dels.expenses = remainingExpDels;
+        const leftBkDels = [];
         for (const bid of dels.bookers) {
-          await cloudRequest(`bookers/${bid}`, 'DELETE').catch(() => {});
+          try { await cloudRequest(`bookers/${bid}`, 'DELETE'); stats.dels++; bookersChanged = true; }
+          catch (_) { leftBkDels.push(bid); }
+        }
+        dels.bookers = leftBkDels;
+      }
+      savePendingDeletes(dels);
+
+      // Incremental product uploads by unique ID (only new or edited products, NEVER unchanged products)
+      if (isAdminUnlocked) {
+        const prodIdSet = new Set(getPendingIdList(PENDING_PROD_IDS_KEY));
+        for (const p of products) { if (p && p.pendingSync) prodIdSet.add(p.id); }
+        const failedProdIds = [];
+        for (const pid of prodIdSet) {
+          const item = products.find(p => p.id === pid);
+          if (!item) continue;
+          try {
+            const cleanItem = { ...item, pendingSync: false };
+            await cloudRequest(`products/${pid}`, 'PUT', cleanItem);
+            item.pendingSync = false;
+            await dbPut('products', item);
+            stats.prodUp++; prodChanged = true;
+          } catch (_) { failedProdIds.push(pid); }
+        }
+        setPendingIdList(PENDING_PROD_IDS_KEY, failedProdIds);
+
+        const patches = getPendingProdPatches();
+        const patchKeys = Object.keys(patches);
+        if (patchKeys.length) {
+          try {
+            await cloudRequest('products', 'PATCH', patches);
+            localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
+            stats.prodPatch = patchKeys.length; prodChanged = true;
+          } catch (_) {}
         }
       }
-      savePendingDeletes({ orders: [], expenses: [], products: [], bookers: [], clearAllProducts: false });
 
       const flags = getPendingSyncFlags();
+      if (flags.products) markPendingSyncFlag('products', false);
       if (isAdminUnlocked) {
         if (flags.settings) {
-          await cloudRequest('settings', 'PUT', settings);
-          await touchCloudMeta('settings');
-          markPendingSyncFlag('settings', false);
+          try { await cloudRequest('settings', 'PUT', settings); markPendingSyncFlag('settings', false); settingsChanged = true; } catch (_) {}
         }
-        if (flags.products) {
-          const prodMap = {};
-          for (const p of products) prodMap[p.id] = p;
-          await cloudRequest('products', 'PUT', prodMap);
-          await touchCloudMeta('products');
-          markPendingSyncFlag('products', false);
+        const shopKeys = getPendingIdList(PENDING_SHOP_KEYS_KEY);
+        if (shopKeys.length) {
+          const shopsMap = getSavedShopsMap(), shopPatch = {};
+          for (const k of shopKeys) { if (shopsMap[k]) shopPatch[k] = shopsMap[k]; }
+          try {
+            if (Object.keys(shopPatch).length) { await cloudRequest('shops', 'PATCH', shopPatch); stats.shopsUp = Object.keys(shopPatch).length; shopsChanged = true; }
+            setPendingIdList(PENDING_SHOP_KEYS_KEY, []);
+            markPendingSyncFlag('shops', false);
+          } catch (_) {}
         }
-        if (flags.shops) {
-          await cloudRequest('shops', 'PUT', getSavedShopsMap());
-          markPendingSyncFlag('shops', false);
-        }
-        if (flags.bookers) {
-          await cloudRequest('bookers', 'PUT', getBookersMap());
-          await touchCloudMeta('bookers');
-          markPendingSyncFlag('bookers', false);
+        const bkIds = getPendingIdList(PENDING_BOOKER_IDS_KEY);
+        if (bkIds.length) {
+          const bkMap = getBookersMap(), bkPatch = {};
+          for (const bid of bkIds) { if (bkMap[bid]) bkPatch[bid] = bkMap[bid]; }
+          try {
+            if (Object.keys(bkPatch).length) { await cloudRequest('bookers', 'PATCH', bkPatch); stats.bookersUp = Object.keys(bkPatch).length; bookersChanged = true; }
+            setPendingIdList(PENDING_BOOKER_IDS_KEY, []);
+            markPendingSyncFlag('bookers', false);
+          } catch (_) {}
         }
       } else if (flags.myBookerPass && bookerSession) {
-        const map = getBookersMap();
-        const me = map[bookerSession.id];
+        const map = getBookersMap(), me = map[bookerSession.id];
         if (me) {
-          await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', me).catch(() => {});
-          await touchCloudMeta('bookers');
+          try { await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', me); bookersChanged = true; stats.bookersUp = 1; } catch (_) {}
         }
         markPendingSyncFlag('myBookerPass', false);
       }
 
+      // Date-wise uploads (orders/{date}, hisab/{date}, expenses/{date})
       const [allOrders, allHisab, allExpenses] = await Promise.all([
         dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses')
       ]);
       for (const o of allOrders) {
-        if (o && o.pendingSync) {
+        const od = o?.date || today;
+        if (o && o.pendingSync && dateAllowed(od)) {
           try {
-            await cloudRequest(`orders/${o.date}/${o.id}`, 'PUT', { ...o, pendingSync: false });
+            await cloudRequest(`orders/${od}/${o.id}`, 'PUT', { ...o, pendingSync: false });
             o.pendingSync = false;
             await dbPut('orders', o);
+            stats.ordersUp++; stats.touchedDates.add(od);
           } catch (_) {}
         }
       }
       if (isAdminUnlocked) {
         for (const h of allHisab) {
-          if (h && h.pendingSync) {
+          const hd = h?.date || h?.orderDate || today;
+          if (h && h.pendingSync && dateAllowed(hd)) {
             try {
-              await cloudRequest(`hisab/${h.date}/${h.id}`, 'PUT', { ...h, pendingSync: false });
+              await cloudRequest(`hisab/${hd}/${h.id}`, 'PUT', { ...h, pendingSync: false });
               h.pendingSync = false;
               await dbPut('hisab', h);
+              stats.hisabUp++; stats.touchedDates.add(hd);
             } catch (_) {}
           }
         }
         for (const ex of allExpenses) {
-          if (ex && ex.pendingSync) {
+          const ed = ex?.date || today;
+          if (ex && ex.pendingSync && dateAllowed(ed)) {
             try {
-              await cloudRequest(`expenses/${ex.date}/${ex.id}`, 'PUT', { ...ex, pendingSync: false });
+              await cloudRequest(`expenses/${ed}/${ex.id}`, 'PUT', { ...ex, pendingSync: false });
               ex.pendingSync = false;
               await dbPut('expenses', ex);
+              stats.expUp++; stats.touchedDates.add(ed);
             } catch (_) {}
           }
         }
       }
+
+      const metaKinds = [];
+      if (prodChanged) metaKinds.push('products');
+      if (settingsChanged) metaKinds.push('settings');
+      if (shopsChanged) metaKinds.push('shops');
+      if (bookersChanged) metaKinds.push('bookers');
+      if (metaKinds.length) await touchCloudMeta(metaKinds);
+      return stats;
     }
 
     function startAutoSync() {
@@ -1750,33 +2006,59 @@
       }
     }
 
-    async function touchCloudMeta(kind = 'all') {
+    async function touchCloudMeta(kinds = 'all') {
       if (!activeSyncAuthorized || !getCloudUrl()) return;
+      const list = Array.isArray(kinds) ? kinds : [kinds];
       const now = Date.now();
       const patch = { initialized: true, updatedAt: now };
-      if (kind === 'products' || kind === 'all') {
+      if (list.includes('products') || list.includes('all')) {
         patch.productsUpdatedAt = now;
         localStorage.setItem(LAST_PROD_VER_KEY, String(now));
       }
-      if (kind === 'settings' || kind === 'all') {
+      if (list.includes('settings') || list.includes('all')) {
         patch.settingsUpdatedAt = now;
         localStorage.setItem(LAST_SET_VER_KEY, String(now));
+      }
+      if (list.includes('shops') || list.includes('all')) {
+        patch.shopsUpdatedAt = now;
+        localStorage.setItem(LAST_SHOPS_VER_KEY, String(now));
+      }
+      if (list.includes('bookers') || list.includes('all')) {
+        patch.bookersUpdatedAt = now;
+        localStorage.setItem(LAST_BOOKERS_VER_KEY, String(now));
       }
       try { await cloudRequest('meta', 'PATCH', patch); } catch (_) {}
       markSyncedNow();
     }
 
     async function cloudSaveProduct(item) {
-      if (!activeSyncAuthorized || !getCloudUrl()) { markPendingSyncFlag('products', true); return; }
-      try { await cloudRequest(`products/${item.id}`, 'PUT', item); await touchCloudMeta('products'); } catch (_) { markPendingSyncFlag('products', true); }
+      if (!activeSyncAuthorized || !getCloudUrl()) { queuePendingProductId(item.id); return; }
+      try { await cloudRequest(`products/${item.id}`, 'PUT', { ...item, pendingSync: false }); item.pendingSync = false; await dbPut('products', item); await touchCloudMeta('products'); }
+      catch (_) { queuePendingProductId(item.id); }
     }
     async function cloudDeleteProduct(id) {
-      if (!activeSyncAuthorized || !getCloudUrl()) { queuePendingDelete('products', id); markPendingSyncFlag('products', true); return; }
-      try { await cloudRequest(`products/${id}`, 'DELETE'); await touchCloudMeta('products'); } catch (_) { queuePendingDelete('products', id); }
+      unqueuePendingProductId(id);
+      if (!activeSyncAuthorized || !getCloudUrl()) { queuePendingDelete('products', id); return; }
+      try { await cloudRequest(`products/${id}`, 'DELETE'); await touchCloudMeta('products'); }
+      catch (_) { queuePendingDelete('products', id); }
     }
-    async function cloudPatchOrder() {
-      if (!activeSyncAuthorized || !getCloudUrl()) { markPendingSyncFlag('products', true); return; }
-      try { const p = {}; for (let i = 0; i < products.length; i++) p[`${products[i].id}/sortOrder`] = products[i].sortOrder; await cloudRequest('products', 'PATCH', p); await touchCloudMeta('products'); } catch (_) { markPendingSyncFlag('products', true); }
+    async function cloudPatchOrder(changedIds = null) {
+      const targetIds = Array.isArray(changedIds) ? changedIds : products.map(p => p.id);
+      if (!targetIds.length) return;
+      if (!activeSyncAuthorized || !getCloudUrl()) {
+        for (const id of targetIds) {
+          const p = products.find(x => x.id === id);
+          if (p) queuePendingProductPatch(p.id, 'sortOrder', p.sortOrder);
+        }
+        return;
+      }
+      try {
+        const patch = {};
+        for (const id of targetIds) { const p = products.find(x => x.id === id); if (p) patch[`${p.id}/sortOrder`] = p.sortOrder; }
+        if (Object.keys(patch).length) { await cloudRequest('products', 'PATCH', patch); await touchCloudMeta('products'); }
+      } catch (_) {
+        for (const id of targetIds) { const p = products.find(x => x.id === id); if (p) queuePendingProductPatch(p.id, 'sortOrder', p.sortOrder); }
+      }
     }
     async function cloudSaveSettings() {
       if (!activeSyncAuthorized || !getCloudUrl()) { markPendingSyncFlag('settings', true); return; }
@@ -1790,17 +2072,27 @@
         settings.cloudUrl = inputUrl; await dbPut('settings', settings);
         showToast('Uploading to Cloud...', 4500);
         try {
-          const prodMap = {}; for (const p of products) prodMap[p.id] = p;
+          const prodMap = {};
+          for (const p of products) {
+            p.pendingSync = false;
+            prodMap[p.id] = { ...p, pendingSync: false };
+            await dbPut('products', p);
+          }
           await cloudRequest('settings', 'PUT', settings);
           await cloudRequest('products', 'PUT', prodMap);
           await cloudRequest('shops', 'PUT', getSavedShopsMap());
           await cloudRequest('bookers', 'PUT', getBookersMap());
+          setPendingIdList(PENDING_PROD_IDS_KEY, []);
+          localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
+          setPendingIdList(PENDING_SHOP_KEYS_KEY, []);
+          setPendingIdList(PENDING_BOOKER_IDS_KEY, []);
           markPendingSyncFlag('settings', false);
           markPendingSyncFlag('products', false);
           markPendingSyncFlag('shops', false);
           markPendingSyncFlag('bookers', false);
-          await pushPendingOfflineChanges();
+          await pushPendingOfflineChanges('all');
           await touchCloudMeta('all');
+          addSyncHistoryEntry('upload-all', `Uploaded ${products.length} products, settings, shops & team`);
           applySettingsUI(); showToast(`✅ ${products.length} products & Bookers Cloud par upload ho gaye!`);
         } catch (err) { alert('Upload Failed: ' + (err.message || err)); }
       });
@@ -1814,44 +2106,137 @@
     }
 
     function manualSync() {
+      openSyncMenuModal();
+    }
+
+    function runSyncChoice(scope = 'needed') {
       requestSyncWithPassword(async () => {
-        const btn = document.getElementById('btnSyncNow'); btn.disabled = true; btn.textContent = '⏳';
+        const btnH = document.getElementById('btnSyncNow');
+        const btnN = document.getElementById('btnSyncChoiceNeeded');
+        const btnA = document.getElementById('btnSyncChoiceAll');
+        if (btnH) { btnH.disabled = true; btnH.textContent = '⏳'; }
+        if (btnN) btnN.disabled = true;
+        if (btnA) btnA.disabled = true;
         try {
-          await pushPendingOfflineChanges();
-          const ok = await syncFromCloud(false, false);
-          if (ok) {
-            const today = getTodayDateStr();
-            await syncOrdersForDateFromCloud(today);
-            await refreshTodayOrdersCount();
+          const today = getTodayDateStr();
+          // 1. Fetch tiny meta first to check if remote catalog/settings changed on another device
+          const metaBefore = await cloudRequest('meta').catch(() => null);
+          const remoteProdVerBefore = String(metaBefore?.productsUpdatedAt ?? metaBefore?.updatedAt ?? '');
+          const cachedProdVerBefore = localStorage.getItem(LAST_PROD_VER_KEY) || '';
+          const remoteChanged = Boolean(products.length === 0 || (remoteProdVerBefore && remoteProdVerBefore !== cachedProdVerBefore));
+
+          // 2. If another device changed catalog remotely, pull remote catalog first while preserving local pending additions/edits
+          if (remoteChanged) {
+            const localDirtyProducts = [];
+            const dirtyIds = new Set(getPendingIdList(PENDING_PROD_IDS_KEY));
+            for (const p of products) { if (dirtyIds.has(p.id) || p.pendingSync) localDirtyProducts.push({ ...p }); }
+            await syncFromCloud(true, false, metaBefore);
+            for (const dp of localDirtyProducts) {
+              const idx = products.findIndex(x => x.id === dp.id);
+              if (idx >= 0) products[idx] = dp; else products.push(dp);
+              await dbPut('products', dp);
+            }
+            sortProductsList(); populateCategoryFilter(); renderProducts();
           }
-        } finally { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
+
+          // 3. Push ONLY new/edited products & date-scoped pending records
+          const upStats = await pushPendingOfflineChanges(scope);
+
+          // 4. Sync remote settings/shops/bookers (and products only if needed)
+          const res = await syncFromCloud(false, false, remoteChanged ? undefined : metaBefore);
+
+          // 5. Pull ONLY date-wise data: today for 'needed', or today + touched/open dates for 'all'
+          const datesToPull = new Set([today]);
+          if (scope === 'all') {
+            for (const td of upStats.touchedDates) datesToPull.add(td);
+            if (document.getElementById('dayEndModal')?.classList.contains('open')) {
+              enumerateDateRange(document.getElementById('reportFromDate')?.value, document.getElementById('reportToDate')?.value).forEach(d => datesToPull.add(d));
+            }
+            if (document.getElementById('hisabModal')?.classList.contains('open')) {
+              enumerateDateRange(document.getElementById('hisabFromDate')?.value, document.getElementById('hisabToDate')?.value).forEach(d => datesToPull.add(d));
+            }
+            if (document.getElementById('expensesModal')?.classList.contains('open')) {
+              enumerateDateRange(document.getElementById('expFromDate')?.value, document.getElementById('expToDate')?.value).forEach(d => datesToPull.add(d));
+            }
+            if (activeTab === 'reports' && !isAdminUnlocked && document.getElementById('userReportDate')?.value) {
+              datesToPull.add(document.getElementById('userReportDate').value);
+            }
+          }
+
+          for (const dStr of datesToPull) {
+            await syncOrdersForDateFromCloud(dStr);
+            if (isAdminUnlocked) {
+              await syncStoreForDateFromCloud('hisab', 'hisab', dStr);
+              await syncStoreForDateFromCloud('expenses', 'expenses', dStr);
+            }
+            markDateSynced(dStr);
+          }
+
+          await refreshTodayOrdersCount();
+          if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
+          if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
+          if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
+          if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
+
+          const parts = [];
+          if (upStats.prodUp) parts.push(`${upStats.prodUp} products`);
+          if (upStats.prodPatch) parts.push(`${upStats.prodPatch} product edits`);
+          if (upStats.ordersUp) parts.push(`${upStats.ordersUp} orders`);
+          if (upStats.hisabUp) parts.push(`${upStats.hisabUp} hisab`);
+          if (upStats.expUp) parts.push(`${upStats.expUp} expenses`);
+          if (upStats.prodDel || upStats.dels) parts.push(`${upStats.prodDel + upStats.dels} deletes`);
+          const upTxt = parts.length ? `↑ ${parts.join(', ')}` : '↑ 0 changes';
+          const dnTxt = res?.prodDownloaded ? `↓ ${res.prodDownloaded} products + ${datesToPull.size} date(s)` : `↓ ${datesToPull.size} date(s) checked`;
+          addSyncHistoryEntry(scope, `${upTxt} • ${dnTxt}`);
+          markSyncedNow();
+          await refreshSyncPendingCounters();
+          showToast(scope === 'all' ? '✅ Sync All complete!' : `✅ Today (${today}) & new changes synced!`);
+        } finally {
+          if (btnH) { btnH.disabled = false; btnH.textContent = '🔄 Sync Now'; }
+          if (btnN) btnN.disabled = false;
+          if (btnA) btnA.disabled = false;
+        }
       });
     }
 
     function forceFullSyncFromSettings() {
       if (!isAdminUnlocked) return;
       requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges();
-        await syncFromCloud(false, true);
+        const upStats = await pushPendingOfflineChanges('all');
+        const res = await syncFromCloud(false, true);
+        addSyncHistoryEntry('all', `Force reload catalogue (${res?.prodDownloaded || products.length} items)`);
+        await refreshSyncPendingCounters();
       });
     }
 
     function refreshOrdersCloud() {
       requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges();
+        await pushPendingOfflineChanges('all');
         await loadOrdersForDate(true);
+        const f = document.getElementById('reportFromDate')?.value, t = document.getElementById('reportToDate')?.value;
+        enumerateDateRange(f, t).forEach(d => markDateSynced(d));
+        addSyncHistoryEntry('refresh', `Orders refreshed (${getRangeLabel(f, t)})`);
+        markSyncedNow();
       });
     }
     function refreshHisabCloud() {
       requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges();
+        await pushPendingOfflineChanges('all');
         await loadHisabData(true);
+        const f = document.getElementById('hisabFromDate')?.value, t = document.getElementById('hisabToDate')?.value;
+        enumerateDateRange(f, t).forEach(d => markDateSynced(d));
+        addSyncHistoryEntry('refresh', `Hisab refreshed (${getRangeLabel(f, t)})`);
+        markSyncedNow();
       });
     }
     function refreshUserReportsCloud() {
       requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges();
+        await pushPendingOfflineChanges('needed');
         await loadUserReportsForDate(true);
+        const d = document.getElementById('userReportDate')?.value || getTodayDateStr();
+        markDateSynced(d);
+        addSyncHistoryEntry('refresh', `My Reports refreshed (${d})`);
+        markSyncedNow();
       });
     }
 
@@ -1861,7 +2246,7 @@
       const map = getSavedShopsMap(), key = name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
       map[key] = { name: name.trim(), area: (area || '').trim(), phone: (phone || '').trim() };
       localStorage.setItem('gt_saved_shops_v1', JSON.stringify(map)); renderShopsDatalist();
-      markPendingSyncFlag('shops', true);
+      queuePendingShopKey(key);
     }
     function renderShopsDatalist() {
       const dl = document.getElementById('savedShopsList'); if (!dl) return;
@@ -2066,18 +2451,10 @@
         if (oldMigrated) {
           localStorage.removeItem(LAST_PROD_VER_KEY);
           localStorage.removeItem(LAST_SET_VER_KEY);
+          localStorage.removeItem(LAST_SHOPS_VER_KEY);
+          localStorage.removeItem(LAST_BOOKERS_VER_KEY);
           localStorage.removeItem(LAST_SYNC_AT_KEY);
           syncedDatesSession.clear();
-          markPendingSyncFlag('settings', true);
-          markPendingSyncFlag('products', true);
-          markPendingSyncFlag('shops', true);
-          markPendingSyncFlag('bookers', true);
-          try {
-            const [mOrders, mHisab, mExpenses] = await Promise.all([dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses')]);
-            for (const o of mOrders) { if (o && !o.pendingSync) { o.pendingSync = true; await dbPut('orders', o); } }
-            for (const h of mHisab) { if (h && !h.pendingSync) { h.pendingSync = true; await dbPut('hisab', h); } }
-            for (const ex of mExpenses) { if (ex && !ex.pendingSync) { ex.pendingSync = true; await dbPut('expenses', ex); } }
-          } catch (_) {}
         }
       }
 
@@ -2295,10 +2672,9 @@
       const repSub = document.getElementById('userRepProfileSub');
       if (repName && info) repName.textContent = `👤 ${info.name} (${info.designation})`;
       if (repSub) {
-        const tsText = formatLastSyncedLabel(getLastSyncedAt());
         repSub.textContent = bookerSession
-          ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username} • Last Synced: ${tsText}`
-          : `Last Synced: ${tsText}`;
+          ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username}`
+          : 'My Booking Summary & Invoices';
       }
     }
 
@@ -2378,7 +2754,7 @@
       if (map[id] && !confirm(`User ID "${username}" pehle se maujood hai. Update karein?`)) return;
       const userObj = { id, username, name, designation, area, password, active: true, createdAt: Date.now() };
       map[id] = userObj; saveBookersMap(map);
-      markPendingSyncFlag('bookers', true);
+      queuePendingBookerId(id);
       e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${designation}) saved locally!`);
     }
 
@@ -2406,7 +2782,7 @@
       const nd = prompt(`"${b.name}" (${b.username}) ki Designation likhein:`, b.designation || 'Order Booker');
       if (!nd || !nd.trim()) return;
       b.designation = nd.trim(); map[id] = b; saveBookersMap(map);
-      markPendingSyncFlag('bookers', true);
+      queuePendingBookerId(id);
       renderBookersList(); showToast(`✅ Designation updated: ${b.designation}`);
     }
 
@@ -2415,14 +2791,14 @@
       const map = getBookersMap(), b = map[id]; if (!b) return;
       const np = prompt(`"${b.name}" (${b.username}) ka naya Password likhein:`, b.password); if (!np || !np.trim()) return;
       b.password = np.trim(); map[id] = b; saveBookersMap(map);
-      markPendingSyncFlag('bookers', true);
+      queuePendingBookerId(id);
       renderBookersList(); showToast('Password updated locally!');
     }
     async function toggleBookerBlock(id) {
       if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
       b.active = b.active === false ? true : false; map[id] = b; saveBookersMap(map);
-      markPendingSyncFlag('bookers', true);
+      queuePendingBookerId(id);
       renderBookersList(); showToast(b.active ? 'Member Enabled!' : 'Member Blocked!');
     }
     async function deleteBookerUser(id) {
@@ -2430,8 +2806,8 @@
       const map = getBookersMap(), b = map[id]; if (!b) return;
       if (!confirm(`Delete "${b.name}"?`)) return;
       delete map[id]; saveBookersMap(map);
+      unqueuePendingBookerId(id);
       queuePendingDelete('bookers', id);
-      markPendingSyncFlag('bookers', true);
       renderBookersList(); showToast('Deleted locally.');
     }
 
@@ -2522,8 +2898,6 @@
         gateLogo.style.display = 'block';
         if (gateFb) gateFb.style.display = 'none';
       }
-      const pill = document.getElementById('cloudStatusPill');
-      if (pill) { if (getCloudUrl()) { pill.textContent = '☁️ Cloud Live'; pill.classList.add('live'); } else { pill.textContent = '📴 Local Only'; pill.classList.remove('live'); } }
       document.getElementById('pdfLayoutSelect').value = String(settings.pdfPerPage || 4);
       document.querySelectorAll('.currencyLabel').forEach(el => el.textContent = settings.currency || 'Rs.');
     }
@@ -2931,12 +3305,15 @@
         const cloudMap = (cm && typeof cm === 'object') ? cm : {};
         const allLocal = await dbGetAll('orders');
         const localForDate = allLocal.filter(o => o.date === dateStr);
+        const protectedIds = new Set();
         for (const loc of localForDate) {
+          if (loc.pendingSync) protectedIds.add(loc.id);
           if (!cloudMap[loc.id]) {
             if (loc.pendingSync) {
               try {
                 await cloudRequest(`orders/${dateStr}/${loc.id}`, 'PUT', { ...loc, pendingSync: false });
                 loc.pendingSync = false;
+                protectedIds.delete(loc.id);
                 await dbPut('orders', loc);
               } catch (_) {}
             } else {
@@ -2945,7 +3322,7 @@
           }
         }
         for (const co of Object.values(cloudMap)) {
-          if (co && co.id) await dbPut('orders', { ...co, pendingSync: false });
+          if (co && co.id && !protectedIds.has(co.id)) await dbPut('orders', { ...co, pendingSync: false });
         }
         syncedDatesSession.add('orders:' + dateStr);
       } catch (_) {}
@@ -3012,12 +3389,15 @@
         const cloudMap = (cm && typeof cm === 'object') ? cm : {};
         const allLocal = await dbGetAll(storeName);
         const localForDate = allLocal.filter(x => x && x.date === dateStr && (!extraFilterFn || extraFilterFn(x)));
+        const protectedIds = new Set();
         for (const loc of localForDate) {
+          if (loc.pendingSync) protectedIds.add(loc.id);
           if (!cloudMap[loc.id]) {
             if (loc.pendingSync) {
               try {
                 await cloudRequest(`${cloudRoot}/${dateStr}/${loc.id}`, 'PUT', { ...loc, pendingSync: false });
                 loc.pendingSync = false;
+                protectedIds.delete(loc.id);
                 await dbPut(storeName, loc);
               } catch (_) {}
             } else {
@@ -3026,7 +3406,7 @@
           }
         }
         for (const co of Object.values(cloudMap)) {
-          if (co && co.id) await dbPut(storeName, { ...co, pendingSync: false });
+          if (co && co.id && !protectedIds.has(co.id)) await dbPut(storeName, { ...co, pendingSync: false });
         }
         syncedDatesSession.add(`${cloudRoot}:${dateStr}`);
       } catch (_) {}
@@ -4285,17 +4665,7 @@
     }
 
     function syncUserReportsNow() {
-      requestSyncWithPassword(async () => {
-        const btn = document.getElementById('btnUserRepSync');
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
-        try {
-          await pushPendingOfflineChanges();
-          await syncFromCloud(false, false);
-          await loadUserReportsForDate(true);
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
-        }
-      });
+      openSyncMenuModal();
     }
 
     function getFilteredUserOrders() {
@@ -4911,7 +5281,20 @@
       window.addEventListener('pointerup', finishDrag); window.addEventListener('pointercancel', finishDrag);
     }
 
-    async function saveNewOrder() { for (let i = 0; i < products.length; i++) { products[i].sortOrder = i + 1; await dbPut('products', products[i]); } renderProducts(); cloudPatchOrder(); }
+    async function saveNewOrder() {
+      const changedIds = [];
+      for (let i = 0; i < products.length; i++) {
+        const nextOrder = i + 1;
+        if (products[i].sortOrder !== nextOrder) {
+          products[i].sortOrder = nextOrder;
+          products[i].updatedAt = Date.now();
+          await dbPut('products', products[i]);
+          changedIds.push(products[i].id);
+        }
+      }
+      renderProducts();
+      if (changedIds.length) cloudPatchOrder(changedIds);
+    }
     async function reorderProductToTarget(sId, dId) { sortProductsList(); const f = products.findIndex(p => p.id === sId), t = products.findIndex(p => p.id === dId); if (f < 0 || t < 0 || f === t) return; const [m] = products.splice(f, 1); products.splice(t, 0, m); await saveNewOrder(); showToast(`Moved to #${t + 1}!`); }
     async function jumpProductOrder(id) { sortProductsList(); const f = products.findIndex(p => p.id === id); if (f < 0) return; const inp = prompt(`Move "${products[f].name}" to number (1-${products.length}):`, String(f + 1)); if (!inp) return; let n = parseInt(inp, 10); if (isNaN(n)) return; n = Math.max(1, Math.min(products.length, n)); const t = n - 1; if (t === f) return; const [m] = products.splice(f, 1); products.splice(t, 0, m); await saveNewOrder(); showToast(`Moved to #${n}!`); }
     async function moveProduct(id, dir) { sortProductsList(); const i = products.findIndex(p => p.id === id), t = i + dir; if (i < 0 || t < 0 || t >= products.length) return; [products[i], products[t]] = [products[t], products[i]]; await saveNewOrder(); }
@@ -5078,7 +5461,8 @@
       const purRaw = document.getElementById('prodPurchasePrice').value;
       const purchasePrice = purRaw !== '' ? Math.max(0, parseFloat(purRaw) || 0) : '';
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
-      const item = { id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), createdAt: existing ? existing.createdAt : Date.now() };
+      const nowTs = Date.now();
+      const item = { id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), createdAt: existing ? existing.createdAt : nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
       await dbPut('products', item); const idx = products.findIndex(x => x.id === id);
       if (idx >= 0) products[idx] = item; else products.push(item);
       closeModal('productModal'); populateCategoryFilter(); renderProducts(); await cloudSaveProduct(item);
@@ -5089,7 +5473,8 @@
       if (!isAdminUnlocked) return;
       const p = products.find(x => x.id === id); if (!p) return;
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
-      const copy = { ...p, id: 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name: p.name + ' (Copy)', sortOrder: maxOrder + 1, createdAt: Date.now() };
+      const nowTs = Date.now();
+      const copy = { ...p, id: 'p-' + nowTs + '-' + Math.random().toString(36).slice(2, 6), name: p.name + ' (Copy)', sortOrder: maxOrder + 1, createdAt: nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
       await dbPut('products', copy); products.push(copy); renderProducts(); await cloudSaveProduct(copy); showToast('Copied!');
     }
 
@@ -5100,12 +5485,28 @@
       await cloudDeleteProduct(id); sortProductsList(); await saveNewOrder(); populateCategoryFilter(); showToast('Deleted.');
     }
 
-    async function toggleInclude(id) { if (!isAdminUnlocked) return; const p = products.find(x => x.id === id); if (!p) return; p.included = p.included === false ? true : false; await dbPut('products', p); renderProducts(); cloudSaveProduct(p); }
+    async function toggleInclude(id) {
+      if (!isAdminUnlocked) return;
+      const p = products.find(x => x.id === id); if (!p) return;
+      p.included = p.included === false ? true : false;
+      p.updatedAt = Date.now();
+      await dbPut('products', p);
+      renderProducts();
+      queuePendingProductPatch(p.id, 'included', p.included);
+    }
     async function toggleSelectAll() {
       if (!isAdminUnlocked) return;
       const next = !products.every(p => p.included !== false);
-      for (const p of products) { p.included = next; await dbPut('products', p); }
-      renderProducts(); markPendingSyncFlag('products', true);
+      const nowTs = Date.now();
+      for (const p of products) {
+        if ((p.included !== false) !== next) {
+          p.included = next;
+          p.updatedAt = nowTs;
+          await dbPut('products', p);
+          queuePendingProductPatch(p.id, 'included', p.included);
+        }
+      }
+      renderProducts();
     }
 
     function openSettingsModal() {
@@ -5140,8 +5541,9 @@
       if (!isAdminUnlocked) return;
       if (!confirm('Delete ALL products?')) return;
       await dbClear('products'); products = []; selectedForMove.clear(); updateMultiMoveBar(); localStorage.setItem('gt_seeded', '1');
+      setPendingIdList(PENDING_PROD_IDS_KEY, []);
+      localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
       if (getCloudUrl()) queuePendingDelete('clearAllProducts', true);
-      markPendingSyncFlag('products', true);
       populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast('Cleared.');
     }
 
@@ -5158,6 +5560,7 @@
       reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
+          const hasCloud = Boolean(getCloudUrl());
           if (data.settings) {
             if (data.settings.city) settings.city = data.settings.city;
             if (data.settings.phone) settings.phone = data.settings.phone;
@@ -5165,13 +5568,32 @@
             if (data.settings.offerTitle) settings.offerTitle = data.settings.offerTitle;
             if (data.settings.pdfPerPage) settings.pdfPerPage = data.settings.pdfPerPage;
             await dbPut('settings', settings);
+            if (hasCloud) markPendingSyncFlag('settings', true);
           }
-          if (data.bookers) saveBookersMap(data.bookers);
-          if (data.shops) { localStorage.setItem('gt_saved_shops_v1', JSON.stringify(data.shops)); renderShopsDatalist(); }
-          if (Array.isArray(data.products)) { await dbClear('products'); for (const p of data.products) await dbPut('products', p); products = data.products; }
-          if (Array.isArray(data.orders)) { for (const x of data.orders) if (x && x.id) await dbPut('orders', x); }
-          if (Array.isArray(data.hisab)) { for (const x of data.hisab) if (x && x.id) await dbPut('hisab', x); }
-          if (Array.isArray(data.expenses)) { for (const x of data.expenses) if (x && x.id) await dbPut('expenses', x); }
+          if (data.bookers) {
+            saveBookersMap(data.bookers);
+            if (hasCloud) Object.keys(data.bookers).forEach(bid => queuePendingBookerId(bid));
+          }
+          if (data.shops) {
+            localStorage.setItem('gt_saved_shops_v1', JSON.stringify(data.shops));
+            renderShopsDatalist();
+            if (hasCloud) Object.keys(data.shops).forEach(sk => queuePendingShopKey(sk));
+          }
+          if (Array.isArray(data.products)) {
+            await dbClear('products');
+            const restoredProds = [];
+            for (const p of data.products) {
+              if (!p || !p.id) continue;
+              const rp = { ...p, pendingSync: hasCloud };
+              await dbPut('products', rp);
+              restoredProds.push(rp);
+              if (hasCloud) queuePendingProductId(rp.id);
+            }
+            products = restoredProds;
+          }
+          if (Array.isArray(data.orders)) { for (const x of data.orders) if (x && x.id) await dbPut('orders', { ...x, pendingSync: hasCloud }); }
+          if (Array.isArray(data.hisab)) { for (const x of data.hisab) if (x && x.id) await dbPut('hisab', { ...x, pendingSync: hasCloud }); }
+          if (Array.isArray(data.expenses)) { for (const x of data.expenses) if (x && x.id) await dbPut('expenses', { ...x, pendingSync: hasCloud }); }
           applySettingsUI(); populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast(`✅ Restored ${products.length} products & records!`);
         } catch (_) { alert('Invalid backup file.'); }
       };
