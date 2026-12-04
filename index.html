@@ -18,22 +18,44 @@
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
     body { background:var(--bg); color:var(--text); padding-bottom:92px; }
     body.tab-reports { padding-bottom:24px; }
-    body.multi-move-active { padding-bottom:130px; }
+    body.multi-move-active { padding-bottom:172px; }
 
     .app-header { background:var(--primary); color:#fff; padding:8px 10px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
-    .header-top { display:flex; justify-content:space-between; align-items:center; gap:6px; max-width:1100px; margin:0 auto 8px; }
+    .header-top { display:flex; justify-content:space-between; align-items:center; gap:6px; max-width:1100px; margin:0 auto 7px; }
     .brand-info { display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
-    .brand-logo { height:40px; width:40px; border-radius:9px; object-fit:contain; background:#020b24; flex-shrink:0; border:1.5px solid #22c55e; }
+    .brand-logo-menu-wrap { display:flex; flex-direction:column; align-items:center; gap:3px; flex-shrink:0; }
+    .brand-logo { height:38px; width:38px; border-radius:9px; object-fit:contain; background:#020b24; flex-shrink:0; border:1.5px solid #22c55e; }
+    .btn-menu-under-logo { border:1px solid rgba(255,255,255,0.42); background:rgba(255,255,255,0.16); color:#fff; border-radius:6px; padding:2px 6px; font-size:0.62rem; font-weight:800; cursor:pointer; line-height:1.15; white-space:nowrap; display:inline-flex; align-items:center; gap:3px; }
+    .btn-menu-under-logo:active { transform:scale(0.95); }
     .brand-text { min-width:0; }
     .brand-text h1 { font-size:0.98rem; letter-spacing:0.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .brand-text p { font-size:0.65rem; opacity:0.9; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .header-actions { display:flex; align-items:center; gap:5px; flex-shrink:0; }
     .btn-sync-compact { padding:4px 7px !important; font-size:0.68rem !important; border-radius:6px !important; line-height:1.15; white-space:nowrap; }
 
-    .top-tabs { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:4px; max-width:1100px; margin:0 auto; }
-    .top-tabs.two-cols { grid-template-columns:1fr 1fr; }
-    .top-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.9); padding:9px 3px; font-size:0.73rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .top-tab.active { background:var(--bg); color:var(--primary); box-shadow:0 -2px 6px rgba(0,0,0,0.1); }
+    .workspace-tabs-bar { display:flex; align-items:stretch; gap:5px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none; padding-top:2px; }
+    .workspace-tabs-bar::-webkit-scrollbar { display:none; }
+    .workspace-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.92); padding:8px 11px; font-size:0.74rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; flex-shrink:0; }
+    .workspace-tab.active { background:var(--bg); color:var(--primary); box-shadow:0 -2px 6px rgba(0,0,0,0.12); }
+    .workspace-tab-del { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:999px; background:rgba(220,38,38,0.85); color:#fff; font-size:0.72rem; font-weight:900; line-height:1; border:none; cursor:pointer; margin-left:2px; }
+    .workspace-tab.active .workspace-tab-del { background:#fee2e2; color:#dc2626; }
+    .workspace-tab-add { border:1.5px dashed rgba(255,255,255,0.55); background:rgba(34,197,94,0.22); color:#fff; padding:6px 12px; font-size:0.95rem; font-weight:900; cursor:pointer; border-radius:10px 10px 0 0; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .workspace-tab-add:active { transform:scale(0.95); }
+
+    .side-nav-backdrop { position:fixed; inset:0; background:rgba(2,6,23,0.62); z-index:140; display:none; backdrop-filter:blur(2px); }
+    .side-nav-backdrop.open { display:block; }
+    .side-nav-drawer { position:fixed; top:0; left:0; bottom:0; width:278px; max-width:84vw; background:#fff; z-index:150; transform:translateX(-105%); transition:transform 0.22s ease; box-shadow:6px 0 28px rgba(0,0,0,0.34); display:flex; flex-direction:column; overflow-y:auto; }
+    .side-nav-drawer.open { transform:translateX(0); }
+    .side-nav-head { background:linear-gradient(135deg, var(--primary) 0%, #064e3b 100%); color:#fff; padding:16px 14px; display:flex; align-items:center; gap:10px; position:relative; }
+    .side-nav-head img { width:44px; height:44px; border-radius:11px; object-fit:contain; background:#020b24; border:1.5px solid #22c55e; flex-shrink:0; }
+    .side-nav-role { display:inline-block; margin-top:4px; font-size:0.66rem; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(34,197,94,0.25); border:1px solid rgba(134,239,172,0.55); color:#dcfce7; }
+    .side-nav-close { position:absolute; top:10px; right:10px; background:rgba(255,255,255,0.16); color:#fff; border:none; width:30px; height:30px; border-radius:8px; font-size:1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .side-nav-list { padding:10px; display:flex; flex-direction:column; gap:6px; flex:1; }
+    .side-nav-item { width:100%; border:1px solid #e2e8f0; background:#f8fafc; color:#0f172a; border-radius:11px; padding:11px 12px; font-size:0.88rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; }
+    .side-nav-item:active { transform:scale(0.98); background:#e2e8f0; }
+    .side-nav-item.active { background:#f0fdf4; border-color:#16a34a; color:#15803d; }
+    .side-nav-item.danger { background:#fef2f2; border-color:#fecaca; color:#dc2626; margin-top:auto; }
+    .side-nav-item-sub { font-size:0.68rem; font-weight:600; color:#64748b; }
 
     .btn { border:none; border-radius:8px; padding:9px 12px; font-size:0.85rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px; }
     .btn:active { transform:scale(0.96); }
@@ -47,22 +69,25 @@
     .btn-danger { background:#fee2e2; color:var(--danger); }
     .btn-sm { padding:6px 9px; font-size:0.76rem; border-radius:6px; }
 
-    body.tab-customer .admin-only, body.tab-customer .order-only, body.tab-customer .reports-only { display:none !important; }
-    body.tab-order .admin-only, body.tab-order .reports-only, body.tab-order .catalogue-bottom-bar { display:none !important; }
-    body.tab-admin .order-only, body.tab-admin .reports-only { display:none !important; }
+    body.role-user .admin-only { display:none !important; }
+    body.role-user .product-card.excluded { display:none !important; }
     body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
     body:not(.tab-reports) .reports-only { display:none !important; }
-    body:not(.tab-admin) .product-card.excluded { display:none !important; }
-    body.multi-move-active .bottom-bar { display:none !important; }
+    body.multi-move-active .order-card-bar, body.multi-move-active .bottom-bar { display:none !important; }
+    body.role-user .catalogue-bottom-bar { display:none !important; }
+    body.role-admin.has-cart-items .catalogue-bottom-bar { display:none !important; }
+    body.role-admin:not(.has-cart-items) .order-bottom-bar { display:none !important; }
 
     .container { max-width:1100px; margin:10px auto; padding:0 8px; }
     .toolbar, .admin-bar, .order-top-box { background:var(--card); padding:9px; border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,0.06); display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:9px; }
     .admin-bar { flex-direction:column; align-items:stretch; gap:8px; }
     .admin-bar-btns { display:grid; grid-template-columns:repeat(2, 1fr); gap:6px; width:100%; }
-    @media (min-width:620px) { .admin-bar-btns { grid-template-columns:repeat(3, 1fr); } }
-    @media (min-width:960px) { .admin-bar-btns { grid-template-columns:repeat(4, 1fr); } }
+    @media (min-width:620px) { .admin-bar-btns { grid-template-columns:repeat(4, 1fr); } }
     .admin-bar-btns .btn { width:100%; height:36px; padding:6px 8px; font-size:0.75rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; justify-content:center; }
-    .admin-bar-status-row { display:flex; justify-content:flex-end; align-items:center; }
+    .tab-chip-badge { display:inline-block; font-size:0.62rem; font-weight:800; padding:1px 6px; border-radius:999px; background:#e0f2fe; color:#0369a1; margin-right:3px; margin-bottom:3px; }
+    .tab-chip-badge.unassigned { background:#fef3c7; color:#92400e; }
+    .pdf-tab-row { display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid #cbd5e1; border-radius:9px; padding:8px 10px; background:#f8fafc; cursor:pointer; }
+    .pdf-tab-row input[type="checkbox"] { width:19px; height:19px; accent-color:var(--accent); flex-shrink:0; }
     .order-top-box { border:1.5px solid #86efac; background:#f0fdf4; }
     .search-box { flex:1; min-width:140px; }
     input, select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff; color:var(--text); }
@@ -476,7 +501,10 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand-info">
-        <img id="headerLogo" class="brand-logo" src="pwa-192x192.png" onerror="this.style.display='none';" alt="Green Traders Logo" />
+        <div class="brand-logo-menu-wrap">
+          <img id="headerLogo" class="brand-logo" src="pwa-192x192.png" onerror="this.style.display='none';" alt="Green Traders Logo" />
+          <button type="button" class="btn-menu-under-logo" id="btnSideMenu" onclick="openSideMenu()" aria-label="Open Menu">☰ Menu</button>
+        </div>
         <div class="brand-text">
           <h1 id="headerBizName">GREEN TRADERS</h1>
           <p id="headerBizSub">Shaheenabad Gujranwala Pakistan | 03015140572 / 03030930726 / 03016460454</p>
@@ -484,65 +512,63 @@
       </div>
       <div class="header-actions">
         <button class="btn btn-gold btn-sync-compact" id="btnPwaInstall" style="display:none;" onclick="triggerPwaInstall()">📲 Install</button>
-        <button class="btn btn-outline-white btn-sync-compact" id="btnSyncNow" onclick="manualSync()">🔄 Sync Now</button>
+        <button class="btn btn-outline-white btn-sync-compact" id="btnSyncNow" onclick="manualSync()">🔄 Sync</button>
         <div class="live-clock-box" id="liveClockBox">
           <div class="live-clock-top"><span class="live-clock-dot"></span><span id="liveClockTime">--:--:--</span></div>
           <div class="live-clock-date" id="liveClockDate">---</div>
         </div>
         <button class="btn btn-white btn-sync-compact admin-only" onclick="openProductModal()">+ Add</button>
-        <button class="btn btn-outline-white btn-sync-compact" id="btnHeaderLogout" onclick="logoutFullApp()" title="Logout">🚪</button>
       </div>
     </div>
-    <div class="top-tabs" id="topTabs">
-      <button class="top-tab active" id="tabCustomer" onclick="switchTab('customer')">🛍️ Catalogue</button>
-      <button class="top-tab" id="tabOrder" onclick="switchTab('order')">🛒 Order</button>
-      <button class="top-tab" id="tabReports" onclick="switchTab('reports')" style="display:none;">📊 Reports</button>
-      <button class="top-tab" id="tabAdmin" onclick="switchTab('admin')">👑 Admin & PDF</button>
-    </div>
+    <div class="workspace-tabs-bar" id="workspaceTabsBar"></div>
   </header>
+
+  <!-- Role-Based Left Slide-Out Navigation Drawer -->
+  <div id="sideNavBackdrop" class="side-nav-backdrop" onclick="closeSideMenu()"></div>
+  <aside id="sideNavDrawer" class="side-nav-drawer" aria-hidden="true">
+    <div class="side-nav-head">
+      <img id="drawerLogoImg" src="pwa-192x192.png" onerror="this.style.display='none';" alt="Logo" />
+      <div style="min-width:0; flex:1; padding-right:26px;">
+        <div id="drawerUserName" style="font-size:0.95rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">GREEN TRADERS</div>
+        <div id="drawerUserSub" style="font-size:0.7rem; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Catalogue &amp; Orders</div>
+        <span id="drawerRoleBadge" class="side-nav-role">User</span>
+      </div>
+      <button type="button" class="side-nav-close" onclick="closeSideMenu()" aria-label="Close Menu">&times;</button>
+    </div>
+    <div id="sideNavItems" class="side-nav-list"></div>
+  </aside>
 
   <main class="container">
     <div class="order-top-box order-only">
-      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.78rem; font-weight:700; color:#14532d; flex-wrap:wrap;">
-        <span id="loggedBookerBadge">👤 Logged in: Admin</span>
-        <div style="display:flex; gap:5px; align-items:center;">
-          <button type="button" class="btn btn-secondary btn-sm user-pass-only" id="btnOrderChangePass" style="padding:3px 8px; font-size:0.72rem; display:none;" onclick="openUserPassModal()">🔑 Password</button>
-          <button class="btn btn-danger btn-sm" style="padding:3px 8px; font-size:0.72rem;" onclick="logoutBooker()">🚪 Logout</button>
-        </div>
-      </div>
       <div style="flex:1.4; min-width:150px;">
         <input type="text" id="activeShopName" placeholder="🏪 Shop Name (e.g. Bismillah Store)" oninput="saveActiveShopDraft()" />
         <datalist id="savedShopsList"></datalist>
       </div>
-      <input type="date" id="orderBarDate" style="width:auto; padding:6px 8px; font-size:0.78rem; font-weight:700; display:none;" title="Invoice Date (Backdate OK)" oninput="onOrderBarDateChange()" />
-      <button class="btn btn-primary btn-sm" id="btnMyOrdersBadge" onclick="handleMyOrdersClick()">📊 Orders (<span id="todayOrderBadge">0</span>)</button>
+      <input type="date" id="orderBarDate" class="admin-only" style="width:auto; padding:6px 8px; font-size:0.78rem; font-weight:700;" title="Invoice Date (Backdate OK)" oninput="onOrderBarDateChange()" />
     </div>
 
     <div class="toolbar catalogue-only">
       <div class="search-box"><input type="text" id="searchInput" placeholder="Search product name or pack..." oninput="renderProducts()" /></div>
-      <div style="min-width:125px;"><select id="categoryFilter" onchange="renderProducts()"><option value="ALL">All Categories</option></select></div>
+      <div style="min-width:118px;"><select id="categoryFilter" onchange="renderProducts()"><option value="ALL">All Categories</option></select></div>
       <button class="btn btn-secondary btn-sm" id="btnGridToggle" onclick="toggleAppGrid()">📱 1-Col Big</button>
+      <button class="btn btn-primary btn-sm" onclick="openCatalogPdfAction('choose')">📄 PDF</button>
     </div>
 
-    <div class="admin-bar admin-only">
+    <div class="admin-bar admin-only catalogue-only">
       <div class="admin-bar-btns">
         <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Item</button>
-        <button class="btn btn-whatsapp btn-sm" onclick="openUsersModal()">👥 Team (<span id="bookersCountLbl">0</span>)</button>
-        <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Multi-Move</button>
-        <button class="btn btn-gold btn-sm" id="btnUploadBannerQuick" onclick="openSettingsModal()">⚙️ Shop & Cloud</button>
-        <button class="btn btn-secondary btn-sm" onclick="openDayEndModal()">🧾 Invoices</button>
+        <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Move / Copy</button>
         <button class="btn btn-primary btn-sm" onclick="openHisabModal()">🧮 Hisab &amp; Pending</button>
         <button class="btn btn-gold btn-sm" onclick="openExpensesModal()">💸 Expenses</button>
-        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Lock Admin</button>
       </div>
     </div>
 
     <div class="multi-move-banner admin-only">
-      <span>☑️ Multi-Move ON: Jin products ko move karna hai un par tap karein!</span>
+      <span>☑️ Multi-Select ON: Products tap kar ke Move, Copy ya Reorder karein!</span>
       <button class="btn btn-secondary btn-sm" onclick="toggleMultiMoveMode()">Done</button>
     </div>
 
-    <div class="stats-bar admin-only">
+    <div class="stats-bar admin-only catalogue-only">
       <div><strong id="selectedCountText">0</strong> items selected <button class="btn btn-secondary btn-sm" style="margin-left:5px;" onclick="toggleSelectAll()">Toggle All</button></div>
       <div style="display:flex; gap:6px; align-items:center;">
         <label for="pdfLayoutSelect" style="font-size:0.8rem;">PDF View:</label>
@@ -560,17 +586,14 @@
     </div>
     <div id="productGrid" class="product-grid catalogue-only"></div>
 
-    <!-- User Reports & Account Section (For Non-Admin Team Members) -->
+    <!-- User Reports & Account Section (For Non-Admin Team Members — Opened via Left Menu) -->
     <section id="userReportsSection" class="reports-only">
       <div class="user-profile-strip">
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.9rem; font-weight:800; color:#04153d;" id="userRepProfileName">👤 Team Member</div>
-          <div style="font-size:0.74rem; color:#15803d; font-weight:700;" id="userRepProfileSub">My Booking Summary & Invoices</div>
+          <div style="font-size:0.74rem; color:#15803d; font-weight:700;" id="userRepProfileSub">My Booking Summary &amp; Invoices</div>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnUserRepSync" onclick="syncUserReportsNow()">🔄 Sync Now</button>
-          <button type="button" class="btn btn-gold btn-sm" onclick="openUserPassModal()">🔑 Change Password</button>
-        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('customer')">← Back to Tabs</button>
       </div>
 
       <div class="user-report-card">
@@ -641,6 +664,10 @@
           <button class="btn btn-secondary btn-sm" onclick="clearMultiMoveSelection()">Clear</button>
           <button class="btn btn-gold btn-sm" onclick="toggleMultiMoveMode()">✓ Done</button>
         </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button class="btn btn-whatsapp btn-sm" onclick="openAssignTabModal('move')">📂 Move to Tab</button>
+        <button class="btn btn-gold btn-sm" onclick="openAssignTabModal('copy')">📋 Copy to Tab</button>
       </div>
       <div class="mm-btns">
         <button class="btn btn-whatsapp" onclick="moveSelectedToPosition(1)">⏫ Top #1</button>
@@ -1267,6 +1294,129 @@
       </form>
     </div>
   </div>
+
+  <!-- Create New Catalog Tab Modal (Admin Only) -->
+  <div class="modal-backdrop" id="createTabModal">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header"><h2>➕ Create New Tab</h2><button class="close-btn" onclick="closeModal('createTabModal')">&times;</button></div>
+      <form onsubmit="confirmCreateCatalogTab(event)">
+        <div class="modal-body">
+          <p style="font-size:0.8rem; color:#475569;">Naye Category / Catalog Tab ka naam likhein. Uske baad aap Master Catalogue se products is tab mein move ya copy kar sakte hain.</p>
+          <div class="form-group">
+            <label>Tab Name *</label>
+            <input type="text" id="newCatalogTabName" maxlength="36" placeholder="e.g. Beverages / Hot Offers" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('createTabModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">✅ Create Tab</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Move / Copy Selected Products to Tab Modal (Admin Only) -->
+  <div class="modal-backdrop" id="assignTabModal">
+    <div class="modal" style="max-width:410px;">
+      <div class="modal-header"><h2 id="assignTabModalTitle">📂 Move Products to Tab</h2><button class="close-btn" onclick="closeModal('assignTabModal')">&times;</button></div>
+      <div class="modal-body">
+        <p id="assignTabModalSub" style="font-size:0.8rem; color:#475569;">Select target tab:</p>
+        <div id="assignTabOptionsList" style="display:flex; flex-direction:column; gap:7px; max-height:260px; overflow-y:auto;"></div>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:100%; margin-top:4px;" onclick="closeModal('assignTabModal'); openCreateTabModal();">+ Create New Tab</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('assignTabModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Manage App Password Modal (No Old Password / Email Required) -->
+  <div class="modal-backdrop" id="manageAppPassModal">
+    <div class="modal" style="max-width:390px;">
+      <div class="modal-header"><h2>🔐 Manage App Password</h2><button class="close-btn" onclick="closeModal('manageAppPassModal')">&times;</button></div>
+      <form onsubmit="saveManageAppPassword(event)">
+        <div class="modal-body">
+          <p style="font-size:0.8rem; color:#475569;">Yeh central App Password Cloud Sync, Custom Tab Delete aur Hisab Unlock ke liye use hota hai (initial default: <code>green</code>). Team members ke login passwords is se bilkul alag rahenge.</p>
+          <div class="form-group">
+            <label>New App Password *</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="text" id="manageAppPassInput" placeholder="Enter new app password..." autocomplete="off" required style="flex:1;" />
+            </div>
+          </div>
+          <div id="manageAppPassErr" class="auth-err"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('manageAppPassModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">✅ Save App Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reusable App Password Confirmation Modal (Tab Delete etc.) -->
+  <div class="modal-backdrop" id="appPassConfirmModal">
+    <div class="modal" style="max-width:370px;">
+      <div class="modal-header"><h2 id="appPassConfirmTitle">🔐 Enter App Password</h2><button class="close-btn" onclick="closeModal('appPassConfirmModal')">&times;</button></div>
+      <form onsubmit="submitAppPassConfirm(event)">
+        <div class="modal-body">
+          <p id="appPassConfirmMsg" style="font-size:0.8rem; color:#475569;">Is action ko confirm karne ke liye App Password darj karein:</p>
+          <div class="form-group">
+            <label>App Password *</label>
+            <input type="password" id="appPassConfirmInput" placeholder="Enter app password..." autocomplete="off" required />
+          </div>
+          <div id="appPassConfirmErr" style="display:none;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;font-size:0.78rem;font-weight:700;">❌ Galat App Password!</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('appPassConfirmModal')">Cancel</button>
+          <button type="submit" class="btn btn-danger" id="appPassConfirmBtn">✅ Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Team Member Password Reset Modal -->
+  <div class="modal-backdrop" id="memberPassResetModal">
+    <div class="modal" style="max-width:370px;">
+      <div class="modal-header"><h2>🔑 Reset Member Password</h2><button class="close-btn" onclick="closeModal('memberPassResetModal')">&times;</button></div>
+      <form onsubmit="submitMemberPassReset(event)">
+        <div class="modal-body">
+          <p id="memberPassResetSub" style="font-size:0.8rem; color:#475569;">Team member ka naya login password likhein:</p>
+          <input type="hidden" id="memberPassResetId" />
+          <div class="form-group">
+            <label>New Member Password *</label>
+            <input type="text" id="memberPassResetInput" placeholder="Naya password likhein..." required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('memberPassResetModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">✅ Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PDF Catalogue Tab Selection Checklist Modal -->
+  <div class="modal-backdrop" id="pdfTabSelectModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header"><h2 id="pdfTabSelectTitle">📑 Select Tabs for Catalogue PDF</h2><button class="close-btn" onclick="closeModal('pdfTabSelectModal')">&times;</button></div>
+      <div class="modal-body">
+        <p style="font-size:0.8rem; color:#475569;">Chunein ke PDF / Print mein kaun se tab(s) shamil karne hain:</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllPdfTabCheckboxes(true)">☑️ Select All</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllPdfTabCheckboxes(false)">Clear</button>
+          </div>
+          <span id="pdfTabSelectedItemCount" style="font-size:0.78rem; font-weight:800; color:#15803d;">0 items</span>
+        </div>
+        <div id="pdfTabChecklist" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
+      </div>
+      <div class="modal-footer" id="pdfTabSelectFooter">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('pdfTabSelectModal')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="executePdfTabSelection('download')">📄 Save PDF</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
   <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 
@@ -1299,9 +1449,9 @@
     function dbClear(s) { return new Promise((res, rej) => { const r = db.transaction(s, 'readwrite').objectStore(s).clear(); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
 
     const AUTH_SESSION_KEY = 'gt_auth_session_v1';
-    const SYNC_PASSWORD = 'green';
+    function getAppPassword() { return String(settings?.appPassword || 'green').trim() || 'green'; }
     let products = [], currentFilteredList = [], currentViewIndex = 0;
-    let activeTab = 'customer', isSingleCol = false;
+    let activeTab = 'customer', activeCatalogTab = '__master__', isSingleCol = false;
     let isAdminUnlocked = false;
     let bookerSession = null;
     let isMultiMoveMode = false, selectedForMove = new Set();
@@ -1310,8 +1460,8 @@
     let selectedOrderIds = new Set(), gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
-    const HISAB_EDIT_PASSWORD = 'greentraders';
     let expensesList = [];
+    let appPassConfirmCallback = null, pendingPdfTabAction = 'download', todayOrdersCount = 0;
 
     function saveAuthSession(role, bookerObj = null) {
       const now = Date.now();
@@ -1375,6 +1525,8 @@
     }
     window.addEventListener('popstate', () => {
       if (skipPopCount > 0) { skipPopCount--; return; }
+      const drawer = document.getElementById('sideNavDrawer');
+      if (drawer && drawer.classList.contains('open')) { closeSideMenu(); return; }
       const openModals = [...document.querySelectorAll('.modal-backdrop.open')];
       if (openModals.length > 0) closeModal(modalStack.length > 0 ? modalStack[modalStack.length - 1] : openModals[openModals.length - 1].id, true);
     });
@@ -1383,7 +1535,8 @@
       key: 'appSettings', bizName: 'GREEN TRADERS', city: 'Shaheenabad Gujranwala Pakistan',
       phone: '03015140572 / 03030930726 / 03016460454', currency: 'Rs.', themeColor: '#04153d',
       offerTitle: 'WHOLESALE CATALOGUE', footerNote: 'GREEN TRADERS • Shaheenabad Gujranwala • Order on WhatsApp',
-      logo: '', pdfPerPage: 4, adminId: DEFAULT_ADMIN_ID, adminPin: DEFAULT_ADMIN_PASS, cloudUrl: DEFAULT_CLOUD_URL
+      logo: '', pdfPerPage: 4, adminId: DEFAULT_ADMIN_ID, adminPin: DEFAULT_ADMIN_PASS, cloudUrl: DEFAULT_CLOUD_URL,
+      appPassword: 'green', catalogTabs: []
     };
 
     function cleanCloudUrl(u) { return (u || '').trim().replace(/\/+$/, ''); }
@@ -1391,7 +1544,7 @@
 
     function getBookersMap() { try { return JSON.parse(localStorage.getItem('gt_bookers_v1') || '{}'); } catch (_) { return {}; } }
     function saveBookersMap(m) { localStorage.setItem('gt_bookers_v1', JSON.stringify(m)); updateBookersCountUI(); }
-    function updateBookersCountUI() { const el = document.getElementById('bookersCountLbl'); if (el) el.textContent = Object.keys(getBookersMap()).length; }
+    function updateBookersCountUI() { if (typeof renderSideNavMenu === 'function') renderSideNavMenu(); }
 
     function drawRoundRect(ctx, x, y, w, h, r) {
       if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
@@ -1513,6 +1666,7 @@
       const patches = getPendingProdPatches();
       delete patches[`${id}/included`];
       delete patches[`${id}/sortOrder`];
+      delete patches[`${id}/tabIds`];
       localStorage.setItem(PENDING_PROD_PATCHES_KEY, JSON.stringify(patches));
     }
     function getPendingProdPatches() {
@@ -1582,7 +1736,7 @@
       const inp = document.getElementById('syncPassInput');
       const err = document.getElementById('syncPassErr');
       const val = (inp?.value || '').trim();
-      if (val !== SYNC_PASSWORD) {
+      if (val !== getAppPassword()) {
         if (err) err.style.display = 'block';
         if (inp) { inp.focus(); inp.select(); }
         return;
@@ -1737,11 +1891,11 @@
             if (!silent) showToast('Cloud khali hai — Admin mein "Upload All to Cloud" dabayein!', 3500);
             return { ok: false, prodDownloaded: 0 };
           }
-          const fallbackList = Object.values(fallbackProd).map(p => ({ ...p, pendingSync: false }));
+          const fallbackList = Object.values(fallbackProd).map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], pendingSync: false }));
           await dbClear('products');
           for (const p of fallbackList) await dbPut('products', p);
           products = fallbackList; localStorage.setItem('gt_seeded', '1');
-          sortProductsList(); populateCategoryFilter(); renderProducts();
+          sortProductsList(); populateCategoryFilter(); renderWorkspaceTabs(); renderProducts();
           markSyncedNow();
           if (!silent) showToast(`✅ Synced ${products.length} items!`);
           return { ok: true, prodDownloaded: products.length };
@@ -1770,7 +1924,9 @@
 
         if (cloudSettings && typeof cloudSettings === 'object') {
           settings = { ...settings, ...cloudSettings, key: 'appSettings', cloudUrl: base };
-          await dbPut('settings', settings); applySettingsUI();
+          if (!Array.isArray(settings.catalogTabs)) settings.catalogTabs = [];
+          if (!settings.appPassword || !String(settings.appPassword).trim()) settings.appPassword = 'green';
+          await dbPut('settings', settings); applySettingsUI(); normalizeTabSelection(); renderWorkspaceTabs(); renderSideNavMenu();
           if (remoteSetVer) localStorage.setItem(LAST_SET_VER_KEY, remoteSetVer);
         }
         if (cloudShops && typeof cloudShops === 'object') {
@@ -1785,19 +1941,19 @@
           if (remoteBookersVer) localStorage.setItem(LAST_BOOKERS_VER_KEY, remoteBookersVer);
         }
         if (needProducts && cloudProducts && typeof cloudProducts === 'object') {
-          const list = Object.values(cloudProducts).map(p => ({ ...p, pendingSync: false }));
+          const list = Object.values(cloudProducts).map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], pendingSync: false }));
           await dbClear('products');
           for (const p of list) await dbPut('products', p);
           const prevScrollY = window.scrollY;
           products = list; localStorage.setItem('gt_seeded', '1');
-          sortProductsList(); populateCategoryFilter(); renderProducts();
+          sortProductsList(); populateCategoryFilter(); renderWorkspaceTabs(); renderProducts();
           requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
           if (remoteProdVer) localStorage.setItem(LAST_PROD_VER_KEY, remoteProdVer);
           prodDownloaded = list.length;
         } else if (needProducts && cloudProducts === null && forceCatalog) {
           await dbClear('products');
           products = [];
-          populateCategoryFilter(); renderProducts();
+          populateCategoryFilter(); renderWorkspaceTabs(); renderProducts();
         }
 
         markSyncedNow();
@@ -2285,6 +2441,7 @@
         const viewProd = currentFilteredList[currentViewIndex] ? currentFilteredList[currentViewIndex].id : '';
         const state = {
           activeTab,
+          activeCatalogTab,
           isSingleCol,
           scrollY: window.scrollY || 0,
           searchQuery: document.getElementById('searchInput')?.value || '',
@@ -2334,10 +2491,14 @@
         const aShop = document.getElementById('activeShopName');
         if (aShop && typeof st.activeShopName === 'string') aShop.value = st.activeShopName;
 
+        if (st.activeCatalogTab) activeCatalogTab = st.activeCatalogTab;
+        normalizeTabSelection();
+
         let targetTab = st.activeTab || 'customer';
+        if (targetTab === 'order') targetTab = 'customer';
         if (targetTab === 'admin' && !isAdminUnlocked) targetTab = 'customer';
         if (targetTab === 'reports' && isAdminUnlocked) targetTab = 'customer';
-        if (targetTab !== 'customer' && targetTab !== 'order' && targetTab !== 'admin' && targetTab !== 'reports') targetTab = 'customer';
+        if (targetTab !== 'customer' && targetTab !== 'admin' && targetTab !== 'reports') targetTab = 'customer';
         switchTab(targetTab);
 
         if (targetTab === 'reports' && !isAdminUnlocked) {
@@ -2349,11 +2510,12 @@
           await loadUserReportsForDate(true);
         }
 
-        if (st.isSingleCol && targetTab !== 'customer' && targetTab !== 'reports') {
+        if (st.isSingleCol && targetTab !== 'reports') {
           isSingleCol = true;
           document.getElementById('productGrid').classList.add('single-col');
           document.getElementById('btnGridToggle').textContent = '⊞ 4-Item Grid';
         }
+        renderWorkspaceTabs();
         renderProducts();
         updateCartBottomBar();
 
@@ -2412,20 +2574,23 @@
         localStorage.setItem('gt_seeded', '1'); products = samples;
       } else products = savedProducts;
 
+      products.forEach(p => { if (!Array.isArray(p.tabIds)) p.tabIds = []; });
       sortProductsList();
       let changed = false;
       for (let i = 0; i < products.length; i++) { if (products[i].sortOrder !== i + 1) { products[i].sortOrder = i + 1; changed = true; } }
       if (changed) { for (const p of products) await dbPut('products', p); }
 
       document.getElementById('activeShopName').value = localStorage.getItem('gt_draft_shop') || '';
+      normalizeTabSelection();
       applyRoleAccessUI();
       renderShopsDatalist(); updateBookersCountUI(); updateLoggedBookerUI();
-      applySettingsUI(); populateCategoryFilter();
+      applySettingsUI(); populateCategoryFilter(); renderWorkspaceTabs();
       const restored = shouldRestoreUI ? await restoreUIState() : false;
       if (!restored) switchTab('customer');
       if (!appInitializedAfterLogin) { initDragAndDrop(); initViewerSwipe(); appInitializedAfterLogin = true; }
       refreshTodayOrdersCount();
       updateLastSyncedUI();
+      renderSideNavMenu();
     }
 
     async function init() {
@@ -2433,6 +2598,8 @@
       await openDB();
       const savedSettings = await dbGetAll('settings');
       if (savedSettings.length > 0) settings = { ...settings, ...savedSettings[0] }; else await dbPut('settings', settings);
+      if (!Array.isArray(settings.catalogTabs)) settings.catalogTabs = [];
+      if (!settings.appPassword || !String(settings.appPassword).trim()) settings.appPassword = 'green';
 
       const params = new URLSearchParams(window.location.search), paramCloud = cleanCloudUrl(params.get('cloud'));
       const oldMigrated = Boolean(settings.cloudUrl && settings.cloudUrl.includes('greentraders-b5272'));
@@ -2587,6 +2754,8 @@
     }
 
     function logoutFullApp(expired = false, customMsg = '') {
+      if (typeof closeSideMenu === 'function') closeSideMenu();
+      activeCatalogTab = '__master__';
       clearAuthSession();
       localStorage.removeItem(UI_STATE_KEY);
       cartItems = {};
@@ -2611,7 +2780,7 @@
       if (pEl) { pEl.value = ''; pEl.type = 'password'; }
       if (eEl) eEl.style.display = 'none';
       if (customMsg) alert(customMsg);
-      else if (expired) showToast('⏰ 1 ghanta poora ho gaya — dobara login karein!', 3500);
+      else if (expired) showToast('⏰ Session expired — dobara login karein!', 3500);
       else showToast('🚪 Logged out!');
       setTimeout(() => { if (uEl) uEl.focus(); }, 100);
     }
@@ -2622,36 +2791,22 @@
       return null;
     }
     function applyRoleAccessUI() {
-      const isBookerOnly = !isAdminUnlocked;
-      const tabAdmin = document.getElementById('tabAdmin');
-      const tabReports = document.getElementById('tabReports');
-      const tabOrder = document.getElementById('tabOrder');
-      const topTabs = document.getElementById('topTabs');
-      if (tabAdmin) tabAdmin.style.display = isBookerOnly ? 'none' : 'flex';
-      if (tabReports) tabReports.style.display = isBookerOnly ? 'flex' : 'none';
-      if (tabOrder) tabOrder.textContent = isBookerOnly ? '🛒 Order' : '🛒 Take Order';
-      if (topTabs) topTabs.classList.remove('two-cols');
-
-      const btnOrdPass = document.getElementById('btnOrderChangePass');
-      if (btnOrdPass) btnOrdPass.style.display = isBookerOnly ? 'inline-flex' : 'none';
+      document.body.classList.toggle('role-admin', isAdminUnlocked);
+      document.body.classList.toggle('role-user', !isAdminUnlocked);
 
       const activeShopEl = document.getElementById('activeShopName'), cartShopEl = document.getElementById('cartShopName');
       if (activeShopEl) { if (isAdminUnlocked) activeShopEl.setAttribute('list', 'savedShopsList'); else activeShopEl.removeAttribute('list'); }
       if (cartShopEl) { if (isAdminUnlocked) cartShopEl.setAttribute('list', 'savedShopsList'); else cartShopEl.removeAttribute('list'); }
       renderShopsDatalist();
 
-      const myOrdersBtn = document.getElementById('btnMyOrdersBadge');
-      if (myOrdersBtn) {
-        const curCount = document.getElementById('todayOrderBadge') ? document.getElementById('todayOrderBadge').textContent : '0';
-        myOrdersBtn.innerHTML = isAdminUnlocked
-          ? `📊 Orders (<span id="todayOrderBadge">${curCount}</span>)`
-          : `📊 My Reports (<span id="todayOrderBadge">${curCount}</span>)`;
-      }
       const barDate = document.getElementById('orderBarDate');
       if (barDate) {
         barDate.style.display = isAdminUnlocked ? 'block' : 'none';
         if (isAdminUnlocked && !barDate.value) barDate.value = currentOrderDate || getTodayDateStr();
       }
+      normalizeTabSelection();
+      renderWorkspaceTabs();
+      renderSideNavMenu();
     }
 
     function onOrderBarDateChange() {
@@ -2666,8 +2821,7 @@
     }
 
     function updateLoggedBookerUI() {
-      const info = getActiveBookerInfo(), lbl = document.getElementById('loggedBookerBadge');
-      if (lbl) lbl.textContent = info ? `👤 Logged in: ${info.name} (${info.designation})` : '👤 Not Logged In';
+      const info = getActiveBookerInfo();
       const repName = document.getElementById('userRepProfileName');
       const repSub = document.getElementById('userRepProfileSub');
       if (repName && info) repName.textContent = `👤 ${info.name} (${info.designation})`;
@@ -2676,10 +2830,312 @@
           ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username}`
           : 'My Booking Summary & Invoices';
       }
+      renderSideNavMenu();
+    }
+
+    // ---- Role-Based Left Slide-Out Navigation Drawer ----
+    function openSideMenu() {
+      renderSideNavMenu();
+      document.getElementById('sideNavBackdrop')?.classList.add('open');
+      const dr = document.getElementById('sideNavDrawer');
+      if (dr) { dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false'); }
+    }
+    function closeSideMenu() {
+      document.getElementById('sideNavBackdrop')?.classList.remove('open');
+      const dr = document.getElementById('sideNavDrawer');
+      if (dr) { dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); }
+    }
+    function renderSideNavMenu() {
+      const box = document.getElementById('sideNavItems');
+      if (!box) return;
+      const info = getActiveBookerInfo();
+      const logoEl = document.getElementById('drawerLogoImg');
+      if (logoEl) { logoEl.src = settings.logo || 'pwa-192x192.png'; logoEl.style.display = 'block'; }
+      const uName = document.getElementById('drawerUserName'), uSub = document.getElementById('drawerUserSub'), rBadge = document.getElementById('drawerRoleBadge');
+      if (uName) uName.textContent = info ? info.name : (settings.bizName || 'GREEN TRADERS');
+      if (uSub) uSub.textContent = bookerSession ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username}` : (settings.bizName || 'Full Control');
+      if (rBadge) rBadge.textContent = isAdminUnlocked ? '👑 Admin' : (info?.designation || 'Team Member');
+
+      const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
+
+      if (isAdminUnlocked) {
+        const teamCount = Object.keys(getBookersMap()).length;
+        box.innerHTML = `
+          <button type="button" class="side-nav-item ${activeTab === 'customer' && activeCatalogTab === '__master__' ? 'active' : ''}" onclick="closeSideMenu(); activeTab='customer'; selectCatalogTab('__master__');">
+            <div><div>📦 Catalogue</div><div class="side-nav-item-sub">Main master list (${products.length} items)</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item" onclick="closeSideMenu(); openDayEndModal();">
+            <div><div>📊 Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">Shop orders, invoices &amp; SKU summary</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item ${activeTab === 'admin' ? 'active' : ''}" onclick="closeSideMenu(); switchTab('admin');">
+            <div><div>👑 Admin &amp; PDF</div><div class="side-nav-item-sub">Manage items, Hisab, Expenses &amp; PDF</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item" onclick="closeSideMenu(); openUsersModal();">
+            <div><div>👥 Team Management</div><div class="side-nav-item-sub">${teamCount} member${teamCount === 1 ? '' : 's'} &amp; passwords</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item" onclick="closeSideMenu(); openManageAppPassModal();">
+            <div><div>🔐 Manage Password</div><div class="side-nav-item-sub">Sync, Tab Delete &amp; Hisab password</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item" onclick="closeSideMenu(); openSettingsModal();">
+            <div><div>⚙️ Shop &amp; Cloud</div><div class="side-nav-item-sub">Business info, Firebase URL &amp; backup</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item" onclick="closeSideMenu(); openSyncMenuModal();">
+            <div><div>🔄 Sync</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item danger" onclick="closeSideMenu(); logoutFullApp();">
+            <div><div>🚪 Logout</div><div class="side-nav-item-sub">Sign out from this device</div></div><span>›</span>
+          </button>`;
+      } else {
+        box.innerHTML = `
+          <button type="button" class="side-nav-item ${activeTab === 'reports' ? 'active' : ''}" onclick="closeSideMenu(); switchTab('reports');">
+            <div><div>📊 Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">My booking summary &amp; invoices</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item" onclick="closeSideMenu(); openUserPassModal();">
+            <div><div>🔑 Change Password</div><div class="side-nav-item-sub">Update my login password</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item" onclick="closeSideMenu(); openSyncMenuModal();">
+            <div><div>🔄 Sync</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div><span>›</span>
+          </button>
+          <button type="button" class="side-nav-item danger" onclick="closeSideMenu(); logoutFullApp();">
+            <div><div>🚪 Logout</div><div class="side-nav-item-sub">Sign out from this device</div></div><span>›</span>
+          </button>`;
+      }
+    }
+
+    // ---- Custom Catalog Tabs, Move / Copy (Preserving Product IDs) & Password-Protected Delete ----
+    function getCatalogTabs() {
+      if (!Array.isArray(settings.catalogTabs)) settings.catalogTabs = [];
+      return settings.catalogTabs.filter(t => t && t.id && t.name);
+    }
+    function normalizeTabSelection() {
+      const tabs = getCatalogTabs();
+      if (isAdminUnlocked) {
+        if (activeCatalogTab !== '__master__' && !tabs.some(t => t.id === activeCatalogTab)) activeCatalogTab = '__master__';
+      } else {
+        if (tabs.length > 0) {
+          if (!tabs.some(t => t.id === activeCatalogTab)) activeCatalogTab = tabs[0].id;
+        } else {
+          activeCatalogTab = '__master__';
+        }
+      }
+    }
+    function renderWorkspaceTabs() {
+      const bar = document.getElementById('workspaceTabsBar');
+      if (!bar) return;
+      normalizeTabSelection();
+      const tabs = getCatalogTabs();
+      const countInTab = (tabId) => {
+        if (tabId === '__master__') return products.filter(p => isAdminUnlocked || p.included !== false).length;
+        return products.filter(p => (isAdminUnlocked || p.included !== false) && Array.isArray(p.tabIds) && p.tabIds.includes(tabId)).length;
+      };
+      let html = '';
+      if (isAdminUnlocked) {
+        html += `<button type="button" class="workspace-tab ${activeTab !== 'reports' && activeCatalogTab === '__master__' ? 'active' : ''}" onclick="selectCatalogTab('__master__')">📦 Catalogue <span style="opacity:0.75;">(${countInTab('__master__')})</span></button>`;
+        html += tabs.map(t => `
+          <div class="workspace-tab ${activeTab !== 'reports' && activeCatalogTab === t.id ? 'active' : ''}" onclick="selectCatalogTab('${escapeHtml(t.id)}')">
+            <span>📁 ${escapeHtml(t.name)} <span style="opacity:0.75;">(${countInTab(t.id)})</span></span>
+            <button type="button" class="workspace-tab-del" onclick="event.stopPropagation(); promptDeleteCatalogTab('${escapeHtml(t.id)}')" title="Delete Tab">×</button>
+          </div>`).join('');
+        html += `<button type="button" class="workspace-tab-add" onclick="openCreateTabModal()" title="Create New Tab">+</button>`;
+      } else if (tabs.length > 0) {
+        html += tabs.map(t => `
+          <button type="button" class="workspace-tab ${activeTab !== 'reports' && activeCatalogTab === t.id ? 'active' : ''}" onclick="selectCatalogTab('${escapeHtml(t.id)}')">
+            <span>📁 ${escapeHtml(t.name)} <span style="opacity:0.75;">(${countInTab(t.id)})</span></span>
+          </button>`).join('');
+      } else {
+        html += `<button type="button" class="workspace-tab ${activeTab !== 'reports' ? 'active' : ''}" onclick="selectCatalogTab('__master__')">🛍️ Catalogue <span style="opacity:0.75;">(${countInTab('__master__')})</span></button>`;
+      }
+      bar.innerHTML = html;
+    }
+    function selectCatalogTab(tabId) {
+      activeCatalogTab = tabId;
+      if (activeTab === 'reports') activeTab = 'customer';
+      document.body.classList.remove('tab-customer', 'tab-admin', 'tab-reports');
+      document.body.classList.add('tab-' + activeTab);
+      normalizeTabSelection();
+      renderWorkspaceTabs();
+      renderProducts();
+      updateCartBottomBar();
+      renderSideNavMenu();
+      saveUIState();
+    }
+    function openCreateTabModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin tab bana sakta hai!'); return; }
+      const inp = document.getElementById('newCatalogTabName');
+      if (inp) inp.value = '';
+      openModal('createTabModal');
+      setTimeout(() => inp?.focus(), 80);
+    }
+    async function confirmCreateCatalogTab(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const inp = document.getElementById('newCatalogTabName');
+      const name = (inp?.value || '').trim();
+      if (!name) return;
+      const tabs = getCatalogTabs();
+      if (tabs.some(t => t.name.toLowerCase() === name.toLowerCase())) {
+        showToast('Yeh tab naam pehle se maujood hai!');
+        return;
+      }
+      const newTab = { id: 'tab-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), name, createdAt: Date.now() };
+      settings.catalogTabs = [...tabs, newTab];
+      await dbPut('settings', settings);
+      await cloudSaveSettings();
+      closeModal('createTabModal');
+      activeCatalogTab = newTab.id;
+      renderWorkspaceTabs();
+      renderProducts();
+      saveUIState();
+      showToast(`✅ Tab "${name}" created!`);
+    }
+    function promptDeleteCatalogTab(tabId) {
+      if (!isAdminUnlocked || tabId === '__master__') return;
+      const tabs = getCatalogTabs();
+      const target = tabs.find(t => t.id === tabId);
+      if (!target) return;
+      const count = products.filter(p => Array.isArray(p.tabIds) && p.tabIds.includes(tabId)).length;
+      requestAppPasswordConfirm({
+        title: `🗑️ Delete Tab "${target.name}"`,
+        message: `Tab "${target.name}" delete karne ke liye App Password likhein. Is tab ke ${count} item(s) delete nahi honge — woh Main Catalogue mein wapas safe rahenge.`,
+        btnText: '🗑️ Verify & Delete Tab',
+        onConfirm: async () => {
+          settings.catalogTabs = getCatalogTabs().filter(t => t.id !== tabId);
+          await dbPut('settings', settings);
+          await cloudSaveSettings();
+          const nowTs = Date.now();
+          for (const p of products) {
+            if (Array.isArray(p.tabIds) && p.tabIds.includes(tabId)) {
+              p.tabIds = p.tabIds.filter(id => id !== tabId);
+              p.updatedAt = nowTs;
+              await dbPut('products', p);
+              queuePendingProductPatch(p.id, 'tabIds', p.tabIds);
+            }
+          }
+          if (activeCatalogTab === tabId) activeCatalogTab = '__master__';
+          normalizeTabSelection();
+          renderWorkspaceTabs();
+          renderProducts();
+          renderSideNavMenu();
+          saveUIState();
+          showToast(`✅ Tab "${target.name}" deleted! Items Main Catalogue mein safe hain.`);
+        }
+      });
+    }
+    function openAssignTabModal(mode = 'move') {
+      if (!isAdminUnlocked) return;
+      if (selectedForMove.size === 0) { showToast('Pehle kam az kam 1 product select karein!'); return; }
+      const tabs = getCatalogTabs();
+      const titleEl = document.getElementById('assignTabModalTitle');
+      const subEl = document.getElementById('assignTabModalSub');
+      const listEl = document.getElementById('assignTabOptionsList');
+      if (titleEl) titleEl.textContent = mode === 'copy' ? '📋 Copy Selected Items to Tab' : '📂 Move Selected Items to Tab';
+      if (subEl) subEl.textContent = mode === 'copy'
+        ? `${selectedForMove.size} selected item(s) bina duplicate ID banaye target tab mein show honge:`
+        : `${selectedForMove.size} selected item(s) is tab se target tab mein move honge (product ID wahi rahegi):`;
+      let html = '';
+      if (mode === 'move' && activeCatalogTab !== '__master__') {
+        html += `<button type="button" class="btn btn-secondary" style="justify-content:space-between;" onclick="applyTabAssignment('move', '__master__')"><span>📦 Move back to Main Catalogue only</span><span>›</span></button>`;
+      }
+      if (!tabs.length) {
+        html += `<p style="font-size:0.8rem; color:#64748b; text-align:center; padding:10px;">Abhi koi custom tab nahi hai. Neeche "+ Create New Tab" dabayein.</p>`;
+      } else {
+        html += tabs.map(t => {
+          const cnt = products.filter(p => Array.isArray(p.tabIds) && p.tabIds.includes(t.id)).length;
+          return `<button type="button" class="btn btn-primary" style="justify-content:space-between;" onclick="applyTabAssignment('${mode}', '${escapeHtml(t.id)}')"><span>📁 ${escapeHtml(t.name)}</span><span style="font-size:0.74rem; opacity:0.9;">${cnt} items ›</span></button>`;
+        }).join('');
+      }
+      if (listEl) listEl.innerHTML = html;
+      openModal('assignTabModal');
+    }
+    async function applyTabAssignment(mode, targetTabId) {
+      if (!isAdminUnlocked || selectedForMove.size === 0) return;
+      const nowTs = Date.now();
+      let updated = 0;
+      for (const p of products) {
+        if (!selectedForMove.has(p.id)) continue;
+        let nextTabs = Array.isArray(p.tabIds) ? [...p.tabIds] : [];
+        if (mode === 'move') {
+          if (activeCatalogTab !== '__master__') nextTabs = nextTabs.filter(tid => tid !== activeCatalogTab);
+          if (targetTabId !== '__master__' && !nextTabs.includes(targetTabId)) nextTabs.push(targetTabId);
+        } else {
+          if (targetTabId !== '__master__' && !nextTabs.includes(targetTabId)) nextTabs.push(targetTabId);
+        }
+        p.tabIds = [...new Set(nextTabs.filter(Boolean))];
+        p.updatedAt = nowTs;
+        await dbPut('products', p);
+        queuePendingProductPatch(p.id, 'tabIds', p.tabIds);
+        updated++;
+      }
+      closeModal('assignTabModal');
+      selectedForMove.clear();
+      updateMultiMoveBar();
+      renderWorkspaceTabs();
+      renderProducts();
+      const targetName = targetTabId === '__master__' ? 'Main Catalogue' : (getCatalogTabs().find(t => t.id === targetTabId)?.name || 'Tab');
+      showToast(`✅ ${updated} item(s) ${mode === 'copy' ? 'copied to' : 'moved to'} "${targetName}"!`);
+    }
+
+    // ---- Central App Password Management (Separate from Team & Admin Credentials) ----
+    function openManageAppPassModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const inp = document.getElementById('manageAppPassInput');
+      const err = document.getElementById('manageAppPassErr');
+      if (inp) inp.value = getAppPassword();
+      if (err) { err.style.display = 'none'; err.textContent = ''; }
+      openModal('manageAppPassModal');
+      setTimeout(() => { inp?.focus(); inp?.select(); }, 80);
+    }
+    async function saveManageAppPassword(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const inp = document.getElementById('manageAppPassInput');
+      const err = document.getElementById('manageAppPassErr');
+      const val = (inp?.value || '').trim();
+      if (val.length < 2) {
+        if (err) { err.textContent = '❌ Kam az kam 2 characters ka password likhein!'; err.style.display = 'block'; }
+        return;
+      }
+      settings.appPassword = val;
+      await dbPut('settings', settings);
+      await cloudSaveSettings();
+      closeModal('manageAppPassModal');
+      showToast('✅ App Password update ho gaya!');
+    }
+    function requestAppPasswordConfirm({ title, message, btnText, onConfirm }) {
+      appPassConfirmCallback = onConfirm;
+      const tEl = document.getElementById('appPassConfirmTitle');
+      const mEl = document.getElementById('appPassConfirmMsg');
+      const bEl = document.getElementById('appPassConfirmBtn');
+      const inp = document.getElementById('appPassConfirmInput');
+      const err = document.getElementById('appPassConfirmErr');
+      if (tEl && title) tEl.textContent = title;
+      if (mEl && message) mEl.textContent = message;
+      if (bEl && btnText) bEl.textContent = btnText;
+      if (inp) inp.value = '';
+      if (err) err.style.display = 'none';
+      openModal('appPassConfirmModal');
+      setTimeout(() => inp?.focus(), 80);
+    }
+    async function submitAppPassConfirm(e) {
+      e.preventDefault();
+      const inp = document.getElementById('appPassConfirmInput');
+      const err = document.getElementById('appPassConfirmErr');
+      const val = (inp?.value || '').trim();
+      if (val !== getAppPassword()) {
+        if (err) err.style.display = 'block';
+        if (inp) { inp.focus(); inp.select(); }
+        return;
+      }
+      const cb = appPassConfirmCallback;
+      appPassConfirmCallback = null;
+      if (inp) inp.value = '';
+      closeModal('appPassConfirmModal');
+      if (typeof cb === 'function') await cb();
     }
 
     function switchTab(mode) {
       if (document.body.classList.contains('auth-locked')) return;
+      if (mode === 'order') mode = 'customer';
       if (mode === 'admin' && !isAdminUnlocked) {
         showToast('🔒 Yeh option sirf Admin login ke liye hai!');
         return;
@@ -2688,26 +3144,21 @@
         openDayEndModal();
         return;
       }
-      if ((mode === 'order' || mode === 'reports') && !bookerSession && !isAdminUnlocked) {
+      if (mode === 'reports' && !bookerSession && !isAdminUnlocked) {
         logoutFullApp(); return;
       }
-      if (mode !== 'admin' && isMultiMoveMode) toggleMultiMoveMode(true);
+      if (mode !== 'admin' && mode !== 'customer' && isMultiMoveMode) toggleMultiMoveMode(true);
 
       activeTab = mode;
       document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin', 'tab-reports');
       document.body.classList.add('tab-' + mode);
-      document.getElementById('tabCustomer').classList.toggle('active', mode === 'customer');
-      document.getElementById('tabOrder').classList.toggle('active', mode === 'order');
-      const tr = document.getElementById('tabReports');
-      if (tr) tr.classList.toggle('active', mode === 'reports');
-      document.getElementById('tabAdmin').classList.toggle('active', mode === 'admin');
-      if (mode === 'customer') { isSingleCol = false; document.getElementById('productGrid').classList.remove('single-col'); document.getElementById('btnGridToggle').textContent = '📱 1-Col Big'; }
       applyRoleAccessUI(); updateLoggedBookerUI(); renderProducts(); updateCartBottomBar(); refreshTodayOrdersCount();
       if (mode === 'reports' && !isAdminUnlocked && !isRestoringUIState) {
         const dInp = document.getElementById('userReportDate');
         if (dInp && !dInp.value) dInp.value = getTodayDateStr();
         loadUserReportsForDate(false);
       }
+      renderSideNavMenu();
       saveUIState();
     }
 
@@ -2730,7 +3181,7 @@
       if (found) {
         bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password };
         isAdminUnlocked = false; saveAuthSession('booker', bookerSession);
-        closeModal('bookerLoginModal'); switchTab('order'); showToast(`🔓 Welcome ${found.name} (${bookerSession.designation})!`);
+        closeModal('bookerLoginModal'); switchTab('customer'); showToast(`🔓 Welcome ${found.name} (${bookerSession.designation})!`);
       } else errEl.style.display = 'block';
     }
 
@@ -2769,7 +3220,7 @@
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0;">
             <button class="btn btn-secondary btn-sm" onclick="editBookerDesignation('${b.id}')" title="Edit Designation">🏷️</button>
-            <button class="btn btn-secondary btn-sm" onclick="changeBookerPass('${b.id}')" title="Change Password">🔑</button>
+            <button class="btn btn-secondary btn-sm" onclick="changeBookerPass('${b.id}')" title="Reset Member Password">🔑 Pass</button>
             <button class="btn btn-secondary btn-sm" onclick="toggleBookerBlock('${b.id}')">${b.active === false ? '✅' : '🚫'}</button>
             <button class="btn btn-danger btn-sm" onclick="deleteBookerUser('${b.id}')">🗑️</button>
           </div>
@@ -2786,13 +3237,31 @@
       renderBookersList(); showToast(`✅ Designation updated: ${b.designation}`);
     }
 
-    async function changeBookerPass(id) {
+    function changeBookerPass(id) {
       if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
-      const np = prompt(`"${b.name}" (${b.username}) ka naya Password likhein:`, b.password); if (!np || !np.trim()) return;
-      b.password = np.trim(); map[id] = b; saveBookersMap(map);
+      document.getElementById('memberPassResetId').value = id;
+      document.getElementById('memberPassResetSub').textContent = `"${b.name}" (${b.username}) ka naya login password likhein:`;
+      const inp = document.getElementById('memberPassResetInput');
+      if (inp) inp.value = b.password || '';
+      openModal('memberPassResetModal');
+      setTimeout(() => { inp?.focus(); inp?.select(); }, 80);
+    }
+    async function submitMemberPassReset(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const id = document.getElementById('memberPassResetId')?.value;
+      const np = (document.getElementById('memberPassResetInput')?.value || '').trim();
+      if (!id || !np) return;
+      const map = getBookersMap(), b = map[id]; if (!b) return;
+      b.password = np;
+      b.passwordUpdatedAt = Date.now();
+      map[id] = b;
+      saveBookersMap(map);
       queuePendingBookerId(id);
-      renderBookersList(); showToast('Password updated locally!');
+      closeModal('memberPassResetModal');
+      renderBookersList();
+      showToast(`✅ "${b.name}" ka password update ho gaya! Sync se cloud par save hoga.`);
     }
     async function toggleBookerBlock(id) {
       if (!isAdminUnlocked) return;
@@ -2900,6 +3369,7 @@
       }
       document.getElementById('pdfLayoutSelect').value = String(settings.pdfPerPage || 4);
       document.querySelectorAll('.currencyLabel').forEach(el => el.textContent = settings.currency || 'Rs.');
+      renderSideNavMenu();
     }
 
     function populateCategoryFilter() {
@@ -2915,7 +3385,7 @@
       isMultiMoveMode = forceOff ? false : !isMultiMoveMode;
       document.body.classList.toggle('multi-move-active', isMultiMoveMode);
       const btn = document.getElementById('btnMultiMove');
-      if (btn) { btn.className = isMultiMoveMode ? 'btn btn-gold btn-sm' : 'btn btn-secondary btn-sm'; btn.textContent = isMultiMoveMode ? '✓ Multi-Move ON' : '☑️ Multi-Move'; }
+      if (btn) { btn.className = isMultiMoveMode ? 'btn btn-gold btn-sm' : 'btn btn-secondary btn-sm'; btn.textContent = isMultiMoveMode ? '✓ Multi-Move ON' : '☑️ Move / Copy'; }
       if (!isMultiMoveMode) selectedForMove.clear();
       updateMultiMoveBar(); renderProducts();
     }
@@ -2947,14 +3417,29 @@
 
     function renderProducts() {
       sortProductsList();
+      normalizeTabSelection();
+      const tabs = getCatalogTabs();
+      const tabNameMap = Object.fromEntries(tabs.map(t => [t.id, t.name]));
       const grid = document.getElementById('productGrid'), q = document.getElementById('searchInput').value.trim().toLowerCase(), cat = document.getElementById('categoryFilter').value;
-      currentFilteredList = products.filter(p => (activeTab === 'admin' || p.included !== false) && (!q || (p.name + ' ' + p.unit + ' ' + p.category).toLowerCase().includes(q)) && (cat === 'ALL' || (p.category || '') === cat));
+      currentFilteredList = products.filter(p => {
+        if (!isAdminUnlocked && p.included === false) return false;
+        if (activeCatalogTab !== '__master__') {
+          if (!Array.isArray(p.tabIds) || !p.tabIds.includes(activeCatalogTab)) return false;
+        }
+        if (q && !(p.name + ' ' + p.unit + ' ' + p.category).toLowerCase().includes(q)) return false;
+        if (cat !== 'ALL' && (p.category || '') !== cat) return false;
+        return true;
+      });
       document.getElementById('selectedCountText').textContent = `${products.filter(p => p.included !== false).length} of ${products.length}`;
+      const activeTabLabel = activeCatalogTab === '__master__' ? '📦 Catalogue' : ('📁 ' + (tabNameMap[activeCatalogTab] || 'Tab'));
       const clc = document.getElementById('catalogLiveCount');
-      if (clc) clc.textContent = `📦 Showing ${currentFilteredList.length} item${currentFilteredList.length === 1 ? '' : 's'}`;
+      if (clc) clc.textContent = `${activeTabLabel} • ${currentFilteredList.length} item${currentFilteredList.length === 1 ? '' : 's'}`;
 
       if (currentFilteredList.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-size:1.05rem;font-weight:600;margin-bottom:8px;">No products found</p><p style="font-size:0.88rem;">Tap <strong>"🔄 Sync"</strong> or check <strong>"👑 Admin & PDF"</strong>.</p></div>`;
+        const emptyHint = activeCatalogTab === '__master__'
+          ? `Tap <strong>"🔄 Sync"</strong> ya <strong>"+ Add Item"</strong> se products shamil karein.`
+          : (isAdminUnlocked ? `Is tab mein abhi koi product nahi hai. <strong>"📦 Catalogue"</strong> tab par ja kar <strong>"☑️ Move / Copy"</strong> se products yahan shift karein.` : `Is category tab mein abhi koi product nahi hai.`);
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-size:1.05rem;font-weight:600;margin-bottom:8px;">No products found</p><p style="font-size:0.88rem;">${emptyHint}</p></div>`;
         return;
       }
       const cur = escapeHtml(settings.currency || 'Rs.');
@@ -2962,6 +3447,10 @@
         const isInc = p.included !== false, pos = products.findIndex(x => x.id === p.id) + 1, isMoveSel = selectedForMove.has(p.id), qty = cartItems[p.id] ? cartItems[p.id].qty : 0;
         let bCls = ''; if (p.badge === 'NEW') bCls = 'new'; if (p.badge === 'OUT OF STOCK') bCls = 'oos';
         const tpVal = p.oldPrice ? Number(p.oldPrice) : 0, saleVal = Number(p.price), offPct = calcDiscountPercent(tpVal, saleVal);
+        const assignedNames = Array.isArray(p.tabIds) ? p.tabIds.map(tid => tabNameMap[tid]).filter(Boolean) : [];
+        const tabChipsHtml = isAdminUnlocked && activeCatalogTab === '__master__'
+          ? `<div style="margin-bottom:4px;">${assignedNames.length ? assignedNames.map(tn => `<span class="tab-chip-badge">📁 ${escapeHtml(tn)}</span>`).join('') : `<span class="tab-chip-badge unassigned">Master Only</span>`}</div>`
+          : '';
         return `
           <div class="product-card ${isInc ? '' : 'excluded'} ${isMoveSel ? 'move-selected' : ''}" data-id="${p.id}" data-pos="${pos}">
             <div class="card-top-controls">
@@ -2974,6 +3463,7 @@
             <div class="card-clickable" onclick="handleCardClick(${idx}, '${p.id}')">
               <div class="card-img-wrap">${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" />` : `<span style="color:#cbd5e1;font-size:0.8rem;">No Image</span>`}</div>
               <div class="card-body">
+                ${tabChipsHtml}
                 ${p.category ? `<div class="card-cat">${escapeHtml(p.category)}</div>` : ''}
                 <div class="card-title">${escapeHtml(p.name)}</div>
                 ${p.unit ? `<div class="card-unit">${escapeHtml(p.unit)}</div>` : ''}
@@ -3031,6 +3521,7 @@
 
     function updateCartBottomBar() {
       const cur = settings.currency || 'Rs.', arr = Object.values(cartItems), t = calcCartTotals(arr, 0), shop = document.getElementById('activeShopName').value.trim();
+      document.body.classList.toggle('has-cart-items', arr.length > 0);
       document.getElementById('cartBarShop').textContent = shop ? `🏪 ${shop}` : 'Shop name upar likhein';
       document.getElementById('cartBarTotal').textContent = `${arr.length} SKUs (${t.totalQty} pcs) • ${cur} ${formatPrice(t.net)}`;
     }
@@ -3227,7 +3718,7 @@
       updateCartBottomBar();
       renderProducts();
       closeModal('dayEndModal');
-      switchTab('order');
+      switchTab('customer');
       showToast(`📅 Invoice date set to ${targetDate} — products add kar ke Save karein!`, 3500);
       setTimeout(() => document.getElementById('activeShopName')?.focus(), 100);
     }
@@ -3464,7 +3955,8 @@
       const allLocal = await dbGetAll('orders');
       const list = await assignMissingInvoiceNumbers(allLocal.filter(o => o.date === today), today);
       const visible = isAdminUnlocked ? list : (bookerSession ? list.filter(o => o.bookerId === bookerSession.id) : []);
-      const b = document.getElementById('todayOrderBadge'); if (b) b.textContent = visible.length;
+      todayOrdersCount = visible.length;
+      renderSideNavMenu();
     }
 
     async function openDayEndModal() {
@@ -3509,8 +4001,8 @@
 
       if (dates.includes(getTodayDateStr())) {
         const todayList = dayEndOrders.filter(o => o.date === getTodayDateStr());
-        const badgeCount = isAdminUnlocked ? todayList.length : (bookerSession ? todayList.filter(o => o.bookerId === bookerSession.id).length : 0);
-        const b = document.getElementById('todayOrderBadge'); if (b) b.textContent = badgeCount;
+        todayOrdersCount = isAdminUnlocked ? todayList.length : (bookerSession ? todayList.filter(o => o.bookerId === bookerSession.id).length : 0);
+        renderSideNavMenu();
       }
 
       const bfSel = document.getElementById('reportBookerFilter');
@@ -3643,7 +4135,7 @@
       cartItems = {}; for (const it of (o.items || [])) cartItems[it.productId] = { ...it };
       document.getElementById('activeShopName').value = o.shopName;
       document.getElementById('cartBillDiscount').value = o.billDiscount || 0; document.getElementById('cartPaymentType').value = o.paymentType || 'Cash';
-      closeModal('dayEndModal'); switchTab('order'); openOrderCartModal();
+      closeModal('dayEndModal'); switchTab('customer'); openOrderCartModal();
       document.getElementById('cartShopArea').value = o.shopArea || ''; document.getElementById('cartShopPhone').value = o.shopPhone || '';
       document.getElementById('cartBookerName').value = o.bookerName ? `${o.bookerName}${o.bookerDesignation ? ' (' + o.bookerDesignation + ')' : ''}` : 'Admin';
     }
@@ -4136,8 +4628,8 @@
       const pass = (document.getElementById('hisabUnlockPassInput')?.value || '').trim();
       const reason = (document.getElementById('hisabUnlockReasonInput')?.value || '').trim();
       const errEl = document.getElementById('hisabUnlockErr');
-      if (pass !== HISAB_EDIT_PASSWORD) {
-        if (errEl) { errEl.textContent = '❌ Galat password! Sahi password likhein.'; errEl.style.display = 'block'; }
+      if (pass !== getAppPassword()) {
+        if (errEl) { errEl.textContent = '❌ Galat password! Sahi App Password likhein.'; errEl.style.display = 'block'; }
         return;
       }
       if (!reason) {
@@ -4690,8 +5182,8 @@
       const allForDate = await assignMissingInvoiceNumbers(all.filter(o => o.date === dateStr), dateStr);
       userReportOrders = allForDate.filter(o => o.bookerId === bookerSession.id);
       if (dateStr === getTodayDateStr()) {
-        const b = document.getElementById('todayOrderBadge');
-        if (b) b.textContent = userReportOrders.length;
+        todayOrdersCount = userReportOrders.length;
+        renderSideNavMenu();
       }
       renderUserReportsUI();
     }
@@ -5107,9 +5599,122 @@
       printHtmlDocument(html, `Green-Traders-SKU-Summary-${dateStr}`);
     }
 
-    function printCatalogueDirect() {
+    function openCatalogPdfAction(actionMode = 'choose') {
+      pendingPdfTabAction = actionMode || 'choose';
+      const checklist = document.getElementById('pdfTabChecklist');
+      const titleEl = document.getElementById('pdfTabSelectTitle');
+      const footerEl = document.getElementById('pdfTabSelectFooter');
+      if (!checklist) return;
+
+      const tabs = getCatalogTabs();
+      const options = [];
+      if (isAdminUnlocked) {
+        options.push({
+          id: '__master__',
+          label: '📦 Main Catalogue (All Included)',
+          count: products.filter(p => p.included !== false).length
+        });
+      }
+      tabs.forEach(t => {
+        options.push({
+          id: t.id,
+          label: '📁 ' + t.name,
+          count: products.filter(p => p.included !== false && Array.isArray(p.tabIds) && p.tabIds.includes(t.id)).length
+        });
+      });
+      if (!options.length) {
+        options.push({
+          id: '__master__',
+          label: '🛍️ Catalogue',
+          count: products.filter(p => p.included !== false).length
+        });
+      }
+
+      const defaultSelectedId = options.some(o => o.id === activeCatalogTab) ? activeCatalogTab : options[0].id;
+      checklist.innerHTML = options.map(opt => `
+        <label class="pdf-tab-row">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <input type="checkbox" class="pdf-tab-chk" value="${escapeHtml(opt.id)}" ${opt.id === defaultSelectedId ? 'checked' : ''} onchange="updatePdfTabSelectionSummary()" />
+            <strong style="font-size:0.84rem; color:#0f172a;">${escapeHtml(opt.label)}</strong>
+          </div>
+          <span style="font-size:0.74rem; font-weight:800; color:#475569; flex-shrink:0;">${opt.count} items</span>
+        </label>`).join('');
+
+      if (titleEl) {
+        if (actionMode === 'print') titleEl.textContent = '🖨️ Select Tabs to Print Catalogue';
+        else if (actionMode === 'share') titleEl.textContent = '📲 Select Tabs to Share PDF';
+        else if (actionMode === 'download') titleEl.textContent = '📄 Select Tabs for PDF Download';
+        else titleEl.textContent = '📑 Select Tabs for Catalogue PDF';
+      }
+
+      if (footerEl) {
+        if (actionMode === 'choose') {
+          footerEl.innerHTML = `
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('pdfTabSelectModal')">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="executePdfTabSelection('download')">📄 Save PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="executePdfTabSelection('print')">🖨️ Print</button>
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="executePdfTabSelection('share')">📲 Share</button>`;
+        } else if (actionMode === 'print') {
+          footerEl.innerHTML = `<button type="button" class="btn btn-secondary" onclick="closeModal('pdfTabSelectModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="executePdfTabSelection('print')">🖨️ Print Selected Tabs</button>`;
+        } else if (actionMode === 'share') {
+          footerEl.innerHTML = `<button type="button" class="btn btn-secondary" onclick="closeModal('pdfTabSelectModal')">Cancel</button><button type="button" class="btn btn-whatsapp" onclick="executePdfTabSelection('share')">📲 Share PDF WhatsApp</button>`;
+        } else {
+          footerEl.innerHTML = `<button type="button" class="btn btn-secondary" onclick="closeModal('pdfTabSelectModal')">Cancel</button><button type="button" class="btn btn-primary" onclick="executePdfTabSelection('download')">📄 Save Selected PDF</button>`;
+        }
+      }
+
+      updatePdfTabSelectionSummary();
+      openModal('pdfTabSelectModal');
+    }
+
+    function toggleAllPdfTabCheckboxes(checked) {
+      document.querySelectorAll('#pdfTabChecklist .pdf-tab-chk').forEach(chk => { chk.checked = Boolean(checked); });
+      updatePdfTabSelectionSummary();
+    }
+
+    function getSelectedProductsForPdf() {
       sortProductsList();
-      const selected = products.filter(p => p.included !== false);
+      const checkedIds = [...document.querySelectorAll('#pdfTabChecklist .pdf-tab-chk:checked')].map(el => el.value);
+      if (!checkedIds.length) return [];
+      if (checkedIds.includes('__master__')) return products.filter(p => p.included !== false);
+      const idSet = new Set(checkedIds);
+      const seen = new Set();
+      const out = [];
+      for (const p of products) {
+        if (p.included === false || seen.has(p.id)) continue;
+        if (Array.isArray(p.tabIds) && p.tabIds.some(tid => idSet.has(tid))) {
+          seen.add(p.id);
+          out.push(p);
+        }
+      }
+      return out;
+    }
+
+    function updatePdfTabSelectionSummary() {
+      const el = document.getElementById('pdfTabSelectedItemCount');
+      if (!el) return;
+      const list = getSelectedProductsForPdf();
+      el.textContent = `${list.length} item${list.length === 1 ? '' : 's'} selected`;
+    }
+
+    async function executePdfTabSelection(actionMode = 'download') {
+      const checkedCount = document.querySelectorAll('#pdfTabChecklist .pdf-tab-chk:checked').length;
+      if (!checkedCount) { showToast('Kam az kam 1 tab select karein!'); return; }
+      const selected = getSelectedProductsForPdf();
+      if (!selected.length) { showToast('Selected tabs mein koi included product nahi hai!'); return; }
+      closeModal('pdfTabSelectModal');
+      if (actionMode === 'print') printCatalogueDirectFromList(selected);
+      else if (actionMode === 'share') await shareCatalogueWaFromList(selected);
+      else await downloadCataloguePdfFromList(selected);
+    }
+
+    function printCatalogueDirect() {
+      openCatalogPdfAction('print');
+    }
+
+    function printCatalogueDirectFromList(selectedList = null) {
+      sortProductsList();
+      const selected = Array.isArray(selectedList) ? selectedList : products.filter(p => p.included !== false);
       if (!selected.length) { showToast('Kam az kam 1 product select karein!'); return; }
       const cur = escapeHtml(settings.currency || 'Rs.');
       const biz = escapeHtml(settings.bizName || 'GREEN TRADERS');
@@ -5462,10 +6067,11 @@
       const purchasePrice = purRaw !== '' ? Math.max(0, parseFloat(purRaw) || 0) : '';
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
       const nowTs = Date.now();
-      const item = { id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), createdAt: existing ? existing.createdAt : nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
+      const existingTabs = (existing && Array.isArray(existing.tabIds)) ? [...new Set(existing.tabIds.filter(Boolean))] : [];
+      const item = { id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, tabIds: existingTabs, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), createdAt: existing ? existing.createdAt : nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
       await dbPut('products', item); const idx = products.findIndex(x => x.id === id);
       if (idx >= 0) products[idx] = item; else products.push(item);
-      closeModal('productModal'); populateCategoryFilter(); renderProducts(); await cloudSaveProduct(item);
+      closeModal('productModal'); populateCategoryFilter(); renderWorkspaceTabs(); renderProducts(); await cloudSaveProduct(item);
       showToast(`Saved locally at #${item.sortOrder}!`);
     }
 
@@ -5474,8 +6080,8 @@
       const p = products.find(x => x.id === id); if (!p) return;
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
       const nowTs = Date.now();
-      const copy = { ...p, id: 'p-' + nowTs + '-' + Math.random().toString(36).slice(2, 6), name: p.name + ' (Copy)', sortOrder: maxOrder + 1, createdAt: nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
-      await dbPut('products', copy); products.push(copy); renderProducts(); await cloudSaveProduct(copy); showToast('Copied!');
+      const copy = { ...p, tabIds: Array.isArray(p.tabIds) ? [...p.tabIds] : [], id: 'p-' + nowTs + '-' + Math.random().toString(36).slice(2, 6), name: p.name + ' (Copy)', sortOrder: maxOrder + 1, createdAt: nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
+      await dbPut('products', copy); products.push(copy); renderWorkspaceTabs(); renderProducts(); await cloudSaveProduct(copy); showToast('Copied!');
     }
 
     async function deleteProduct(id) {
@@ -5567,6 +6173,8 @@
             if (data.settings.currency) settings.currency = data.settings.currency;
             if (data.settings.offerTitle) settings.offerTitle = data.settings.offerTitle;
             if (data.settings.pdfPerPage) settings.pdfPerPage = data.settings.pdfPerPage;
+            if (Array.isArray(data.settings.catalogTabs)) settings.catalogTabs = data.settings.catalogTabs;
+            if (data.settings.appPassword) settings.appPassword = data.settings.appPassword;
             await dbPut('settings', settings);
             if (hasCloud) markPendingSyncFlag('settings', true);
           }
@@ -5609,9 +6217,9 @@
     }
     function hexToRgb(hex) { const n = parseInt((hex || '#04153d').replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 
-    async function buildCataloguePDF() {
+    async function buildCataloguePDF(customSelected = null) {
       sortProductsList();
-      const selected = products.filter(p => p.included !== false);
+      const selected = Array.isArray(customSelected) ? customSelected : products.filter(p => p.included !== false);
       if (!selected.length) { alert('Please select at least 1 product.'); return null; }
       const ok = await ensureJsPDF(); if (!ok) { alert('Internet connection slow ya band hai — PDF engine load nahi ho saka.'); return null; }
 
@@ -5907,15 +6515,23 @@
     }
 
     function triggerBlobDownload(blob, fileName) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 5000); }
-    async function handleDownloadPDF() { const btn = document.getElementById('btnSavePdf'); btn.disabled = true; btn.textContent = '⏳ Creating...'; try { const res = await buildCataloguePDF(); if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('PDF saved!'); } } catch (err) { alert('Save PDF Error: ' + (err && err.message ? err.message : err)); } finally { btn.disabled = false; btn.textContent = '📄 Save PDF'; } }
-    async function handleShareWhatsAppPDF() {
-      const btn = document.getElementById('btnShareWa'); btn.disabled = true; btn.textContent = '⏳ Preparing...';
+    function handleDownloadPDF() { openCatalogPdfAction('download'); }
+    function handleShareWhatsAppPDF() { openCatalogPdfAction('share'); }
+    async function downloadCataloguePdfFromList(selectedList = null) {
+      const btn = document.getElementById('btnSavePdf'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Creating...'; }
+      try { const res = await buildCataloguePDF(selectedList); if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('PDF saved!'); } }
+      catch (err) { alert('Save PDF Error: ' + (err && err.message ? err.message : err)); }
+      finally { if (btn) { btn.disabled = false; btn.textContent = '📄 Save PDF'; } }
+    }
+    async function shareCatalogueWaFromList(selectedList = null) {
+      const btn = document.getElementById('btnShareWa'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Preparing...'; }
       try {
-        const res = await buildCataloguePDF(); if (!res) return;
+        const res = await buildCataloguePDF(selectedList); if (!res) return;
         const shareText = `*${settings.bizName}*\n${settings.city}\nUpdated Product Price Catalogue.\nWhatsApp / Call: ${settings.phone}`, file = new File([res.blob], res.fileName, { type: 'application/pdf' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: settings.bizName + ' Catalogue', text: shareText }); showToast('Shared on WhatsApp!'); return; } catch (se) { if (se && se.name === 'AbortError') return; } }
         triggerBlobDownload(res.blob, res.fileName); showToast('PDF saved! Attach it in WhatsApp.', 4500); window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
-      } catch (err) { alert('Share Error: ' + (err && err.message ? err.message : err)); } finally { btn.disabled = false; btn.textContent = '📲 Share PDF WhatsApp'; }
+      } catch (err) { alert('Share Error: ' + (err && err.message ? err.message : err)); }
+      finally { if (btn) { btn.disabled = false; btn.textContent = '📲 Share PDF WhatsApp'; } }
     }
 
     init();
