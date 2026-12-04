@@ -69,12 +69,12 @@
 
     body.role-user .admin-only { display:none !important; }
     body.role-user .product-card.excluded { display:none !important; }
-    body:not(.role-admin) .card-tools-only, body:not(.admin-cards-edit) .card-tools-only { display:none !important; }
+    body:not(.role-admin) .card-tools-only, body:not(.admin-cards-edit) .card-tools-only, body:not(.in-master-catalog) .master-only { display:none !important; }
     body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
     body:not(.tab-reports) .reports-only { display:none !important; }
     body.multi-move-active .order-card-bar, body.multi-move-active .bottom-bar { display:none !important; }
     body.role-user .catalogue-bottom-bar { display:none !important; }
-    body.role-admin:not(.tab-admin):not(.admin-cards-edit) .catalogue-bottom-bar { display:none !important; }
+    body.role-admin:not(.in-master-catalog) .catalogue-bottom-bar, body.role-admin:not(.admin-cards-edit) .catalogue-bottom-bar { display:none !important; }
     body.role-admin.has-cart-items .catalogue-bottom-bar { display:none !important; }
     body.role-admin:not(.has-cart-items) .order-bottom-bar { display:none !important; }
 
@@ -536,12 +536,9 @@
   </aside>
 
   <main class="container">
-    <div class="order-top-box order-only">
-      <div style="flex:1.4; min-width:150px;">
-        <input type="text" id="activeShopName" placeholder="🏪 Shop Name (e.g. Bismillah Store)" oninput="saveActiveShopDraft()" />
-        <datalist id="savedShopsList"></datalist>
-      </div>
-      <input type="date" id="orderBarDate" class="admin-only" style="width:auto; padding:6px 8px; font-size:0.78rem; font-weight:700;" title="Invoice Date (Backdate OK)" oninput="onOrderBarDateChange()" />
+    <div class="order-top-box admin-only catalogue-only" style="justify-content:space-between; padding:7px 10px;">
+      <label for="orderBarDate" style="font-size:0.78rem; font-weight:800; color:#15803d; margin:0;">📅 Order / Invoice Date:</label>
+      <input type="date" id="orderBarDate" style="width:auto; padding:5px 8px; font-size:0.78rem; font-weight:700;" title="Invoice Date (Backdate OK)" oninput="onOrderBarDateChange()" />
     </div>
 
     <div class="toolbar catalogue-only">
@@ -551,7 +548,7 @@
       <button class="btn btn-primary btn-sm" onclick="openCatalogPdfAction('choose')">📄 PDF</button>
     </div>
 
-    <div class="admin-bar admin-only catalogue-only">
+    <div class="admin-bar admin-only catalogue-only master-only">
       <div class="admin-bar-btns">
         <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Item</button>
         <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Move / Copy</button>
@@ -559,12 +556,12 @@
       </div>
     </div>
 
-    <div class="multi-move-banner admin-only">
+    <div class="multi-move-banner admin-only master-only">
       <span>☑️ Multi-Select ON: Products tap kar ke Move, Copy ya Reorder karein!</span>
       <button class="btn btn-secondary btn-sm" onclick="toggleMultiMoveMode()">Done</button>
     </div>
 
-    <div class="stats-bar admin-only card-tools-only catalogue-only">
+    <div class="stats-bar admin-only card-tools-only catalogue-only master-only">
       <div><strong id="selectedCountText">0</strong> items selected <button class="btn btn-secondary btn-sm" style="margin-left:5px;" onclick="toggleSelectAll()">Toggle All</button></div>
       <div style="display:flex; gap:6px; align-items:center;">
         <label for="pdfLayoutSelect" style="font-size:0.8rem;">PDF View:</label>
@@ -832,7 +829,7 @@
             <input type="date" id="cartOrderDate" style="width:auto; padding:4px 8px; font-size:0.82rem; font-weight:700;" oninput="currentOrderDate = this.value || getTodayDateStr()" />
           </div>
           <div class="form-row">
-            <div class="form-group"><label>Shop Name *</label><input type="text" id="cartShopName" list="savedShopsList" placeholder="e.g. Bismillah Store" required oninput="autoFillShopInfo()" /></div>
+            <div class="form-group"><label>Shop Name *</label><input type="text" id="cartShopName" list="savedShopsList" placeholder="e.g. Bismillah Store" required oninput="autoFillShopInfo(); updateCartBottomBar();" /><datalist id="savedShopsList"></datalist></div>
             <div class="form-group"><label>Booked By (Auto)</label><input type="text" id="cartBookerName" readonly style="background:#f1f5f9;" /></div>
           </div>
           <div class="form-row">
@@ -2414,7 +2411,6 @@
       const info = findShopInfo(document.getElementById('cartShopName').value);
       if (info) { if (info.area) document.getElementById('cartShopArea').value = info.area; if (info.phone) document.getElementById('cartShopPhone').value = info.phone; }
     }
-    function saveActiveShopDraft() { localStorage.setItem('gt_draft_shop', document.getElementById('activeShopName').value.trim()); updateCartBottomBar(); }
 
     const UI_STATE_KEY = 'gt_ui_state_v1';
     let isRestoringUIState = false;
@@ -2440,7 +2436,6 @@
           scrollY: window.scrollY || 0,
           searchQuery: document.getElementById('searchInput')?.value || '',
           categoryFilter: document.getElementById('categoryFilter')?.value || 'ALL',
-          activeShopName: document.getElementById('activeShopName')?.value || '',
           cartItems,
           currentEditingOrderId,
           currentOrderDate,
@@ -2482,17 +2477,17 @@
         if (sEl && typeof st.searchQuery === 'string') sEl.value = st.searchQuery;
         const cEl = document.getElementById('categoryFilter');
         if (cEl && st.categoryFilter && [...cEl.options].some(o => o.value === st.categoryFilter)) cEl.value = st.categoryFilter;
-        const aShop = document.getElementById('activeShopName');
-        if (aShop && typeof st.activeShopName === 'string') aShop.value = st.activeShopName;
 
         if (st.activeCatalogTab) activeCatalogTab = st.activeCatalogTab;
         normalizeTabSelection();
 
         let targetTab = st.activeTab || 'customer';
-        if (targetTab === 'order') targetTab = 'customer';
-        if (targetTab === 'admin' && !isAdminUnlocked) targetTab = 'customer';
+        if (targetTab === 'order' || targetTab === 'admin') {
+          if (targetTab === 'admin' && isAdminUnlocked && !st.activeCatalogTab) activeCatalogTab = '__master__';
+          targetTab = 'customer';
+        }
         if (targetTab === 'reports' && isAdminUnlocked) targetTab = 'customer';
-        if (targetTab !== 'customer' && targetTab !== 'admin' && targetTab !== 'reports') targetTab = 'customer';
+        if (targetTab !== 'customer' && targetTab !== 'reports') targetTab = 'customer';
         switchTab(targetTab);
 
         if (targetTab === 'reports' && !isAdminUnlocked) {
@@ -2574,7 +2569,6 @@
       for (let i = 0; i < products.length; i++) { if (products[i].sortOrder !== i + 1) { products[i].sortOrder = i + 1; changed = true; } }
       if (changed) { for (const p of products) await dbPut('products', p); }
 
-      document.getElementById('activeShopName').value = localStorage.getItem('gt_draft_shop') || '';
       normalizeTabSelection();
       applyRoleAccessUI();
       renderShopsDatalist(); updateBookersCountUI(); updateLoggedBookerUI();
@@ -2757,6 +2751,8 @@
       cartItems = {};
       currentEditingOrderId = '';
       currentOrderDate = '';
+      const cShopOut = document.getElementById('cartShopName');
+      if (cShopOut) cShopOut.value = '';
       dayEndOrders = [];
       userReportOrders = [];
       hisabRangeOrders = [];
@@ -2790,8 +2786,7 @@
       document.body.classList.toggle('role-admin', isAdminUnlocked);
       document.body.classList.toggle('role-user', !isAdminUnlocked);
 
-      const activeShopEl = document.getElementById('activeShopName'), cartShopEl = document.getElementById('cartShopName');
-      if (activeShopEl) { if (isAdminUnlocked) activeShopEl.setAttribute('list', 'savedShopsList'); else activeShopEl.removeAttribute('list'); }
+      const cartShopEl = document.getElementById('cartShopName');
       if (cartShopEl) { if (isAdminUnlocked) cartShopEl.setAttribute('list', 'savedShopsList'); else cartShopEl.removeAttribute('list'); }
       renderShopsDatalist();
 
@@ -2851,10 +2846,6 @@
         } else if (action === 'reports') {
           if (isAdminUnlocked) await openDayEndModal();
           else switchTab('reports');
-        } else if (action === 'admin_pdf') {
-          if (!isAdminUnlocked) return;
-          isAdminEditCardsMode = true;
-          switchTab('admin');
         } else if (action === 'users') {
           await openUsersModal();
         } else if (action === 'hisab') {
@@ -2894,13 +2885,10 @@
         const teamCount = Object.keys(getBookersMap()).length;
         box.innerHTML = `
           <button type="button" class="side-nav-item ${activeTab === 'customer' && activeCatalogTab === '__master__' ? 'active' : ''}" onclick="handleSideMenuAction('master')">
-            <div><div>📦 Master Catalogue</div><div class="side-nav-item-sub">All ${products.length} items — review &amp; move to tabs</div></div><span>›</span>
+            <div><div>📦 Master Catalogue</div><div class="side-nav-item-sub">Add items, Move/Copy, Card Tools &amp; manage (${products.length})</div></div><span>›</span>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('reports')">
             <div><div>📊 Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">Shop orders, invoices &amp; SKU summary</div></div><span>›</span>
-          </button>
-          <button type="button" class="side-nav-item ${activeTab === 'admin' ? 'active' : ''}" onclick="handleSideMenuAction('admin_pdf')">
-            <div><div>👑 Admin &amp; PDF</div><div class="side-nav-item-sub">Card tools, catalogue PDF export &amp; share</div></div><span>›</span>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('users')">
             <div><div>👥 Team Management</div><div class="side-nav-item-sub">${teamCount} member${teamCount === 1 ? '' : 's'} &amp; passwords</div></div><span>›</span>
@@ -2941,7 +2929,9 @@
     }
 
     function syncAdminCardToolsUI() {
-      const enabled = isAdminUnlocked && (isAdminEditCardsMode || activeTab === 'admin' || activeCatalogTab === '__master__');
+      const inMaster = isAdminUnlocked && activeTab !== 'reports' && activeCatalogTab === '__master__';
+      document.body.classList.toggle('in-master-catalog', inMaster);
+      const enabled = inMaster && isAdminEditCardsMode;
       document.body.classList.toggle('admin-cards-edit', enabled);
       const btn = document.getElementById('btnToggleCardTools');
       if (btn) {
@@ -2950,7 +2940,7 @@
       }
     }
     function toggleAdminCardTools(forceVal = null) {
-      if (!isAdminUnlocked) return;
+      if (!isAdminUnlocked || activeCatalogTab !== '__master__') return;
       isAdminEditCardsMode = typeof forceVal === 'boolean' ? forceVal : !isAdminEditCardsMode;
       syncAdminCardToolsUI();
       renderProducts();
@@ -3008,7 +2998,8 @@
     function selectCatalogTab(tabId) {
       activeCatalogTab = tabId;
       if (activeTab === 'reports') activeTab = 'customer';
-      isAdminEditCardsMode = (tabId === '__master__' || activeTab === 'admin');
+      if (tabId !== '__master__' && isMultiMoveMode) toggleMultiMoveMode(true);
+      isAdminEditCardsMode = (tabId === '__master__');
       document.body.classList.remove('tab-customer', 'tab-admin', 'tab-reports');
       document.body.classList.add('tab-' + activeTab);
       normalizeTabSelection();
@@ -3204,11 +3195,7 @@
 
     function switchTab(mode) {
       if (document.body.classList.contains('auth-locked')) return;
-      if (mode === 'order') mode = 'customer';
-      if (mode === 'admin' && !isAdminUnlocked) {
-        showToast('🔒 Yeh option sirf Admin login ke liye hai!');
-        return;
-      }
+      if (mode === 'order' || mode === 'admin') mode = 'customer';
       if (mode === 'reports' && isAdminUnlocked) {
         openDayEndModal();
         return;
@@ -3216,11 +3203,10 @@
       if (mode === 'reports' && !bookerSession && !isAdminUnlocked) {
         logoutFullApp(); return;
       }
-      if (mode !== 'admin' && mode !== 'customer' && isMultiMoveMode) toggleMultiMoveMode(true);
+      if (mode !== 'customer' && isMultiMoveMode) toggleMultiMoveMode(true);
 
       activeTab = mode;
-      if (mode === 'admin') isAdminEditCardsMode = true;
-      else if (mode === 'customer' && activeCatalogTab !== '__master__') isAdminEditCardsMode = false;
+      isAdminEditCardsMode = (activeCatalogTab === '__master__');
       document.body.classList.remove('tab-customer', 'tab-order', 'tab-admin', 'tab-reports');
       document.body.classList.add('tab-' + mode);
       applyRoleAccessUI(); syncAdminCardToolsUI(); updateLoggedBookerUI(); renderProducts(); updateCartBottomBar(); refreshTodayOrdersCount();
@@ -3585,6 +3571,8 @@
       currentOrderDate = getTodayDateStr();
       const barDate = document.getElementById('orderBarDate');
       if (barDate) barDate.value = currentOrderDate;
+      const cShop = document.getElementById('cartShopName');
+      if (cShop) cShop.value = '';
       document.getElementById('cartBillDiscount').value = 0;
       document.getElementById('cartShopArea').value = '';
       document.getElementById('cartShopPhone').value = '';
@@ -3600,9 +3588,10 @@
     }
 
     function updateCartBottomBar() {
-      const cur = settings.currency || 'Rs.', arr = Object.values(cartItems), t = calcCartTotals(arr, 0), shop = document.getElementById('activeShopName').value.trim();
+      const cur = settings.currency || 'Rs.', arr = Object.values(cartItems), t = calcCartTotals(arr, 0);
+      const shop = (document.getElementById('cartShopName')?.value || '').trim();
       document.body.classList.toggle('has-cart-items', arr.length > 0);
-      document.getElementById('cartBarShop').textContent = shop ? `🏪 ${shop}` : 'Shop name upar likhein';
+      document.getElementById('cartBarShop').textContent = shop ? `🏪 ${shop}` : 'New Shop Order (Save par naam likhein)';
       document.getElementById('cartBarTotal').textContent = `${arr.length} SKUs (${t.totalQty} pcs) • ${cur} ${formatPrice(t.net)}`;
     }
 
@@ -3615,13 +3604,17 @@
       const dateInp = document.getElementById('cartOrderDate');
       if (dateRow) dateRow.style.display = isAdminUnlocked ? 'flex' : 'none';
       if (dateInp) dateInp.value = currentOrderDate || document.getElementById('orderBarDate')?.value || getTodayDateStr();
-      const sName = document.getElementById('activeShopName').value.trim();
-      document.getElementById('cartShopName').value = sName;
+      const cShop = document.getElementById('cartShopName');
+      const sName = (cShop?.value || '').trim();
       document.getElementById('cartBookerName').value = bk ? `${bk.name}${bk.designation ? ' (' + bk.designation + ')' : ''}` : 'Admin';
-      if (!currentEditingOrderId) {
+      if (!currentEditingOrderId && sName) {
         const info = findShopInfo(sName);
-        document.getElementById('cartShopArea').value = info ? (info.area || '') : (bookerSession ? (bookerSession.area || '') : '');
-        document.getElementById('cartShopPhone').value = info ? (info.phone || '') : '';
+        if (info) {
+          if (!document.getElementById('cartShopArea').value) document.getElementById('cartShopArea').value = info.area || '';
+          if (!document.getElementById('cartShopPhone').value) document.getElementById('cartShopPhone').value = info.phone || '';
+        }
+      } else if (!currentEditingOrderId && !document.getElementById('cartShopArea').value && bookerSession?.area) {
+        document.getElementById('cartShopArea').value = bookerSession.area;
       }
       const picker = document.getElementById('cartAddPicker');
       if (picker) picker.style.display = 'none';
@@ -3790,8 +3783,9 @@
       currentOrderDate = targetDate;
       const barDate = document.getElementById('orderBarDate');
       if (barDate) barDate.value = targetDate;
-      document.getElementById('activeShopName').value = '';
-      localStorage.setItem('gt_draft_shop', '');
+      const cShop = document.getElementById('cartShopName');
+      if (cShop) cShop.value = '';
+      localStorage.removeItem('gt_draft_shop');
       document.getElementById('cartBillDiscount').value = 0;
       document.getElementById('cartShopArea').value = '';
       document.getElementById('cartShopPhone').value = '';
@@ -3800,7 +3794,6 @@
       closeModal('dayEndModal');
       switchTab('customer');
       showToast(`📅 Invoice date set to ${targetDate} — products add kar ke Save karein!`, 3500);
-      setTimeout(() => document.getElementById('activeShopName')?.focus(), 100);
     }
 
     async function saveShopOrder(e) {
@@ -3843,7 +3836,9 @@
       currentOrderDate = getTodayDateStr();
       const barDate = document.getElementById('orderBarDate');
       if (barDate) barDate.value = currentOrderDate;
-      document.getElementById('activeShopName').value = ''; localStorage.setItem('gt_draft_shop', '');
+      const cShop = document.getElementById('cartShopName');
+      if (cShop) cShop.value = '';
+      localStorage.removeItem('gt_draft_shop');
       document.getElementById('cartBillDiscount').value = 0; document.getElementById('cartShopArea').value = ''; document.getElementById('cartShopPhone').value = '';
       updateCartBottomBar(); renderProducts(); refreshTodayOrdersCount();
       if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
@@ -4213,7 +4208,7 @@
       const barDate = document.getElementById('orderBarDate');
       if (barDate) barDate.value = currentOrderDate;
       cartItems = {}; for (const it of (o.items || [])) cartItems[it.productId] = { ...it };
-      document.getElementById('activeShopName').value = o.shopName;
+      document.getElementById('cartShopName').value = o.shopName;
       document.getElementById('cartBillDiscount').value = o.billDiscount || 0; document.getElementById('cartPaymentType').value = o.paymentType || 'Cash';
       closeModal('dayEndModal'); switchTab('customer'); openOrderCartModal();
       document.getElementById('cartShopArea').value = o.shopArea || ''; document.getElementById('cartShopPhone').value = o.shopPhone || '';
