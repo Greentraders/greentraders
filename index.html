@@ -79,15 +79,13 @@
     body.tab-reports .admin-only, body.tab-reports .order-only, body.tab-reports .catalogue-only, body.tab-reports .catalogue-bottom-bar { display:none !important; }
     body:not(.tab-reports) .reports-only { display:none !important; }
     body.multi-move-active .order-card-bar, body.multi-move-active .bottom-bar { display:none !important; }
-    body.role-user .catalogue-bottom-bar { display:none !important; }
-    body.role-admin:not(.in-master-catalog) .catalogue-bottom-bar, body.role-admin:not(.admin-cards-edit) .catalogue-bottom-bar { display:none !important; }
-    body.role-admin.has-cart-items .catalogue-bottom-bar { display:none !important; }
     body.role-admin:not(.has-cart-items) .order-bottom-bar { display:none !important; }
 
     .container { max-width:1100px; margin:10px auto; padding:0 8px; }
     .toolbar, .admin-bar, .order-top-box { background:var(--card); padding:9px; border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,0.06); display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:9px; }
     .admin-bar { flex-direction:column; align-items:stretch; gap:8px; }
-    .admin-bar-btns { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; width:100%; }
+    .admin-bar-btns { display:grid; grid-template-columns:repeat(2, 1fr); gap:6px; width:100%; }
+    @media (min-width:600px) { .admin-bar-btns { grid-template-columns:repeat(4, 1fr); } }
     .admin-bar-btns .btn { width:100%; height:36px; padding:6px 8px; font-size:0.75rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; justify-content:center; }
     .tab-chip-badge { display:inline-block; font-size:0.62rem; font-weight:800; padding:1px 6px; border-radius:999px; background:#e0f2fe; color:#0369a1; margin-right:3px; margin-bottom:3px; }
     .tab-chip-badge.unassigned { background:#fef3c7; color:#92400e; }
@@ -553,6 +551,7 @@
     <div class="admin-bar admin-only catalogue-only master-only">
       <div class="admin-bar-btns">
         <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Item</button>
+        <button class="btn btn-primary btn-sm" onclick="openCreateTabModal()">📁 + New Tab</button>
         <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Move / Copy</button>
         <button class="btn btn-secondary btn-sm" id="btnToggleCardTools" onclick="toggleAdminCardTools()">🛠️ Card Tools</button>
       </div>
@@ -632,14 +631,6 @@
   </main>
 
   <div id="dragGhost" class="drag-ghost">Moving item...</div>
-
-  <div class="bottom-bar catalogue-bottom-bar">
-    <div class="bottom-inner">
-      <button class="btn btn-primary" id="btnSavePdf" onclick="handleDownloadPDF()">📄 Save PDF</button>
-      <button class="btn btn-gold" onclick="printCatalogueDirect()">🖨️ Print</button>
-      <button class="btn btn-whatsapp" id="btnShareWa" onclick="handleShareWhatsAppPDF()">📲 Share PDF WhatsApp</button>
-    </div>
-  </div>
 
   <div class="bottom-bar order-bottom-bar order-only">
     <div class="bottom-inner">
@@ -1291,13 +1282,13 @@
     </div>
   </div>
 
-  <!-- Create New Catalog Tab Modal (Admin Only) -->
+  <!-- Create / Rename Catalog Tab Modal (Admin Only) -->
   <div class="modal-backdrop" id="createTabModal">
     <div class="modal" style="max-width:380px;">
-      <div class="modal-header"><h2>➕ Create New Tab</h2><button class="close-btn" onclick="closeModal('createTabModal')">&times;</button></div>
+      <div class="modal-header"><h2 id="createTabModalTitle">➕ Create New Tab</h2><button class="close-btn" onclick="closeModal('createTabModal')">&times;</button></div>
       <form onsubmit="confirmCreateCatalogTab(event)">
         <div class="modal-body">
-          <p style="font-size:0.8rem; color:#475569;">Naye Category / Catalog Tab ka naam likhein. Uske baad aap Master Catalogue se products is tab mein move ya copy kar sakte hain.</p>
+          <p id="createTabModalDesc" style="font-size:0.8rem; color:#475569;">Naye Category / Catalog Tab ka naam likhein. Uske baad aap Master Catalogue se products is tab mein move ya copy kar sakte hain.</p>
           <div class="form-group">
             <label>Tab Name *</label>
             <input type="text" id="newCatalogTabName" maxlength="36" placeholder="e.g. Beverages / Hot Offers" required />
@@ -1305,7 +1296,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeModal('createTabModal')">Cancel</button>
-          <button type="submit" class="btn btn-primary">✅ Create Tab</button>
+          <button type="submit" id="createTabSubmitBtn" class="btn btn-primary">✅ Create Tab</button>
         </div>
       </form>
     </div>
@@ -2978,6 +2969,7 @@
         }
       }
     }
+    let tabTapState = { id: '', count: 0, lastAt: 0 }, editingCatalogTabId = '';
     function renderWorkspaceTabs() {
       const bar = document.getElementById('workspaceTabsBar');
       if (!bar) return;
@@ -2987,12 +2979,9 @@
       let html = '';
       if (tabs.length > 0) {
         html += tabs.map(t => `
-          <button type="button" class="workspace-tab ${activeTab !== 'reports' && activeCatalogTab === t.id ? 'active' : ''}" onclick="selectCatalogTab('${escapeHtml(t.id)}')">
+          <button type="button" class="workspace-tab ${activeTab !== 'reports' && activeCatalogTab === t.id ? 'active' : ''}" onclick="handleWorkspaceTabClick('${escapeHtml(t.id)}')">
             <span>📁 ${escapeHtml(t.name)} <span style="opacity:0.75;">(${countInTab(t.id)})</span></span>
           </button>`).join('');
-      }
-      if (isAdminUnlocked) {
-        html += `<button type="button" class="workspace-tab-add" onclick="openCreateTabModal()" title="Create New Tab">${tabs.length ? '+' : '+ New Tab'}</button>`;
       }
       bar.innerHTML = html;
 
@@ -3006,6 +2995,24 @@
           delBtn.style.display = 'none';
         }
       }
+    }
+    function handleWorkspaceTabClick(tabId) {
+      const now = Date.now();
+      if (isAdminUnlocked) {
+        if (tabTapState.id === tabId && (now - tabTapState.lastAt) < 1200) {
+          tabTapState.count += 1;
+          tabTapState.lastAt = now;
+        } else {
+          tabTapState = { id: tabId, count: 1, lastAt: now };
+        }
+        if (tabTapState.count >= 4) {
+          tabTapState = { id: '', count: 0, lastAt: 0 };
+          selectCatalogTab(tabId);
+          openRenameTabModal(tabId);
+          return;
+        }
+      }
+      selectCatalogTab(tabId);
     }
     function selectCatalogTab(tabId) {
       activeCatalogTab = tabId;
@@ -3024,10 +3031,33 @@
     }
     function openCreateTabModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin tab bana sakta hai!'); return; }
+      editingCatalogTabId = '';
+      const tEl = document.getElementById('createTabModalTitle');
+      const dEl = document.getElementById('createTabModalDesc');
+      const bEl = document.getElementById('createTabSubmitBtn');
       const inp = document.getElementById('newCatalogTabName');
+      if (tEl) tEl.textContent = '➕ Create New Tab';
+      if (dEl) dEl.textContent = 'Naye Category / Catalog Tab ka naam likhein. Uske baad aap Master Catalogue se products is tab mein move ya copy kar sakte hain.';
+      if (bEl) bEl.textContent = '✅ Create Tab';
       if (inp) inp.value = '';
       openModal('createTabModal');
       setTimeout(() => inp?.focus(), 80);
+    }
+    function openRenameTabModal(tabId) {
+      if (!isAdminUnlocked) return;
+      const target = getCatalogTabs().find(t => t.id === tabId);
+      if (!target) return;
+      editingCatalogTabId = tabId;
+      const tEl = document.getElementById('createTabModalTitle');
+      const dEl = document.getElementById('createTabModalDesc');
+      const bEl = document.getElementById('createTabSubmitBtn');
+      const inp = document.getElementById('newCatalogTabName');
+      if (tEl) tEl.textContent = '✏️ Rename Tab';
+      if (dEl) dEl.textContent = `"${target.name}" ka naya naam likhein (products aur order wahi rahenge):`;
+      if (bEl) bEl.textContent = '✅ Save Name';
+      if (inp) inp.value = target.name;
+      openModal('createTabModal');
+      setTimeout(() => { inp?.focus(); inp?.select(); }, 80);
     }
     async function confirmCreateCatalogTab(e) {
       e.preventDefault();
@@ -3036,6 +3066,24 @@
       const name = (inp?.value || '').trim();
       if (!name) return;
       const tabs = getCatalogTabs();
+      if (editingCatalogTabId) {
+        if (tabs.some(t => t.id !== editingCatalogTabId && t.name.toLowerCase() === name.toLowerCase())) {
+          showToast('Yeh tab naam pehle se maujood hai!');
+          return;
+        }
+        const updatedTabs = tabs.map(t => t.id === editingCatalogTabId ? { ...t, name } : t);
+        settings.catalogTabs = updatedTabs;
+        await dbPut('settings', settings);
+        await cloudSaveSettings();
+        editingCatalogTabId = '';
+        closeModal('createTabModal');
+        renderWorkspaceTabs();
+        renderProducts();
+        renderSideNavMenu();
+        saveUIState();
+        showToast(`✅ Tab renamed to "${name}"!`);
+        return;
+      }
       if (tabs.some(t => t.name.toLowerCase() === name.toLowerCase())) {
         showToast('Yeh tab naam pehle se maujood hai!');
         return;
@@ -3508,7 +3556,7 @@
       if (currentFilteredList.length === 0) {
         if (activeCatalogTab === '__none__') {
           const blankHint = isAdminUnlocked
-            ? 'Abhi koi category tab nahi bana hua. Upar <strong>"+ New Tab"</strong> dabayein ya <strong>☰ Menu → Master Catalogue</strong> kholein.'
+            ? 'Abhi koi category tab nahi bana hua. <strong>☰ Menu → Master Catalogue</strong> mein ja kar <strong>"📁 + New Tab"</strong> banayein.'
             : 'Abhi koi category tab nahi banaya gaya hai.';
           grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-size:1rem;font-weight:700;margin-bottom:6px;color:#334155;">No Category Tab Selected</p><p style="font-size:0.86rem;">${blankHint}</p></div>`;
           return;
@@ -6598,20 +6646,18 @@
     function handleDownloadPDF() { openCatalogPdfAction('download'); }
     function handleShareWhatsAppPDF() { openCatalogPdfAction('share'); }
     async function downloadCataloguePdfFromList(selectedList = null) {
-      const btn = document.getElementById('btnSavePdf'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Creating...'; }
+      showToast('⏳ Creating PDF...', 1600);
       try { const res = await buildCataloguePDF(selectedList); if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('PDF saved!'); } }
       catch (err) { alert('Save PDF Error: ' + (err && err.message ? err.message : err)); }
-      finally { if (btn) { btn.disabled = false; btn.textContent = '📄 Save PDF'; } }
     }
     async function shareCatalogueWaFromList(selectedList = null) {
-      const btn = document.getElementById('btnShareWa'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Preparing...'; }
+      showToast('⏳ Preparing PDF...', 1600);
       try {
         const res = await buildCataloguePDF(selectedList); if (!res) return;
         const shareText = `*${settings.bizName}*\n${settings.city}\nUpdated Product Price Catalogue.\nWhatsApp / Call: ${settings.phone}`, file = new File([res.blob], res.fileName, { type: 'application/pdf' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: settings.bizName + ' Catalogue', text: shareText }); showToast('Shared on WhatsApp!'); return; } catch (se) { if (se && se.name === 'AbortError') return; } }
         triggerBlobDownload(res.blob, res.fileName); showToast('PDF saved! Attach it in WhatsApp.', 4500); window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
       } catch (err) { alert('Share Error: ' + (err && err.message ? err.message : err)); }
-      finally { if (btn) { btn.disabled = false; btn.textContent = '📲 Share PDF WhatsApp'; } }
     }
 
     init();
