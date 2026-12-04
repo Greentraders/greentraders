@@ -43,23 +43,23 @@
 
     .side-nav-backdrop { position:fixed; inset:0; background:rgba(2,6,23,0.52); z-index:140; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.25s ease, visibility 0.25s ease; }
     .side-nav-backdrop.open { opacity:1; visibility:visible; pointer-events:auto; }
-    .side-nav-drawer { position:fixed; top:0; left:0; bottom:0; width:280px; max-width:82vw; background:#ffffff; z-index:150; transform:translateX(-100%); transition:transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); box-shadow:6px 0 28px rgba(15,23,42,0.28); display:flex; flex-direction:column; overflow-y:auto; will-change:transform; }
+    .side-nav-drawer { position:fixed; top:0; left:0; bottom:0; width:256px; max-width:78vw; background:#ffffff; z-index:150; transform:translateX(-100%); transition:transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); box-shadow:6px 0 28px rgba(15,23,42,0.28); display:flex; flex-direction:column; overflow-y:auto; will-change:transform; }
     .side-nav-drawer.open { transform:translateX(0); }
-    .side-nav-head { background:#ffffff; color:#0f172a; padding:18px 16px 14px; display:flex; align-items:center; gap:12px; border-bottom:1.5px solid #e2e8f0; position:relative; }
-    .side-nav-head img { width:52px; height:52px; border-radius:12px; object-fit:contain; background:#020b24; border:2px solid #16a34a; flex-shrink:0; }
-    .side-nav-role { display:inline-block; margin-top:4px; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:999px; background:#dcfce7; border:1px solid #86efac; color:#15803d; }
-    .side-nav-close { position:absolute; top:10px; right:10px; background:#f1f5f9; color:#475569; border:none; width:30px; height:30px; border-radius:8px; font-size:1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
-    .side-nav-list { padding:6px 0 12px; display:flex; flex-direction:column; gap:0; flex:1; }
-    .side-nav-item { width:100%; border:none; border-bottom:1px solid #f1f5f9; background:#ffffff; color:#1e293b; padding:13px 16px; font-size:0.92rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:13px; text-align:left; transition:background 0.14s; }
+    .side-nav-head { background:#ffffff; color:#0f172a; padding:12px 12px 10px; display:flex; align-items:center; gap:10px; border-bottom:1.5px solid #e2e8f0; position:relative; }
+    .side-nav-head img { width:40px; height:40px; border-radius:10px; object-fit:contain; background:#020b24; border:2px solid #16a34a; flex-shrink:0; }
+    .side-nav-role { display:inline-block; margin-top:3px; font-size:0.6rem; font-weight:800; padding:1px 7px; border-radius:999px; background:#dcfce7; border:1px solid #86efac; color:#15803d; }
+    .side-nav-close { position:absolute; top:8px; right:8px; background:#f1f5f9; color:#475569; border:none; width:26px; height:26px; border-radius:7px; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .side-nav-list { padding:3px 0 8px; display:flex; flex-direction:column; gap:0; flex:1; }
+    .side-nav-item { width:100%; border:none; border-bottom:1px solid #f1f5f9; background:#ffffff; color:#1e293b; padding:7.5px 12px; font-size:0.8rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:9px; text-align:left; transition:background 0.14s; }
     .side-nav-item:active { background:#f1f5f9; }
     .side-nav-item.active { background:#f0fdf4; color:#15803d; font-weight:800; box-shadow:inset 4px 0 0 #15803d; }
     .side-nav-item.danger { color:#dc2626; margin-top:auto; border-top:1.5px solid #e2e8f0; border-bottom:none; }
-    .side-nav-ico { width:30px; height:30px; border-radius:8px; background:#eff6ff; color:#0284c7; display:inline-flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
+    .side-nav-ico { width:24px; height:24px; border-radius:6px; background:#eff6ff; color:#0284c7; display:inline-flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; }
     .side-nav-item.active .side-nav-ico { background:#dcfce7; color:#15803d; }
     .side-nav-item.danger .side-nav-ico { background:#fee2e2; color:#dc2626; }
     .side-nav-item-text { flex:1; min-width:0; }
-    .side-nav-item-title { font-size:0.92rem; line-height:1.2; }
-    .side-nav-item-sub { font-size:0.7rem; font-weight:500; color:#64748b; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .side-nav-item-title { font-size:0.8rem; line-height:1.15; }
+    .side-nav-item-sub { font-size:0.62rem; font-weight:500; color:#64748b; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
     .btn { border:none; border-radius:8px; padding:9px 12px; font-size:0.85rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px; }
     .btn:active { transform:scale(0.96); }
@@ -1429,6 +1429,10 @@
     <div class="modal" style="max-width:600px;">
       <div class="modal-header"><h2>🧾 Counter Sale &amp; Khata</h2><button class="close-btn" onclick="closeModal('counterSaleModal')">&times;</button></div>
       <div class="modal-body">
+        <div class="date-range-row" style="margin-bottom:2px;">
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date (Back Days / Month)</label><input type="date" id="csInvFromDate" onchange="onCounterRangeDateChange('from')" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="csInvToDate" onchange="onCounterRangeDateChange('to')" /></div>
+        </div>
         <div class="cs-subtabs">
           <button type="button" class="cs-subtab active" id="csTabBtnBill" onclick="switchCounterSaleTab('bill')">🧾 New Bill</button>
           <button type="button" class="cs-subtab" id="csTabBtnCustomers" onclick="switchCounterSaleTab('customers')">👥 Customers (<span id="csCustCountTabLbl">0</span>)</button>
@@ -1440,7 +1444,7 @@
           <input type="hidden" id="csEditingInvId" />
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:7px 9px;">
             <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:140px;">
-              <span style="font-size:0.74rem; font-weight:800; color:#475569;">Date:</span>
+              <span style="font-size:0.74rem; font-weight:800; color:#475569;">Entry Date:</span>
               <input type="date" id="csBillDate" onchange="refreshCounterInvPreview()" style="padding:5px 7px; font-size:0.82rem; font-weight:700;" />
             </div>
             <span class="inv-code-badge" id="csInvPreviewBadge" style="font-size:0.78rem; padding:3px 8px;">CS01</span>
@@ -1566,10 +1570,6 @@
 
         <!-- Sub-Tab 3: Counter Invoices List (Strictly Separate from Catalogue Invoices) -->
         <div id="csPanelInvoices" style="display:none; flex-direction:column; gap:9px;">
-          <div class="date-range-row">
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="csInvFromDate" onchange="loadCounterSaleData(false)" /></div>
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="csInvToDate" onchange="loadCounterSaleData(false)" /></div>
-          </div>
           <div style="display:flex; gap:6px; align-items:center;">
             <select id="csInvCustFilter" onchange="renderCounterInvoicesList()" style="flex:1;"><option value="ALL">All Customers</option></select>
             <button type="button" class="btn btn-secondary btn-sm" onclick="refreshCounterCloud()">🔄 Cloud</button>
@@ -2886,7 +2886,7 @@
           const usInp = document.getElementById('userReportSearch');
           if (usInp && typeof st.userReportSearch === 'string') usInp.value = st.userReportSearch;
           switchUserReportSubTab(st.userReportSubTab === 'invoices' ? 'invoices' : 'skus');
-          await loadUserReportsForDate(true);
+          await loadUserReportsForDate(false);
         }
 
         if (st.isSingleCol && targetTab !== 'reports') {
@@ -2909,7 +2909,7 @@
           const dtInp = document.getElementById('reportToDate');
           if (dfInp) dfInp.value = st.reportFromDate || st.reportDate || getTodayDateStr();
           if (dtInp) dtInp.value = st.reportToDate || st.reportDate || getTodayDateStr();
-          await loadOrdersForDate(true);
+          await loadOrdersForDate(false);
           const bSel = document.getElementById('reportBookerFilter');
           if (bSel && st.reportBookerFilter && [...bSel.options].some(o => o.value === st.reportBookerFilter)) bSel.value = st.reportBookerFilter;
           const aSel = document.getElementById('reportAreaFilter');
@@ -5735,10 +5735,29 @@
       const today = getTodayDateStr();
       if (f && !f.value) f.value = today;
       if (t && !t.value) t.value = f ? f.value : today;
-      if (bd && !bd.value) bd.value = today;
+      if (bd && !bd.value) bd.value = f?.value || today;
       await loadCounterSaleData(false);
       switchCounterSaleTab(initialTab || csActiveSubTab || 'bill');
       openModal('counterSaleModal');
+    }
+
+    async function onCounterRangeDateChange(which = 'from') {
+      const f = document.getElementById('csInvFromDate');
+      const t = document.getElementById('csInvToDate');
+      const bd = document.getElementById('csBillDate');
+      const ld = document.getElementById('csLedgerDate');
+      const fromVal = f?.value || getTodayDateStr();
+      if (t && (!t.value || t.value < fromVal)) t.value = fromVal;
+      if (which === 'from') {
+        if (bd && !(document.getElementById('csEditingInvId')?.value || '').trim()) {
+          bd.value = fromVal;
+          refreshCounterInvPreview();
+        }
+        if (ld && !(document.getElementById('csLedgerEditId')?.value || '').trim()) {
+          ld.value = fromVal;
+        }
+      }
+      await loadCounterSaleData(false);
     }
 
     function switchCounterSaleTab(tab) {
@@ -6034,7 +6053,7 @@
 
     function resetCounterBillForm() {
       document.getElementById('csEditingInvId').value = '';
-      document.getElementById('csBillDate').value = getTodayDateStr();
+      document.getElementById('csBillDate').value = document.getElementById('csInvFromDate')?.value || getTodayDateStr();
       document.getElementById('csBillDiscount').value = '0';
       document.getElementById('csPaidAmount').value = '0';
       document.getElementById('csBillNote').value = '';
@@ -6238,7 +6257,7 @@
     function resetCounterLedgerForm() {
       document.getElementById('csLedgerEditId').value = '';
       document.getElementById('csLedgerFormTitle').textContent = '+ Cash In / Cash Out Entry';
-      document.getElementById('csLedgerDate').value = getTodayDateStr();
+      document.getElementById('csLedgerDate').value = document.getElementById('csInvFromDate')?.value || getTodayDateStr();
       document.getElementById('csLedgerType').value = 'in';
       document.getElementById('csLedgerAmount').value = '';
       document.getElementById('csLedgerNote').value = '';
