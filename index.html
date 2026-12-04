@@ -36,7 +36,7 @@
     .menu-hamburger-icon span { display:block; height:2px; width:100%; background:#86efac; border-radius:2px; }
     .workspace-tabs-bar { flex:1; min-width:0; display:flex; align-items:stretch; gap:5px; overflow-x:auto; scrollbar-width:none; min-height:34px; }
     .workspace-tabs-bar::-webkit-scrollbar { display:none; }
-    .workspace-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.92); width:80px; min-width:80px; max-width:80px; padding:8px 5px; font-size:0.75rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:inline-flex; align-items:center; justify-content:center; text-align:center; white-space:nowrap; flex-shrink:0; overflow:hidden; }
+    .workspace-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.92); width:84px; min-width:84px; max-width:84px; padding:8px 6px; font-size:0.76rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:inline-flex; align-items:center; justify-content:center; text-align:center; white-space:nowrap; flex-shrink:0; overflow:hidden; }
     .workspace-tab.active { background:var(--bg); color:var(--primary); box-shadow:0 -2px 6px rgba(0,0,0,0.12); }
     .workspace-tab-add { border:1.5px dashed rgba(255,255,255,0.65); background:rgba(34,197,94,0.24); color:#fff; padding:6px 13px; font-size:0.88rem; font-weight:900; cursor:pointer; border-radius:10px 10px 0 0; display:inline-flex; align-items:center; justify-content:center; gap:4px; flex-shrink:0; white-space:nowrap; }
     .workspace-tab-add:active { transform:scale(0.95); }
@@ -2975,12 +2975,11 @@
       if (!bar) return;
       normalizeTabSelection();
       const tabs = getCatalogTabs();
-      const countInTab = (tabId) => products.filter(p => (isAdminUnlocked || p.included !== false) && Array.isArray(p.tabIds) && p.tabIds.includes(tabId)).length;
       let html = '';
       if (tabs.length > 0) {
         html += tabs.map(t => `
           <button type="button" class="workspace-tab ${activeTab !== 'reports' && activeCatalogTab === t.id ? 'active' : ''}" onclick="handleWorkspaceTabClick('${escapeHtml(t.id)}')">
-            <span style="display:inline-flex; align-items:center; justify-content:center; gap:2px; max-width:100%; overflow:hidden;"><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(t.name)}</span><span style="opacity:0.75; flex-shrink:0;">(${countInTab(t.id)})</span></span>
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; display:block;">${escapeHtml(t.name)}</span>
           </button>`).join('');
       }
       bar.innerHTML = html;
