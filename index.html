@@ -536,11 +536,6 @@
   </aside>
 
   <main class="container">
-    <div class="order-top-box admin-only catalogue-only" style="justify-content:space-between; padding:7px 10px;">
-      <label for="orderBarDate" style="font-size:0.78rem; font-weight:800; color:#15803d; margin:0;">📅 Order / Invoice Date:</label>
-      <input type="date" id="orderBarDate" style="width:auto; padding:5px 8px; font-size:0.78rem; font-weight:700;" title="Invoice Date (Backdate OK)" oninput="onOrderBarDateChange()" />
-    </div>
-
     <div class="toolbar catalogue-only">
       <div class="search-box"><input type="text" id="searchInput" placeholder="Search product name or pack..." oninput="renderProducts()" /></div>
       <div style="min-width:118px;"><select id="categoryFilter" onchange="renderProducts()"><option value="ALL">All Categories</option></select></div>
@@ -2470,8 +2465,6 @@
         if (st.currentEditingOrderId) currentEditingOrderId = st.currentEditingOrderId;
         if (st.currentOrderDate && isAdminUnlocked) {
           currentOrderDate = st.currentOrderDate;
-          const bDate = document.getElementById('orderBarDate');
-          if (bDate) bDate.value = currentOrderDate;
         }
         const sEl = document.getElementById('searchInput');
         if (sEl && typeof st.searchQuery === 'string') sEl.value = st.searchQuery;
@@ -2789,21 +2782,9 @@
       const cartShopEl = document.getElementById('cartShopName');
       if (cartShopEl) { if (isAdminUnlocked) cartShopEl.setAttribute('list', 'savedShopsList'); else cartShopEl.removeAttribute('list'); }
       renderShopsDatalist();
-
-      const barDate = document.getElementById('orderBarDate');
-      if (barDate) {
-        barDate.style.display = isAdminUnlocked ? 'block' : 'none';
-        if (isAdminUnlocked && !barDate.value) barDate.value = currentOrderDate || getTodayDateStr();
-      }
       normalizeTabSelection();
       renderWorkspaceTabs();
       renderSideNavMenu();
-    }
-
-    function onOrderBarDateChange() {
-      const barDate = document.getElementById('orderBarDate');
-      currentOrderDate = barDate?.value || getTodayDateStr();
-      saveUIState();
     }
 
     function handleMyOrdersClick() {
@@ -3569,8 +3550,6 @@
       cartItems = {};
       currentEditingOrderId = '';
       currentOrderDate = getTodayDateStr();
-      const barDate = document.getElementById('orderBarDate');
-      if (barDate) barDate.value = currentOrderDate;
       const cShop = document.getElementById('cartShopName');
       if (cShop) cShop.value = '';
       document.getElementById('cartBillDiscount').value = 0;
@@ -3603,7 +3582,7 @@
       const dateRow = document.getElementById('cartOrderDateRow');
       const dateInp = document.getElementById('cartOrderDate');
       if (dateRow) dateRow.style.display = isAdminUnlocked ? 'flex' : 'none';
-      if (dateInp) dateInp.value = currentOrderDate || document.getElementById('orderBarDate')?.value || getTodayDateStr();
+      if (dateInp) dateInp.value = currentOrderDate || getTodayDateStr();
       const cShop = document.getElementById('cartShopName');
       const sName = (cShop?.value || '').trim();
       document.getElementById('cartBookerName').value = bk ? `${bk.name}${bk.designation ? ' (' + bk.designation + ')' : ''}` : 'Admin';
@@ -3781,8 +3760,6 @@
       cartItems = {};
       currentEditingOrderId = '';
       currentOrderDate = targetDate;
-      const barDate = document.getElementById('orderBarDate');
-      if (barDate) barDate.value = targetDate;
       const cShop = document.getElementById('cartShopName');
       if (cShop) cShop.value = '';
       localStorage.removeItem('gt_draft_shop');
@@ -3834,8 +3811,6 @@
       }
       closeModal('orderCartModal'); cartItems = {}; currentEditingOrderId = '';
       currentOrderDate = getTodayDateStr();
-      const barDate = document.getElementById('orderBarDate');
-      if (barDate) barDate.value = currentOrderDate;
       const cShop = document.getElementById('cartShopName');
       if (cShop) cShop.value = '';
       localStorage.removeItem('gt_draft_shop');
@@ -4205,8 +4180,6 @@
       const o = findAccessibleOrderById(id); if (!o) return;
       currentEditingOrderId = o.id;
       currentOrderDate = o.date || getTodayDateStr();
-      const barDate = document.getElementById('orderBarDate');
-      if (barDate) barDate.value = currentOrderDate;
       cartItems = {}; for (const it of (o.items || [])) cartItems[it.productId] = { ...it };
       document.getElementById('cartShopName').value = o.shopName;
       document.getElementById('cartBillDiscount').value = o.billDiscount || 0; document.getElementById('cartPaymentType').value = o.paymentType || 'Cash';
