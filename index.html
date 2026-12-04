@@ -20,40 +20,46 @@
     body.tab-reports { padding-bottom:24px; }
     body.multi-move-active { padding-bottom:172px; }
 
-    .app-header { background:var(--primary); color:#fff; padding:8px 10px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
-    .header-top { display:flex; justify-content:space-between; align-items:center; gap:6px; max-width:1100px; margin:0 auto 7px; }
-    .brand-info { display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
-    .brand-logo-menu-wrap { display:flex; flex-direction:column; align-items:center; gap:4px; flex-shrink:0; }
-    .brand-logo { height:40px; width:40px; border-radius:9px; object-fit:contain; background:#020b24; flex-shrink:0; border:1.5px solid #22c55e; }
-    .btn-menu-under-logo { border:1.5px solid rgba(134,239,172,0.85); background:rgba(34,197,94,0.28); color:#fff; border-radius:8px; padding:6px 12px; min-height:32px; min-width:74px; font-size:0.78rem; font-weight:900; cursor:pointer; line-height:1.1; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(0,0,0,0.22); letter-spacing:0.2px; }
-    .btn-menu-under-logo:active { transform:scale(0.95); background:rgba(34,197,94,0.45); }
+    .app-header { background:var(--primary); color:#fff; padding:10px 12px 0; position:sticky; top:0; z-index:50; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
+    .header-top { display:flex; justify-content:space-between; align-items:center; gap:10px; max-width:1100px; margin:0 auto 10px; min-height:54px; }
+    .brand-info { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
+    .brand-logo { height:52px; width:52px; border-radius:12px; object-fit:contain; background:#020b24; flex-shrink:0; border:2px solid #22c55e; box-shadow:0 3px 10px rgba(0,0,0,0.28); }
     .brand-text { min-width:0; }
-    .brand-text h1 { font-size:0.98rem; letter-spacing:0.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .brand-text p { font-size:0.65rem; opacity:0.9; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .brand-text h1 { font-size:1.22rem; font-weight:900; letter-spacing:0.6px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15; }
     .header-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
-    .btn-sync-compact { padding:4px 7px !important; font-size:0.68rem !important; border-radius:6px !important; line-height:1.15; white-space:nowrap; }
+    .btn-sync-compact { padding:5px 9px !important; font-size:0.72rem !important; border-radius:7px !important; line-height:1.15; white-space:nowrap; }
 
-    .workspace-tabs-bar { display:flex; align-items:stretch; gap:5px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none; padding-top:2px; min-height:8px; }
+    .header-tabs-row { display:flex; align-items:stretch; gap:6px; max-width:1100px; margin:0 auto; }
+    .btn-menu-tab { border:none; background:rgba(255,255,255,0.18); color:#fff; padding:8px 13px; border-radius:10px 10px 0 0; font-size:0.8rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:7px; flex-shrink:0; white-space:nowrap; transition:background 0.15s, transform 0.12s; }
+    .btn-menu-tab:active { transform:scale(0.96); background:rgba(255,255,255,0.28); }
+    .menu-hamburger-icon { display:inline-flex; flex-direction:column; gap:3.5px; width:16px; }
+    .menu-hamburger-icon span { display:block; height:2px; width:100%; background:#86efac; border-radius:2px; }
+    .workspace-tabs-bar { flex:1; min-width:0; display:flex; align-items:stretch; gap:5px; overflow-x:auto; scrollbar-width:none; min-height:34px; }
     .workspace-tabs-bar::-webkit-scrollbar { display:none; }
     .workspace-tab { border:none; background:rgba(255,255,255,0.14); color:rgba(255,255,255,0.92); padding:8px 13px; font-size:0.76rem; font-weight:700; cursor:pointer; border-radius:10px 10px 0 0; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; flex-shrink:0; }
     .workspace-tab.active { background:var(--bg); color:var(--primary); box-shadow:0 -2px 6px rgba(0,0,0,0.12); }
     .workspace-tab-add { border:1.5px dashed rgba(255,255,255,0.65); background:rgba(34,197,94,0.24); color:#fff; padding:6px 13px; font-size:0.88rem; font-weight:900; cursor:pointer; border-radius:10px 10px 0 0; display:inline-flex; align-items:center; justify-content:center; gap:4px; flex-shrink:0; white-space:nowrap; }
     .workspace-tab-add:active { transform:scale(0.95); }
 
-    .side-nav-backdrop { position:fixed; inset:0; background:rgba(2,6,23,0.62); z-index:140; display:none; backdrop-filter:blur(2px); }
-    .side-nav-backdrop.open { display:block; }
-    .side-nav-drawer { position:fixed; top:0; left:0; bottom:0; width:282px; max-width:85vw; background:#fff; z-index:150; transform:translateX(-105%); transition:transform 0.22s ease; box-shadow:6px 0 28px rgba(0,0,0,0.34); display:flex; flex-direction:column; overflow-y:auto; }
+    .side-nav-backdrop { position:fixed; inset:0; background:rgba(2,6,23,0.52); z-index:140; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.25s ease, visibility 0.25s ease; }
+    .side-nav-backdrop.open { opacity:1; visibility:visible; pointer-events:auto; }
+    .side-nav-drawer { position:fixed; top:0; left:0; bottom:0; width:280px; max-width:82vw; background:#ffffff; z-index:150; transform:translateX(-100%); transition:transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); box-shadow:6px 0 28px rgba(15,23,42,0.28); display:flex; flex-direction:column; overflow-y:auto; will-change:transform; }
     .side-nav-drawer.open { transform:translateX(0); }
-    .side-nav-head { background:linear-gradient(135deg, var(--primary) 0%, #064e3b 100%); color:#fff; padding:16px 14px; display:flex; align-items:center; gap:10px; position:relative; }
-    .side-nav-head img { width:44px; height:44px; border-radius:11px; object-fit:contain; background:#020b24; border:1.5px solid #22c55e; flex-shrink:0; }
-    .side-nav-role { display:inline-block; margin-top:4px; font-size:0.66rem; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(34,197,94,0.25); border:1px solid rgba(134,239,172,0.55); color:#dcfce7; }
-    .side-nav-close { position:absolute; top:10px; right:10px; background:rgba(255,255,255,0.16); color:#fff; border:none; width:30px; height:30px; border-radius:8px; font-size:1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
-    .side-nav-list { padding:10px; display:flex; flex-direction:column; gap:6px; flex:1; }
-    .side-nav-item { width:100%; border:1px solid #e2e8f0; background:#f8fafc; color:#0f172a; border-radius:11px; padding:11px 12px; font-size:0.88rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; }
-    .side-nav-item:active { transform:scale(0.98); background:#e2e8f0; }
-    .side-nav-item.active { background:#f0fdf4; border-color:#16a34a; color:#15803d; }
-    .side-nav-item.danger { background:#fef2f2; border-color:#fecaca; color:#dc2626; margin-top:auto; }
-    .side-nav-item-sub { font-size:0.68rem; font-weight:600; color:#64748b; }
+    .side-nav-head { background:#ffffff; color:#0f172a; padding:18px 16px 14px; display:flex; align-items:center; gap:12px; border-bottom:1.5px solid #e2e8f0; position:relative; }
+    .side-nav-head img { width:52px; height:52px; border-radius:12px; object-fit:contain; background:#020b24; border:2px solid #16a34a; flex-shrink:0; }
+    .side-nav-role { display:inline-block; margin-top:4px; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:999px; background:#dcfce7; border:1px solid #86efac; color:#15803d; }
+    .side-nav-close { position:absolute; top:10px; right:10px; background:#f1f5f9; color:#475569; border:none; width:30px; height:30px; border-radius:8px; font-size:1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .side-nav-list { padding:6px 0 12px; display:flex; flex-direction:column; gap:0; flex:1; }
+    .side-nav-item { width:100%; border:none; border-bottom:1px solid #f1f5f9; background:#ffffff; color:#1e293b; padding:13px 16px; font-size:0.92rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:13px; text-align:left; transition:background 0.14s; }
+    .side-nav-item:active { background:#f1f5f9; }
+    .side-nav-item.active { background:#f0fdf4; color:#15803d; font-weight:800; box-shadow:inset 4px 0 0 #15803d; }
+    .side-nav-item.danger { color:#dc2626; margin-top:auto; border-top:1.5px solid #e2e8f0; border-bottom:none; }
+    .side-nav-ico { width:30px; height:30px; border-radius:8px; background:#eff6ff; color:#0284c7; display:inline-flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
+    .side-nav-item.active .side-nav-ico { background:#dcfce7; color:#15803d; }
+    .side-nav-item.danger .side-nav-ico { background:#fee2e2; color:#dc2626; }
+    .side-nav-item-text { flex:1; min-width:0; }
+    .side-nav-item-title { font-size:0.92rem; line-height:1.2; }
+    .side-nav-item-sub { font-size:0.7rem; font-weight:500; color:#64748b; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
     .btn { border:none; border-radius:8px; padding:9px 12px; font-size:0.85rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px; }
     .btn:active { transform:scale(0.96); }
@@ -245,11 +251,6 @@
     .sync-history-head { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px; font-weight:800; color:#0f172a; }
     .sync-mode-badge { font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:999px; background:#dcfce7; color:#15803d; }
     .sync-mode-badge.all { background:#dbeafe; color:#1d4ed8; }
-    .live-clock-box { display:inline-flex; flex-direction:column; align-items:flex-end; justify-content:center; background:rgba(2,11,36,0.82); color:#dcfce7; border:1px solid rgba(34,197,94,0.75); border-radius:7px; padding:3px 7px; line-height:1.1; font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .live-clock-top { display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:800; color:#86efac; }
-    .live-clock-date { font-size:0.58rem; font-weight:600; color:#cbd5e1; margin-top:1px; }
-    .live-clock-dot { width:5px; height:5px; border-radius:50%; background:#22c55e; display:inline-block; animation:gtPulse 1.4s infinite; }
-    @keyframes gtPulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
     .cart-add-panel { background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:8px; }
     .cart-add-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px solid #e2e8f0; font-size:0.8rem; }
     .cart-add-item:last-child { border-bottom:none; }
@@ -500,24 +501,22 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand-info">
-        <div class="brand-logo-menu-wrap">
-          <img id="headerLogo" class="brand-logo" src="pwa-192x192.png" onerror="this.style.display='none';" alt="Green Traders Logo" />
-          <button type="button" class="btn-menu-under-logo" id="btnSideMenu" onclick="openSideMenu()" aria-label="Open Menu">☰ Menu</button>
-        </div>
+        <img id="headerLogo" class="brand-logo" src="pwa-192x192.png" onerror="this.style.display='none';" alt="Green Traders Logo" />
         <div class="brand-text">
           <h1 id="headerBizName">GREEN TRADERS</h1>
-          <p id="headerBizSub">Shaheenabad Gujranwala Pakistan | 03015140572 / 03030930726 / 03016460454</p>
         </div>
       </div>
       <div class="header-actions">
         <button class="btn btn-gold btn-sync-compact" id="btnPwaInstall" style="display:none;" onclick="triggerPwaInstall()">📲 Install</button>
-        <div class="live-clock-box" id="liveClockBox">
-          <div class="live-clock-top"><span class="live-clock-dot"></span><span id="liveClockTime">--:--:--</span></div>
-          <div class="live-clock-date" id="liveClockDate">---</div>
-        </div>
       </div>
     </div>
-    <div class="workspace-tabs-bar" id="workspaceTabsBar"></div>
+    <div class="header-tabs-row">
+      <button type="button" class="btn-menu-tab" id="btnSideMenu" onclick="openSideMenu()" aria-label="Open Menu">
+        <span class="menu-hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menu</span>
+      </button>
+      <div class="workspace-tabs-bar" id="workspaceTabsBar"></div>
+    </div>
   </header>
 
   <!-- Role-Based Left Slide-Out Navigation Drawer -->
@@ -526,8 +525,8 @@
     <div class="side-nav-head">
       <img id="drawerLogoImg" src="pwa-192x192.png" onerror="this.style.display='none';" alt="Logo" />
       <div style="min-width:0; flex:1; padding-right:26px;">
-        <div id="drawerUserName" style="font-size:0.95rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">GREEN TRADERS</div>
-        <div id="drawerUserSub" style="font-size:0.7rem; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Catalogue &amp; Orders</div>
+        <div id="drawerUserName" style="font-size:1rem; font-weight:900; color:#04153d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">GREEN TRADERS</div>
+        <div id="drawerUserSub" style="font-size:0.72rem; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Catalogue &amp; Orders</div>
         <span id="drawerRoleBadge" class="side-nav-role">User</span>
       </div>
       <button type="button" class="side-nav-close" onclick="closeSideMenu()" aria-label="Close Menu">&times;</button>
@@ -1842,15 +1841,6 @@
       openModal('syncMenuModal');
     }
 
-    function updateLiveClock() {
-      const timeEl = document.getElementById('liveClockTime');
-      const dateEl = document.getElementById('liveClockDate');
-      if (!timeEl) return;
-      const now = new Date();
-      timeEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-      if (dateEl) dateEl.textContent = now.toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' });
-    }
-
     async function cloudRequest(path, method = 'GET', body = undefined) {
       if (!activeSyncAuthorized) return null;
       const base = getCloudUrl(); if (!base) return null;
@@ -2606,10 +2596,10 @@
         }
       }
 
-      updateLiveClock(); setInterval(updateLiveClock, 1000);
       applySettingsUI();
       updateLastSyncedUI();
       initPwaSupport();
+      initSideDrawerSwipe();
       startAutoSync();
 
       if (restoreAuthSession()) {
@@ -2806,7 +2796,24 @@
     }
 
     // ---- Role-Based Left Slide-Out Navigation Drawer ----
+    function initSideDrawerSwipe() {
+      const dr = document.getElementById('sideNavDrawer');
+      if (!dr || dr.dataset.swipeBound) return;
+      dr.dataset.swipeBound = '1';
+      let sx = 0, sy = 0;
+      dr.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      dr.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = Math.abs(e.changedTouches[0].clientY - sy);
+        if (dx < -45 && dy < 70) closeSideMenu();
+      }, { passive: true });
+    }
     function openSideMenu() {
+      initSideDrawerSwipe();
       renderSideNavMenu();
       document.getElementById('sideNavBackdrop')?.classList.add('open');
       const dr = document.getElementById('sideNavDrawer');
@@ -2856,8 +2863,10 @@
       const logoEl = document.getElementById('drawerLogoImg');
       if (logoEl) { logoEl.src = settings.logo || 'pwa-192x192.png'; logoEl.style.display = 'block'; }
       const uName = document.getElementById('drawerUserName'), uSub = document.getElementById('drawerUserSub'), rBadge = document.getElementById('drawerRoleBadge');
-      if (uName) uName.textContent = info ? info.name : (settings.bizName || 'GREEN TRADERS');
-      if (uSub) uSub.textContent = bookerSession ? `${bookerSession.area ? '📍 ' + bookerSession.area + ' • ' : ''}ID: ${bookerSession.username}` : (settings.bizName || 'Full Control');
+      if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
+      if (uSub) uSub.textContent = bookerSession
+        ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders');
       if (rBadge) rBadge.textContent = isAdminUnlocked ? '👑 Admin' : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
@@ -2866,45 +2875,58 @@
         const teamCount = Object.keys(getBookersMap()).length;
         box.innerHTML = `
           <button type="button" class="side-nav-item ${activeTab === 'customer' && activeCatalogTab === '__master__' ? 'active' : ''}" onclick="handleSideMenuAction('master')">
-            <div><div>📦 Master Catalogue</div><div class="side-nav-item-sub">Add items, Move/Copy, Card Tools &amp; manage (${products.length})</div></div><span>›</span>
+            <span class="side-nav-ico">📦</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Master Catalogue (${products.length})</div><div class="side-nav-item-sub">Add items, Move/Copy &amp; Card Tools</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('reports')">
-            <div><div>📊 Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">Shop orders, invoices &amp; SKU summary</div></div><span>›</span>
+            <span class="side-nav-ico">📊</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">Shop orders, invoices &amp; SKU summary</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('users')">
-            <div><div>👥 Team Management</div><div class="side-nav-item-sub">${teamCount} member${teamCount === 1 ? '' : 's'} &amp; passwords</div></div><span>›</span>
+            <span class="side-nav-ico">👥</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Team Management</div><div class="side-nav-item-sub">${teamCount} member${teamCount === 1 ? '' : 's'} &amp; passwords</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('hisab')">
-            <div><div>🧮 Hisab &amp; Pending</div><div class="side-nav-item-sub">Cash recovery &amp; shop pending ledger</div></div><span>›</span>
+            <span class="side-nav-ico">🧮</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Hisab &amp; Pending</div><div class="side-nav-item-sub">Cash recovery &amp; shop pending ledger</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('expenses')">
-            <div><div>💸 Expenses</div><div class="side-nav-item-sub">Daily &amp; date-wise expense entries</div></div><span>›</span>
+            <span class="side-nav-ico">💸</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Expenses</div><div class="side-nav-item-sub">Daily &amp; date-wise expense entries</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('manage_pass')">
-            <div><div>🔐 Manage Password</div><div class="side-nav-item-sub">Sync, Tab Delete &amp; Hisab app password</div></div><span>›</span>
+            <span class="side-nav-ico">🔐</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Manage Password</div><div class="side-nav-item-sub">Sync, Tab Delete &amp; Hisab password</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('settings')">
-            <div><div>⚙️ Shop &amp; Cloud</div><div class="side-nav-item-sub">Business info, Firebase URL &amp; backup</div></div><span>›</span>
+            <span class="side-nav-ico">⚙️</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Shop &amp; Cloud</div><div class="side-nav-item-sub">Business info, Firebase URL &amp; backup</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('sync')">
-            <div><div>🔄 Sync</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div><span>›</span>
+            <span class="side-nav-ico">🔄</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Cloud Syncing</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div>
           </button>
           <button type="button" class="side-nav-item danger" onclick="handleSideMenuAction('logout')">
-            <div><div>🚪 Logout</div><div class="side-nav-item-sub">Sign out from this device</div></div><span>›</span>
+            <span class="side-nav-ico">🚪</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Logout</div><div class="side-nav-item-sub">Sign out from this device</div></div>
           </button>`;
       } else {
         box.innerHTML = `
           <button type="button" class="side-nav-item ${activeTab === 'reports' ? 'active' : ''}" onclick="handleSideMenuAction('reports')">
-            <div><div>📊 Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">My booking summary &amp; invoices</div></div><span>›</span>
+            <span class="side-nav-ico">📊</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">My booking summary &amp; invoices</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('user_pass')">
-            <div><div>🔑 Change Password</div><div class="side-nav-item-sub">Update my login password</div></div><span>›</span>
+            <span class="side-nav-ico">🔑</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Change Password</div><div class="side-nav-item-sub">Update my login password</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('sync')">
-            <div><div>🔄 Sync</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div><span>›</span>
+            <span class="side-nav-ico">🔄</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Cloud Syncing</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div>
           </button>
           <button type="button" class="side-nav-item danger" onclick="handleSideMenuAction('logout')">
-            <div><div>🚪 Logout</div><div class="side-nav-item-sub">Sign out from this device</div></div><span>›</span>
+            <span class="side-nav-ico">🚪</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Logout</div><div class="side-nav-item-sub">Sign out from this device</div></div>
           </button>`;
       }
     }
@@ -3389,7 +3411,6 @@
       const theme = settings.themeColor || '#04153d'; document.documentElement.style.setProperty('--primary', theme);
       const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', theme);
       document.getElementById('headerBizName').textContent = settings.bizName;
-      document.getElementById('headerBizSub').textContent = [settings.city, settings.phone].filter(Boolean).join(' | ');
       const logoEl = document.getElementById('headerLogo');
       if (logoEl) {
         logoEl.src = settings.logo || 'pwa-192x192.png';
