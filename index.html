@@ -577,9 +577,11 @@
 
     <div class="catalog-clock-strip catalogue-only">
       <span id="catalogLiveCount" style="font-size:0.78rem; font-weight:700; color:#475569;">Catalogue</span>
-      <button type="button" id="btnDeleteCurrentTab" class="btn btn-danger btn-sm admin-only" style="display:none; padding:4px 9px; font-size:0.72rem;" onclick="promptDeleteCurrentCatalogTab()">🗑️ Delete Tab</button>
     </div>
     <div id="productGrid" class="product-grid catalogue-only"></div>
+    <div class="catalogue-only admin-only" style="display:flex; justify-content:flex-end; margin-top:14px; padding-bottom:6px;">
+      <button type="button" id="btnDeleteCurrentTab" class="btn btn-danger btn-sm" style="display:none; width:34px; height:34px; padding:0; border-radius:9px; font-size:0.95rem; align-items:center; justify-content:center;" onclick="promptDeleteCurrentCatalogTab()" title="Delete Current Tab" aria-label="Delete Current Tab">🗑️</button>
+    </div>
 
     <!-- User Reports & Account Section (For Non-Admin Team Members — Opened via Left Menu) -->
     <section id="userReportsSection" class="reports-only">
@@ -2989,7 +2991,8 @@
         const curCustom = tabs.find(t => t.id === activeCatalogTab);
         if (isAdminUnlocked && activeTab !== 'reports' && curCustom) {
           delBtn.style.display = 'inline-flex';
-          delBtn.textContent = `🗑️ Delete "${curCustom.name}"`;
+          delBtn.title = `Delete "${curCustom.name}"`;
+          delBtn.textContent = '🗑️';
         } else {
           delBtn.style.display = 'none';
         }
