@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -295,15 +295,15 @@
     .gate-unlock-fx.active { display:flex; animation:fpFadeIn 0.2s ease-out forwards; }
     .fp-stage { position:relative; width:240px; height:240px; display:flex; align-items:center; justify-content:center; }
     .fp-wave { position:absolute; inset:0; margin:auto; border-radius:50%; opacity:0; }
-    .fp-wave.w1 { width:110px; height:110px; border:2.5px solid #38bdf8; box-shadow:0 0 28px rgba(56,189,248,0.9), inset 0 0 18px rgba(34,211,238,0.65); animation:fpWaveExpand 1.45s cubic-bezier(0.16,1,0.3,1) 0s 2 forwards; }
-    .fp-wave.w2 { width:110px; height:110px; border:2px solid #22d3ee; box-shadow:0 0 24px rgba(34,211,238,0.85); animation:fpWaveExpand 1.45s cubic-bezier(0.16,1,0.3,1) 0.35s 2 forwards; }
-    .fp-wave.w3 { width:110px; height:110px; border:1.5px solid #4ade80; box-shadow:0 0 22px rgba(74,222,128,0.8); animation:fpWaveExpand 1.45s cubic-bezier(0.16,1,0.3,1) 0.7s 2 forwards; }
-    .fp-corona { position:absolute; width:195px; height:195px; border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(186,230,253,0.95) 0deg 3deg, rgba(56,189,248,0.28) 3deg 6deg, transparent 6deg 11deg); -webkit-mask-image:radial-gradient(circle, transparent 36%, #000 48%, rgba(0,0,0,0.85) 60%, transparent 74%); mask-image:radial-gradient(circle, transparent 36%, #000 48%, rgba(0,0,0,0.85) 60%, transparent 74%); filter:drop-shadow(0 0 18px rgba(56,189,248,0.95)); opacity:0; animation:fpCoronaBurst 1.5s ease-in-out 0s 2 forwards; }
-    .fp-neon-ring { position:absolute; width:126px; height:126px; border-radius:50%; border:2.5px solid rgba(56,189,248,0.85); box-shadow:0 0 30px rgba(14,165,233,0.85), inset 0 0 20px rgba(34,211,238,0.55); animation:fpRingGlow 1.5s ease-in-out infinite; }
-    .fp-core { position:relative; z-index:2; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(14,165,233,0.42) 0%, rgba(2,11,36,0.95) 75%); border:2px solid rgba(125,211,252,0.8); display:flex; align-items:center; justify-content:center; box-shadow:0 0 28px rgba(56,189,248,0.75); animation:fpCorePop 1.5s ease-in-out infinite; }
+    .fp-wave.w1 { width:110px; height:110px; border:2.5px solid #38bdf8; box-shadow:0 0 28px rgba(56,189,248,0.9), inset 0 0 18px rgba(34,211,238,0.65); animation:fpWaveExpand 1.0s cubic-bezier(0.16,1,0.3,1) 0s 2 forwards; }
+    .fp-wave.w2 { width:110px; height:110px; border:2px solid #22d3ee; box-shadow:0 0 24px rgba(34,211,238,0.85); animation:fpWaveExpand 1.0s cubic-bezier(0.16,1,0.3,1) 0.2s 2 forwards; }
+    .fp-wave.w3 { width:110px; height:110px; border:1.5px solid #4ade80; box-shadow:0 0 22px rgba(74,222,128,0.8); animation:fpWaveExpand 1.0s cubic-bezier(0.16,1,0.3,1) 0.4s 2 forwards; }
+    .fp-corona { position:absolute; width:195px; height:195px; border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(186,230,253,0.95) 0deg 3deg, rgba(56,189,248,0.28) 3deg 6deg, transparent 6deg 11deg); -webkit-mask-image:radial-gradient(circle, transparent 36%, #000 48%, rgba(0,0,0,0.85) 60%, transparent 74%); mask-image:radial-gradient(circle, transparent 36%, #000 48%, rgba(0,0,0,0.85) 60%, transparent 74%); filter:drop-shadow(0 0 18px rgba(56,189,248,0.95)); opacity:0; animation:fpCoronaBurst 1.0s ease-in-out 0s 2 forwards; }
+    .fp-neon-ring { position:absolute; width:126px; height:126px; border-radius:50%; border:2.5px solid rgba(56,189,248,0.85); box-shadow:0 0 30px rgba(14,165,233,0.85), inset 0 0 20px rgba(34,211,238,0.55); animation:fpRingGlow 1.0s ease-in-out infinite; }
+    .fp-core { position:relative; z-index:2; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle, rgba(14,165,233,0.42) 0%, rgba(2,11,36,0.95) 75%); border:2px solid rgba(125,211,252,0.8); display:flex; align-items:center; justify-content:center; box-shadow:0 0 28px rgba(56,189,248,0.75); animation:fpCorePop 1.0s ease-in-out infinite; }
     .fp-core svg { width:46px; height:46px; stroke:#7dd3fc; fill:none; stroke-width:2.2; stroke-linecap:round; filter:drop-shadow(0 0 8px rgba(56,189,248,0.95)); }
-    .fp-check-badge { position:absolute; bottom:-4px; right:-4px; width:28px; height:28px; border-radius:50%; background:#16a34a; color:#fff; font-size:0.9rem; font-weight:900; display:flex; align-items:center; justify-content:center; border:2px solid #bbf7d0; box-shadow:0 0 14px rgba(34,197,94,0.9); transform:scale(0); animation:fpCheckPop 0.45s cubic-bezier(0.2,1.4,0.4,1) 0.6s forwards; }
-    .fp-sparks span { position:absolute; top:50%; left:50%; width:5px; height:5px; border-radius:50%; background:#7dd3fc; box-shadow:0 0 10px 2px #38bdf8; opacity:0; animation:fpSparkOut 1.4s ease-out 0s 2 forwards; }
+    .fp-check-badge { position:absolute; bottom:-4px; right:-4px; width:28px; height:28px; border-radius:50%; background:#16a34a; color:#fff; font-size:0.9rem; font-weight:900; display:flex; align-items:center; justify-content:center; border:2px solid #bbf7d0; box-shadow:0 0 14px rgba(34,197,94,0.9); transform:scale(0); animation:fpCheckPop 0.35s cubic-bezier(0.2,1.4,0.4,1) 0.4s forwards; }
+    .fp-sparks span { position:absolute; top:50%; left:50%; width:5px; height:5px; border-radius:50%; background:#7dd3fc; box-shadow:0 0 10px 2px #38bdf8; opacity:0; animation:fpSparkOut 0.95s ease-out 0s 2 forwards; }
     .fp-sparks span:nth-child(1) { --ang:0deg; } .fp-sparks span:nth-child(2) { --ang:36deg; }
     .fp-sparks span:nth-child(3) { --ang:72deg; } .fp-sparks span:nth-child(4) { --ang:108deg; }
     .fp-sparks span:nth-child(5) { --ang:144deg; } .fp-sparks span:nth-child(6) { --ang:180deg; }
@@ -389,7 +389,7 @@
 </head>
 <body class="tab-customer auth-locked">
 
-  <!-- Startup 1-Hour App Login Gate -->
+  <!-- Startup App Login Gate -->
   <div id="appAuthGate" class="auth-gate">
     <div class="gate-sky-fx" aria-hidden="true">
       <div class="gate-ground-glow"></div>
@@ -451,7 +451,7 @@
         </div>
         <div id="gateLoginErr" class="auth-err" style="background:rgba(220,38,38,0.22); border-color:rgba(248,113,113,0.55); color:#fecaca;">❌ ID ya Password galat hai (ya account block hai)!</div>
         <button type="submit" id="btnGateLogin" class="btn-gate-glow">🔓 Login Karein</button>
-        <p class="gate-session-note">🔒 Security Rule: App open hote hi Admin ya User ID &amp; Password laazmi darj karein (1 Hour Active Session).</p>
+        <p class="gate-session-note">🔒 Security: Ek dafa Admin ya User ID &amp; Password se login karein — jab tak aap Logout na karein account login rahega.</p>
       </form>
     </div>
   </div>
@@ -519,8 +519,8 @@
         <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Lock Admin</button>
       </div>
       <div class="admin-bar-status-row" style="gap:8px; flex-wrap:wrap;">
-        <span class="cloud-pill" id="cloudStatusPill">📴 Local Only</span>
-        <span id="lastSyncedAdminLbl" style="font-size:0.72rem; font-weight:700; color:#334155;">Last synced: Not yet</span>
+        <span class="cloud-pill" id="cloudStatusPill">📴 Offline Mode</span>
+        <span id="lastSyncedAdminLbl" style="font-size:0.72rem; font-weight:700; color:#334155;">Offline Mode • Last synced: Not yet</span>
       </div>
     </div>
 
@@ -544,7 +544,7 @@
 
     <div class="catalog-clock-strip catalogue-only">
       <span id="catalogLiveCount" style="font-size:0.78rem; font-weight:700; color:#475569;">Catalogue</span>
-      <span id="lastSyncedCatalogLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Last synced: Not yet</span>
+      <span id="lastSyncedCatalogLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Offline Mode • Last synced: Not yet</span>
     </div>
     <div id="productGrid" class="product-grid catalogue-only"></div>
 
@@ -563,8 +563,8 @@
 
       <div class="user-report-card">
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
-          <input type="date" id="userReportDate" style="flex:1; min-width:130px;" onchange="loadUserReportsForDate(true)" />
-          <button type="button" class="btn btn-secondary btn-sm" onclick="loadUserReportsForDate(true)">🔄 Refresh</button>
+          <input type="date" id="userReportDate" style="flex:1; min-width:130px;" onchange="loadUserReportsForDate(false)" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="refreshUserReportsCloud()">🔄 Refresh</button>
         </div>
         <div style="margin-bottom:9px;">
           <input type="text" id="userReportSearch" placeholder="🔍 Invoice # (e.g. GT01/021226) ya Shop Name..." oninput="renderUserReportsUI()" />
@@ -838,13 +838,13 @@
       <div class="modal-header"><h2>🧾 Invoices &amp; Reports</h2><button class="close-btn" onclick="closeModal('dayEndModal')">&times;</button></div>
       <div class="modal-body">
         <div class="date-range-row">
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="reportFromDate" onchange="loadOrdersForDate(true)" /></div>
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="reportToDate" onchange="loadOrdersForDate(true)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="reportFromDate" onchange="loadOrdersForDate(false)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="reportToDate" onchange="loadOrdersForDate(false)" /></div>
         </div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <select id="reportBookerFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Bookers</option></select>
           <select id="reportAreaFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
-          <button class="btn btn-secondary btn-sm" onclick="loadOrdersForDate(true)">🔄 Refresh</button>
+          <button class="btn btn-secondary btn-sm" onclick="refreshOrdersCloud()">🔄 Refresh</button>
           <button type="button" class="btn btn-whatsapp btn-sm" onclick="createInvoiceFromDayEnd()">➕ Create Invoice</button>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
@@ -971,7 +971,7 @@
         <div class="modal-body">
           <div class="form-group" style="background:#dcfce7; padding:10px; border-radius:10px; border:1px solid #22c55e;">
             <label style="color:#14532d;">☁️ New Firebase Cloud Sync URL</label>
-            <input type="url" id="setCloudUrl" placeholder="https://your-new-project-default-rtdb.firebaseio.com" />
+            <input type="url" id="setCloudUrl" placeholder="https://green101-a9d1f-default-rtdb.firebaseio.com" />
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;">
               <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="pushAllToCloud()">⬆️ Upload All to Cloud</button>
               <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="forceFullSyncFromSettings()">🔄 Force Reload Catalogue</button>
@@ -1028,13 +1028,13 @@
 
         <div id="hisabMainPanel">
           <div class="date-range-row">
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="hisabFromDate" onchange="loadHisabData(true)" /></div>
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="hisabToDate" onchange="loadHisabData(true)" /></div>
+            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="hisabFromDate" onchange="loadHisabData(false)" /></div>
+            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="hisabToDate" onchange="loadHisabData(false)" /></div>
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <select id="hisabBookerFilter" style="flex:1; min-width:110px;" onchange="renderHisabUI()"><option value="ALL">All Bookers</option></select>
             <select id="hisabAreaFilter" style="flex:1; min-width:110px;" onchange="renderHisabUI()"><option value="ALL">All Areas</option></select>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="loadHisabData(true)">🔄 Refresh</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="refreshHisabCloud()">🔄 Refresh</button>
           </div>
           <input type="text" id="hisabSearchInput" placeholder="🔍 Invoice # (GT01...) ya Shop Name search karein..." oninput="renderHisabUI()" />
           <div class="summary-grid hisab-kpi-grid">
@@ -1153,8 +1153,8 @@
       <div class="modal-header"><h2>💸 Daily Expenses (Admin Only)</h2><button class="close-btn" onclick="closeModal('expensesModal')">&times;</button></div>
       <div class="modal-body">
         <div class="date-range-row">
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="expFromDate" onchange="loadExpensesRange(true)" /></div>
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="expToDate" onchange="loadExpensesRange(true)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="expFromDate" onchange="loadExpensesRange(false)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="expToDate" onchange="loadExpensesRange(false)" /></div>
         </div>
         <form onsubmit="saveExpenseEntry(event)" style="background:#fefce8; border:1px solid #fde047; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px;">
           <input type="hidden" id="expEditId" />
@@ -1194,12 +1194,34 @@
       </div>
     </div>
   </div>
+  <!-- Sync Now Password Modal -->
+  <div class="modal-backdrop" id="syncPassModal">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-header"><h2>🔐 Cloud Sync Password</h2><button class="close-btn" onclick="closeModal('syncPassModal')">&times;</button></div>
+      <form onsubmit="confirmSyncPassModal(event)">
+        <div class="modal-body">
+          <p style="font-size:0.82rem;color:#475569;">App abhi <strong>Offline Mode</strong> par chal rahi hai. Cloud par Sync karne ke liye Sync Password darj karein:</p>
+          <div class="form-group">
+            <label>Sync Password *</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="password" id="syncPassInput" placeholder="Enter sync password..." autocomplete="off" required style="flex:1;" />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSyncPassVis()" aria-label="Show password">👁️</button>
+            </div>
+          </div>
+          <div id="syncPassErr" style="display:none;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;font-size:0.78rem;font-weight:700;">❌ Galat Sync Password! Dobara try karein.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('syncPassModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">🔄 Verify &amp; Sync</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <div id="toast" class="toast"></div>
   <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 
   <script>
-    // Optional: Paste your NEW Firebase Realtime DB URL inside quotes below after creating it!
-    const DEFAULT_CLOUD_URL = "https://greentraders-b5272-default-rtdb.firebaseio.com";
+    const DEFAULT_CLOUD_URL = "https://green101-a9d1f-default-rtdb.firebaseio.com";
     const DEFAULT_ADMIN_ID = 'admin';
     const DEFAULT_ADMIN_PASS = '0099';
     const DB_NAME = 'GreenTradersDB', DB_VERSION = 4;
@@ -1227,7 +1249,7 @@
     function dbClear(s) { return new Promise((res, rej) => { const r = db.transaction(s, 'readwrite').objectStore(s).clear(); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
 
     const AUTH_SESSION_KEY = 'gt_auth_session_v1';
-    const AUTH_TTL_MS = 60 * 60 * 1000;
+    const SYNC_PASSWORD = 'green';
     let products = [], currentFilteredList = [], currentViewIndex = 0;
     let activeTab = 'customer', isSingleCol = false;
     let isAdminUnlocked = false;
@@ -1243,8 +1265,9 @@
 
     function saveAuthSession(role, bookerObj = null) {
       const now = Date.now();
-      const payload = { role, booker: bookerObj || null, loggedInAt: now, expiresAt: now + AUTH_TTL_MS };
-      sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(payload));
+      const payload = { role, booker: bookerObj || null, loggedInAt: now };
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(payload));
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
     }
     function clearAuthSession() {
       isAdminUnlocked = false;
@@ -1256,14 +1279,15 @@
     }
     function restoreAuthSession() {
       try {
-        const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+        const raw = localStorage.getItem(AUTH_SESSION_KEY) || sessionStorage.getItem(AUTH_SESSION_KEY);
         if (!raw) return false;
         const s = JSON.parse(raw);
-        if (!s || !s.expiresAt) { clearAuthSession(); return false; }
-        const maxAllowedExp = s.loggedInAt ? (Number(s.loggedInAt) + AUTH_TTL_MS) : Number(s.expiresAt);
-        const effectiveExp = Math.min(Number(s.expiresAt), maxAllowedExp);
-        if (!effectiveExp || Date.now() >= effectiveExp) { clearAuthSession(); return false; }
-        if (s.role === 'admin') { isAdminUnlocked = true; bookerSession = null; return true; }
+        if (!s || !s.role) { clearAuthSession(); return false; }
+        if (s.role === 'admin') {
+          isAdminUnlocked = true; bookerSession = null;
+          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ role: 'admin', booker: null, loggedInAt: s.loggedInAt || Date.now() }));
+          return true;
+        }
         if (s.role === 'booker' && s.booker) {
           const map = getBookersMap(), latest = map[s.booker.id];
           if (latest && (latest.active === false || String(latest.password) !== String(s.booker.password))) {
@@ -1273,6 +1297,7 @@
           bookerSession = latest
             ? { id: latest.id, username: latest.username, name: latest.name, designation: latest.designation || 'Order Booker', area: latest.area || '', password: latest.password }
             : { ...s.booker, designation: s.booker.designation || 'Order Booker' };
+          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ role: 'booker', booker: bookerSession, loggedInAt: s.loggedInAt || Date.now() }));
           return true;
         }
       } catch (_) {}
@@ -1374,10 +1399,78 @@
     }
 
     let syncInFlight = false, pendingExportAction = null;
+    let activeSyncAuthorized = false, pendingSyncCallback = null;
     const LAST_SYNC_AT_KEY = 'gt_last_synced_at_v1';
     const LAST_PROD_VER_KEY = 'gt_last_products_ver_v1';
     const LAST_SET_VER_KEY = 'gt_last_settings_ver_v1';
+    const PENDING_DELETES_KEY = 'gt_pending_deletes_v1';
+    const PENDING_FLAGS_KEY = 'gt_pending_sync_flags_v1';
     const syncedDatesSession = new Set();
+
+    function getPendingDeletes() {
+      try {
+        const d = JSON.parse(localStorage.getItem(PENDING_DELETES_KEY) || '{}');
+        return {
+          orders: Array.isArray(d.orders) ? d.orders : [],
+          expenses: Array.isArray(d.expenses) ? d.expenses : [],
+          products: Array.isArray(d.products) ? d.products : [],
+          bookers: Array.isArray(d.bookers) ? d.bookers : [],
+          clearAllProducts: Boolean(d.clearAllProducts)
+        };
+      } catch (_) { return { orders: [], expenses: [], products: [], bookers: [], clearAllProducts: false }; }
+    }
+    function savePendingDeletes(d) { localStorage.setItem(PENDING_DELETES_KEY, JSON.stringify(d)); }
+    function queuePendingDelete(kind, item) {
+      const d = getPendingDeletes();
+      if (kind === 'clearAllProducts') { d.clearAllProducts = true; d.products = []; }
+      else if (kind === 'products' || kind === 'bookers') { if (!d[kind].includes(item)) d[kind].push(item); }
+      else if (kind === 'orders' || kind === 'expenses') {
+        if (!d[kind].some(x => x.id === item.id && x.date === item.date)) d[kind].push(item);
+      }
+      savePendingDeletes(d);
+    }
+    function getPendingSyncFlags() {
+      try { return JSON.parse(localStorage.getItem(PENDING_FLAGS_KEY) || '{}'); } catch (_) { return {}; }
+    }
+    function markPendingSyncFlag(name, val = true) {
+      const f = getPendingSyncFlags();
+      if (val) f[name] = true; else delete f[name];
+      localStorage.setItem(PENDING_FLAGS_KEY, JSON.stringify(f));
+    }
+
+    function toggleSyncPassVis() {
+      const inp = document.getElementById('syncPassInput');
+      if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+    function requestSyncWithPassword(cb) {
+      if (!getCloudUrl()) { alert('Pehle Firebase Cloud URL save karein!'); return; }
+      pendingSyncCallback = cb;
+      const inp = document.getElementById('syncPassInput');
+      const err = document.getElementById('syncPassErr');
+      if (inp) { inp.value = ''; inp.type = 'password'; }
+      if (err) err.style.display = 'none';
+      openModal('syncPassModal');
+      setTimeout(() => inp?.focus(), 80);
+    }
+    async function confirmSyncPassModal(e) {
+      e.preventDefault();
+      const inp = document.getElementById('syncPassInput');
+      const err = document.getElementById('syncPassErr');
+      const val = (inp?.value || '').trim();
+      if (val !== SYNC_PASSWORD) {
+        if (err) err.style.display = 'block';
+        if (inp) { inp.focus(); inp.select(); }
+        return;
+      }
+      const cb = pendingSyncCallback;
+      pendingSyncCallback = null;
+      if (inp) { inp.value = ''; inp.type = 'password'; }
+      closeModal('syncPassModal');
+      if (typeof cb === 'function') {
+        activeSyncAuthorized = true;
+        try { await cb(); } finally { activeSyncAuthorized = false; }
+      }
+    }
 
     function getLastSyncedAt() {
       const v = Number(localStorage.getItem(LAST_SYNC_AT_KEY) || 0);
@@ -1407,15 +1500,15 @@
       const admLbl = document.getElementById('lastSyncedAdminLbl');
       const pill = document.getElementById('cloudStatusPill');
       if (catLbl) {
-        catLbl.textContent = hasCloud ? `Last synced: ${formatted}` : 'Local Cache Only';
+        catLbl.textContent = hasCloud ? `Offline Mode • Last synced: ${formatted}` : 'Local Cache Only';
       }
       if (admLbl) {
-        admLbl.textContent = hasCloud ? `Last synced: ${formatted}` : 'Local Mode';
+        admLbl.textContent = hasCloud ? `Offline Mode • Last synced: ${formatted}` : 'Local Mode';
       }
       if (pill) {
         if (hasCloud) {
-          pill.textContent = ts ? '☁️ Cached • Manual Sync' : '☁️ Cloud Ready';
-          pill.classList.add('live');
+          pill.textContent = ts ? '📴 Offline Mode • Manual Sync' : '📴 Offline Mode';
+          pill.classList.remove('live');
         } else {
           pill.textContent = '📴 Local Only';
           pill.classList.remove('live');
@@ -1425,7 +1518,6 @@
     }
 
     function updateLiveClock() {
-      checkSessionExpiry();
       const timeEl = document.getElementById('liveClockTime');
       const dateEl = document.getElementById('liveClockDate');
       if (!timeEl) return;
@@ -1435,6 +1527,7 @@
     }
 
     async function cloudRequest(path, method = 'GET', body = undefined) {
+      if (!activeSyncAuthorized) return null;
       const base = getCloudUrl(); if (!base) return null;
       const opts = { method, cache: 'no-store' };
       if (body !== undefined) {
@@ -1529,7 +1622,7 @@
         }
         return true;
       } catch (err) {
-        if (pill) { pill.textContent = '⚠️ Offline'; pill.classList.remove('live'); }
+        if (pill) { pill.textContent = '📴 Offline Mode'; pill.classList.remove('live'); }
         if (!silent) alert('Cloud Sync Error: ' + (err.message || err));
         return false;
       } finally {
@@ -1537,14 +1630,100 @@
       }
     }
 
+    async function pushPendingOfflineChanges() {
+      if (!activeSyncAuthorized || !getCloudUrl()) return;
+      const dels = getPendingDeletes();
+      if (dels.clearAllProducts) {
+        await cloudRequest('products', 'DELETE').catch(() => {});
+        await touchCloudMeta('products');
+      } else if (dels.products.length && isAdminUnlocked) {
+        for (const pid of dels.products) await cloudRequest(`products/${pid}`, 'DELETE').catch(() => {});
+        await touchCloudMeta('products');
+      }
+      for (const ordDel of dels.orders) {
+        await cloudRequest(`orders/${ordDel.date}/${ordDel.id}`, 'DELETE').catch(() => {});
+      }
+      if (isAdminUnlocked) {
+        for (const expDel of dels.expenses) {
+          await cloudRequest(`expenses/${expDel.date}/${expDel.id}`, 'DELETE').catch(() => {});
+        }
+        for (const bid of dels.bookers) {
+          await cloudRequest(`bookers/${bid}`, 'DELETE').catch(() => {});
+        }
+      }
+      savePendingDeletes({ orders: [], expenses: [], products: [], bookers: [], clearAllProducts: false });
+
+      const flags = getPendingSyncFlags();
+      if (isAdminUnlocked) {
+        if (flags.settings) {
+          await cloudRequest('settings', 'PUT', settings);
+          await touchCloudMeta('settings');
+          markPendingSyncFlag('settings', false);
+        }
+        if (flags.products) {
+          const prodMap = {};
+          for (const p of products) prodMap[p.id] = p;
+          await cloudRequest('products', 'PUT', prodMap);
+          await touchCloudMeta('products');
+          markPendingSyncFlag('products', false);
+        }
+        if (flags.shops) {
+          await cloudRequest('shops', 'PUT', getSavedShopsMap());
+          markPendingSyncFlag('shops', false);
+        }
+        if (flags.bookers) {
+          await cloudRequest('bookers', 'PUT', getBookersMap());
+          await touchCloudMeta('bookers');
+          markPendingSyncFlag('bookers', false);
+        }
+      } else if (flags.myBookerPass && bookerSession) {
+        const map = getBookersMap();
+        const me = map[bookerSession.id];
+        if (me) {
+          await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', me).catch(() => {});
+          await touchCloudMeta('bookers');
+        }
+        markPendingSyncFlag('myBookerPass', false);
+      }
+
+      const [allOrders, allHisab, allExpenses] = await Promise.all([
+        dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses')
+      ]);
+      for (const o of allOrders) {
+        if (o && o.pendingSync) {
+          try {
+            await cloudRequest(`orders/${o.date}/${o.id}`, 'PUT', { ...o, pendingSync: false });
+            o.pendingSync = false;
+            await dbPut('orders', o);
+          } catch (_) {}
+        }
+      }
+      if (isAdminUnlocked) {
+        for (const h of allHisab) {
+          if (h && h.pendingSync) {
+            try {
+              await cloudRequest(`hisab/${h.date}/${h.id}`, 'PUT', { ...h, pendingSync: false });
+              h.pendingSync = false;
+              await dbPut('hisab', h);
+            } catch (_) {}
+          }
+        }
+        for (const ex of allExpenses) {
+          if (ex && ex.pendingSync) {
+            try {
+              await cloudRequest(`expenses/${ex.date}/${ex.id}`, 'PUT', { ...ex, pendingSync: false });
+              ex.pendingSync = false;
+              await dbPut('expenses', ex);
+            } catch (_) {}
+          }
+        }
+      }
+    }
+
     function startAutoSync() {
-      // On-demand manual sync only: no background polling intervals or tab-focus loops.
-      setInterval(() => { checkSessionExpiry(); }, 30000);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           if (typeof saveUIState === 'function') saveUIState();
-        } else if (document.visibilityState === 'visible') {
-          checkSessionExpiry();
         }
       });
       window.addEventListener('pagehide', () => { if (typeof saveUIState === 'function') saveUIState(); });
@@ -1565,14 +1744,14 @@
         bookerSession.name = b.name;
         bookerSession.designation = b.designation || 'Order Booker';
         bookerSession.area = b.area || '';
-        const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
-        if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
+        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
         updateLoggedBookerUI();
       }
     }
 
     async function touchCloudMeta(kind = 'all') {
-      if (!getCloudUrl()) return;
+      if (!activeSyncAuthorized || !getCloudUrl()) return;
       const now = Date.now();
       const patch = { initialized: true, updatedAt: now };
       if (kind === 'products' || kind === 'all') {
@@ -1587,25 +1766,44 @@
       markSyncedNow();
     }
 
-    async function cloudSaveProduct(item) { if (!getCloudUrl()) return; try { await cloudRequest(`products/${item.id}`, 'PUT', item); await touchCloudMeta('products'); } catch (_) {} }
-    async function cloudDeleteProduct(id) { if (!getCloudUrl()) return; try { await cloudRequest(`products/${id}`, 'DELETE'); await touchCloudMeta('products'); } catch (_) {} }
-    async function cloudPatchOrder() { if (!getCloudUrl()) return; try { const p = {}; for (let i = 0; i < products.length; i++) p[`${products[i].id}/sortOrder`] = products[i].sortOrder; await cloudRequest('products', 'PATCH', p); await touchCloudMeta('products'); } catch (_) {} }
-    async function cloudSaveSettings() { if (!getCloudUrl()) return; try { await cloudRequest('settings', 'PUT', settings); await touchCloudMeta('settings'); } catch (_) {} }
+    async function cloudSaveProduct(item) {
+      if (!activeSyncAuthorized || !getCloudUrl()) { markPendingSyncFlag('products', true); return; }
+      try { await cloudRequest(`products/${item.id}`, 'PUT', item); await touchCloudMeta('products'); } catch (_) { markPendingSyncFlag('products', true); }
+    }
+    async function cloudDeleteProduct(id) {
+      if (!activeSyncAuthorized || !getCloudUrl()) { queuePendingDelete('products', id); markPendingSyncFlag('products', true); return; }
+      try { await cloudRequest(`products/${id}`, 'DELETE'); await touchCloudMeta('products'); } catch (_) { queuePendingDelete('products', id); }
+    }
+    async function cloudPatchOrder() {
+      if (!activeSyncAuthorized || !getCloudUrl()) { markPendingSyncFlag('products', true); return; }
+      try { const p = {}; for (let i = 0; i < products.length; i++) p[`${products[i].id}/sortOrder`] = products[i].sortOrder; await cloudRequest('products', 'PATCH', p); await touchCloudMeta('products'); } catch (_) { markPendingSyncFlag('products', true); }
+    }
+    async function cloudSaveSettings() {
+      if (!activeSyncAuthorized || !getCloudUrl()) { markPendingSyncFlag('settings', true); return; }
+      try { await cloudRequest('settings', 'PUT', settings); await touchCloudMeta('settings'); } catch (_) { markPendingSyncFlag('settings', true); }
+    }
 
-    async function pushAllToCloud() {
+    function pushAllToCloud() {
       const inputUrl = cleanCloudUrl(document.getElementById('setCloudUrl').value || DEFAULT_CLOUD_URL);
       if (!inputUrl) { alert('Pehle apna naya Firebase Database URL paste karein!'); return; }
-      settings.cloudUrl = inputUrl; await dbPut('settings', settings);
-      showToast('Uploading to Cloud...', 4500);
-      try {
-        const prodMap = {}; for (const p of products) prodMap[p.id] = p;
-        await cloudRequest('settings', 'PUT', settings);
-        await cloudRequest('products', 'PUT', prodMap);
-        await cloudRequest('shops', 'PUT', getSavedShopsMap());
-        await cloudRequest('bookers', 'PUT', getBookersMap());
-        await touchCloudMeta('all');
-        applySettingsUI(); showToast(`✅ ${products.length} products & Bookers Cloud par upload ho gaye!`);
-      } catch (err) { alert('Upload Failed: ' + (err.message || err)); }
+      requestSyncWithPassword(async () => {
+        settings.cloudUrl = inputUrl; await dbPut('settings', settings);
+        showToast('Uploading to Cloud...', 4500);
+        try {
+          const prodMap = {}; for (const p of products) prodMap[p.id] = p;
+          await cloudRequest('settings', 'PUT', settings);
+          await cloudRequest('products', 'PUT', prodMap);
+          await cloudRequest('shops', 'PUT', getSavedShopsMap());
+          await cloudRequest('bookers', 'PUT', getBookersMap());
+          markPendingSyncFlag('settings', false);
+          markPendingSyncFlag('products', false);
+          markPendingSyncFlag('shops', false);
+          markPendingSyncFlag('bookers', false);
+          await pushPendingOfflineChanges();
+          await touchCloudMeta('all');
+          applySettingsUI(); showToast(`✅ ${products.length} products & Bookers Cloud par upload ho gaye!`);
+        } catch (err) { alert('Upload Failed: ' + (err.message || err)); }
+      });
     }
 
     function copyColleagueLink() {
@@ -1615,22 +1813,46 @@
       else prompt('Copy link:', link);
     }
 
-    async function manualSync() {
-      const btn = document.getElementById('btnSyncNow'); btn.disabled = true; btn.textContent = '⏳';
-      try {
-        const ok = await syncFromCloud(false, false);
-        if (ok) {
-          const today = getTodayDateStr();
-          await syncOrdersForDateFromCloud(today);
-          await refreshTodayOrdersCount();
-        }
-      } finally { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
+    function manualSync() {
+      requestSyncWithPassword(async () => {
+        const btn = document.getElementById('btnSyncNow'); btn.disabled = true; btn.textContent = '⏳';
+        try {
+          await pushPendingOfflineChanges();
+          const ok = await syncFromCloud(false, false);
+          if (ok) {
+            const today = getTodayDateStr();
+            await syncOrdersForDateFromCloud(today);
+            await refreshTodayOrdersCount();
+          }
+        } finally { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
+      });
     }
 
-    async function forceFullSyncFromSettings() {
+    function forceFullSyncFromSettings() {
       if (!isAdminUnlocked) return;
-      if (!getCloudUrl()) { alert('Pehle Firebase Cloud URL save karein!'); return; }
-      await syncFromCloud(false, true);
+      requestSyncWithPassword(async () => {
+        await pushPendingOfflineChanges();
+        await syncFromCloud(false, true);
+      });
+    }
+
+    function refreshOrdersCloud() {
+      requestSyncWithPassword(async () => {
+        await pushPendingOfflineChanges();
+        await loadOrdersForDate(true);
+      });
+    }
+    function refreshHisabCloud() {
+      requestSyncWithPassword(async () => {
+        await pushPendingOfflineChanges();
+        await loadHisabData(true);
+      });
+    }
+    function refreshUserReportsCloud() {
+      requestSyncWithPassword(async () => {
+        await pushPendingOfflineChanges();
+        await loadUserReportsForDate(true);
+      });
     }
 
     function getSavedShopsMap() { try { return JSON.parse(localStorage.getItem('gt_saved_shops_v1') || '{}'); } catch (_) { return {}; } }
@@ -1639,7 +1861,7 @@
       const map = getSavedShopsMap(), key = name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
       map[key] = { name: name.trim(), area: (area || '').trim(), phone: (phone || '').trim() };
       localStorage.setItem('gt_saved_shops_v1', JSON.stringify(map)); renderShopsDatalist();
-      if (getCloudUrl()) cloudRequest(`shops/${key}`, 'PUT', map[key]).catch(() => {});
+      markPendingSyncFlag('shops', true);
     }
     function renderShopsDatalist() {
       const dl = document.getElementById('savedShopsList'); if (!dl) return;
@@ -1819,7 +2041,6 @@
       if (!appInitializedAfterLogin) { initDragAndDrop(); initViewerSwipe(); appInitializedAfterLogin = true; }
       refreshTodayOrdersCount();
       updateLastSyncedUI();
-      if (products.length === 0 && getCloudUrl()) syncFromCloud(true, true);
     }
 
     async function init() {
@@ -1829,8 +2050,36 @@
       if (savedSettings.length > 0) settings = { ...settings, ...savedSettings[0] }; else await dbPut('settings', settings);
 
       const params = new URLSearchParams(window.location.search), paramCloud = cleanCloudUrl(params.get('cloud'));
-      if (paramCloud && paramCloud.startsWith('https://')) { settings.cloudUrl = paramCloud; await dbPut('settings', settings); }
-      else if (!settings.cloudUrl && DEFAULT_CLOUD_URL) { settings.cloudUrl = cleanCloudUrl(DEFAULT_CLOUD_URL); await dbPut('settings', settings); }
+      const oldMigrated = Boolean(settings.cloudUrl && settings.cloudUrl.includes('greentraders-b5272'));
+      if (paramCloud && paramCloud.startsWith('https://') && !paramCloud.includes('greentraders-b5272')) {
+        if (settings.cloudUrl !== paramCloud) {
+          localStorage.removeItem(LAST_PROD_VER_KEY);
+          localStorage.removeItem(LAST_SET_VER_KEY);
+          localStorage.removeItem(LAST_SYNC_AT_KEY);
+          syncedDatesSession.clear();
+        }
+        settings.cloudUrl = paramCloud;
+        await dbPut('settings', settings);
+      } else if (!settings.cloudUrl || oldMigrated) {
+        settings.cloudUrl = cleanCloudUrl(DEFAULT_CLOUD_URL);
+        await dbPut('settings', settings);
+        if (oldMigrated) {
+          localStorage.removeItem(LAST_PROD_VER_KEY);
+          localStorage.removeItem(LAST_SET_VER_KEY);
+          localStorage.removeItem(LAST_SYNC_AT_KEY);
+          syncedDatesSession.clear();
+          markPendingSyncFlag('settings', true);
+          markPendingSyncFlag('products', true);
+          markPendingSyncFlag('shops', true);
+          markPendingSyncFlag('bookers', true);
+          try {
+            const [mOrders, mHisab, mExpenses] = await Promise.all([dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses')]);
+            for (const o of mOrders) { if (o && !o.pendingSync) { o.pendingSync = true; await dbPut('orders', o); } }
+            for (const h of mHisab) { if (h && !h.pendingSync) { h.pendingSync = true; await dbPut('hisab', h); } }
+            for (const ex of mExpenses) { if (ex && !ex.pendingSync) { ex.pendingSync = true; await dbPut('expenses', ex); } }
+          } catch (_) {}
+        }
+      }
 
       updateLiveClock(); setInterval(updateLiveClock, 1000);
       applySettingsUI();
@@ -1888,8 +2137,7 @@
     }
 
     function checkSessionExpiry() {
-      if (document.body.classList.contains('auth-locked')) return;
-      if (!restoreAuthSession()) logoutFullApp(true);
+      // Session persists once logged in until explicit Logout.
     }
 
     function playFingerprintUnlockFX(statusText = '🔓 Verified • Unlocking...') {
@@ -1907,7 +2155,7 @@
           fx.classList.remove('active');
           gate.classList.remove('unlocking');
           resolve();
-        }, 3000);
+        }, 2000);
       });
     }
 
@@ -1923,25 +2171,9 @@
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking...'; }
 
       try {
-        let adminId = String(settings.adminId || DEFAULT_ADMIN_ID).trim().toLowerCase();
-        let adminPin = String(settings.adminPin || DEFAULT_ADMIN_PASS).trim();
-        let map = getBookersMap();
-        let foundLocal = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
-
-        if (getCloudUrl() && u !== adminId && !foundLocal) {
-          const [remoteAdminId, remoteAdminPin, cb] = await Promise.all([
-            cloudRequest('settings/adminId').catch(() => null),
-            cloudRequest('settings/adminPin').catch(() => null),
-            cloudRequest('bookers').catch(() => null)
-          ]);
-          if (remoteAdminId) { settings.adminId = String(remoteAdminId); adminId = settings.adminId.trim().toLowerCase(); }
-          if (remoteAdminPin) { settings.adminPin = String(remoteAdminPin); adminPin = settings.adminPin.trim(); }
-          if (remoteAdminId || remoteAdminPin) await dbPut('settings', settings);
-          if (cb && typeof cb === 'object') { saveBookersMap(cb); map = cb; }
-        } else if (getCloudUrl() && u === adminId && p !== adminPin) {
-          const remoteAdminPin = await cloudRequest('settings/adminPin').catch(() => null);
-          if (remoteAdminPin) { settings.adminPin = String(remoteAdminPin); adminPin = settings.adminPin.trim(); await dbPut('settings', settings); }
-        }
+        const adminId = String(settings.adminId || DEFAULT_ADMIN_ID).trim().toLowerCase();
+        const adminPin = String(settings.adminPin || DEFAULT_ADMIN_PASS).trim();
+        const map = getBookersMap();
 
         if (u === adminId && p === adminPin) {
           isAdminUnlocked = true; bookerSession = null;
@@ -1951,7 +2183,7 @@
           await playFingerprintUnlockFX('👑 Admin Verified • Unlocking...');
           document.body.classList.remove('auth-locked');
           await loadProductsAndBootUI(false);
-          showToast('👑 Admin Login (1 Hour Session)');
+          showToast('👑 Admin Logged In!');
           return;
         }
 
@@ -2098,8 +2330,7 @@
       if (mode === 'reports' && !isAdminUnlocked && !isRestoringUIState) {
         const dInp = document.getElementById('userReportDate');
         if (dInp && !dInp.value) dInp.value = getTodayDateStr();
-        const rDate = dInp ? dInp.value : getTodayDateStr();
-        loadUserReportsForDate(!syncedDatesSession.has('orders:' + rDate));
+        loadUserReportsForDate(false);
       }
       saveUIState();
     }
@@ -2119,7 +2350,6 @@
       e.preventDefault();
       const u = document.getElementById('bkUserInput').value.trim().toLowerCase(), p = document.getElementById('bkPassInput').value.trim(), errEl = document.getElementById('bkLoginErr');
       errEl.style.display = 'none';
-      if (getCloudUrl()) { try { const cb = await cloudRequest('bookers'); if (cb && typeof cb === 'object') saveBookersMap(cb); } catch (_) {} }
       const map = getBookersMap(), found = Object.values(map).find(b => (b.username || '').toLowerCase() === u && String(b.password) === p && b.active !== false);
       if (found) {
         bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password };
@@ -2132,10 +2362,6 @@
 
     async function openUsersModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
-      const localMap = getBookersMap();
-      if (getCloudUrl() && Object.keys(localMap).length === 0) {
-        try { const cb = await cloudRequest('bookers'); if (cb && typeof cb === 'object') saveBookersMap(cb); } catch (_) {}
-      }
       renderBookersList(); openModal('usersModal');
     }
 
@@ -2152,13 +2378,8 @@
       if (map[id] && !confirm(`User ID "${username}" pehle se maujood hai. Update karein?`)) return;
       const userObj = { id, username, name, designation, area, password, active: true, createdAt: Date.now() };
       map[id] = userObj; saveBookersMap(map);
-      if (getCloudUrl()) {
-        try {
-          await cloudRequest(`bookers/${id}`, 'PUT', userObj);
-          await touchCloudMeta('bookers');
-        } catch (_) { showToast('Saved locally (Cloud offline)'); }
-      }
-      e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${designation}) ready!`);
+      markPendingSyncFlag('bookers', true);
+      e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${designation}) saved locally!`);
     }
 
     function renderBookersList() {
@@ -2185,10 +2406,7 @@
       const nd = prompt(`"${b.name}" (${b.username}) ki Designation likhein:`, b.designation || 'Order Booker');
       if (!nd || !nd.trim()) return;
       b.designation = nd.trim(); map[id] = b; saveBookersMap(map);
-      if (getCloudUrl()) {
-        cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
-        touchCloudMeta('bookers').catch(() => {});
-      }
+      markPendingSyncFlag('bookers', true);
       renderBookersList(); showToast(`✅ Designation updated: ${b.designation}`);
     }
 
@@ -2197,17 +2415,14 @@
       const map = getBookersMap(), b = map[id]; if (!b) return;
       const np = prompt(`"${b.name}" (${b.username}) ka naya Password likhein:`, b.password); if (!np || !np.trim()) return;
       b.password = np.trim(); map[id] = b; saveBookersMap(map);
-      if (getCloudUrl()) {
-        cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
-        touchCloudMeta('bookers').catch(() => {});
-      }
-      renderBookersList(); showToast('Password updated!');
+      markPendingSyncFlag('bookers', true);
+      renderBookersList(); showToast('Password updated locally!');
     }
     async function toggleBookerBlock(id) {
       if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
       b.active = b.active === false ? true : false; map[id] = b; saveBookersMap(map);
-      if (getCloudUrl()) cloudRequest(`bookers/${id}`, 'PUT', b).catch(() => {});
+      markPendingSyncFlag('bookers', true);
       renderBookersList(); showToast(b.active ? 'Member Enabled!' : 'Member Blocked!');
     }
     async function deleteBookerUser(id) {
@@ -2215,8 +2430,9 @@
       const map = getBookersMap(), b = map[id]; if (!b) return;
       if (!confirm(`Delete "${b.name}"?`)) return;
       delete map[id]; saveBookersMap(map);
-      if (getCloudUrl()) cloudRequest(`bookers/${id}`, 'DELETE').catch(() => {});
-      renderBookersList(); showToast('Deleted.');
+      queuePendingDelete('bookers', id);
+      markPendingSyncFlag('bookers', true);
+      renderBookersList(); showToast('Deleted locally.');
     }
 
     function openUserPassModal() {
@@ -2245,7 +2461,7 @@
       if (!newP || newP.length < 2) { showPassErr('❌ Naya password kam az kam 2 characters ka likhein!'); return; }
       if (newP !== confP) { showPassErr('❌ Dono naye passwords match nahi kar rahe!'); return; }
 
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Saving...'; }
       try {
         const map = getBookersMap();
         const latest = map[bookerSession.id] || {
@@ -2264,26 +2480,17 @@
 
         bookerSession.password = newP;
         try {
-          const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+          const raw = localStorage.getItem(AUTH_SESSION_KEY);
           if (raw) {
             const s = JSON.parse(raw);
             s.booker = bookerSession;
-            sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
+            localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
           }
         } catch (_) {}
 
-        if (getCloudUrl()) {
-          try {
-            await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', latest);
-            await touchCloudMeta('bookers');
-          } catch (_) {
-            showToast('Password locally save hua (Cloud offline)');
-            closeModal('userPassModal');
-            return;
-          }
-        }
+        markPendingSyncFlag('myBookerPass', true);
         closeModal('userPassModal');
-        showToast('✅ Password update ho gaya aur Admin ko sync ho gaya!');
+        showToast('✅ Password saved locally! Sync Now se cloud par update hoga.');
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = '✅ Update & Sync'; }
       }
@@ -2620,14 +2827,6 @@
       return formatInvoiceCode(fallbackIdx, (order && order.date) || getTodayDateStr());
     }
     async function allocateNextInvoiceNo(dateStr) {
-      if (getCloudUrl()) {
-        try {
-          await Promise.race([
-            syncOrdersForDateFromCloud(dateStr),
-            new Promise(r => setTimeout(r, 1400))
-          ]);
-        } catch (_) {}
-      }
       const all = await dbGetAll('orders');
       const forDate = all.filter(o => o.date === dateStr);
       let maxSeq = forDate.length;
@@ -2687,13 +2886,8 @@
       };
       order.pendingSync = Boolean(getCloudUrl());
       await dbPut('orders', order); saveShopDirectoryEntry(shopName, shopArea, shopPhone);
-      if (getCloudUrl()) {
-        if (dateChanged) {
-          cloudRequest(`orders/${existingOrd.date}/${order.id}`, 'DELETE').catch(() => {});
-        }
-        cloudRequest(`orders/${dateStr}/${order.id}`, 'PUT', { ...order, pendingSync: false })
-          .then(async () => { order.pendingSync = false; await dbPut('orders', order); refreshTodayOrdersCount(); })
-          .catch(() => showToast('Saved locally (Cloud offline)'));
+      if (dateChanged) {
+        queuePendingDelete('orders', { date: existingOrd.date, id: order.id });
       }
       if (isAdminUnlocked) {
         const fEl = document.getElementById('reportFromDate'), tEl = document.getElementById('reportToDate');
@@ -2862,7 +3056,7 @@
       const fInp = document.getElementById('reportFromDate'), tInp = document.getElementById('reportToDate');
       if (targetDate && q.includes('/') && fInp && tInp && (fInp.value !== targetDate || tInp.value !== targetDate)) {
         fInp.value = targetDate; tInp.value = targetDate;
-        loadOrdersForDate(true);
+        loadOrdersForDate(false);
         return;
       }
       renderDayEndUI();
@@ -2875,7 +3069,7 @@
       const fInp = document.getElementById('reportFromDate'), tInp = document.getElementById('reportToDate');
       if (targetDate && fInp && tInp && (fInp.value !== targetDate || tInp.value !== targetDate)) {
         fInp.value = targetDate; tInp.value = targetDate;
-        await loadOrdersForDate(true);
+        await loadOrdersForDate(false);
       } else {
         renderDayEndUI();
       }
@@ -2902,9 +3096,7 @@
       if (fInp && !fInp.value) fInp.value = getTodayDateStr();
       if (tInp && !tInp.value) tInp.value = fInp ? fInp.value : getTodayDateStr();
       const invSearch = document.getElementById('reportInvoiceSearch'); if (invSearch) invSearch.value = '';
-      const dates = enumerateDateRange(fInp.value, tInp.value);
-      const needFetch = dates.some(d => !syncedDatesSession.has('orders:' + d));
-      await loadOrdersForDate(needFetch); openModal('dayEndModal');
+      await loadOrdersForDate(false); openModal('dayEndModal');
     }
 
     function switchReportTab(tab) {
@@ -3079,10 +3271,10 @@
       const o = findAccessibleOrderById(id); if (!o) return;
       if (!confirm('Delete this shop order?')) return;
       await dbDelete('orders', id);
-      if (getCloudUrl()) cloudRequest(`orders/${o.date}/${id}`, 'DELETE').catch(() => {});
+      if (getCloudUrl()) queuePendingDelete('orders', { date: o.date, id });
       if (isAdminUnlocked) await loadOrdersForDate(false);
       if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
-      refreshTodayOrdersCount(); showToast('Order deleted.');
+      refreshTodayOrdersCount(); showToast('Order deleted locally.');
     }
 
     // ---- Admin Hisab & Pending Bills Module ----
@@ -3101,9 +3293,7 @@
       if (t && !t.value) t.value = f.value;
       if (pf && !pf.value) pf.value = f.value;
       if (pt && !pt.value) pt.value = t.value;
-      const dates = enumerateDateRange(f.value, t.value);
-      const needFetch = dates.some(d => !syncedDatesSession.has('orders:' + d) || !syncedDatesSession.has('hisab:' + d));
-      await loadHisabData(needFetch);
+      await loadHisabData(false);
       switchHisabSubTab(hisabActiveSubTab);
       setHisabPendingScope(hisabPendingScope);
       openModal('hisabModal');
@@ -3132,7 +3322,7 @@
       if (pf && f && pf.value) f.value = pf.value;
       if (pt && t && pt.value) t.value = pt.value;
       setHisabPendingScope('range');
-      await loadHisabData(true);
+      await loadHisabData(false);
     }
 
     async function syncHisabForDatesFromCloud(dates) {
@@ -3537,11 +3727,6 @@
       hisabMapById[order.id] = synthetic;
       delete hisabDraftCash[order.id];
       delete hisabPendingDraftAdd[order.id];
-      if (getCloudUrl()) {
-        cloudRequest(`hisab/${order.date}/${order.id}`, 'PUT', { ...synthetic, pendingSync: false })
-          .then(async () => { synthetic.pendingSync = false; await dbPut('hisab', synthetic); })
-          .catch(() => {});
-      }
       if (!skipRender) renderHisabUI();
     }
 
@@ -3952,9 +4137,7 @@
       if (t && !t.value) t.value = f.value;
       if (d && !d.value) d.value = getTodayDateStr();
       resetExpenseForm();
-      const expDates = enumerateDateRange(f.value, t.value);
-      const needExp = expDates.some(d => !syncedDatesSession.has('expenses:' + d));
-      await loadExpensesRange(needExp);
+      await loadExpensesRange(false);
       openModal('expensesModal');
     }
 
@@ -3991,7 +4174,7 @@
       if (!description || amount <= 0) { showToast('Description aur valid amount likhein!'); return; }
       const existing = editId ? expensesList.find(x => x.id === editId) : null;
       if (existing && existing.date !== dateStr && getCloudUrl()) {
-        cloudRequest(`expenses/${existing.date}/${existing.id}`, 'DELETE').catch(() => {});
+        queuePendingDelete('expenses', { date: existing.date, id: existing.id });
       }
       const entry = {
         id: editId || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
@@ -4000,14 +4183,9 @@
         pendingSync: Boolean(getCloudUrl())
       };
       await dbPut('expenses', entry);
-      if (getCloudUrl()) {
-        cloudRequest(`expenses/${dateStr}/${entry.id}`, 'PUT', { ...entry, pendingSync: false })
-          .then(async () => { entry.pendingSync = false; await dbPut('expenses', entry); })
-          .catch(() => {});
-      }
       resetExpenseForm();
       await loadExpensesRange(false);
-      showToast('✅ Expense saved!');
+      showToast('✅ Expense saved locally!');
     }
 
     function editExpenseEntry(id) {
@@ -4025,9 +4203,9 @@
       const ex = expensesList.find(x => x.id === id); if (!ex) return;
       if (!confirm(`Delete expense "${ex.description}"?`)) return;
       await dbDelete('expenses', id);
-      if (getCloudUrl()) cloudRequest(`expenses/${ex.date}/${id}`, 'DELETE').catch(() => {});
+      if (getCloudUrl()) queuePendingDelete('expenses', { date: ex.date, id });
       await loadExpensesRange(false);
-      showToast('Expense deleted.');
+      showToast('Expense deleted locally.');
     }
 
     function renderExpensesUI() {
@@ -4106,15 +4284,18 @@
       saveUIState();
     }
 
-    async function syncUserReportsNow() {
-      const btn = document.getElementById('btnUserRepSync');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
-      try {
-        await syncFromCloud(false, false);
-        await loadUserReportsForDate(true);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
-      }
+    function syncUserReportsNow() {
+      requestSyncWithPassword(async () => {
+        const btn = document.getElementById('btnUserRepSync');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+        try {
+          await pushPendingOfflineChanges();
+          await syncFromCloud(false, false);
+          await loadUserReportsForDate(true);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Now'; }
+        }
+      });
     }
 
     function getFilteredUserOrders() {
@@ -4901,7 +5082,7 @@
       await dbPut('products', item); const idx = products.findIndex(x => x.id === id);
       if (idx >= 0) products[idx] = item; else products.push(item);
       closeModal('productModal'); populateCategoryFilter(); renderProducts(); await cloudSaveProduct(item);
-      showToast(getCloudUrl() ? `☁️ Saved & Synced (#${item.sortOrder})!` : `Saved at #${item.sortOrder}!`);
+      showToast(`Saved locally at #${item.sortOrder}!`);
     }
 
     async function duplicateProduct(id) {
@@ -4924,7 +5105,7 @@
       if (!isAdminUnlocked) return;
       const next = !products.every(p => p.included !== false);
       for (const p of products) { p.included = next; await dbPut('products', p); }
-      renderProducts(); if (getCloudUrl()) { const patch = {}; for (const p of products) patch[`${p.id}/included`] = p.included; cloudRequest('products', 'PATCH', patch).then(() => touchCloudMeta('products')).catch(() => {}); }
+      renderProducts(); markPendingSyncFlag('products', true);
     }
 
     function openSettingsModal() {
@@ -4951,7 +5132,7 @@
       settings.bizName = document.getElementById('setBizName').value.trim(); settings.city = document.getElementById('setCity').value.trim(); settings.phone = document.getElementById('setPhone').value.trim();
       settings.currency = document.getElementById('setCurrency').value.trim() || 'Rs.'; settings.themeColor = document.getElementById('setThemeColor').value;
       settings.offerTitle = document.getElementById('setOfferTitle').value.trim() || 'WHOLESALE CATALOGUE'; settings.footerNote = document.getElementById('setFooter').value.trim(); settings.logo = tempLogoImage;
-      await dbPut('settings', settings); applySettingsUI(); renderProducts(); closeModal('settingsModal'); await cloudSaveSettings(); showToast('Settings saved!');
+      await dbPut('settings', settings); applySettingsUI(); renderProducts(); closeModal('settingsModal'); await cloudSaveSettings(); showToast('Settings saved locally!');
     }
 
     async function saveLayoutPref() { if (!isAdminUnlocked) return; settings.pdfPerPage = parseInt(document.getElementById('pdfLayoutSelect').value, 10) || 4; await dbPut('settings', settings); }
@@ -4959,7 +5140,8 @@
       if (!isAdminUnlocked) return;
       if (!confirm('Delete ALL products?')) return;
       await dbClear('products'); products = []; selectedForMove.clear(); updateMultiMoveBar(); localStorage.setItem('gt_seeded', '1');
-      if (getCloudUrl()) cloudRequest('products', 'DELETE').then(() => touchCloudMeta('products')).catch(() => {});
+      if (getCloudUrl()) queuePendingDelete('clearAllProducts', true);
+      markPendingSyncFlag('products', true);
       populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast('Cleared.');
     }
 
