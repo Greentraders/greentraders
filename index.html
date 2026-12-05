@@ -1011,10 +1011,14 @@
           <div class="form-row">
             <div class="form-group"><label>Pack / Unit Size</label><input type="text" id="prodUnit" placeholder="1 Carton (12 Pcs)" /></div>
             <div class="form-group">
-              <label>Category</label>
+              <label>Category / Sub-category</label>
               <input type="text" id="prodCategory" list="categorySuggestions" placeholder="Tea & Beverages" />
               <datalist id="categorySuggestions"><option value="Tea & Beverages"><option value="Cooking Oil & Ghee"><option value="Biscuits & Snacks"><option value="Soaps & Detergents"><option value="Spices & Staples"><option value="Dairy & Milk"><option value="Personal Care"></datalist>
             </div>
+          </div>
+          <div class="form-group">
+            <label>📁 Select Category Tabs (Main Catalogue mein bhi save rahegi)</label>
+            <div id="prodTabCheckGroup" style="display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px;"></div>
           </div>
           <div class="form-group"><label>Badge / Tag</label><select id="prodBadge"><option value="">None</option><option value="HOT OFFER">HOT OFFER</option><option value="NEW">NEW ARRIVAL</option><option value="WHOLESALE">WHOLESALE RATE</option><option value="OUT OF STOCK">OUT OF STOCK</option></select></div>
         </div>
@@ -1727,7 +1731,7 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="openProductFromPurchase()">➕ Add Product</button>
           </div>
           <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:9px; padding:7px 9px; font-size:0.74rem; color:#14532d; font-weight:700;">
-            🔒 <strong>Add Product</strong> se naya SKU seedha Master Catalogue mein add hoga (wahan se aap kisi bhi tab mein move/copy kar sakte hain). Rate update sirf <strong>nayi invoices</strong> par apply hoga.
+            🔒 Yahin se <strong>+ Add Product</strong>, <strong>✏️ Edit</strong> (Name, Purchase &amp; Sale Rate), aur <strong>+ Purchase</strong> karein. Rate sirf nayi/future entries par apply hoga; purani saved invoices lock rahengi.
           </div>
           <div id="purProductsList" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
@@ -4359,7 +4363,6 @@
             </div>
             <div class="card-actions admin-only card-tools-only">
               <button class="btn btn-secondary btn-sm" onclick="openProductViewer(${idx})">🔍</button>
-              <button class="btn btn-secondary btn-sm" onclick="openProductModal('${p.id}')">✏️ Edit</button>
               <button class="btn btn-secondary btn-sm" onclick="duplicateProduct('${p.id}')">📋</button>
               <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">🗑️</button>
             </div>
@@ -7085,9 +7088,9 @@
       openModal('purchaseModal');
     }
 
-    function openProductFromPurchase() {
+    function openProductFromPurchase(id = null) {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
-      openProductModal(null);
+      openProductModal(id);
     }
 
     function switchPurchaseTab(tab) {
@@ -7160,17 +7163,19 @@
         return;
       }
       const cur = escapeHtml(settings.currency || 'Rs.');
+      const tabNameMap = Object.fromEntries(getCatalogTabs().map(t => [t.id, t.name]));
       box.innerHTML = list.map(p => {
         const purRate = getDefaultProductPurchaseRate(p);
         const saleRate = Number(p.price || 0);
         const hist = getProductPurchasesList(p.id, p.name);
         const latest = hist[0] || null;
+        const tabLabels = Array.isArray(p.tabIds) ? p.tabIds.map(tid => tabNameMap[tid]).filter(Boolean) : [];
         return `<div class="pur-prod-card">
           <div class="pur-prod-top">
             <div class="pur-prod-thumb">${p.image ? `<img src="${p.image}" alt="" />` : '<span style="color:#cbd5e1;font-size:0.65rem;">No Img</span>'}</div>
             <div style="flex:1; min-width:0;">
               <div style="font-weight:800; color:#0f172a; font-size:0.86rem;">${escapeHtml(p.name)}</div>
-              <div style="font-size:0.71rem; color:#64748b;">${[p.unit, p.category].filter(Boolean).map(escapeHtml).join(' • ') || 'Master Catalogue SKU'}</div>
+              <div style="font-size:0.71rem; color:#64748b;">${[p.unit, p.category, ...tabLabels.map(t => '📁 ' + t)].filter(Boolean).map(escapeHtml).join(' • ') || 'Main Catalogue'}</div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; font-size:0.74rem;">
                 <span>Sale: <strong>${cur} ${formatPrice(saleRate)}</strong></span>
                 <span style="color:${purRate > 0 ? '#15803d' : '#b45309'};">Purchase Rate: <strong>${purRate > 0 ? cur + ' ' + formatPrice(purRate) : 'Not Set'}</strong></span>
@@ -7179,6 +7184,7 @@
             </div>
           </div>
           <div style="display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openProductFromPurchase('${p.id}')">✏️ Edit</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="openProductPurchaseHistory('${p.id}')">📜 History (${hist.length})</button>
             <button type="button" class="btn btn-primary btn-sm" onclick="openPurchaseEntryModal('${p.id}')">+ Purchase</button>
           </div>
@@ -8554,8 +8560,39 @@
       document.getElementById('productForm').reset(); document.getElementById('prodId').value = '';
       document.getElementById('calcHintText').textContent = '💡 T.P aur Discount % likhein, Sale Price khud adjust ho jayegi!';
       tempProductImage = ''; document.getElementById('prodImgPreviewBox').innerHTML = '<span style="color:#94a3b8;font-size:0.85rem;">No photo selected</span>';
-      if (id) {
-        const p = products.find(x => x.id === id); if (!p) return;
+
+      // Populate dynamic Category / Sub-category suggestions from existing products + defaults
+      const dl = document.getElementById('categorySuggestions');
+      if (dl) {
+        const baseCats = ['Tea & Beverages', 'Cooking Oil & Ghee', 'Biscuits & Snacks', 'Soaps & Detergents', 'Spices & Staples', 'Dairy & Milk', 'Personal Care'];
+        const existingCats = products.map(x => (x.category || '').trim()).filter(Boolean);
+        const allCats = [...new Set([...existingCats, ...baseCats])].sort();
+        dl.innerHTML = allCats.map(c => `<option value="${escapeHtml(c)}">`).join('');
+      }
+
+      const editingProd = id ? products.find(x => x.id === id) : null;
+      if (id && !editingProd) return;
+
+      // Render Category Tabs assignment checkboxes
+      const tabBox = document.getElementById('prodTabCheckGroup');
+      if (tabBox) {
+        const tabs = getCatalogTabs();
+        if (!tabs.length) {
+          tabBox.innerHTML = '<span style="font-size:0.74rem; color:#64748b;">Abhi koi Category Tab nahi bani — product Main Catalogue mein save hogi.</span>';
+        } else {
+          const assignedSet = new Set(editingProd && Array.isArray(editingProd.tabIds) ? editingProd.tabIds : []);
+          tabBox.innerHTML = tabs.map(t => {
+            const isChecked = assignedSet.has(t.id);
+            return `<label style="display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid #cbd5e1; border-radius:7px; padding:5px 9px; font-size:0.78rem; font-weight:700; color:#0f172a; cursor:pointer; margin:0;">
+              <input type="checkbox" name="prodTabChk" value="${escapeHtml(t.id)}" ${isChecked ? 'checked' : ''} style="width:15px; height:15px; accent-color:#15803d;" />
+              <span>📁 ${escapeHtml(t.name)}</span>
+            </label>`;
+          }).join('');
+        }
+      }
+
+      if (editingProd) {
+        const p = editingProd;
         document.getElementById('productModalTitle').textContent = 'Edit Product'; document.getElementById('prodId').value = p.id;
         document.getElementById('prodName').value = p.name; document.getElementById('prodTpPrice').value = p.oldPrice || ''; document.getElementById('prodSalePrice').value = p.price;
         document.getElementById('prodPurchasePrice').value = (p.purchasePrice !== undefined && p.purchasePrice !== '') ? p.purchasePrice : '';
@@ -8579,7 +8616,10 @@
       const purchasePrice = purRaw !== '' ? Math.max(0, parseFloat(purRaw) || 0) : '';
       const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
       const nowTs = Date.now();
-      const existingTabs = (existing && Array.isArray(existing.tabIds)) ? [...new Set(existing.tabIds.filter(Boolean))] : [];
+      const tabInputs = [...document.querySelectorAll('#prodTabCheckGroup input[name="prodTabChk"]')];
+      const existingTabs = tabInputs.length
+        ? [...new Set(tabInputs.filter(el => el.checked).map(el => el.value).filter(Boolean))]
+        : ((existing && Array.isArray(existing.tabIds)) ? [...new Set(existing.tabIds.filter(Boolean))] : []);
       const item = { id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, tabIds: existingTabs, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), createdAt: existing ? existing.createdAt : nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
       await dbPut('products', item); const idx = products.findIndex(x => x.id === id);
       if (idx >= 0) products[idx] = item; else products.push(item);
