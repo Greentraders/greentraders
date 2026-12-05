@@ -1023,43 +1023,12 @@
     </div>
   </div>
 
-  <!-- Unified Setting & Cloud Sync Modal (Both Admin & Users) -->
+  <!-- Admin Shop Settings Modal -->
   <div class="modal-backdrop modal-page-window" id="settingsModal">
     <div class="modal">
-      <div class="modal-header"><h2>⚙️ Setting &amp; Cloud Sync</h2><button class="close-btn" onclick="closeModal('settingsModal')">&times;</button></div>
+      <div class="modal-header"><h2>⚙️ Setting</h2><button class="close-btn" onclick="closeModal('settingsModal')">&times;</button></div>
       <form onsubmit="saveSettings(event)">
         <div class="modal-body">
-          <!-- Cloud Sync & 10 GB Quota Guard (Visible to BOTH Admin & Users) -->
-          <div class="sync-status-card">
-            <div class="quota-note-box">
-              🛡️ <strong>Firebase 10 GB Quota Reminder:</strong> Free plan ki mahana download limit <strong>10 GB</strong> hai. App offline cache par chalti hai — sirf zaroorat par <strong>⬇️ Download</strong> (naye changes) ya <strong>⬆️ Upload</strong> (sirf naya/edited data) dabayein.
-            </div>
-            <div class="sync-status-top">
-              <span class="cloud-pill" id="syncModalStatusPill">📴 Offline Mode</span>
-              <span id="syncModalLastSyncedLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Offline Mode • Last synced: Not yet</span>
-            </div>
-            <div class="sync-pending-grid">
-              <div class="sync-pending-tile"><span>Products (New/Edit)</span><strong id="syncPendProdCount">0</strong></div>
-              <div class="sync-pending-tile"><span>Today Pending</span><strong id="syncPendTodayCount">0</strong></div>
-              <div class="sync-pending-tile" style="background:#fffbeb;border-color:#fde68a;"><span>Past-Date Edits</span><strong id="syncPendPastCount" style="color:#b45309;">0</strong></div>
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:0.76rem; font-weight:700; color:#334155; cursor:pointer; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px 9px;">
-              <input type="checkbox" id="chkSyncIncludePast" style="width:16px; height:16px; accent-color:#15803d;" />
-              <span>Include Past-Date Edits / Open Report Dates (Optional)</span>
-            </label>
-            <div class="sync-duobtn-grid">
-              <button type="button" class="btn btn-primary" id="btnSyncDownload" onclick="runQuotaSafeDownload()">⬇️ Download (New)</button>
-              <button type="button" class="btn btn-whatsapp" id="btnSyncUpload" onclick="runQuotaSafeUpload()">⬆️ Upload (Pending)</button>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
-              <strong style="font-size:0.78rem; color:#334155;">🕒 Sync History</strong>
-              <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="clearSyncHistory()">Clear</button>
-            </div>
-            <div id="syncHistoryList" class="sync-history-box" style="max-height:130px;">
-              <p style="text-align:center;color:#64748b;font-size:0.76rem;padding:12px;">Abhi koi sync record nahi hai.</p>
-            </div>
-          </div>
-
           <!-- Admin-Only Shop, Firebase Setup & Backup Settings -->
           <div class="admin-only" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-group" style="background:#dcfce7; padding:10px; border-radius:10px; border:1px solid #22c55e;">
@@ -1110,6 +1079,47 @@
           <button type="submit" class="btn btn-primary admin-only">Save Settings</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Separate Cloud & Sync Modal (Both Admin & Users) -->
+  <div class="modal-backdrop modal-page-window" id="cloudSyncModal">
+    <div class="modal">
+      <div class="modal-header"><h2>🔄 Cloud &amp; Sync</h2><button class="close-btn" onclick="closeModal('cloudSyncModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="sync-status-card">
+          <div class="quota-note-box">
+            🛡️ <strong>Firebase 10 GB Quota Reminder:</strong> Free plan ki mahana download limit <strong>10 GB</strong> hai. App offline cache par chalti hai — sirf zaroorat par <strong>⬇️ Download</strong> (naye changes) ya <strong>⬆️ Upload</strong> (sirf naya/edited data) dabayein.
+          </div>
+          <div class="sync-status-top">
+            <span class="cloud-pill" id="syncModalStatusPill">📴 Offline Mode</span>
+            <span id="syncModalLastSyncedLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Offline Mode • Last synced: Not yet</span>
+          </div>
+          <div class="sync-pending-grid">
+            <div class="sync-pending-tile"><span>Products (New/Edit)</span><strong id="syncPendProdCount">0</strong></div>
+            <div class="sync-pending-tile"><span>Today Pending</span><strong id="syncPendTodayCount">0</strong></div>
+            <div class="sync-pending-tile" style="background:#fffbeb;border-color:#fde68a;"><span>Past-Date Edits</span><strong id="syncPendPastCount" style="color:#b45309;">0</strong></div>
+          </div>
+          <label style="display:flex; align-items:center; gap:7px; font-size:0.76rem; font-weight:700; color:#334155; cursor:pointer; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px 9px;">
+            <input type="checkbox" id="chkSyncIncludePast" style="width:16px; height:16px; accent-color:#15803d;" />
+            <span>Include Past-Date Edits / Open Report Dates (Optional)</span>
+          </label>
+          <div class="sync-duobtn-grid">
+            <button type="button" class="btn btn-primary" id="btnSyncDownload" onclick="runQuotaSafeDownload()">⬇️ Download (New)</button>
+            <button type="button" class="btn btn-whatsapp" id="btnSyncUpload" onclick="runQuotaSafeUpload()">⬆️ Upload (Pending)</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+            <strong style="font-size:0.78rem; color:#334155;">🕒 Sync History</strong>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="clearSyncHistory()">Clear</button>
+          </div>
+          <div id="syncHistoryList" class="sync-history-box" style="max-height:240px;">
+            <p style="text-align:center;color:#64748b;font-size:0.76rem;padding:12px;">Abhi koi sync record nahi hai.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('cloudSyncModal')">Close</button>
+      </div>
     </div>
   </div>
 
@@ -1711,12 +1721,13 @@
 
         <div id="purPanelEntry" style="display:flex; flex-direction:column; gap:8px;">
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <input type="text" id="purSearchInput" placeholder="🔍 Master Catalogue SKU search..." oninput="renderPurchaseProductsList()" style="flex:1; min-width:140px;" />
-            <select id="purCatFilter" onchange="renderPurchaseProductsList()" style="width:auto; max-width:155px;"><option value="ALL">All Categories</option></select>
+            <input type="text" id="purSearchInput" placeholder="🔍 Master Catalogue SKU search..." oninput="renderPurchaseProductsList()" style="flex:1; min-width:130px;" />
+            <select id="purCatFilter" onchange="renderPurchaseProductsList()" style="width:auto; max-width:140px;"><option value="ALL">All Categories</option></select>
             <button type="button" class="btn btn-secondary btn-sm" onclick="refreshPurchaseCloud()">🔄 Cloud</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openProductFromPurchase()">➕ Add Product</button>
           </div>
           <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:9px; padding:7px 9px; font-size:0.74rem; color:#14532d; font-weight:700;">
-            🔒 Kisi bhi product par <strong>+ Purchase</strong> dabayein. Rate update sirf <strong>nayi invoices</strong> par apply hoga — purani saved invoices ka rate &amp; profit lock rahega.
+            🔒 <strong>Add Product</strong> se naya SKU seedha Master Catalogue mein add hoga (wahan se aap kisi bhi tab mein move/copy kar sakte hain). Rate update sirf <strong>nayi invoices</strong> par apply hoga.
           </div>
           <div id="purProductsList" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
@@ -2257,7 +2268,9 @@
     }
 
     async function openSyncMenuModal() {
-      await openSettingsModal();
+      renderSyncMenuStatusAndHistory();
+      await refreshSyncPendingCounters();
+      openModal('cloudSyncModal');
     }
 
     async function cloudRequest(path, method = 'GET', body = undefined) {
@@ -2777,7 +2790,7 @@
     }
 
     async function manualSync() {
-      await openSettingsModal();
+      await openSyncMenuModal();
     }
 
     async function syncAllPurchasesFromCloud(force = false, prefetchedMeta = null) {
@@ -3525,7 +3538,15 @@
             }
           });
         } else if (action === 'purchase') {
-          await openPurchaseModal();
+          if (!isAdminUnlocked) return;
+          requestAppPasswordConfirm({
+            title: '🔒 Purchase Lock',
+            message: 'Purchase kholne ke liye App Password likhein (default: green):',
+            btnText: '🔓 Unlock Purchase',
+            onConfirm: async () => {
+              await openPurchaseModal();
+            }
+          });
         } else if (action === 'counter') {
           await openCounterSaleModal();
         } else if (action === 'reports') {
@@ -3541,8 +3562,11 @@
           await openAllReportModal();
         } else if (action === 'manage_pass') {
           openManageAppPassModal();
-        } else if (action === 'settings' || action === 'sync') {
+        } else if (action === 'settings') {
+          if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
           await openSettingsModal();
+        } else if (action === 'sync') {
+          await openSyncMenuModal();
         } else if (action === 'user_pass') {
           openUserPassModal();
         } else if (action === 'logout') {
@@ -3575,10 +3599,6 @@
             <span class="side-nav-ico">🔒</span>
             <div class="side-nav-item-text"><div class="side-nav-item-title">Master Catalogue (${products.length})</div><div class="side-nav-item-sub">Password lock • Add items &amp; Card Tools</div></div>
           </button>
-          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('purchase')">
-            <span class="side-nav-ico">🛒</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Purchase</div><div class="side-nav-item-sub">Entry, date history, rates &amp; Purchase Report</div></div>
-          </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('counter')">
             <span class="side-nav-ico">🧾</span>
             <div class="side-nav-item-text"><div class="side-nav-item-title">Counter Sale</div><div class="side-nav-item-sub">Separate counter bills, profit &amp; khata</div></div>
@@ -3605,11 +3625,19 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('manage_pass')">
             <span class="side-nav-ico">🔐</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Manage Password</div><div class="side-nav-item-sub">Master lock, Sync, Tab Delete &amp; Hisab</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Manage Password</div><div class="side-nav-item-sub">Master, Purchase, Sync &amp; Hisab locks</div></div>
+          </button>
+          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('purchase')">
+            <span class="side-nav-ico">🛒</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Purchase 🔒</div><div class="side-nav-item-sub">Password lock • Entry, Add Product &amp; Report</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('settings')">
             <span class="side-nav-ico">⚙️</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Setting</div><div class="side-nav-item-sub">${escapeHtml(syncSub)} • Shop &amp; Backup</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Setting</div><div class="side-nav-item-sub">Business info, Firebase URL &amp; backup</div></div>
+          </button>
+          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('sync')">
+            <span class="side-nav-ico">🔄</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Cloud &amp; Sync</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div>
           </button>
           <button type="button" class="side-nav-item danger" onclick="handleSideMenuAction('logout')">
             <span class="side-nav-ico">🚪</span>
@@ -3625,9 +3653,9 @@
             <span class="side-nav-ico">🔑</span>
             <div class="side-nav-item-text"><div class="side-nav-item-title">Change Password</div><div class="side-nav-item-sub">Update my login password</div></div>
           </button>
-          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('settings')">
-            <span class="side-nav-ico">⚙️</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Setting</div><div class="side-nav-item-sub">Cloud Download/Upload • ${escapeHtml(syncSub)}</div></div>
+          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('sync')">
+            <span class="side-nav-ico">🔄</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Cloud &amp; Sync</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div>
           </button>
           <button type="button" class="side-nav-item danger" onclick="handleSideMenuAction('logout')">
             <span class="side-nav-ico">🚪</span>
@@ -7057,6 +7085,11 @@
       openModal('purchaseModal');
     }
 
+    function openProductFromPurchase() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      openProductModal(null);
+    }
+
     function switchPurchaseTab(tab) {
       purActiveSubTab = tab === 'report' ? 'report' : 'entry';
       document.getElementById('purTabBtnEntry')?.classList.toggle('active', purActiveSubTab === 'entry');
@@ -8626,19 +8659,16 @@
     }
 
     async function openSettingsModal() {
-      renderSyncMenuStatusAndHistory();
-      await refreshSyncPendingCounters();
-      if (isAdminUnlocked) {
-        document.getElementById('setCloudUrl').value = settings.cloudUrl || DEFAULT_CLOUD_URL;
-        document.getElementById('setAdminId').value = settings.adminId || DEFAULT_ADMIN_ID;
-        document.getElementById('setAdminPin').value = settings.adminPin || DEFAULT_ADMIN_PASS;
-        document.getElementById('setBizName').value = settings.bizName;
-        document.getElementById('setCity').value = settings.city || ''; document.getElementById('setPhone').value = settings.phone || '';
-        document.getElementById('setCurrency').value = settings.currency || 'Rs.'; document.getElementById('setThemeColor').value = settings.themeColor || '#04153d';
-        document.getElementById('setOfferTitle').value = settings.offerTitle || 'WHOLESALE CATALOGUE'; document.getElementById('setFooter').value = settings.footerNote || '';
-        tempLogoImage = settings.logo || ''; document.getElementById('logoPreviewBox').innerHTML = tempLogoImage ? `<img src="${tempLogoImage}" />` : '<span style="color:#cbd5e1;font-size:0.8rem;">Tap Choose File to upload Green Traders Logo</span>';
-        checkLogoResolution(tempLogoImage, updateLogoQualityNote);
-      }
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      document.getElementById('setCloudUrl').value = settings.cloudUrl || DEFAULT_CLOUD_URL;
+      document.getElementById('setAdminId').value = settings.adminId || DEFAULT_ADMIN_ID;
+      document.getElementById('setAdminPin').value = settings.adminPin || DEFAULT_ADMIN_PASS;
+      document.getElementById('setBizName').value = settings.bizName;
+      document.getElementById('setCity').value = settings.city || ''; document.getElementById('setPhone').value = settings.phone || '';
+      document.getElementById('setCurrency').value = settings.currency || 'Rs.'; document.getElementById('setThemeColor').value = settings.themeColor || '#04153d';
+      document.getElementById('setOfferTitle').value = settings.offerTitle || 'WHOLESALE CATALOGUE'; document.getElementById('setFooter').value = settings.footerNote || '';
+      tempLogoImage = settings.logo || ''; document.getElementById('logoPreviewBox').innerHTML = tempLogoImage ? `<img src="${tempLogoImage}" />` : '<span style="color:#cbd5e1;font-size:0.8rem;">Tap Choose File to upload Green Traders Logo</span>';
+      checkLogoResolution(tempLogoImage, updateLogoQualityNote);
       openModal('settingsModal');
     }
     function removeLogo() { tempLogoImage = ''; document.getElementById('logoPreviewBox').innerHTML = '<span style="color:#cbd5e1;font-size:0.8rem;">No banner uploaded</span>'; document.getElementById('logoInput').value = ''; updateLogoQualityNote(0, 0); }
