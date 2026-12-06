@@ -1225,10 +1225,12 @@
 
   <!-- Hisab Invoice Full Detail View Modal -->
   <div class="modal-backdrop" id="hisabViewModal">
-    <div class="modal" style="max-width:480px;">
-      <div class="modal-header"><h2>👁️ Invoice Detail</h2><button class="close-btn" onclick="closeModal('hisabViewModal')">&times;</button></div>
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header"><h2 id="hisabViewTitle">👁️ Invoice Detail</h2><button class="close-btn" onclick="closeModal('hisabViewModal')">&times;</button></div>
       <div class="modal-body" id="hisabViewBody"></div>
-      <div class="modal-footer"><button type="button" class="btn btn-primary" onclick="closeModal('hisabViewModal')">Close</button></div>
+      <div class="modal-footer" id="hisabViewFooter" style="justify-content:space-between; gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="closeModal('hisabViewModal')">Close</button>
+      </div>
     </div>
   </div>
 
@@ -1732,6 +1734,11 @@
           <div class="ar-section-card" id="arStkCardCs">
             <div class="ar-section-head"><span>🧾 2. Counter Sale Stock</span><span id="arStkCsMetaLbl" class="inv-code-badge">0 SKUs • 0 Pcs</span></div>
             <div id="arStkCsListBox" style="max-height:220px; overflow-y:auto; font-size:0.76rem;"></div>
+          </div>
+
+          <div class="ar-section-card" id="arStkCardBoth" style="display:none;">
+            <div class="ar-section-head"><span>📊 Combined Stock (Catalogue + Counter Merged)</span><span id="arStkBothMetaLbl" class="inv-code-badge" style="background:#dcfce7; color:#15803d;">0 SKUs • 0 Pcs</span></div>
+            <div id="arStkBothListBox" style="max-height:300px; overflow-y:auto; font-size:0.76rem;"></div>
           </div>
 
           <div class="summary-tile" id="arStkBothBanner" style="background:#04153d; border:2px solid #22c55e; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -5516,7 +5523,10 @@
       showToast(`🔒 ${rows.length} Hisab bills Save & Lock ho gaye!`);
     }
 
-    function openHisabUnlockModal() {
+    let hisabUnlockSingleId = '';
+
+    function openHisabUnlockModal(singleOrderId = '') {
+      hisabUnlockSingleId = singleOrderId || '';
       document.getElementById('hisabUnlockPassInput').value = '';
       document.getElementById('hisabUnlockReasonInput').value = '';
       const errEl = document.getElementById('hisabUnlockErr');
@@ -5537,6 +5547,20 @@
         if (errEl) { errEl.textContent = '❌ Edit karne ka reason zaroori hai.'; errEl.style.display = 'block'; }
         return;
       }
+      const singleId = hisabUnlockSingleId;
+      hisabUnlockSingleId = '';
+      if (singleId) {
+        const order = hisabRangeOrders.find(o => o.id === singleId) || hisabAllOrders.find(o => o.id === singleId);
+        if (order) {
+          const r = computeHisabRow(order, hisabMapById[singleId]);
+          await persistHisabRecord(order, { cashCollected: r.cashCollected, locked: false, unlockReason: reason }, true);
+        }
+        closeModal('hisabUnlockModal');
+        renderHisabUI();
+        if (order) openHisabViewModal(singleId, true);
+        showToast(`🔓 Bill unlock ho gaya (${reason})`);
+        return;
+      }
       const lockedRows = getFilteredHisabRows().filter(r => r.locked);
       for (const r of lockedRows) {
         await persistHisabRecord(r.order, { cashCollected: r.cashCollected, locked: false, unlockReason: reason }, true);
@@ -5546,50 +5570,266 @@
       showToast(`🔓 Hisab unlock ho gaya (${reason})`);
     }
 
-    function openHisabViewModal(orderId) {
+    let hisabViewTargetId = '';
+    let hisabViewEditWasFullPaid = false;
+    let hisabViewCashManuallyTouched = false;
+
+    function openHisabViewModal(orderId, editMode = false) {
       const order = hisabRangeOrders.find(o => o.id === orderId) || hisabAllOrders.find(o => o.id === orderId);
       if (!order) return;
+      hisabViewTargetId = order.id;
       const idx = Math.max(0, hisabRangeOrders.findIndex(o => o.id === orderId));
       const row = computeHisabRow(order, hisabMapById[orderId]);
       const cur = escapeHtml(settings.currency || 'Rs.');
       const refNo = getOrderInvoiceNo(order, idx + 1);
+      const titleEl = document.getElementById('hisabViewTitle');
       const body = document.getElementById('hisabViewBody');
+      const footer = document.getElementById('hisabViewFooter');
       if (!body) return;
-      body.innerHTML = `
-        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="color:var(--primary);font-size:0.92rem;">${escapeHtml(refNo)} • ${escapeHtml(order.shopName)}</strong>
-            <span class="hisab-badge ${row.netSupply === 0 ? 'returned' : (row.pendingAmount > 0 ? 'pending' : 'settled')}">${row.status}</span>
+
+      if (editMode && row.locked) {
+        openHisabUnlockModal(order.id);
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = editMode ? '✏️ Edit Invoice Rate / Less' : '👁️ Invoice Detail';
+
+      if (!editMode) {
+        body.innerHTML = `
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="color:var(--primary);font-size:0.92rem;">${escapeHtml(refNo)} • ${escapeHtml(order.shopName)}</strong>
+              <span class="hisab-badge ${row.netSupply === 0 ? 'returned' : (row.pendingAmount > 0 ? 'pending' : 'settled')}">${row.status}</span>
+            </div>
+            <div style="font-size:0.74rem;color:#475569;margin-top:2px;">${[order.date, order.shopArea, order.shopPhone, order.bookerName, order.paymentType || 'Cash'].filter(Boolean).map(escapeHtml).join(' • ')}</div>
           </div>
-          <div style="font-size:0.74rem;color:#475569;margin-top:2px;">${[order.date, order.shopArea, order.shopPhone, order.bookerName, order.paymentType || 'Cash'].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+          <table class="sku-table">
+            <thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+            <tbody>
+              ${(order.items || []).map(it => {
+                const nr = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
+                const amt = Math.round(nr * Number(it.qty || 0));
+                return `<tr>
+                  <td><strong>${escapeHtml(it.name)}</strong>${Number(it.lessPerUnit || 0) > 0 ? `<br><span style="color:#dc2626;font-size:0.68rem;">Less: -${cur} ${formatPrice(it.lessPerUnit)}</span>` : ''}</td>
+                  <td>${it.qty}${Number(it.freeQty || 0) > 0 ? '+' + it.freeQty + 'F' : ''}</td>
+                  <td>${formatPrice(nr)}</td>
+                  <td><strong>${cur} ${formatPrice(amt)}</strong></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+          ${Number(order.billDiscount || 0) > 0 ? `<div style="font-size:0.75rem;color:#b45309;background:#fef3c7;border:1px solid #fcd34d;border-radius:7px;padding:5px 8px;font-weight:700;">🏷️ Extra Bill Discount: -${cur} ${formatPrice(order.billDiscount)}</div>` : ''}
+          <div class="summary-grid hisab-kpi-grid">
+            <div class="summary-tile hisab-kpi-tile"><span>Supply</span><strong>${cur} ${formatPrice(row.bookedTotal)}</strong></div>
+            <div class="summary-tile hisab-kpi-tile" style="background:#fef2f2;border-color:#fca5a5;"><span>Return</span><strong style="color:#dc2626;">-${cur} ${formatPrice(row.returnTotal)}</strong></div>
+            <div class="summary-tile hisab-kpi-tile" style="background:#eff6ff;border-color:#93c5fd;"><span>Net Supply</span><strong style="color:#1d4ed8;">${cur} ${formatPrice(row.netSupply)}</strong></div>
+            <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7;border-color:#4ade80;"><span>Collected</span><strong style="color:#15803d;">${cur} ${formatPrice(row.cashCollected)}</strong></div>
+            <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7;border-color:#fcd34d;"><span>Pending</span><strong style="color:#b45309;">${cur} ${formatPrice(row.pendingAmount)}</strong></div>
+            <div class="summary-tile hisab-kpi-tile" style="background:#f0fdf4;border-color:#86efac;"><span>Net Profit</span><strong style="color:#15803d;">${cur} ${formatPrice(row.netProfit)}</strong></div>
+          </div>
+          ${row.note ? `<div style="font-size:0.74rem;color:#334155;background:#f1f5f9;border-radius:7px;padding:6px 8px;">📝 <strong>Note:</strong> ${escapeHtml(row.note)}</div>` : ''}
+          ${(row.shopClosed || row.returnItems.length) ? `<div style="font-size:0.75rem;color:#b91c1c;background:#fee2e2;border-radius:7px;padding:6px 8px;"><strong>Return:</strong> ${row.shopClosed ? 'Shop Closed (Full Return)' : row.returnItems.map(it => `${escapeHtml(it.name)} ×${it.qty}`).join(', ')} ${row.returnReason ? '[' + escapeHtml(row.returnReason) + ']' : ''}</div>` : ''}
+          ${renderHisabHistoryHtml(row.paymentHistory, cur)}
+        `;
+        if (footer) {
+          footer.innerHTML = `
+            <button type="button" class="btn btn-gold btn-sm" onclick="openHisabViewModal('${order.id}', true)">${row.locked ? '🔒 Locked (Edit)' : '✏️ Edit Price / Less'}</button>
+            <button type="button" class="btn btn-primary" onclick="closeModal('hisabViewModal')">Close</button>
+          `;
+        }
+        openModal('hisabViewModal');
+        return;
+      }
+
+      // Edit Mode (Delivery Rate / Less / Discount Adjustment)
+      hisabViewEditWasFullPaid = row.netSupply > 0 && row.pendingAmount === 0;
+      hisabViewCashManuallyTouched = false;
+
+      body.innerHTML = `
+        <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:9px;padding:8px 10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="color:var(--primary);font-size:0.88rem;">${escapeHtml(refNo)} • ${escapeHtml(order.shopName)}</strong>
+            <span class="inv-code-badge">Delivery Edit</span>
+          </div>
+          <div style="font-size:0.71rem;color:#1e40af;margin-top:2px;">Delivery par kisi product ka Rate kam karna ya Less/Discount likhna ho to yahan update karein.</div>
         </div>
-        <table class="sku-table">
-          <thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
-          <tbody>
-            ${(order.items || []).map(it => {
-              const nr = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
-              const amt = Math.round(nr * Number(it.qty || 0));
-              return `<tr>
-                <td><strong>${escapeHtml(it.name)}</strong>${Number(it.lessPerUnit || 0) > 0 ? `<br><span style="color:#dc2626;font-size:0.68rem;">Less: -${cur} ${formatPrice(it.lessPerUnit)}</span>` : ''}</td>
-                <td>${it.qty}${Number(it.freeQty || 0) > 0 ? '+' + it.freeQty + 'F' : ''}</td>
-                <td>${formatPrice(nr)}</td>
-                <td><strong>${cur} ${formatPrice(amt)}</strong></td>
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          ${(order.items || []).map((it, i) => {
+            const q = Number(it.qty || 0);
+            const bp = Number(it.basePrice || 0);
+            const less = Number(it.lessPerUnit || 0);
+            const purCost = getProductUnitCost(it);
+            const amt = Math.round(q * Math.max(0, bp - less));
+            return `
+              <div style="border:1.5px solid #cbd5e1;border-radius:9px;padding:7px 9px;background:#ffffff;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                  <div style="min-width:0;">
+                    <strong style="font-size:0.8rem;color:#0f172a;">${escapeHtml(it.name)}</strong>
+                    <div style="font-size:0.67rem;color:#64748b;">Cost: ${cur} ${formatPrice(purCost)}/pc${Number(it.freeQty || 0) > 0 ? ` • Free: ${it.freeQty}` : ''}</div>
+                  </div>
+                  <strong id="hvEditLineAmt_${i}" style="font-size:0.82rem;color:#1d4ed8;white-space:nowrap;">${cur} ${formatPrice(amt)}</strong>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+                  <div><label style="font-size:0.65rem;color:#475569;font-weight:700;display:block;">Qty</label><input type="number" min="0" step="1" class="hv-edit-qty" data-idx="${i}" value="${q}" oninput="recalcHisabViewEditPreview()" style="padding:5px 6px;font-size:0.8rem;" /></div>
+                  <div><label style="font-size:0.65rem;color:#475569;font-weight:700;display:block;">Rate (${cur})</label><input type="number" min="0" step="any" class="hv-edit-rate" data-idx="${i}" value="${bp}" oninput="recalcHisabViewEditPreview()" style="padding:5px 6px;font-size:0.8rem;" /></div>
+                  <div><label style="font-size:0.65rem;color:#dc2626;font-weight:700;display:block;">Less/pc</label><input type="number" min="0" step="any" class="hv-edit-less" data-idx="${i}" value="${less}" oninput="recalcHisabViewEditPreview()" style="padding:5px 6px;font-size:0.8rem;" /></div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:8px;">
+          <div>
+            <label style="font-size:0.69rem;color:#b45309;font-weight:800;display:block;">Extra Bill Discount (${cur})</label>
+            <input type="number" min="0" step="any" id="hvEditBillDisc" value="${Number(order.billDiscount || 0)}" oninput="recalcHisabViewEditPreview()" style="padding:6px;font-size:0.82rem;font-weight:700;" />
+          </div>
+          <div>
+            <label style="font-size:0.69rem;color:#15803d;font-weight:800;display:block;">💵 Collected Cash (${cur})</label>
+            <input type="number" min="0" step="1" id="hvEditCollectedCash" value="${row.cashCollected}" oninput="hisabViewCashManuallyTouched=true;recalcHisabViewEditPreview(true)" style="padding:6px;font-size:0.82rem;font-weight:800;color:#15803d;" />
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.69rem;color:#475569;font-weight:700;display:block;margin-bottom:2px;">📝 Adjustment Note (Optional)</label>
+          <input type="text" id="hvEditNote" maxlength="120" value="${escapeHtml(row.note || '')}" placeholder="e.g. Delivery par Rs. 100 kam kiye" style="padding:6px 8px;font-size:0.8rem;" />
+        </div>
         <div class="summary-grid hisab-kpi-grid">
-          <div class="summary-tile hisab-kpi-tile"><span>Supply</span><strong>${cur} ${formatPrice(row.bookedTotal)}</strong></div>
-          <div class="summary-tile hisab-kpi-tile" style="background:#fef2f2;border-color:#fca5a5;"><span>Return</span><strong style="color:#dc2626;">-${cur} ${formatPrice(row.returnTotal)}</strong></div>
-          <div class="summary-tile hisab-kpi-tile" style="background:#eff6ff;border-color:#93c5fd;"><span>Net Supply</span><strong style="color:#1d4ed8;">${cur} ${formatPrice(row.netSupply)}</strong></div>
-          <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7;border-color:#4ade80;"><span>Collected</span><strong style="color:#15803d;">${cur} ${formatPrice(row.cashCollected)}</strong></div>
-          <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7;border-color:#fcd34d;"><span>Pending</span><strong style="color:#b45309;">${cur} ${formatPrice(row.pendingAmount)}</strong></div>
-          <div class="summary-tile hisab-kpi-tile" style="background:#f0fdf4;border-color:#86efac;"><span>Net Profit</span><strong style="color:#15803d;">${cur} ${formatPrice(row.netProfit)}</strong></div>
+          <div class="summary-tile hisab-kpi-tile"><span>New Supply</span><strong id="hvPrevSupply">${cur} ${formatPrice(row.bookedTotal)}</strong></div>
+          <div class="summary-tile hisab-kpi-tile" style="background:#fef2f2;border-color:#fca5a5;"><span>Return</span><strong id="hvPrevReturn" style="color:#dc2626;">-${cur} ${formatPrice(row.returnTotal)}</strong></div>
+          <div class="summary-tile hisab-kpi-tile" style="background:#eff6ff;border-color:#93c5fd;"><span>Net Supply</span><strong id="hvPrevNet" style="color:#1d4ed8;">${cur} ${formatPrice(row.netSupply)}</strong></div>
+          <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7;border-color:#4ade80;"><span>Collected</span><strong id="hvPrevCash" style="color:#15803d;">${cur} ${formatPrice(row.cashCollected)}</strong></div>
+          <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7;border-color:#fcd34d;"><span>Pending</span><strong id="hvPrevPend" style="color:#b45309;">${cur} ${formatPrice(row.pendingAmount)}</strong></div>
+          <div class="summary-tile hisab-kpi-tile" style="background:#f0fdf4;border-color:#86efac;"><span>Net Profit</span><strong id="hvPrevProfit" style="color:#15803d;">${cur} ${formatPrice(row.netProfit)}</strong></div>
         </div>
-        ${(row.shopClosed || row.returnItems.length) ? `<div style="font-size:0.75rem;color:#b91c1c;background:#fee2e2;border-radius:7px;padding:6px 8px;"><strong>Return:</strong> ${row.shopClosed ? 'Shop Closed (Full Return)' : row.returnItems.map(it => `${escapeHtml(it.name)} ×${it.qty}`).join(', ')} ${row.returnReason ? '[' + escapeHtml(row.returnReason) + ']' : ''}</div>` : ''}
-        ${renderHisabHistoryHtml(row.paymentHistory, cur)}
       `;
+      if (footer) {
+        footer.innerHTML = `
+          <button type="button" class="btn btn-secondary" onclick="openHisabViewModal('${order.id}', false)">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveHisabViewEdit('${order.id}')">✅ Save Changes</button>
+        `;
+      }
+      recalcHisabViewEditPreview();
       openModal('hisabViewModal');
+    }
+
+    function computeHisabViewDraftMetrics(order) {
+      const h = hisabMapById[order.id] || null;
+      const items = (order.items || []).map((it, i) => {
+        const qEl = document.querySelector(`#hisabViewBody .hv-edit-qty[data-idx="${i}"]`);
+        const rEl = document.querySelector(`#hisabViewBody .hv-edit-rate[data-idx="${i}"]`);
+        const lEl = document.querySelector(`#hisabViewBody .hv-edit-less[data-idx="${i}"]`);
+        const q = Math.max(0, Math.round(Number(qEl ? qEl.value : it.qty) || 0));
+        const bp = Math.max(0, parseFloat(rEl ? rEl.value : it.basePrice) || 0);
+        const less = Math.max(0, parseFloat(lEl ? lEl.value : it.lessPerUnit) || 0);
+        return { ...it, qty: q, basePrice: bp, lessPerUnit: less };
+      });
+      const bDisc = Math.max(0, parseFloat(document.getElementById('hvEditBillDisc')?.value) || 0);
+      const t = calcCartTotals(items, bDisc);
+      const booked = Math.round(t.net);
+      const shopClosed = Boolean(h && h.shopClosed);
+      const retQtyMap = {};
+      if (h && !shopClosed) {
+        for (const r of (h.returnItems || [])) {
+          if (r && r.productId) retQtyMap[r.productId] = (retQtyMap[r.productId] || 0) + (Number(r.qty) || 0);
+        }
+      }
+      let retTotal = 0, keptSum = 0, cost = 0;
+      const nextReturnItems = [];
+      for (const it of items) {
+        const origQ = Math.max(0, Number(it.qty) || 0);
+        const rQ = shopClosed ? origQ : Math.min(origQ, Math.max(0, Number(retQtyMap[it.productId] || 0)));
+        const kQ = Math.max(0, origQ - rQ);
+        keptSum += kQ;
+        const unitRate = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
+        if (rQ > 0) {
+          const rAmt = Math.round(unitRate * rQ);
+          retTotal += rAmt;
+          nextReturnItems.push({ productId: it.productId, name: it.name, qty: rQ, rate: unitRate, amount: rAmt });
+        }
+        cost += kQ * getProductUnitCost(it);
+      }
+      if (shopClosed || (items.length > 0 && keptSum === 0)) {
+        retTotal = booked;
+      } else {
+        retTotal = Math.min(booked, Math.round(retTotal));
+      }
+      const netSupply = Math.max(0, booked - retTotal);
+      const profit = (items.length > 0 && keptSum === 0) ? 0 : Math.round((netSupply - cost) * 100) / 100;
+      return { items, billDiscount: bDisc, t, booked, retTotal, nextReturnItems, shopClosed, netSupply, profit };
+    }
+
+    function recalcHisabViewEditPreview(fromCashInput = false) {
+      const order = hisabRangeOrders.find(o => o.id === hisabViewTargetId) || hisabAllOrders.find(o => o.id === hisabViewTargetId);
+      if (!order) return;
+      const cur = settings.currency || 'Rs.';
+      const m = computeHisabViewDraftMetrics(order);
+      m.items.forEach((it, i) => {
+        const el = document.getElementById(`hvEditLineAmt_${i}`);
+        if (el) {
+          const lineAmt = Math.round(it.qty * Math.max(0, it.basePrice - it.lessPerUnit));
+          el.textContent = `${cur} ${formatPrice(lineAmt)}`;
+        }
+      });
+      const cashEl = document.getElementById('hvEditCollectedCash');
+      let cashVal = 0;
+      if (cashEl) {
+        if (!fromCashInput && hisabViewEditWasFullPaid && !hisabViewCashManuallyTouched) {
+          cashEl.value = String(m.netSupply);
+        }
+        cashVal = Math.min(m.netSupply, Math.max(0, Math.round(Number(cashEl.value) || 0)));
+      }
+      const pendVal = Math.max(0, m.netSupply - cashVal);
+      const sEl = document.getElementById('hvPrevSupply'), rEl = document.getElementById('hvPrevReturn'), nEl = document.getElementById('hvPrevNet');
+      const cEl = document.getElementById('hvPrevCash'), pEl = document.getElementById('hvPrevPend'), prEl = document.getElementById('hvPrevProfit');
+      if (sEl) sEl.textContent = `${cur} ${formatPrice(m.booked)}`;
+      if (rEl) rEl.textContent = `-${cur} ${formatPrice(m.retTotal)}`;
+      if (nEl) nEl.textContent = `${cur} ${formatPrice(m.netSupply)}`;
+      if (cEl) cEl.textContent = `${cur} ${formatPrice(cashVal)}`;
+      if (pEl) pEl.textContent = `${cur} ${formatPrice(pendVal)}`;
+      if (prEl) { prEl.textContent = `${cur} ${formatPrice(m.profit)}`; prEl.style.color = m.profit < 0 ? '#dc2626' : '#15803d'; }
+    }
+
+    async function saveHisabViewEdit(orderId) {
+      const order = hisabRangeOrders.find(o => o.id === orderId) || hisabAllOrders.find(o => o.id === orderId);
+      if (!order) return;
+      const row = computeHisabRow(order, hisabMapById[orderId]);
+      if (row.locked) { showToast('🔒 Pehle Hisab Unlock dabayein!'); return; }
+      const m = computeHisabViewDraftMetrics(order);
+      const cashRaw = parseFloat(document.getElementById('hvEditCollectedCash')?.value);
+      const cashVal = isNaN(cashRaw) ? Math.min(m.netSupply, row.cashCollected) : Math.min(m.netSupply, Math.max(0, Math.round(cashRaw)));
+      const note = (document.getElementById('hvEditNote')?.value || '').trim();
+
+      order.items = m.items;
+      order.billDiscount = m.billDiscount;
+      order.grossTotal = m.t.gross;
+      order.itemDiscountTotal = m.t.itemDisc;
+      order.totalDiscount = m.t.totalDisc;
+      order.netTotal = m.t.net;
+      order.updatedAt = Date.now();
+      order.pendingSync = Boolean(getCloudUrl());
+      await dbPut('orders', order);
+
+      const syncArr = (arr) => {
+        if (!Array.isArray(arr)) return;
+        const idx = arr.findIndex(x => x && x.id === order.id);
+        if (idx >= 0) arr[idx] = order;
+      };
+      syncArr(hisabRangeOrders);
+      syncArr(hisabAllOrders);
+      syncArr(dayEndOrders);
+
+      await persistHisabRecord(order, {
+        cashCollected: cashVal,
+        shopClosed: m.shopClosed,
+        returnItems: m.nextReturnItems,
+        returnTotal: m.retTotal,
+        note
+      }, true);
+
+      renderHisabUI();
+      if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
+      if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
+      await refreshSyncPendingCounters();
+      openHisabViewModal(order.id, false);
+      showToast(`✅ Invoice (${order.shopName}) aur Hisab update ho gaya!`);
     }
 
     async function saveHisabRow(orderId) {
@@ -7549,12 +7789,19 @@
       (allHisab || []).forEach(h => { if (h && h.id) hisabMap[h.id] = h; });
 
       const skuMap = {};
+      const skuNameIndex = {};
       const getSkuRow = (prodId, name, unit) => {
-        const key = prodId || String(name || 'Unknown').trim();
+        const cleanName = String(name || 'Unknown').trim();
+        const normName = cleanName.toLowerCase().replace(/\s+/g, ' ');
+        const cleanId = (prodId && !String(prodId).startsWith('custom-')) ? String(prodId) : '';
+        let key = cleanId || ('name:' + normName);
+        if (!skuMap[key] && normName && skuNameIndex[normName]) {
+          key = skuNameIndex[normName];
+        }
         if (!skuMap[key]) {
           skuMap[key] = {
             key,
-            name: name || 'Item',
+            name: cleanName || 'Item',
             unit: unit || '',
             catQty: 0,
             catFree: 0,
@@ -7566,6 +7813,9 @@
             csCost: 0,
             csProfit: 0
           };
+          if (normName && !skuNameIndex[normName]) skuNameIndex[normName] = key;
+        } else if (!skuMap[key].unit && unit) {
+          skuMap[key].unit = unit;
         }
         return skuMap[key];
       };
@@ -7752,25 +8002,28 @@
       document.getElementById('arExpCountLbl').textContent = `${d.expCount} Entries`;
       document.getElementById('arExpBreakdownLbl').textContent = `Is period mein total expenses: ${cur} ${formatPrice(d.expTotal)}`;
 
-      // Render Tab 2: All Stock Report (Filtered live by Catalogue / Counter / Both)
+      // Render Tab 2: All Stock Report (Filtered live: Catalogue Only / Counter Only / Merged Combined Both)
       const kpiGrid = document.getElementById('arStkKpiGrid');
       const kpiCat = document.getElementById('arStkKpiCat');
       const kpiCs = document.getElementById('arStkKpiCs');
       const kpiBoth = document.getElementById('arStkKpiBoth');
       const stkCardCat = document.getElementById('arStkCardCat');
       const stkCardCs = document.getElementById('arStkCardCs');
+      const stkCardBoth = document.getElementById('arStkCardBoth');
       const stkBothBanner = document.getElementById('arStkBothBanner');
       if (kpiCat) kpiCat.style.display = isCsOnly ? 'none' : '';
       if (kpiCs) kpiCs.style.display = isCatOnly ? 'none' : '';
       if (kpiBoth) kpiBoth.style.display = scope === 'both' ? '' : 'none';
       if (kpiGrid) kpiGrid.style.gridTemplateColumns = scope === 'both' ? 'repeat(3, 1fr)' : '1fr';
-      if (stkCardCat) stkCardCat.style.display = isCsOnly ? 'none' : '';
-      if (stkCardCs) stkCardCs.style.display = isCatOnly ? 'none' : '';
+      if (stkCardCat) stkCardCat.style.display = isCatOnly ? '' : 'none';
+      if (stkCardCs) stkCardCs.style.display = isCsOnly ? '' : 'none';
+      if (stkCardBoth) stkCardBoth.style.display = scope === 'both' ? '' : 'none';
       if (stkBothBanner) stkBothBanner.style.display = scope === 'both' ? 'flex' : 'none';
 
       const rows = d.skuRows || [];
       const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal || a.name.localeCompare(b.name));
       const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty || a.name.localeCompare(b.name));
+      const combSkus = rows.filter(x => x.totalStock > 0 || x.catRetQty > 0).sort((a, b) => b.totalStock - a.totalStock || a.name.localeCompare(b.name));
 
       const sCatLbl = document.getElementById('arStkCatTotalLbl'), sCsLbl = document.getElementById('arStkCsTotalLbl'), sBothLbl = document.getElementById('arStkBothTotalLbl');
       if (sCatLbl) sCatLbl.textContent = `${d.catStockQty} Pcs`;
@@ -7781,9 +8034,10 @@
       if (sBothSub) sBothSub.textContent = `Catalogue (${d.catStockQty} Pcs) + Counter (${d.csStockQty} Pcs)`;
       if (sBothBig) sBothBig.textContent = `${d.combStockQty} Pcs`;
 
-      const catMeta = document.getElementById('arStkCatMetaLbl'), csMeta = document.getElementById('arStkCsMetaLbl');
+      const catMeta = document.getElementById('arStkCatMetaLbl'), csMeta = document.getElementById('arStkCsMetaLbl'), bothMeta = document.getElementById('arStkBothMetaLbl');
       if (catMeta) catMeta.textContent = `${catSkus.length} SKUs • ${d.catStockQty} Pcs`;
       if (csMeta) csMeta.textContent = `${csSkus.length} SKUs • ${d.csStockQty} Pcs`;
+      if (bothMeta) bothMeta.textContent = `${combSkus.length} SKUs • ${d.combStockQty} Pcs`;
 
       const catBox = document.getElementById('arStkCatListBox');
       if (catBox) {
@@ -7847,6 +8101,43 @@
                 <tr style="background:#f5f3ff; font-weight:900; color:#6d28d9; border-top:1.5px solid #c4b5fd;">
                   <td colspan="2" style="padding:6px 4px;">COUNTER TOTAL</td>
                   <td style="padding:6px 4px; text-align:center;">${d.csStockQty} Pcs</td>
+                </tr>
+              </tfoot>
+            </table>`;
+        }
+      }
+
+      const bothBox = document.getElementById('arStkBothListBox');
+      if (bothBox) {
+        if (!combSkus.length) {
+          bothBox.innerHTML = '<p style="text-align:center;color:#64748b;padding:12px;">Is date range mein Catalogue ya Counter ka koi stock nahi hai.</p>';
+        } else {
+          const bothRows = combSkus.map((r, i) => `
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:5px 4px; color:#64748b; width:24px;">${i + 1}</td>
+              <td style="padding:5px 4px; font-weight:700; color:#0f172a;">${escapeHtml(r.name)}${r.unit ? `<div style="font-size:0.65rem;color:#64748b;font-weight:500;">${escapeHtml(r.unit)}</div>` : ''}</td>
+              <td style="padding:5px 4px; text-align:center; color:#1d4ed8; font-weight:700;">${r.catTotal}${r.catFree > 0 ? `<div style="font-size:0.62rem;color:#64748b;">(${r.catQty}+${r.catFree}F)</div>` : ''}</td>
+              <td style="padding:5px 4px; text-align:center; color:#7c3aed; font-weight:700;">${r.csQty}</td>
+              <td style="padding:5px 4px; text-align:center; color:#15803d; font-weight:900;">${r.totalStock}</td>
+            </tr>`).join('');
+          bothBox.innerHTML = `
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr style="background:#f1f5f9; color:#334155; font-size:0.71rem; border-bottom:1.5px solid #cbd5e1;">
+                  <th style="padding:6px 4px; text-align:left;">#</th>
+                  <th style="padding:6px 4px; text-align:left;">Product / SKU</th>
+                  <th style="padding:6px 4px; text-align:center;">Catalogue</th>
+                  <th style="padding:6px 4px; text-align:center;">Counter</th>
+                  <th style="padding:6px 4px; text-align:center;">Total</th>
+                </tr>
+              </thead>
+              <tbody>${bothRows}</tbody>
+              <tfoot>
+                <tr style="background:#dcfce7; font-weight:900; color:#15803d; border-top:1.5px solid #4ade80;">
+                  <td colspan="2" style="padding:6px 4px;">COMBINED TOTAL</td>
+                  <td style="padding:6px 4px; text-align:center; color:#1d4ed8;">${d.catStockQty}</td>
+                  <td style="padding:6px 4px; text-align:center; color:#7c3aed;">${d.csStockQty}</td>
+                  <td style="padding:6px 4px; text-align:center;">${d.combStockQty} Pcs</td>
                 </tr>
               </tfoot>
             </table>`;
@@ -7949,24 +8240,23 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // ---- All Stock Report (Catalogue Separate, Counter Separate, & Both Print/PDF/WhatsApp) ----
+    // ---- All Stock Report (Catalogue Only, Counter Only, or Merged Combined Both for Screen/PDF/Print/WA) ----
     async function exportAllStockPDF() {
       if (!arSummaryData) return;
       const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
-      const d = arSummaryData, cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const d = arSummaryData, [r, g, b] = hexToRgb(settings.themeColor);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       const scope = getAllReportSourceScope();
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const rows = d.skuRows || [];
       const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal || a.name.localeCompare(b.name));
       const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty || a.name.localeCompare(b.name));
-      let hasFirstPage = false;
+      const combSkus = rows.filter(x => x.totalStock > 0 || x.catRetQty > 0).sort((a, b) => b.totalStock - a.totalStock || a.name.localeCompare(b.name));
 
-      if (scope === 'catalogue' || scope === 'both') {
-        hasFirstPage = true;
+      if (scope === 'catalogue') {
         doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
         doc.text(`${bizUpper} - CATALOGUE BOOKING STOCK`, 10, 10.5);
-        doc.setFontSize(9); doc.text(`${scope === 'both' ? 'Page 1/3  |  ' : ''}Period: ${d.rangeLbl}  |  Bills: ${d.catCount}  |  Stock: ${d.catStockQty} Pcs`, 10, 19);
+        doc.setFontSize(9); doc.text(`Period: ${d.rangeLbl}  |  Bills: ${d.catCount}  |  Stock: ${d.catStockQty} Pcs`, 10, 19);
 
         let y = 34;
         const drawCatHead = (topY) => {
@@ -7994,14 +8284,10 @@
         doc.setFillColor(r, g, b); doc.rect(10, y, 190, 9, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
         doc.text(`CATALOGUE TOTAL STOCK (${catSkus.length} SKUs)`, 14, y + 6);
         doc.text(`${d.catStockPaidQty} + ${d.catStockFreeQty} Free = ${d.catStockQty} Pcs`, 196, y + 6, { align: 'right' });
-      }
-
-      if (scope === 'counter' || scope === 'both') {
-        if (hasFirstPage) doc.addPage();
-        hasFirstPage = true;
+      } else if (scope === 'counter') {
         doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
         doc.text(`${bizUpper} - COUNTER SALE STOCK`, 10, 10.5);
-        doc.setFontSize(9); doc.text(`${scope === 'both' ? 'Page 2/3  |  ' : ''}Period: ${d.rangeLbl}  |  Bills: ${d.csCount}  |  Stock: ${d.csStockQty} Pcs`, 10, 19);
+        doc.setFontSize(9); doc.text(`Period: ${d.rangeLbl}  |  Bills: ${d.csCount}  |  Stock: ${d.csStockQty} Pcs`, 10, 19);
 
         let y = 34;
         const drawCsHead = (topY) => {
@@ -8027,33 +8313,30 @@
         doc.setFillColor(r, g, b); doc.rect(10, y, 190, 9, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
         doc.text(`COUNTER TOTAL STOCK (${csSkus.length} SKUs)`, 14, y + 6);
         doc.text(`${d.csStockQty} Pcs`, 196, y + 6, { align: 'right' });
-      }
-
-      if (scope === 'both') {
-        doc.addPage();
+      } else {
         doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
-        doc.text(`${bizUpper} - BOTH COMBINED STOCK REPORT`, 10, 10.5);
-        doc.setFontSize(9); doc.text(`Page 3/3  |  Period: ${d.rangeLbl}  |  Catalogue (${d.catStockQty}) + Counter (${d.csStockQty}) = ${d.combStockQty} Pcs`, 10, 19);
+        doc.text(`${bizUpper} - COMBINED STOCK REPORT`, 10, 10.5);
+        doc.setFontSize(9); doc.text(`Period: ${d.rangeLbl}  |  Catalogue (${d.catStockQty}) + Counter (${d.csStockQty}) = ${d.combStockQty} Pcs`, 10, 19);
 
         let y = 34;
         doc.setFillColor(220, 252, 231); doc.setDrawColor(74, 222, 128); doc.roundedRect(10, y, 190, 13, 2, 2, 'FD');
         doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
         doc.text(`Catalogue: ${d.catStockQty} Pcs`, 14, y + 8.5);
         doc.text(`Counter: ${d.csStockQty} Pcs`, 86, y + 8.5);
-        doc.setTextColor(21, 128, 61); doc.text(`Both Total: ${d.combStockQty} Pcs`, 196, y + 8.5, { align: 'right' });
+        doc.setTextColor(21, 128, 61); doc.text(`Combined Total: ${d.combStockQty} Pcs`, 196, y + 8.5, { align: 'right' });
 
         y += 18;
         const drawBothHead = (topY) => {
           doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.5, 'F');
           doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
-          doc.text('#', 13, topY + 5.2); doc.text('Product / SKU', 21, topY + 5.2); doc.text('Catalogue', 134, topY + 5.2, { align: 'center' }); doc.text('Counter', 162, topY + 5.2, { align: 'center' }); doc.text('Both Total', 188, topY + 5.2, { align: 'center' });
+          doc.text('#', 13, topY + 5.2); doc.text('Product / SKU (Merged)', 21, topY + 5.2); doc.text('Catalogue', 134, topY + 5.2, { align: 'center' }); doc.text('Counter', 162, topY + 5.2, { align: 'center' }); doc.text('Total', 188, topY + 5.2, { align: 'center' });
         };
         drawBothHead(y); y += 11;
         doc.setFont('helvetica', 'normal'); doc.setFontSize(8.6);
-        if (!rows.length) {
+        if (!combSkus.length) {
           doc.setTextColor(100, 116, 139); doc.text('Is period mein koi stock entry nahi hai.', 105, y + 4, { align: 'center' }); y += 10;
         } else {
-          rows.forEach((s, idx) => {
+          combSkus.forEach((s, idx) => {
             if (y > 274) { doc.addPage(); y = 16; drawBothHead(y); y += 11; doc.setFont('helvetica', 'normal'); doc.setFontSize(8.6); }
             doc.setTextColor(15, 23, 42);
             doc.text(String(idx + 1), 13, y);
@@ -8066,13 +8349,13 @@
         }
         if (y > 274) { doc.addPage(); y = 18; }
         doc.setFillColor(r, g, b); doc.rect(10, y, 190, 9, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.2);
-        doc.text(`COMBINED BOTH STOCK (${rows.length} SKUs)`, 14, y + 6);
+        doc.text(`COMBINED TOTAL (${combSkus.length} SKUs)`, 14, y + 6);
         doc.text(`Cat: ${d.catStockQty}`, 134, y + 6, { align: 'center' });
         doc.text(`CS: ${d.csStockQty}`, 162, y + 6, { align: 'center' });
         doc.text(`${d.combStockQty} Pcs`, 188, y + 6, { align: 'center' });
       }
 
-      const fileTag = scope === 'catalogue' ? 'Catalogue-Stock' : (scope === 'counter' ? 'Counter-Stock' : 'All-Stock-Both');
+      const fileTag = scope === 'catalogue' ? 'Catalogue-Stock' : (scope === 'counter' ? 'Counter-Stock' : 'Combined-Stock');
       triggerBlobDownload(doc.output('blob'), `Green-Traders-${fileTag}-${d.rangeLbl}.pdf`);
       showToast(`📕 ${fileTag} PDF saved!`);
     }
@@ -8085,6 +8368,7 @@
       const rows = d.skuRows || [];
       const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal || a.name.localeCompare(b.name));
       const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty || a.name.localeCompare(b.name));
+      const combSkus = rows.filter(x => x.totalStock > 0 || x.catRetQty > 0).sort((a, b) => b.totalStock - a.totalStock || a.name.localeCompare(b.name));
 
       const catRowsHtml = catSkus.length
         ? catSkus.map((s, idx) => `<tr>
@@ -8104,8 +8388,8 @@
           </tr>`).join('')
         : '<tr><td colspan="3" class="ctr" style="padding:14px;color:#64748b;">Is period mein Counter Sale ka koi stock nahi hai.</td></tr>';
 
-      const combRowsHtml = rows.length
-        ? rows.map((s, idx) => `<tr>
+      const combRowsHtml = combSkus.length
+        ? combSkus.map((s, idx) => `<tr>
             <td class="ctr">${idx + 1}</td>
             <td><strong>${escapeHtml(s.name)}</strong>${s.unit ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(s.unit)})</span>` : ''}</td>
             <td class="ctr">${s.catTotal}${s.catFree > 0 ? ` <span style="font-size:10px;color:#475569;">(${s.catQty}+${s.catFree}F)</span>` : ''}</td>
@@ -8117,7 +8401,7 @@
       const catPage = `
         <div class="print-a4-page">
           <div class="print-summary-head">
-            <h1>${biz} — ${scope === 'both' ? 'PAGE 1/3: ' : ''}CATALOGUE BOOKING STOCK</h1>
+            <h1>${biz} — CATALOGUE BOOKING STOCK</h1>
             <p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Bills: <strong>${d.catCount}</strong> | Catalogue Stock: <strong>${d.catStockQty} Pcs</strong> (${d.catStockPaidQty} + ${d.catStockFreeQty} Free)</p>
           </div>
           <table class="print-table">
@@ -8137,7 +8421,7 @@
       const csPage = `
         <div class="print-a4-page">
           <div class="print-summary-head">
-            <h1>${biz} — ${scope === 'both' ? 'PAGE 2/3: ' : ''}COUNTER SALE STOCK</h1>
+            <h1>${biz} — COUNTER SALE STOCK</h1>
             <p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Bills: <strong>${d.csCount}</strong> | Counter Stock: <strong>${d.csStockQty} Pcs</strong></p>
           </div>
           <table class="print-table">
@@ -8155,15 +8439,15 @@
       const bothPage = `
         <div class="print-a4-page">
           <div class="print-summary-head">
-            <h1>${biz} — PAGE 3/3: BOTH COMBINED STOCK (CATALOGUE + COUNTER)</h1>
+            <h1>${biz} — COMBINED STOCK REPORT (CATALOGUE + COUNTER MERGED)</h1>
             <p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Catalogue: <strong>${d.catStockQty} Pcs</strong> | Counter: <strong>${d.csStockQty} Pcs</strong> | Combined Total: <strong>${d.combStockQty} Pcs</strong></p>
           </div>
           <table class="print-table">
-            <thead><tr><th class="ctr">#</th><th>Product / SKU</th><th class="ctr">Catalogue</th><th class="ctr">Counter</th><th class="ctr">Both Total</th></tr></thead>
+            <thead><tr><th class="ctr">#</th><th>Product / SKU</th><th class="ctr">Catalogue</th><th class="ctr">Counter</th><th class="ctr">Total</th></tr></thead>
             <tbody>${combRowsHtml}</tbody>
             <tfoot>
               <tr style="background:#dcfce7;font-weight:900;font-size:13px;">
-                <td colspan="2">COMBINED BOTH TOTAL (${rows.length} SKUs)</td>
+                <td colspan="2">COMBINED TOTAL (${combSkus.length} SKUs)</td>
                 <td class="ctr">${d.catStockQty}</td>
                 <td class="ctr">${d.csStockQty}</td>
                 <td class="ctr" style="color:#15803d;">${d.combStockQty} Pcs</td>
@@ -8172,8 +8456,8 @@
           </table>
         </div>`;
 
-      const html = scope === 'catalogue' ? catPage : (scope === 'counter' ? csPage : (catPage + csPage + bothPage));
-      const titleTag = scope === 'catalogue' ? 'Catalogue-Stock' : (scope === 'counter' ? 'Counter-Stock' : 'All-Stock-Both');
+      const html = scope === 'catalogue' ? catPage : (scope === 'counter' ? csPage : bothPage);
+      const titleTag = scope === 'catalogue' ? 'Catalogue-Stock' : (scope === 'counter' ? 'Counter-Stock' : 'Combined-Stock');
       printHtmlDocument(html, `${titleTag}-${d.rangeLbl}`);
     }
 
@@ -8182,23 +8466,21 @@
       const d = arSummaryData;
       const scope = getAllReportSourceScope();
       const rows = d.skuRows || [];
-      const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal);
-      const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty);
+      const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal || a.name.localeCompare(b.name));
+      const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty || a.name.localeCompare(b.name));
+      const combSkus = rows.filter(x => x.totalStock > 0 || x.catRetQty > 0).sort((a, b) => b.totalStock - a.totalStock || a.name.localeCompare(b.name));
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       let txt = `*${bizUpper} - ALL STOCK REPORT*\n📅 Period: *${d.rangeLbl}*\n====================\n`;
-      if (scope === 'catalogue' || scope === 'both') {
-        txt += `📦 *1. CATALOGUE BOOKING STOCK: ${d.catStockQty} Pcs*\n`;
-        txt += catSkus.length ? catSkus.slice(0, 40).map((s, i) => `${i + 1}. ${s.name}: *${s.catTotal} Pcs*`).join('\n') : 'No Catalogue stock';
-        txt += `\n`;
-      }
-      if (scope === 'counter' || scope === 'both') {
-        if (scope === 'both') txt += `====================\n`;
-        txt += `🧾 *2. COUNTER SALE STOCK: ${d.csStockQty} Pcs*\n`;
-        txt += csSkus.length ? csSkus.slice(0, 40).map((s, i) => `${i + 1}. ${s.name}: *${s.csQty} Pcs*`).join('\n') : 'No Counter stock';
-        txt += `\n`;
-      }
-      if (scope === 'both') {
-        txt += `====================\n🏆 *BOTH COMBINED TOTAL STOCK: ${d.combStockQty} Pcs* (Cat: ${d.catStockQty} + Counter: ${d.csStockQty})`;
+      if (scope === 'catalogue') {
+        txt += `📦 *CATALOGUE BOOKING STOCK: ${d.catStockQty} Pcs*\n`;
+        txt += catSkus.length ? catSkus.slice(0, 60).map((s, i) => `${i + 1}. ${s.name}: *${s.catTotal} Pcs*`).join('\n') : 'No Catalogue stock';
+      } else if (scope === 'counter') {
+        txt += `🧾 *COUNTER SALE STOCK: ${d.csStockQty} Pcs*\n`;
+        txt += csSkus.length ? csSkus.slice(0, 60).map((s, i) => `${i + 1}. ${s.name}: *${s.csQty} Pcs*`).join('\n') : 'No Counter stock';
+      } else {
+        txt += `📊 *COMBINED STOCK (Catalogue + Counter): ${d.combStockQty} Pcs*\n`;
+        txt += combSkus.length ? combSkus.slice(0, 60).map((s, i) => `${i + 1}. ${s.name}: *${s.totalStock} Pcs*${s.catTotal > 0 && s.csQty > 0 ? ` (Cat: ${s.catTotal} + CS: ${s.csQty})` : ''}`).join('\n') : 'No stock';
+        txt += `\n====================\n📦 Catalogue: *${d.catStockQty} Pcs* | 🧾 Counter: *${d.csStockQty} Pcs*\n🏆 *COMBINED TOTAL STOCK: ${d.combStockQty} Pcs*`;
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
