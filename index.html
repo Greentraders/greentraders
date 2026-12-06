@@ -580,13 +580,13 @@
       <div class="admin-bar-btns">
         <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Item</button>
         <button class="btn btn-primary btn-sm" onclick="openCreateTabModal()">📁 + New Tab</button>
-        <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Move / Copy</button>
+        <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Move</button>
         <button class="btn btn-secondary btn-sm" id="btnToggleCardTools" onclick="toggleAdminCardTools()">🛠️ Card Tools</button>
       </div>
     </div>
 
     <div class="multi-move-banner admin-only master-only">
-      <span>☑️ Multi-Select ON: Products tap kar ke Move, Copy ya Reorder karein!</span>
+      <span>☑️ Multi-Select ON: Products tap kar ke Move ya Reorder karein!</span>
       <button class="btn btn-secondary btn-sm" onclick="toggleMultiMoveMode()">Done</button>
     </div>
 
@@ -682,9 +682,8 @@
           <button class="btn btn-gold btn-sm" onclick="toggleMultiMoveMode()">✓ Done</button>
         </div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-        <button class="btn btn-whatsapp btn-sm" onclick="openAssignTabModal('move')">📂 Move to Tab</button>
-        <button class="btn btn-gold btn-sm" onclick="openAssignTabModal('copy')">📋 Copy to Tab</button>
+      <div style="display:grid; grid-template-columns:1fr; gap:6px;">
+        <button class="btn btn-whatsapp btn-sm" onclick="openAssignTabModal()">📂 Move to Tab</button>
       </div>
       <div class="mm-btns">
         <button class="btn btn-whatsapp" onclick="moveSelectedToPosition(1)">⏫ Top #1</button>
@@ -1351,12 +1350,12 @@
     </div>
   </div>
 
-  <!-- Move / Copy Selected Products to Tab Modal (Admin Only) -->
+  <!-- Move Selected Products to Tab Modal (Admin Only) -->
   <div class="modal-backdrop" id="assignTabModal">
     <div class="modal" style="max-width:410px;">
       <div class="modal-header"><h2 id="assignTabModalTitle">📂 Move Products to Tab</h2><button class="close-btn" onclick="closeModal('assignTabModal')">&times;</button></div>
       <div class="modal-body">
-        <p id="assignTabModalSub" style="font-size:0.8rem; color:#475569;">Select target tab:</p>
+        <p id="assignTabModalSub" style="font-size:0.8rem; color:#475569;">Purane tab se hata kar naye tab mein move karein:</p>
         <div id="assignTabOptionsList" style="display:flex; flex-direction:column; gap:7px; max-height:260px; overflow-y:auto;"></div>
         <button type="button" class="btn btn-secondary btn-sm" style="width:100%; margin-top:4px;" onclick="closeModal('assignTabModal'); openCreateTabModal();">+ Create New Tab</button>
       </div>
@@ -3686,7 +3685,7 @@
       renderProducts();
     }
 
-    // ---- Custom Catalog Tabs, Move / Copy (Preserving Product IDs) & Password-Protected Delete ----
+    // ---- Custom Catalog Tabs, Move (Preserving Product IDs in Main Catalogue) & Password-Protected Delete ----
     function getCatalogTabs() {
       if (!Array.isArray(settings.catalogTabs)) settings.catalogTabs = [];
       return settings.catalogTabs.filter(t => t && t.id && t.name);
@@ -3880,46 +3879,35 @@
         }
       });
     }
-    function openAssignTabModal(mode = 'move') {
+    function openAssignTabModal() {
       if (!isAdminUnlocked) return;
       if (selectedForMove.size === 0) { showToast('Pehle kam az kam 1 product select karein!'); return; }
       const tabs = getCatalogTabs();
       const titleEl = document.getElementById('assignTabModalTitle');
       const subEl = document.getElementById('assignTabModalSub');
       const listEl = document.getElementById('assignTabOptionsList');
-      if (titleEl) titleEl.textContent = mode === 'copy' ? '📋 Copy Selected Items to Tab' : '📂 Move Selected Items to Tab';
-      if (subEl) subEl.textContent = mode === 'copy'
-        ? `${selectedForMove.size} selected item(s) bina duplicate ID banaye target tab mein show honge:`
-        : `${selectedForMove.size} selected item(s) is tab se target tab mein move honge (product ID wahi rahegi):`;
+      if (titleEl) titleEl.textContent = '📂 Move Selected Items to Tab';
+      if (subEl) subEl.textContent = `${selectedForMove.size} selected item(s) purane tab se hat kar sirf naye selected tab mein show honge (Main Catalogue mein hamesha safe rahenge):`;
       let html = '';
-      if (mode === 'move' && activeCatalogTab !== '__master__') {
-        html += `<button type="button" class="btn btn-secondary" style="justify-content:space-between;" onclick="applyTabAssignment('move', '__master__')"><span>📦 Move back to Main Catalogue only</span><span>›</span></button>`;
-      }
       if (!tabs.length) {
         html += `<p style="font-size:0.8rem; color:#64748b; text-align:center; padding:10px;">Abhi koi custom tab nahi hai. Neeche "+ Create New Tab" dabayein.</p>`;
       } else {
         html += tabs.map(t => {
           const cnt = products.filter(p => Array.isArray(p.tabIds) && p.tabIds.includes(t.id)).length;
-          return `<button type="button" class="btn btn-primary" style="justify-content:space-between;" onclick="applyTabAssignment('${mode}', '${escapeHtml(t.id)}')"><span>📁 ${escapeHtml(t.name)}</span><span style="font-size:0.74rem; opacity:0.9;">${cnt} items ›</span></button>`;
+          return `<button type="button" class="btn btn-primary" style="justify-content:space-between;" onclick="applyTabAssignment('${escapeHtml(t.id)}')"><span>📁 ${escapeHtml(t.name)}</span><span style="font-size:0.74rem; opacity:0.9;">${cnt} items ›</span></button>`;
         }).join('');
       }
       if (listEl) listEl.innerHTML = html;
       openModal('assignTabModal');
     }
-    async function applyTabAssignment(mode, targetTabId) {
-      if (!isAdminUnlocked || selectedForMove.size === 0) return;
+    async function applyTabAssignment(targetTabId) {
+      if (!isAdminUnlocked || selectedForMove.size === 0 || !targetTabId || targetTabId === '__master__') return;
       const nowTs = Date.now();
       let updated = 0;
       for (const p of products) {
         if (!selectedForMove.has(p.id)) continue;
-        let nextTabs = Array.isArray(p.tabIds) ? [...p.tabIds] : [];
-        if (mode === 'move') {
-          if (activeCatalogTab !== '__master__') nextTabs = nextTabs.filter(tid => tid !== activeCatalogTab);
-          if (targetTabId !== '__master__' && !nextTabs.includes(targetTabId)) nextTabs.push(targetTabId);
-        } else {
-          if (targetTabId !== '__master__' && !nextTabs.includes(targetTabId)) nextTabs.push(targetTabId);
-        }
-        p.tabIds = [...new Set(nextTabs.filter(Boolean))];
+        // Remove from all old tabs and place only in the newly selected target tab (remains permanently in Main Catalogue)
+        p.tabIds = [targetTabId];
         p.updatedAt = nowTs;
         await dbPut('products', p);
         queuePendingProductPatch(p.id, 'tabIds', p.tabIds);
@@ -3930,8 +3918,8 @@
       updateMultiMoveBar();
       renderWorkspaceTabs();
       renderProducts();
-      const targetName = targetTabId === '__master__' ? 'Main Catalogue' : (getCatalogTabs().find(t => t.id === targetTabId)?.name || 'Tab');
-      showToast(`✅ ${updated} item(s) ${mode === 'copy' ? 'copied to' : 'moved to'} "${targetName}"!`);
+      const targetName = getCatalogTabs().find(t => t.id === targetTabId)?.name || 'Tab';
+      showToast(`✅ ${updated} item(s) purane tab se hata kar "${targetName}" mein move ho gaye (Main Catalogue mein safe hain)!`);
     }
 
     // ---- Central App Password Management (Separate from Team & Admin Credentials) ----
@@ -4254,7 +4242,7 @@
       isMultiMoveMode = forceOff ? false : !isMultiMoveMode;
       document.body.classList.toggle('multi-move-active', isMultiMoveMode);
       const btn = document.getElementById('btnMultiMove');
-      if (btn) { btn.className = isMultiMoveMode ? 'btn btn-gold btn-sm' : 'btn btn-secondary btn-sm'; btn.textContent = isMultiMoveMode ? '✓ Multi-Move ON' : '☑️ Move / Copy'; }
+      if (btn) { btn.className = isMultiMoveMode ? 'btn btn-gold btn-sm' : 'btn btn-secondary btn-sm'; btn.textContent = isMultiMoveMode ? '✓ Multi-Move ON' : '☑️ Move'; }
       if (!isMultiMoveMode) selectedForMove.clear();
       updateMultiMoveBar(); renderProducts();
     }
@@ -4317,7 +4305,7 @@
         const emptyHint = activeCatalogTab === '__master__'
           ? 'Menu se <strong>"🔄 Cloud Syncing"</strong> ya <strong>"+ Add Item"</strong> se products shamil karein.'
           : (isAdminUnlocked
-            ? 'Is tab mein abhi koi product nahi hai. <strong>☰ Menu → Master Catalogue</strong> mein ja kar <strong>"☑️ Move / Copy"</strong> se products yahan shift karein.'
+            ? 'Is tab mein abhi koi product nahi hai. <strong>☰ Menu → Master Catalogue</strong> mein ja kar <strong>"☑️ Move"</strong> se products yahan shift karein.'
             : 'Is category tab mein abhi koi product nahi hai.');
         grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-size:1.05rem;font-weight:600;margin-bottom:8px;">No products found</p><p style="font-size:0.88rem;">${emptyHint}</p></div>`;
         return;
@@ -4363,7 +4351,6 @@
             </div>
             <div class="card-actions admin-only card-tools-only">
               <button class="btn btn-secondary btn-sm" onclick="openProductViewer(${idx})">🔍</button>
-              <button class="btn btn-secondary btn-sm" onclick="duplicateProduct('${p.id}')">📋</button>
               <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">🗑️</button>
             </div>
           </div>`;
@@ -8658,14 +8645,6 @@
       showToast(`Saved locally at #${item.sortOrder}!`);
     }
 
-    async function duplicateProduct(id) {
-      if (!isAdminUnlocked) return;
-      const p = products.find(x => x.id === id); if (!p) return;
-      const maxOrder = products.length > 0 ? Math.max(...products.map(x => Number(x.sortOrder) || 0)) : 0;
-      const nowTs = Date.now();
-      const copy = { ...p, tabIds: Array.isArray(p.tabIds) ? [...p.tabIds] : [], id: 'p-' + nowTs + '-' + Math.random().toString(36).slice(2, 6), name: p.name + ' (Copy)', sortOrder: maxOrder + 1, createdAt: nowTs, updatedAt: nowTs, pendingSync: Boolean(getCloudUrl()) };
-      await dbPut('products', copy); products.push(copy); renderWorkspaceTabs(); renderProducts(); await cloudSaveProduct(copy); showToast('Copied!');
-    }
 
     async function deleteProduct(id) {
       if (!isAdminUnlocked) return;
