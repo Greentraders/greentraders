@@ -225,6 +225,19 @@
     .viewer-nav { display:flex; gap:6px; flex-wrap:wrap; }
     .viewer-nav .btn { flex:1; padding:10px 6px; font-size:0.82rem; }
 
+    .tab-set-bar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px; }
+    .tab-ord-list { display:flex; flex-direction:column; gap:5px; max-height:52vh; overflow-y:auto; padding-right:2px; }
+    .tab-ord-row { display:flex; align-items:center; gap:7px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:9px; background:#fff; }
+    .tab-ord-row.flash { border-color:#15803d; background:#f0fdf4; }
+    .tab-ord-sel { width:58px !important; padding:5px 4px !important; font-size:0.78rem !important; font-weight:800; color:#04153d; text-align:center; flex-shrink:0; }
+    .tab-ord-thumb { width:34px; height:34px; border-radius:6px; object-fit:contain; background:#f8fafc; border:1px solid #e2e8f0; flex-shrink:0; }
+    .tab-ord-info { flex:1; min-width:0; }
+    .tab-ord-name { font-size:0.79rem; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .tab-ord-sub { font-size:0.67rem; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .tab-ord-btns { display:flex; gap:4px; flex-shrink:0; }
+    .tab-ord-btn { width:28px; height:28px; padding:0; border:1px solid #cbd5e1; border-radius:6px; background:#f1f5f9; color:#0f172a; font-size:0.76rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .tab-ord-btn:disabled { opacity:0.35; cursor:not-allowed; }
+
     .cart-bill-table { border:1px solid #cbd5e1; border-radius:9px; background:#fff; overflow:hidden; }
     .cart-line-hdr { display:grid; grid-template-columns:minmax(78px,1.55fr) 44px 52px 46px 58px 22px; gap:4px; align-items:center; padding:5px 6px; background:#f1f5f9; border-bottom:1px solid #cbd5e1; font-size:0.65rem; font-weight:800; color:#475569; text-transform:uppercase; }
     .cart-line-row { display:grid; grid-template-columns:minmax(78px,1.55fr) 44px 52px 46px 58px 22px; gap:4px; align-items:center; padding:5px 6px; border-bottom:1px solid #e2e8f0; background:#fff; }
@@ -624,6 +637,7 @@
         <button class="btn btn-primary btn-sm" onclick="openCreateTabModal()">📁 + New Tab</button>
         <button class="btn btn-secondary btn-sm" id="btnMultiMove" onclick="toggleMultiMoveMode()">☑️ Move</button>
         <button class="btn btn-secondary btn-sm" id="btnToggleCardTools" onclick="toggleAdminCardTools()">🛠️ Card Tools</button>
+        <button class="btn btn-secondary btn-sm" style="grid-column:1 / -1; background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; font-weight:800;" onclick="openTabSettingsModal()">📑 Tab Settings (Display Order)</button>
       </div>
     </div>
 
@@ -801,8 +815,13 @@
             <div class="form-group"><label>Login ID *</label><input type="text" id="newBkUser" placeholder="ali01" required /></div>
             <div class="form-group"><label>Password *</label><input type="text" id="newBkPass" placeholder="1122" required /></div>
           </div>
+          <label style="display:flex; align-items:center; gap:7px; font-size:0.78rem; font-weight:700; color:#04153d; background:#e0f2fe; border:1px solid #bae6fd; border-radius:8px; padding:7px 9px; cursor:pointer;">
+            <input type="checkbox" id="newBkIsAdmin" style="width:16px; height:16px; accent-color:#04153d;" />
+            <span>👑 Grant Admin Access (Invoicing, Stock, Rates, Khata, Reports &amp; Sync)</span>
+          </label>
           <button type="submit" class="btn btn-primary btn-sm">✅ Save Member</button>
         </form>
+        <div id="mainAdminProtectedNote" style="font-size:0.74rem; font-weight:700; color:#713f12; background:#fef9c3; border:1px solid #fde047; border-radius:8px; padding:6px 9px;"></div>
         <div style="font-size:0.82rem; font-weight:700; color:#334155;">Saved Team List:</div>
         <div id="bookersListContainer" style="max-height:260px; overflow-y:auto;"></div>
       </div>
@@ -1079,11 +1098,12 @@
               </div>
             </div>
             <div class="form-group" style="background:#fef9c3; padding:10px; border-radius:10px; border:1px solid #facc15;">
-              <label style="color:#713f12;">👑 Admin Login ID & Password</label>
+              <label style="color:#713f12;">👑 Main Admin Login ID &amp; Password (Protected)</label>
               <div class="form-row">
                 <input type="text" id="setAdminId" placeholder="admin" required />
                 <input type="text" id="setAdminPin" placeholder="0099" required />
               </div>
+              <div id="adminCredProtectNote" style="display:none; font-size:0.71rem; font-weight:700; color:#92400e; margin-top:4px;">🔒 Sirf Main Admin apna ID aur Password tabdeel kar sakta hai.</div>
             </div>
             <div class="form-group" style="background:#eff6ff; padding:10px; border-radius:10px; border:1px solid #93c5fd;">
               <label style="color:#04153d;">GREEN TRADERS Logo / Banner (HD)</label>
@@ -1393,6 +1413,41 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('assignTabModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Settings & Per-Tab Product Display Order Modal (Admin Only) -->
+  <div class="modal-backdrop modal-page-window" id="tabSettingsModal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h2>📑 Tab Settings &amp; Display Order</h2>
+        <button class="close-btn" onclick="saveAndCloseTabSettings(false)">&times;</button>
+      </div>
+      <div class="modal-body" style="gap:9px;">
+        <div class="tab-set-bar">
+          <div style="flex:1; min-width:140px;">
+            <label style="font-size:0.68rem; font-weight:700; color:#475569; display:block; margin-bottom:2px;">Select Tab</label>
+            <select id="tabSettingsSelect" onchange="onTabSettingsTabChange()" style="padding:6px 8px; font-size:0.82rem; font-weight:800;"></select>
+          </div>
+          <div style="width:94px;">
+            <label style="font-size:0.68rem; font-weight:700; color:#475569; display:block; margin-bottom:2px;">Tab Position</label>
+            <select id="tabPositionSelect" onchange="setSelectedTabPosition(this.value)" style="padding:6px 6px; font-size:0.8rem; font-weight:800; text-align:center;"></select>
+          </div>
+          <div style="display:flex; gap:4px; align-self:flex-end;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="renameSelectedTabFromSettings()" title="Rename Tab">✏️</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="text" id="tabSettingsSearch" placeholder="Search product in selected tab..." oninput="renderTabSettingsItems()" style="flex:1; padding:6px 9px; font-size:0.8rem;" />
+          <span id="tabSettingsCount" style="font-size:0.74rem; font-weight:800; color:#04153d; white-space:nowrap;">0 items</span>
+        </div>
+        <div style="font-size:0.72rem; color:#475569; font-weight:600; margin-top:-3px;">Har item ka order number (#1, #2...) select karein ya ⬆️ ⬇️ se upar/neeche karein:</div>
+        <div id="tabSettingsList" class="tab-ord-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="saveAndCloseTabSettings(false)">Close</button>
+        <button type="button" class="btn btn-primary" onclick="saveAndCloseTabSettings(true)">✅ Save Order</button>
       </div>
     </div>
   </div>
@@ -2008,21 +2063,25 @@
           localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ role: 'admin', booker: null, loggedInAt: s.loggedInAt || Date.now() }));
           return true;
         }
-        if (s.role === 'booker' && s.booker) {
+        if ((s.role === 'booker' || s.role === 'admin_user') && s.booker) {
           const map = getBookersMap(), latest = map[s.booker.id];
           if (latest && (latest.active === false || String(latest.password) !== String(s.booker.password))) {
             clearAuthSession(); return false;
           }
-          isAdminUnlocked = false;
+          const grantedAdmin = latest ? Boolean(latest.isAdmin) : Boolean(s.booker.isAdmin || s.role === 'admin_user');
+          isAdminUnlocked = grantedAdmin;
           bookerSession = latest
-            ? { id: latest.id, username: latest.username, name: latest.name, designation: latest.designation || 'Order Booker', area: latest.area || '', password: latest.password, isAdmin: false }
-            : { ...s.booker, designation: s.booker.designation || 'Order Booker', isAdmin: false };
-          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ role: 'booker', booker: bookerSession, loggedInAt: s.loggedInAt || Date.now() }));
+            ? { id: latest.id, username: latest.username, name: latest.name, designation: latest.designation || 'Order Booker', area: latest.area || '', password: latest.password, isAdmin: grantedAdmin }
+            : { ...s.booker, designation: s.booker.designation || 'Order Booker', isAdmin: grantedAdmin };
+          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ role: grantedAdmin ? 'admin_user' : 'booker', booker: bookerSession, loggedInAt: s.loggedInAt || Date.now() }));
           return true;
         }
       } catch (_) {}
       clearAuthSession();
       return false;
+    }
+    function isMainAdminAccount() {
+      return Boolean(isAdminUnlocked && !bookerSession);
     }
 
     function getTodayDateStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
@@ -2143,9 +2202,9 @@
     const syncedDatesSession = new Set();
 
     function getSyncSourceMeta() {
-      if (bookerSession && !isAdminUnlocked) {
+      if (bookerSession) {
         return {
-          sourceRole: 'booker',
+          sourceRole: isAdminUnlocked ? 'delegated_admin' : 'booker',
           sourceId: bookerSession.id,
           sourceUsername: bookerSession.username || bookerSession.id,
           sourceName: bookerSession.name || 'Order Booker'
@@ -2155,13 +2214,31 @@
         sourceRole: 'admin',
         sourceId: 'admin',
         sourceUsername: String(settings.adminId || DEFAULT_ADMIN_ID),
-        sourceName: 'Admin'
+        sourceName: 'Main Admin'
       };
     }
     function makeUniqueRecordId(prefix) {
       const src = getSyncSourceMeta();
-      const tag = String(src.sourceId || 'adm').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 12);
-      return `${prefix}-${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const tag = String(src.sourceId || 'adm').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 14);
+      return `${prefix}-${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+    function getRecordMergeTs(rec) {
+      return Number(rec?.updatedAt || rec?.returnedAt || rec?.passwordUpdatedAt || rec?.createdAt || 0);
+    }
+    function applyAuditMetadata(rec, existing = null) {
+      const src = getSyncSourceMeta();
+      const now = Date.now();
+      return {
+        ...rec,
+        sourceRole: existing?.sourceRole || rec.sourceRole || src.sourceRole,
+        sourceId: existing?.sourceId || rec.sourceId || src.sourceId,
+        createdBy: existing?.createdBy || rec.createdBy || src.sourceId,
+        createdByName: existing?.createdByName || rec.createdByName || src.sourceName,
+        updatedBy: src.sourceId,
+        updatedByName: src.sourceName,
+        createdAt: existing?.createdAt || rec.createdAt || now,
+        updatedAt: now
+      };
     }
     function getDownloadedDateVers() {
       try { const o = JSON.parse(localStorage.getItem(LAST_DATE_VERS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (_) { return {}; }
@@ -2450,6 +2527,28 @@
       return await res.json();
     }
 
+    async function mergeCloudRecordIfNewer(storeName, cloudObj, localById, delIds = null, normalizeFn = null) {
+      if (!cloudObj || !cloudObj.id) return false;
+      if (delIds && delIds.has(cloudObj.id)) return false;
+      const rec = normalizeFn ? normalizeFn(cloudObj) : { ...cloudObj, pendingSync: false };
+      if (rec.pendingSync !== false) rec.pendingSync = false;
+      const loc = localById[rec.id];
+      if (!loc) {
+        await dbPut(storeName, rec);
+        localById[rec.id] = rec;
+        return true;
+      }
+      if (loc.pendingSync) return false;
+      const cTs = getRecordMergeTs(rec);
+      const lTs = getRecordMergeTs(loc);
+      if (cTs > lTs) {
+        await dbPut(storeName, rec);
+        localById[rec.id] = rec;
+        return true;
+      }
+      return false;
+    }
+
     async function syncFromCloud(silent = true, forceCatalog = false, prefetchedMeta = null) {
       const base = getCloudUrl(), pill = document.getElementById('syncModalStatusPill');
       if (!base) { updateLastSyncedUI(); return { ok: false, prodDownloaded: 0 }; }
@@ -2510,30 +2609,62 @@
           if (remoteSetVer) localStorage.setItem(LAST_SET_VER_KEY, remoteSetVer);
         }
         if (isAdminUnlocked && cloudShops && typeof cloudShops === 'object') {
-          localStorage.setItem('gt_saved_shops_v1', JSON.stringify({ ...getSavedShopsMap(), ...cloudShops }));
+          const localShops = getSavedShopsMap();
+          const pendingShopSet = new Set(getPendingIdList(PENDING_SHOP_KEYS_KEY));
+          const mergedShops = { ...localShops };
+          for (const [sKey, sVal] of Object.entries(cloudShops)) {
+            if (!sVal || typeof sVal !== 'object') continue;
+            if (pendingShopSet.has(sKey) && mergedShops[sKey]) continue;
+            mergedShops[sKey] = sVal;
+          }
+          localStorage.setItem('gt_saved_shops_v1', JSON.stringify(mergedShops));
           renderShopsDatalist();
           if (remoteShopsVer) localStorage.setItem(LAST_SHOPS_VER_KEY, remoteShopsVer);
         }
         if (cloudBookers && typeof cloudBookers === 'object') {
-          const sanitizedCloudBookers = {};
-          for (const [bkKey, bkVal] of Object.entries(cloudBookers)) {
-            if (bkVal && typeof bkVal === 'object') sanitizedCloudBookers[bkKey] = { ...bkVal, isAdmin: false };
-          }
           const localBookers = getBookersMap();
-          if (flagsNow.myBookerPass && bookerSession && localBookers[bookerSession.id]) {
-            sanitizedCloudBookers[bookerSession.id] = { ...localBookers[bookerSession.id], isAdmin: false };
+          const delBkIds = new Set(getPendingDeletes().bookers);
+          const pendingBkIds = new Set(getPendingIdList(PENDING_BOOKER_IDS_KEY));
+          const mergedBookers = {};
+          for (const [lbKey, lbVal] of Object.entries(localBookers)) {
+            if (lbVal && typeof lbVal === 'object' && !delBkIds.has(lbKey)) {
+              mergedBookers[lbKey] = { ...lbVal, isAdmin: Boolean(lbVal.isAdmin) };
+            }
           }
-          saveBookersMap(sanitizedCloudBookers);
-          validateActiveBookerSession(sanitizedCloudBookers);
+          for (const [bkKey, bkVal] of Object.entries(cloudBookers)) {
+            if (!bkVal || typeof bkVal !== 'object' || delBkIds.has(bkKey)) continue;
+            if (pendingBkIds.has(bkKey) && mergedBookers[bkKey]) continue;
+            if (flagsNow.myBookerPass && bookerSession && bookerSession.id === bkKey && mergedBookers[bkKey]) continue;
+            const locBk = mergedBookers[bkKey];
+            const cloudNorm = { ...bkVal, isAdmin: Boolean(bkVal.isAdmin) };
+            if (!locBk) {
+              mergedBookers[bkKey] = cloudNorm;
+            } else {
+              const cTs = getRecordMergeTs(cloudNorm);
+              const lTs = getRecordMergeTs(locBk);
+              if (cTs > lTs || (cTs === lTs && bkVal.isAdmin !== undefined && locBk.isAdmin === undefined)) {
+                mergedBookers[bkKey] = cloudNorm;
+              }
+            }
+          }
+          saveBookersMap(mergedBookers);
+          validateActiveBookerSession(mergedBookers);
           if (isAdminUnlocked && document.getElementById('usersModal')?.classList.contains('open')) renderBookersList();
           if (remoteBookersVer) localStorage.setItem(LAST_BOOKERS_VER_KEY, remoteBookersVer);
         }
         if (isAdminUnlocked && needCcust && cloudCcust && typeof cloudCcust === 'object') {
           const pendingCustIds = new Set(getPendingIdList(PENDING_CCUST_IDS_KEY));
           const delCustIds = new Set(getPendingDeletes().counterCustomers);
+          const allLocalCcust = await dbGetAll('counterCustomers');
+          const localCcustById = {};
+          for (const lcc of (allLocalCcust || [])) {
+            if (lcc && lcc.id) {
+              localCcustById[lcc.id] = pendingCustIds.has(lcc.id) ? { ...lcc, pendingSync: true } : lcc;
+            }
+          }
           for (const cc of Object.values(cloudCcust)) {
-            if (cc && cc.id && !pendingCustIds.has(cc.id) && !delCustIds.has(cc.id)) {
-              await dbPut('counterCustomers', { ...cc, pendingSync: false });
+            if (cc && cc.id && !pendingCustIds.has(cc.id)) {
+              await mergeCloudRecordIfNewer('counterCustomers', cc, localCcustById, delCustIds);
             }
           }
           if (remoteCcustVer) localStorage.setItem(LAST_CCUST_VER_KEY, remoteCcustVer);
@@ -2701,7 +2832,7 @@
         const bkIds = getPendingIdList(PENDING_BOOKER_IDS_KEY);
         if (bkIds.length) {
           const bkMap = getBookersMap(), bkPatch = {};
-          for (const bid of bkIds) { if (bkMap[bid]) bkPatch[bid] = { ...bkMap[bid], isAdmin: false }; }
+          for (const bid of bkIds) { if (bkMap[bid]) bkPatch[bid] = { ...bkMap[bid], isAdmin: Boolean(bkMap[bid].isAdmin) }; }
           try {
             if (Object.keys(bkPatch).length) { await cloudRequest('bookers', 'PATCH', bkPatch); stats.bookersUp = Object.keys(bkPatch).length; bookersChanged = true; }
             setPendingIdList(PENDING_BOOKER_IDS_KEY, []);
@@ -2726,7 +2857,7 @@
       } else if (flags.myBookerPass && bookerSession) {
         const map = getBookersMap(), me = map[bookerSession.id];
         if (me) {
-          try { await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', { ...me, isAdmin: false }); bookersChanged = true; stats.bookersUp = 1; } catch (_) {}
+          try { await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', { ...me, isAdmin: Boolean(me.isAdmin) }); bookersChanged = true; stats.bookersUp = 1; } catch (_) {}
         }
         markPendingSyncFlag('myBookerPass', false);
       }
@@ -2839,14 +2970,22 @@
       if (!b || b.active === false || String(b.password) !== String(bookerSession.password)) {
         logoutFullApp(false, 'Admin ne aap ki ID block kar di hai ya Password tabdeel kar diya hai.');
       } else {
-        const roleChanged = Boolean(isAdminUnlocked);
-        isAdminUnlocked = false;
+        const nextIsAdmin = Boolean(b.isAdmin);
+        const roleChanged = Boolean(isAdminUnlocked) !== nextIsAdmin;
+        isAdminUnlocked = nextIsAdmin;
         bookerSession.name = b.name;
-        bookerSession.designation = b.designation || 'Order Booker';
+        bookerSession.designation = b.designation || (nextIsAdmin ? 'Admin Access' : 'Order Booker');
         bookerSession.area = b.area || '';
-        bookerSession.isAdmin = false;
+        bookerSession.isAdmin = nextIsAdmin;
         const raw = localStorage.getItem(AUTH_SESSION_KEY);
-        if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
+        if (raw) {
+          try {
+            const s = JSON.parse(raw);
+            s.role = nextIsAdmin ? 'admin_user' : 'booker';
+            s.booker = bookerSession;
+            localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
+          } catch (_) {}
+        }
         if (roleChanged) applyRoleAccessUI();
         updateLoggedBookerUI();
       }
@@ -2946,13 +3085,15 @@
         let downloaded = 0;
         if (tree && typeof tree === 'object') {
           const allLocal = await dbGetAll('purchaseHistory');
-          const dirtyIds = new Set(allLocal.filter(x => x && x.pendingSync).map(x => x.id));
+          const localById = {};
+          for (const x of (allLocal || [])) {
+            if (x && x.id) localById[x.id] = x;
+          }
           const delIds = new Set(getPendingDeletes().purchases.map(x => x.id));
           for (const [dateKey, dateMap] of Object.entries(tree)) {
             if (!dateMap || typeof dateMap !== 'object') continue;
             for (const entry of Object.values(dateMap)) {
-              if (entry && entry.id && !dirtyIds.has(entry.id) && !delIds.has(entry.id)) {
-                await dbPut('purchaseHistory', { ...entry, date: entry.date || dateKey, pendingSync: false });
+              if (await mergeCloudRecordIfNewer('purchaseHistory', entry, localById, delIds, (x) => ({ ...x, date: x.date || dateKey, pendingSync: false }))) {
                 downloaded++;
               }
             }
@@ -3002,7 +3143,7 @@
         try {
           const shallowMap = await cloudRequest(kind, 'GET', undefined, 'shallow=true');
           if (shallowMap && typeof shallowMap === 'object') {
-            const keys = Object.keys(shallowMap).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-14);
+            const keys = Object.keys(shallowMap).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-62);
             for (const dStr of keys) {
               if (!kindLocal[dStr]) out.add(dStr);
             }
@@ -3022,6 +3163,73 @@
         markDateSynced(dStr);
       }
       saveDownloadedDateVers(localVers);
+    }
+
+    async function recalculateAllMergedTotals() {
+      const [allOrders, allHisab, allCsCust, allCsInv, allCsLedg] = await Promise.all([
+        dbGetAll('orders'),
+        dbGetAll('hisab'),
+        dbGetAll('counterCustomers'),
+        dbGetAll('counterInvoices'),
+        dbGetAll('counterLedger')
+      ]);
+
+      const ordersByDate = {};
+      for (const o of (allOrders || [])) {
+        if (!o || !o.id) continue;
+        const d = o.date || getTodayDateStr();
+        if (!ordersByDate[d]) ordersByDate[d] = [];
+        ordersByDate[d].push(o);
+      }
+      for (const [d, grp] of Object.entries(ordersByDate)) {
+        await assignMissingInvoiceNumbers(grp, d);
+      }
+
+      const csByDate = {};
+      for (const inv of (allCsInv || [])) {
+        if (!inv || !inv.id) continue;
+        const d = inv.date || getTodayDateStr();
+        if (!csByDate[d]) csByDate[d] = [];
+        csByDate[d].push(inv);
+      }
+      for (const [d, grp] of Object.entries(csByDate)) {
+        await assignMissingCounterInvoiceNumbers(grp, d);
+      }
+
+      const orderById = {};
+      for (const o of (allOrders || [])) { if (o && o.id) orderById[o.id] = o; }
+      for (const h of (allHisab || [])) {
+        if (!h || !h.id) continue;
+        const ord = orderById[h.orderId || h.id];
+        if (!ord) continue;
+        const bookedTotal = Math.max(0, Math.round(Number(ord.netTotal || 0)));
+        const returnTotal = h.shopClosed ? bookedTotal : Math.min(bookedTotal, Math.max(0, Math.round(Number(h.returnTotal || 0))));
+        const netSupply = Math.max(0, bookedTotal - returnTotal);
+        const cashCollected = Math.min(netSupply, Math.max(0, Math.round(Number(h.cashCollected || 0))));
+        const pendingAmount = Math.max(0, netSupply - cashCollected);
+        const status = netSupply === 0 ? 'Returned' : (pendingAmount > 0 ? 'Pending' : 'Settled');
+        const netProfit = calcOrderProfitMetrics(ord, { ...h, returnTotal }).profit;
+        if (
+          Number(h.bookedTotal) !== bookedTotal ||
+          Number(h.returnTotal) !== returnTotal ||
+          Number(h.netSupply) !== netSupply ||
+          Number(h.cashCollected) !== cashCollected ||
+          Number(h.pendingAmount) !== pendingAmount ||
+          h.status !== status ||
+          Number(h.netProfit) !== netProfit
+        ) {
+          await dbPut('hisab', { ...h, bookedTotal, returnTotal, netSupply, cashCollected, pendingAmount, status, netProfit });
+        }
+      }
+
+      csCustomers = (allCsCust || []).filter(c => c && c.id).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      csAllInvoices = (allCsInv || []).filter(i => i && i.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
+      csAllLedger = (allCsLedg || []).filter(l => l && l.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
+      if (csAllInvoices.length) {
+        computeCounterInvoiceSettlementMap(csCustomers, csAllInvoices, csAllLedger);
+        for (const c of csCustomers) computeCounterCustomerSummary(c.id);
+      }
+      await refreshTodayOrdersCount();
     }
 
     function runQuotaSafeDownload() {
@@ -3076,7 +3284,7 @@
             recordDownloadedDates('counterLedger', csLedgDates, metaBefore);
           }
 
-          await refreshTodayOrdersCount();
+          await recalculateAllMergedTotals();
           if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
           if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
           if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
@@ -3128,13 +3336,14 @@
               }
               const cleanBookers = {};
               for (const [bkId, bkVal] of Object.entries(getBookersMap())) {
-                if (bkVal && typeof bkVal === 'object') cleanBookers[bkId] = { ...bkVal, isAdmin: false };
+                if (bkVal && typeof bkVal === 'object') cleanBookers[bkId] = { ...bkVal, isAdmin: Boolean(bkVal.isAdmin) };
               }
+              const shopsMap = getSavedShopsMap();
               await cloudRequest('settings', 'PUT', settings);
-              await cloudRequest('products', 'PUT', prodMap);
-              await cloudRequest('shops', 'PUT', getSavedShopsMap());
-              await cloudRequest('bookers', 'PUT', cleanBookers);
-              await cloudRequest('counterCustomers', 'PUT', ccustMap);
+              if (Object.keys(prodMap).length) await cloudRequest('products', 'PATCH', prodMap);
+              if (Object.keys(shopsMap).length) await cloudRequest('shops', 'PATCH', shopsMap);
+              if (Object.keys(cleanBookers).length) await cloudRequest('bookers', 'PATCH', cleanBookers);
+              if (Object.keys(ccustMap).length) await cloudRequest('counterCustomers', 'PATCH', ccustMap);
               setPendingIdList(PENDING_PROD_IDS_KEY, []);
               localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
               setPendingIdList(PENDING_SHOP_KEYS_KEY, []);
@@ -3502,16 +3711,17 @@
 
         const found = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
         if (found) {
-          isAdminUnlocked = false;
-          const desig = found.designation || 'Order Booker';
-          bookerSession = { id: found.id, username: found.username, name: found.name, designation: desig, area: found.area || '', password: found.password, isAdmin: false };
-          saveAuthSession('booker', bookerSession);
+          const grantedAdmin = Boolean(found.isAdmin);
+          isAdminUnlocked = grantedAdmin;
+          const desig = found.designation || (grantedAdmin ? 'Admin Access' : 'Order Booker');
+          bookerSession = { id: found.id, username: found.username, name: found.name, designation: desig, area: found.area || '', password: found.password, isAdmin: grantedAdmin };
+          saveAuthSession(grantedAdmin ? 'admin_user' : 'booker', bookerSession);
           document.getElementById('gatePassInput').value = '';
           document.getElementById('gatePassInput').type = 'password';
-          await playFingerprintUnlockFX(`🔓 ${found.name} (${desig}) • Unlocking...`);
+          await playFingerprintUnlockFX(`${grantedAdmin ? '👑' : '🔓'} ${found.name} (${grantedAdmin ? 'Admin Access' : desig}) • Unlocking...`);
           document.body.classList.remove('auth-locked');
           await loadProductsAndBootUI(false);
-          showToast(`🔓 Welcome ${found.name} (${desig})!`);
+          showToast(`${grantedAdmin ? '👑' : '🔓'} Welcome ${found.name} (${grantedAdmin ? 'Admin Access' : desig})!`);
           return;
         }
 
@@ -3696,12 +3906,20 @@
       if (uSub) uSub.textContent = bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
         : (info ? `${info.name} • Full Control` : 'Catalogue & Orders');
-      if (rBadge) rBadge.textContent = isAdminUnlocked ? '👑 Admin' : (info?.designation || 'Team Member');
+      if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
 
       if (isAdminUnlocked) {
-        const teamCount = Object.keys(getBookersMap()).length;
+        const teamMap = getBookersMap();
+        const teamCount = Object.keys(teamMap).length;
+        const adminUsersCount = Object.values(teamMap).filter(x => x && x.isAdmin).length;
+        const selfPassBtn = bookerSession
+          ? `<button type="button" class="side-nav-item" onclick="handleSideMenuAction('user_pass')">
+              <span class="side-nav-ico">🔑</span>
+              <div class="side-nav-item-text"><div class="side-nav-item-title">Change My Password</div><div class="side-nav-item-sub">Update my login password</div></div>
+            </button>`
+          : '';
         box.innerHTML = `
           <button type="button" class="side-nav-item ${activeTab === 'customer' && activeCatalogTab === '__master__' ? 'active' : ''}" onclick="handleSideMenuAction('master')">
             <span class="side-nav-ico">🔒</span>
@@ -3729,7 +3947,7 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('users')">
             <span class="side-nav-ico">👥</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Team Management</div><div class="side-nav-item-sub">${teamCount} Order Booker${teamCount === 1 ? '' : 's'} • Passwords &amp; Status</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Team Management</div><div class="side-nav-item-sub">${teamCount} Member${teamCount === 1 ? '' : 's'}${adminUsersCount ? ` (${adminUsersCount} Admin)` : ''} • Roles &amp; Passwords</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('manage_pass')">
             <span class="side-nav-ico">🔐</span>
@@ -3743,6 +3961,7 @@
             <span class="side-nav-ico">⚙️</span>
             <div class="side-nav-item-text"><div class="side-nav-item-title">Setting</div><div class="side-nav-item-sub">Business info, Firebase URL &amp; backup</div></div>
           </button>
+          ${selfPassBtn}
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('sync')">
             <span class="side-nav-ico">🔄</span>
             <div class="side-nav-item-text"><div class="side-nav-item-title">Cloud &amp; Sync</div><div class="side-nav-item-sub">${escapeHtml(syncSub)}</div></div>
@@ -4046,6 +4265,10 @@
         renderProducts();
         renderSideNavMenu();
         saveUIState();
+        if (document.getElementById('tabSettingsModal')?.classList.contains('open')) {
+          renderTabSettingsHeader();
+          renderTabSettingsItems();
+        }
         showToast(`✅ Tab renamed to "${name}"!`);
         return;
       }
@@ -4149,6 +4372,175 @@
       showToast(`✅ ${updated} item(s) purane tab se hata kar "${targetName}" mein move ho gaye (Main Catalogue mein safe hain)!`);
     }
 
+    // ---- Tab Settings & Per-Tab Product Display Order (Up/Down & Exact Order Number) ----
+    let tabSettingsDirty = false, lastMovedTabProdId = '';
+    function getProductsForTabOrdered(tabId, includeExcluded = true) {
+      sortProductsList();
+      const tabItems = products.filter(p => {
+        if (!includeExcluded && p.included === false) return false;
+        return Array.isArray(p.tabIds) && p.tabIds.includes(tabId);
+      });
+      const tabObj = getCatalogTabs().find(t => t.id === tabId);
+      const orderArr = Array.isArray(tabObj?.productOrder) ? tabObj.productOrder : [];
+      if (!orderArr.length) return tabItems;
+      const rankMap = new Map();
+      orderArr.forEach((pid, idx) => { if (!rankMap.has(pid)) rankMap.set(pid, idx); });
+      return [...tabItems].sort((a, b) => {
+        const ra = rankMap.has(a.id) ? rankMap.get(a.id) : 999999;
+        const rb = rankMap.has(b.id) ? rankMap.get(b.id) : 999999;
+        if (ra !== rb) return ra - rb;
+        return (a.sortOrder !== undefined ? Number(a.sortOrder) : (a.createdAt || 0)) - (b.sortOrder !== undefined ? Number(b.sortOrder) : (b.createdAt || 0));
+      });
+    }
+    function renderTabSettingsHeader(preferredTabId = '') {
+      const sel = document.getElementById('tabSettingsSelect');
+      const posSel = document.getElementById('tabPositionSelect');
+      const tabs = getCatalogTabs();
+      if (!sel || !tabs.length) return;
+      const curVal = preferredTabId || sel.value;
+      const activeId = tabs.some(t => t.id === curVal) ? curVal : tabs[0].id;
+      sel.innerHTML = tabs.map((t, i) => {
+        const cnt = products.filter(p => Array.isArray(p.tabIds) && p.tabIds.includes(t.id)).length;
+        return `<option value="${escapeHtml(t.id)}" ${t.id === activeId ? 'selected' : ''}>#${i + 1} ${escapeHtml(t.name)} (${cnt})</option>`;
+      }).join('');
+      if (posSel) {
+        const curIdx = tabs.findIndex(t => t.id === activeId);
+        posSel.innerHTML = tabs.map((_, i) => `<option value="${i + 1}" ${i === curIdx ? 'selected' : ''}>#${i + 1}</option>`).join('');
+        posSel.disabled = tabs.length <= 1;
+      }
+    }
+    function openTabSettingsModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const tabs = getCatalogTabs();
+      if (!tabs.length) { showToast('Pehle "📁 + New Tab" se kam az kam 1 tab banayein!'); return; }
+      tabSettingsDirty = false;
+      lastMovedTabProdId = '';
+      const searchEl = document.getElementById('tabSettingsSearch');
+      if (searchEl) searchEl.value = '';
+      const preferred = (activeCatalogTab && activeCatalogTab !== '__master__' && activeCatalogTab !== '__none__') ? activeCatalogTab : tabs[0].id;
+      renderTabSettingsHeader(preferred);
+      renderTabSettingsItems();
+      openModal('tabSettingsModal');
+    }
+    function onTabSettingsTabChange() {
+      const searchEl = document.getElementById('tabSettingsSearch');
+      if (searchEl) searchEl.value = '';
+      lastMovedTabProdId = '';
+      renderTabSettingsHeader(document.getElementById('tabSettingsSelect')?.value || '');
+      renderTabSettingsItems();
+    }
+    async function setSelectedTabPosition(posStr) {
+      if (!isAdminUnlocked) return;
+      const sel = document.getElementById('tabSettingsSelect');
+      const tabId = sel?.value;
+      if (!tabId) return;
+      const tabs = getCatalogTabs();
+      const fromIdx = tabs.findIndex(t => t.id === tabId);
+      const toIdx = Math.max(0, Math.min(tabs.length - 1, parseInt(posStr, 10) - 1));
+      if (fromIdx < 0 || isNaN(toIdx) || fromIdx === toIdx) return;
+      const reordered = [...tabs];
+      const [moved] = reordered.splice(fromIdx, 1);
+      reordered.splice(toIdx, 0, moved);
+      settings.catalogTabs = reordered;
+      tabSettingsDirty = true;
+      await dbPut('settings', settings);
+      renderWorkspaceTabs();
+      renderTabSettingsHeader(tabId);
+      showToast(`✅ "${moved.name}" moved to Tab #${toIdx + 1}`);
+    }
+    function renameSelectedTabFromSettings() {
+      const tabId = document.getElementById('tabSettingsSelect')?.value;
+      if (tabId) openRenameTabModal(tabId);
+    }
+    function renderTabSettingsItems() {
+      const sel = document.getElementById('tabSettingsSelect');
+      const listEl = document.getElementById('tabSettingsList');
+      const countEl = document.getElementById('tabSettingsCount');
+      if (!sel || !listEl) return;
+      const tabId = sel.value;
+      const prevScroll = listEl.scrollTop;
+      const allOrdered = getProductsForTabOrdered(tabId, true);
+      if (countEl) countEl.textContent = `${allOrdered.length} item${allOrdered.length === 1 ? '' : 's'}`;
+      if (!allOrdered.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:18px 10px; font-size:0.82rem; color:#64748b;">Is tab mein abhi koi product nahi hai. Master Catalogue se "☑️ Move" kar ke items shamil karein.</div>`;
+        return;
+      }
+      const q = (document.getElementById('tabSettingsSearch')?.value || '').trim().toLowerCase();
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const total = allOrdered.length;
+      const rows = [];
+      for (let i = 0; i < total; i++) {
+        const p = allOrdered[i];
+        if (q && !`${p.name} ${p.unit || ''} ${p.category || ''}`.toLowerCase().includes(q)) continue;
+        const optsHtml = Array.from({ length: total }, (_, k) => `<option value="${k + 1}" ${k === i ? 'selected' : ''}>#${k + 1}</option>`).join('');
+        const flashCls = p.id === lastMovedTabProdId ? ' flash' : '';
+        rows.push(`
+          <div class="tab-ord-row${flashCls}">
+            <select class="tab-ord-sel" aria-label="Order Number" onchange="setProductOrderInTab('${escapeHtml(tabId)}', '${escapeHtml(p.id)}', this.value)">${optsHtml}</select>
+            ${p.image ? `<img class="tab-ord-thumb" src="${p.image}" alt="" />` : `<div class="tab-ord-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.8rem;">📦</div>`}
+            <div class="tab-ord-info">
+              <div class="tab-ord-name">${escapeHtml(p.name)}</div>
+              <div class="tab-ord-sub">${p.unit ? escapeHtml(p.unit) + ' • ' : ''}${cur} ${formatPrice(p.price)}${p.included === false ? ' • Hidden' : ''}</div>
+            </div>
+            <div class="tab-ord-btns">
+              <button type="button" class="tab-ord-btn" onclick="moveProductInTab('${escapeHtml(tabId)}', '${escapeHtml(p.id)}', -1)" ${i === 0 ? 'disabled' : ''} title="Move Up">⬆️</button>
+              <button type="button" class="tab-ord-btn" onclick="moveProductInTab('${escapeHtml(tabId)}', '${escapeHtml(p.id)}', 1)" ${i === total - 1 ? 'disabled' : ''} title="Move Down">⬇️</button>
+            </div>
+          </div>`);
+      }
+      listEl.innerHTML = rows.length ? rows.join('') : `<div style="text-align:center; padding:16px; font-size:0.8rem; color:#64748b;">Search se koi item match nahi hua.</div>`;
+      listEl.scrollTop = prevScroll;
+    }
+    async function persistTabOrderIds(tabId, orderedIds, movedProdId, toastText = '') {
+      const tabs = getCatalogTabs();
+      const idx = tabs.findIndex(t => t.id === tabId);
+      if (idx < 0) return;
+      tabs[idx] = { ...tabs[idx], productOrder: orderedIds };
+      settings.catalogTabs = tabs;
+      tabSettingsDirty = true;
+      lastMovedTabProdId = movedProdId;
+      await dbPut('settings', settings);
+      renderTabSettingsItems();
+      renderProducts();
+      if (toastText) showToast(toastText, 1200);
+    }
+    async function setProductOrderInTab(tabId, prodId, targetPosStr) {
+      if (!isAdminUnlocked) return;
+      const allOrdered = getProductsForTabOrdered(tabId, true);
+      const ids = allOrdered.map(p => p.id);
+      const fromIdx = ids.indexOf(prodId);
+      const targetNum = parseInt(targetPosStr, 10);
+      if (fromIdx < 0 || isNaN(targetNum)) return;
+      const toIdx = Math.max(0, Math.min(ids.length - 1, targetNum - 1));
+      if (fromIdx === toIdx) return;
+      const [moved] = ids.splice(fromIdx, 1);
+      ids.splice(toIdx, 0, moved);
+      await persistTabOrderIds(tabId, ids, prodId, `Moved to #${toIdx + 1}`);
+    }
+    async function moveProductInTab(tabId, prodId, dir) {
+      if (!isAdminUnlocked) return;
+      const allOrdered = getProductsForTabOrdered(tabId, true);
+      const ids = allOrdered.map(p => p.id);
+      const fromIdx = ids.indexOf(prodId);
+      const toIdx = fromIdx + dir;
+      if (fromIdx < 0 || toIdx < 0 || toIdx >= ids.length) return;
+      [ids[fromIdx], ids[toIdx]] = [ids[toIdx], ids[fromIdx]];
+      await persistTabOrderIds(tabId, ids, prodId);
+    }
+    async function saveAndCloseTabSettings(showMsg = true) {
+      closeModal('tabSettingsModal');
+      if (tabSettingsDirty || showMsg) {
+        await dbPut('settings', settings);
+        await cloudSaveSettings();
+        renderWorkspaceTabs();
+        renderProducts();
+        renderSideNavMenu();
+        saveUIState();
+        tabSettingsDirty = false;
+        if (showMsg) showToast('✅ Tab display order saved!');
+      }
+    }
+
     // ---- Central App Password Management (Separate from Team & Admin Credentials) ----
     function openManageAppPassModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
@@ -4250,9 +4642,10 @@
       errEl.style.display = 'none';
       const map = getBookersMap(), found = Object.values(map).find(b => (b.username || '').toLowerCase() === u && String(b.password) === p && b.active !== false);
       if (found) {
-        bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password, isAdmin: false };
-        isAdminUnlocked = false; saveAuthSession('booker', bookerSession);
-        closeModal('bookerLoginModal'); switchTab('customer'); showToast(`🔓 Welcome ${found.name} (${bookerSession.designation})!`);
+        const grantedAdmin = Boolean(found.isAdmin);
+        bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password, isAdmin: grantedAdmin };
+        isAdminUnlocked = grantedAdmin; saveAuthSession(grantedAdmin ? 'admin_user' : 'booker', bookerSession);
+        closeModal('bookerLoginModal'); switchTab('customer'); showToast(`${grantedAdmin ? '👑' : '🔓'} Welcome ${found.name} (${grantedAdmin ? 'Admin Access' : bookerSession.designation})!`);
       } else errEl.style.display = 'block';
     }
 
@@ -4260,6 +4653,8 @@
 
     async function openUsersModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const chk = document.getElementById('newBkIsAdmin');
+      if (chk) chk.checked = false;
       renderBookersList(); openModal('usersModal');
     }
 
@@ -4271,31 +4666,82 @@
       const area = document.getElementById('newBkArea').value.trim();
       const username = document.getElementById('newBkUser').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
       const password = document.getElementById('newBkPass').value.trim();
+      const grantAdmin = Boolean(document.getElementById('newBkIsAdmin')?.checked);
       if (!username || !password || !name) { alert('Name, Designation, User ID aur Password zaroori hai!'); return; }
+      const mainAdmId = String(settings.adminId || DEFAULT_ADMIN_ID).trim().toLowerCase();
+      if (username === mainAdmId) {
+        alert(`Login ID "${username}" Main Admin ke liye protected hai. Koi aur ID likhein.`);
+        return;
+      }
       const map = getBookersMap(), id = 'bk_' + username;
       if (map[id] && !confirm(`User ID "${username}" pehle se maujood hai. Update karein?`)) return;
-      const userObj = { id, username, name, designation, area, password, isAdmin: false, active: true, createdAt: map[id]?.createdAt || Date.now(), updatedAt: Date.now() };
+      const srcMeta = getSyncSourceMeta();
+      const nowTs = Date.now();
+      const existing = map[id] || null;
+      const isSelf = Boolean(bookerSession && bookerSession.id === id);
+      const userObj = {
+        id, username, name, designation, area, password,
+        isAdmin: isSelf ? Boolean(existing?.isAdmin) : grantAdmin,
+        active: existing ? (existing.active !== false) : true,
+        createdAt: existing?.createdAt || nowTs,
+        updatedAt: nowTs,
+        createdBy: existing?.createdBy || srcMeta.sourceId,
+        updatedBy: srcMeta.sourceId
+      };
       map[id] = userObj; saveBookersMap(map);
       queuePendingBookerId(id);
-      e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${designation}) saved locally!`);
+      e.target.reset();
+      const chk = document.getElementById('newBkIsAdmin');
+      if (chk) chk.checked = false;
+      renderBookersList();
+      renderSideNavMenu();
+      showToast(`✅ ${name} (${userObj.isAdmin ? 'Admin Access' : designation}) saved locally!`);
     }
 
     function renderBookersList() {
+      const noteEl = document.getElementById('mainAdminProtectedNote');
+      if (noteEl) {
+        noteEl.textContent = `👑 Main Admin (${settings.adminId || DEFAULT_ADMIN_ID}) — Protected Account (Cannot be demoted or locked out)`;
+      }
       const box = document.getElementById('bookersListContainer'), list = Object.values(getBookersMap()).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       if (!list.length) { box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:14px;">Abhi koi Team Member nahi banaya gaya. Upar form se banayein.</p>'; return; }
-      box.innerHTML = list.map(b => `
+      box.innerHTML = list.map(b => {
+        const hasAdm = Boolean(b.isAdmin);
+        const isSelf = Boolean(bookerSession && bookerSession.id === b.id);
+        return `
         <div class="user-row ${b.active === false ? 'blocked' : ''}">
           <div style="min-width:0;">
-            <strong>${escapeHtml(b.name)}</strong><span class="desig-pill">${escapeHtml(b.designation || 'Order Booker')}</span> <span class="user-badge">${b.active === false ? 'BLOCKED' : 'ACTIVE'}</span>
+            <strong>${escapeHtml(b.name)}</strong>${isSelf ? ' <span style="font-size:0.65rem;color:#0369a1;font-weight:800;">(You)</span>' : ''}<span class="desig-pill">${escapeHtml(b.designation || 'Order Booker')}</span> ${hasAdm ? '<span class="user-badge" style="background:#fef3c7;color:#92400e;border:1px solid #facc15;">👑 ADMIN</span> ' : ''}<span class="user-badge">${b.active === false ? 'BLOCKED' : 'ACTIVE'}</span>
             <div style="font-size:0.76rem; color:#334155;">ID: <strong>${escapeHtml(b.username)}</strong> | Pass: <strong>${escapeHtml(b.password)}</strong>${b.area ? ' | ' + escapeHtml(b.area) : ''}</div>
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
+            <button class="btn ${hasAdm ? 'btn-gold' : 'btn-secondary'} btn-sm" onclick="toggleBookerAdminAccess('${b.id}')" title="${hasAdm ? 'Revoke Admin Access' : 'Grant Admin Access'}">${hasAdm ? '👑 Admin ON' : '👤 Make Admin'}</button>
             <button class="btn btn-secondary btn-sm" onclick="editBookerDesignation('${b.id}')" title="Edit Designation">🏷️</button>
             <button class="btn btn-secondary btn-sm" onclick="changeBookerPass('${b.id}')" title="Reset Member Password">🔑 Pass</button>
             <button class="btn btn-secondary btn-sm" onclick="toggleBookerBlock('${b.id}')">${b.active === false ? '✅' : '🚫'}</button>
             <button class="btn btn-danger btn-sm" onclick="deleteBookerUser('${b.id}')">🗑️</button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
+    }
+
+    async function toggleBookerAdminAccess(id) {
+      if (!isAdminUnlocked) return;
+      const map = getBookersMap(), b = map[id]; if (!b) return;
+      if (bookerSession && bookerSession.id === id) {
+        showToast('Aap apna khud ka Admin Access yahan se remove nahi kar sakte!');
+        return;
+      }
+      b.isAdmin = !Boolean(b.isAdmin);
+      b.updatedAt = Date.now();
+      b.updatedBy = getSyncSourceMeta().sourceId;
+      map[id] = b; saveBookersMap(map);
+      queuePendingBookerId(id);
+      renderBookersList();
+      renderSideNavMenu();
+      showToast(b.isAdmin
+        ? `👑 "${b.name}" ko Admin Access mil gaya! Cloud & Sync se upload karein.`
+        : `👤 "${b.name}" se Admin Access wapas le liya gaya!`);
     }
 
     async function editBookerDesignation(id) {
@@ -4303,7 +4749,7 @@
       const map = getBookersMap(), b = map[id]; if (!b) return;
       const nd = prompt(`"${b.name}" (${b.username}) ki Designation likhein:`, b.designation || 'Order Booker');
       if (!nd || !nd.trim()) return;
-      b.designation = nd.trim(); b.isAdmin = false; map[id] = b; saveBookersMap(map);
+      b.designation = nd.trim(); b.isAdmin = Boolean(b.isAdmin); b.updatedAt = Date.now(); b.updatedBy = getSyncSourceMeta().sourceId; map[id] = b; saveBookersMap(map);
       queuePendingBookerId(id);
       renderBookersList(); showToast(`✅ Designation updated: ${b.designation}`);
     }
@@ -4326,8 +4772,10 @@
       if (!id || !np) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
       b.password = np;
-      b.isAdmin = false;
+      b.isAdmin = Boolean(b.isAdmin);
       b.passwordUpdatedAt = Date.now();
+      b.updatedAt = Date.now();
+      b.updatedBy = getSyncSourceMeta().sourceId;
       map[id] = b;
       saveBookersMap(map);
       queuePendingBookerId(id);
@@ -4338,18 +4786,26 @@
     async function toggleBookerBlock(id) {
       if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
-      b.active = b.active === false ? true : false; b.isAdmin = false; map[id] = b; saveBookersMap(map);
+      if (bookerSession && bookerSession.id === id) {
+        showToast('Aap apni khud ki ID block nahi kar sakte!');
+        return;
+      }
+      b.active = b.active === false ? true : false; b.isAdmin = Boolean(b.isAdmin); b.updatedAt = Date.now(); b.updatedBy = getSyncSourceMeta().sourceId; map[id] = b; saveBookersMap(map);
       queuePendingBookerId(id);
       renderBookersList(); showToast(b.active ? 'Member Enabled!' : 'Member Blocked!');
     }
     async function deleteBookerUser(id) {
       if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
+      if (bookerSession && bookerSession.id === id) {
+        showToast('Aap apni khud ki logged-in ID delete nahi kar sakte!');
+        return;
+      }
       if (!confirm(`Delete "${b.name}"?`)) return;
       delete map[id]; saveBookersMap(map);
       unqueuePendingBookerId(id);
       queuePendingDelete('bookers', id);
-      renderBookersList(); showToast('Deleted locally.');
+      renderBookersList(); renderSideNavMenu(); showToast('Deleted locally.');
     }
 
     function openUserPassModal() {
@@ -4381,34 +4837,40 @@
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Saving...'; }
       try {
         const map = getBookersMap();
-        const latest = map[bookerSession.id] || {
+        const existingRec = map[bookerSession.id];
+        const keptIsAdmin = existingRec ? Boolean(existingRec.isAdmin) : Boolean(bookerSession.isAdmin);
+        const latest = existingRec || {
           id: bookerSession.id,
           username: bookerSession.username,
           name: bookerSession.name,
           designation: bookerSession.designation || 'Order Booker',
           area: bookerSession.area || '',
-          isAdmin: false,
+          isAdmin: keptIsAdmin,
           active: true,
           createdAt: Date.now()
         };
         latest.password = newP;
-        latest.isAdmin = false;
+        latest.isAdmin = keptIsAdmin;
         latest.passwordUpdatedAt = Date.now();
+        latest.updatedAt = Date.now();
+        latest.updatedBy = bookerSession.id;
         map[bookerSession.id] = latest;
         saveBookersMap(map);
 
         bookerSession.password = newP;
-        bookerSession.isAdmin = false;
+        bookerSession.isAdmin = keptIsAdmin;
         try {
           const raw = localStorage.getItem(AUTH_SESSION_KEY);
           if (raw) {
             const s = JSON.parse(raw);
+            s.role = keptIsAdmin ? 'admin_user' : 'booker';
             s.booker = bookerSession;
             localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
           }
         } catch (_) {}
 
-        markPendingSyncFlag('myBookerPass', true);
+        if (isAdminUnlocked) queuePendingBookerId(bookerSession.id);
+        else markPendingSyncFlag('myBookerPass', true);
         closeModal('userPassModal');
         showToast('✅ Password locally save ho gaya! Cloud & Sync se upload kar sakte hain.');
       } finally {
@@ -4496,12 +4958,12 @@
       const tabs = getCatalogTabs();
       const tabNameMap = Object.fromEntries(tabs.map(t => [t.id, t.name]));
       const grid = document.getElementById('productGrid'), q = document.getElementById('searchInput').value.trim().toLowerCase(), cat = document.getElementById('categoryFilter').value;
-      currentFilteredList = products.filter(p => {
+      const baseList = (activeCatalogTab !== '__master__' && activeCatalogTab !== '__none__')
+        ? getProductsForTabOrdered(activeCatalogTab, isAdminUnlocked)
+        : products;
+      currentFilteredList = baseList.filter(p => {
         if (!isAdminUnlocked && p.included === false) return false;
         if (activeCatalogTab === '__none__') return false;
-        if (activeCatalogTab !== '__master__') {
-          if (!Array.isArray(p.tabIds) || !p.tabIds.includes(activeCatalogTab)) return false;
-        }
         if (q && !(p.name + ' ' + p.unit + ' ' + p.category).toLowerCase().includes(q)) return false;
         if (cat !== 'ALL' && (p.category || '') !== cat) return false;
         return true;
@@ -4862,20 +5324,16 @@
       const dateChanged = Boolean(existingOrd && existingOrd.date && existingOrd.date !== dateStr);
       const invoiceNo = (existingOrd && existingOrd.invoiceNo && !dateChanged) ? existingOrd.invoiceNo : await allocateNextInvoiceNo(dateStr);
       const srcMeta = getSyncSourceMeta();
-      const order = {
+      const order = applyAuditMetadata({
         id: currentEditingOrderId || makeUniqueRecordId('ord'),
         invoiceNo,
         date: dateStr,
-        createdAt: existingOrd ? existingOrd.createdAt : Date.now(),
-        updatedAt: Date.now(),
-        sourceRole: existingOrd?.sourceRole || srcMeta.sourceRole,
-        sourceId: existingOrd?.sourceId || srcMeta.sourceId,
         shopName, shopArea, shopPhone,
         bookerId: existingOrd ? (existingOrd.bookerId || bk.id) : bk.id,
         bookerName: existingOrd ? (existingOrd.bookerName || bk.name) : bk.name,
         bookerDesignation: existingOrd ? (existingOrd.bookerDesignation || bk.designation || '') : (bk.designation || ''),
         paymentType, billDiscount: bDisc, items, grossTotal: t.gross, itemDiscountTotal: t.itemDisc, totalDiscount: t.totalDisc, netTotal: t.net
-      };
+      }, existingOrd);
       order.pendingSync = Boolean(getCloudUrl());
       await dbPut('orders', order); saveShopDirectoryEntry(shopName, shopArea, shopPhone);
       if (dateChanged) {
@@ -4929,19 +5387,7 @@
         const delIds = new Set(getPendingDeletes().orders.map(x => x.id));
         let merged = 0;
         for (const co of Object.values(cloudMap)) {
-          if (!co || !co.id || delIds.has(co.id)) continue;
-          const loc = localById[co.id];
-          if (!loc) {
-            await dbPut('orders', { ...co, pendingSync: false });
-            merged++;
-          } else if (!loc.pendingSync) {
-            const cTs = Number(co.updatedAt || co.createdAt || 0);
-            const lTs = Number(loc.updatedAt || loc.createdAt || 0);
-            if (cTs > lTs) {
-              await dbPut('orders', { ...co, pendingSync: false });
-              merged++;
-            }
-          }
+          if (await mergeCloudRecordIfNewer('orders', co, localById, delIds)) merged++;
         }
         syncedDatesSession.add('orders:' + dateStr);
         return merged;
@@ -5016,19 +5462,7 @@
         const delIds = new Set(pendDels.map(x => x.id));
         let merged = 0;
         for (const co of Object.values(cloudMap)) {
-          if (!co || !co.id || delIds.has(co.id)) continue;
-          const loc = localById[co.id];
-          if (!loc) {
-            await dbPut(storeName, { ...co, pendingSync: false });
-            merged++;
-          } else if (!loc.pendingSync) {
-            const cTs = Number(co.updatedAt || co.createdAt || 0);
-            const lTs = Number(loc.updatedAt || loc.createdAt || 0);
-            if (cTs > lTs) {
-              await dbPut(storeName, { ...co, pendingSync: false });
-              merged++;
-            }
-          }
+          if (await mergeCloudRecordIfNewer(storeName, co, localById, delIds)) merged++;
         }
         syncedDatesSession.add(`${cloudRoot}:${dateStr}`);
         return merged;
@@ -5337,16 +5771,19 @@
       try {
         const tree = await cloudRequest('hisab');
         if (tree && typeof tree === 'object') {
+          const allLocalHisab = await dbGetAll('hisab');
+          const localById = {};
+          for (const lh of (allLocalHisab || [])) { if (lh && lh.id) localById[lh.id] = lh; }
           const neededOrderDates = new Set();
           for (const [dateKey, dateMap] of Object.entries(tree)) {
             if (!dateMap || typeof dateMap !== 'object') continue;
             syncedDatesSession.add('hisab:' + dateKey);
             for (const entry of Object.values(dateMap)) {
-              if (entry && entry.id) {
-                const normalized = { ...entry, date: entry.orderDate || entry.date || dateKey, pendingSync: false };
-                await dbPut('hisab', normalized);
-                if (Number(normalized.pendingAmount || 0) > 0 && normalized.orderDate) neededOrderDates.add(normalized.orderDate);
-              }
+              if (!entry || !entry.id) continue;
+              const normalizedDate = entry.orderDate || entry.date || dateKey;
+              await mergeCloudRecordIfNewer('hisab', entry, localById, null, (x) => ({ ...x, date: normalizedDate, pendingSync: false }));
+              const cur = localById[entry.id];
+              if (cur && Number(cur.pendingAmount || 0) > 0 && cur.orderDate) neededOrderDates.add(cur.orderDate);
             }
           }
           const localOrders = await dbGetAll('orders');
@@ -5698,8 +6135,7 @@
       const locked = opts.locked !== undefined ? Boolean(opts.locked) : Boolean(existing?.locked);
       const unlockReason = String(opts.unlockReason !== undefined ? opts.unlockReason : (existing?.unlockReason || '')).slice(0, 120);
 
-      const srcMeta = getSyncSourceMeta();
-      const synthetic = {
+      const synthetic = applyAuditMetadata({
         id: order.id,
         orderId: order.id,
         orderDate: order.date,
@@ -5709,8 +6145,8 @@
         shopArea: order.shopArea || '',
         bookerId: existing?.bookerId || order.bookerId || 'admin',
         bookerName: order.bookerName || 'Admin',
-        sourceRole: existing?.sourceRole || order.sourceRole || srcMeta.sourceRole,
-        sourceId: existing?.sourceId || order.sourceId || srcMeta.sourceId,
+        sourceRole: existing?.sourceRole || order.sourceRole,
+        sourceId: existing?.sourceId || order.sourceId,
         bookedTotal,
         shopClosed,
         returnReason,
@@ -5724,10 +6160,8 @@
         paymentHistory: nextHistory,
         locked,
         unlockReason,
-        createdAt: existing ? existing.createdAt : Date.now(),
-        updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
-      };
+      }, existing || order);
       synthetic.netProfit = calcOrderProfitMetrics(order, synthetic).profit;
       await dbPut('hisab', synthetic);
       hisabMapById[order.id] = synthetic;
@@ -6023,12 +6457,16 @@
       const cashVal = isNaN(cashRaw) ? Math.min(m.netSupply, row.cashCollected) : Math.min(m.netSupply, Math.max(0, Math.round(cashRaw)));
       const note = (document.getElementById('hvEditNote')?.value || '').trim();
 
+      const srcMeta = getSyncSourceMeta();
       order.items = m.items;
       order.billDiscount = m.billDiscount;
       order.grossTotal = m.t.gross;
       order.itemDiscountTotal = m.t.itemDisc;
       order.totalDiscount = m.t.totalDisc;
       order.netTotal = m.t.net;
+      if (!order.createdBy) { order.createdBy = order.sourceId || srcMeta.sourceId; order.createdByName = order.bookerName || srcMeta.sourceName; }
+      order.updatedBy = srcMeta.sourceId;
+      order.updatedByName = srcMeta.sourceName;
       order.updatedAt = Date.now();
       order.pendingSync = Boolean(getCloudUrl());
       await dbPut('orders', order);
@@ -6415,15 +6853,11 @@
       if (existing && existing.date !== dateStr && getCloudUrl()) {
         queuePendingDelete('expenses', { date: existing.date, id: existing.id });
       }
-      const srcMeta = getSyncSourceMeta();
-      const entry = {
+      const entry = applyAuditMetadata({
         id: editId || makeUniqueRecordId('exp'),
         date: dateStr, category, description, amount,
-        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
-        sourceId: existing?.sourceId || srcMeta.sourceId,
-        createdAt: existing ? existing.createdAt : Date.now(), updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
-      };
+      }, existing);
       await dbPut('expenses', entry);
       resetExpenseForm();
       await loadExpensesRange(false);
@@ -6542,6 +6976,28 @@
       });
       return formatCounterInvCode(maxSeq + 1, dateStr);
     }
+    async function assignMissingCounterInvoiceNumbers(list, dateStr) {
+      const sorted = [...list].sort((a, b) => ((Number(a.createdAt) || 0) - (Number(b.createdAt) || 0)) || String(a.id || '').localeCompare(String(b.id || '')));
+      const usedSeq = new Set();
+      sorted.forEach(inv => {
+        const s = extractCounterInvSeqNum(inv.invoiceNo);
+        if (s > 0 && !usedSeq.has(s)) {
+          usedSeq.add(s);
+        } else if (s > 0 && usedSeq.has(s)) {
+          inv.invoiceNo = '';
+        }
+      });
+      let nextSeq = 1;
+      for (const inv of sorted) {
+        if (!inv.invoiceNo) {
+          while (usedSeq.has(nextSeq)) nextSeq++;
+          inv.invoiceNo = formatCounterInvCode(nextSeq, inv.date || dateStr);
+          usedSeq.add(nextSeq);
+          try { await dbPut('counterInvoices', inv); } catch (_) {}
+        }
+      }
+      return sorted;
+    }
 
     async function openCounterSaleModal(initialTab = 'bill') {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
@@ -6608,6 +7064,16 @@
         dbGetAll('counterInvoices'),
         dbGetAll('counterLedger')
       ]);
+      const csByDate = {};
+      for (const inv of (invs || [])) {
+        if (!inv || !inv.id) continue;
+        const d = inv.date || getTodayDateStr();
+        if (!csByDate[d]) csByDate[d] = [];
+        csByDate[d].push(inv);
+      }
+      for (const [d, grp] of Object.entries(csByDate)) {
+        await assignMissingCounterInvoiceNumbers(grp, d);
+      }
       csCustomers = (custs || []).filter(c => c && c.id).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       csAllInvoices = (invs || []).filter(i => i && i.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
       csAllLedger = (ledg || []).filter(l => l && l.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
@@ -7052,8 +7518,7 @@
       });
       origGross = Math.round(origGross);
       const returnTotal = Math.max(0, origGross - m.grossTotal);
-      const srcMeta = getSyncSourceMeta();
-      const inv = {
+      const inv = applyAuditMetadata({
         id: editId || makeUniqueRecordId('cs'),
         invoiceNo,
         date: dateStr,
@@ -7074,12 +7539,8 @@
         profit: m.profit,
         paidAmount: m.paidAmount,
         balanceDue: m.balanceDue,
-        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
-        sourceId: existing?.sourceId || srcMeta.sourceId,
-        createdAt: existing ? existing.createdAt : Date.now(),
-        updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
-      };
+      }, existing);
       await dbPut('counterInvoices', inv);
       if (dateChanged && getCloudUrl()) queuePendingDelete('counterInvoices', { date: existing.date, id: existing.id });
       const fEl = document.getElementById('csInvFromDate'), tEl = document.getElementById('csInvToDate');
@@ -7123,19 +7584,14 @@
       const name = document.getElementById('csCustName').value.trim();
       if (!name) return;
       const existing = editId ? csCustomers.find(c => c.id === editId) : null;
-      const srcMeta = getSyncSourceMeta();
-      const cust = {
+      const cust = applyAuditMetadata({
         id: editId || makeUniqueRecordId('cc'),
         name,
         phone: document.getElementById('csCustPhone').value.trim(),
         area: document.getElementById('csCustArea').value.trim(),
         openingBalance: Math.round(parseFloat(document.getElementById('csCustOpening').value) || 0),
-        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
-        sourceId: existing?.sourceId || srcMeta.sourceId,
-        createdAt: existing ? existing.createdAt : Date.now(),
-        updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
-      };
+      }, existing);
       await dbPut('counterCustomers', cust);
       if (getCloudUrl()) queuePendingCounterCustomerId(cust.id);
       closeModal('counterCustomerModal');
@@ -7271,8 +7727,7 @@
         queuePendingDelete('counterLedger', { date: existing.date, id: existing.id });
       }
       const cust = csCustomers.find(c => c.id === csKhataCustId);
-      const srcMeta = getSyncSourceMeta();
-      const entry = {
+      const entry = applyAuditMetadata({
         id: editId || makeUniqueRecordId('clg'),
         customerId: csKhataCustId,
         customerName: cust ? cust.name : (csKhataCustId === 'walkin' ? 'Walk-in / Cash Customer' : 'Customer'),
@@ -7280,12 +7735,8 @@
         type,
         amount,
         note: note || (type === 'in' ? 'Cash Received (Vasooli)' : 'Cash Paid Out'),
-        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
-        sourceId: existing?.sourceId || srcMeta.sourceId,
-        createdAt: existing ? existing.createdAt : Date.now(),
-        updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
-      };
+      }, existing);
       await dbPut('counterLedger', entry);
       resetCounterLedgerForm();
       switchCustomerKhataSubTab('khata');
@@ -7570,7 +8021,7 @@
       const paidAmount = Math.max(0, Number(inv.paidAmount || 0));
       const balanceDue = Math.max(0, netTotal - paidAmount);
       const profit = netTotal - newCost;
-      const updatedInv = {
+      const updatedInv = applyAuditMetadata({
         ...inv,
         items: updatedItems,
         originalGrossTotal: origGross,
@@ -7583,9 +8034,8 @@
         profit,
         paidAmount,
         balanceDue,
-        updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
-      };
+      }, inv);
       await dbPut('counterInvoices', updatedInv);
       csReturnTargetInvId = '';
       closeModal('csReturnModal');
@@ -8190,8 +8640,7 @@
       const totalAmount = (!isNaN(totalRaw) && totalRaw >= 0) ? Math.round(totalRaw * 100) / 100 : Math.round(qty * ratePerUnit * 100) / 100;
       const hasCloud = Boolean(getCloudUrl());
       const nowTs = Date.now();
-      const srcMeta = getSyncSourceMeta();
-      const entry = {
+      const entry = applyAuditMetadata({
         id: makeUniqueRecordId('pur'),
         productId: p.id,
         productName: p.name,
@@ -8202,11 +8651,8 @@
         ratePerUnit,
         totalAmount,
         note,
-        sourceRole: srcMeta.sourceRole,
-        sourceId: srcMeta.sourceId,
-        createdAt: nowTs,
         pendingSync: hasCloud
-      };
+      }, null);
       await dbPut('purchaseHistory', entry);
 
       // Update Master product's purchasePrice for FUTURE invoices ONLY (never alter past saved invoices)
@@ -9692,9 +10138,10 @@
       const idSet = new Set(checkedIds);
       const seen = new Set();
       const out = [];
-      for (const p of products) {
-        if (p.included === false || seen.has(p.id)) continue;
-        if (Array.isArray(p.tabIds) && p.tabIds.some(tid => idSet.has(tid))) {
+      for (const t of getCatalogTabs()) {
+        if (!idSet.has(t.id)) continue;
+        for (const p of getProductsForTabOrdered(t.id, false)) {
+          if (seen.has(p.id)) continue;
           seen.add(p.id);
           out.push(p);
         }
@@ -10365,9 +10812,14 @@
 
     async function openSettingsModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const isMainAdm = isMainAdminAccount();
       document.getElementById('setCloudUrl').value = settings.cloudUrl || DEFAULT_CLOUD_URL;
-      document.getElementById('setAdminId').value = settings.adminId || DEFAULT_ADMIN_ID;
-      document.getElementById('setAdminPin').value = settings.adminPin || DEFAULT_ADMIN_PASS;
+      const admIdEl = document.getElementById('setAdminId'), admPinEl = document.getElementById('setAdminPin'), admNote = document.getElementById('adminCredProtectNote');
+      admIdEl.value = settings.adminId || DEFAULT_ADMIN_ID;
+      admPinEl.value = settings.adminPin || DEFAULT_ADMIN_PASS;
+      admIdEl.disabled = !isMainAdm;
+      admPinEl.disabled = !isMainAdm;
+      if (admNote) admNote.style.display = isMainAdm ? 'none' : 'block';
       document.getElementById('setBizName').value = settings.bizName;
       document.getElementById('setCity').value = settings.city || ''; document.getElementById('setPhone').value = settings.phone || '';
       document.getElementById('setCurrency').value = settings.currency || 'Rs.'; document.getElementById('setThemeColor').value = settings.themeColor || '#04153d';
@@ -10381,10 +10833,11 @@
     async function saveSettings(e) {
       e.preventDefault();
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const isMainAdm = isMainAdminAccount();
       const newId = document.getElementById('setAdminId').value.trim(), newPin = document.getElementById('setAdminPin').value.trim();
-      if (!newId || !newPin) { alert('Admin ID aur Password zaroori hai!'); return; }
+      if (isMainAdm && (!newId || !newPin)) { alert('Admin ID aur Password zaroori hai!'); return; }
       settings.cloudUrl = cleanCloudUrl(document.getElementById('setCloudUrl').value || DEFAULT_CLOUD_URL);
-      settings.adminId = newId; settings.adminPin = newPin;
+      if (isMainAdm) { settings.adminId = newId; settings.adminPin = newPin; }
       settings.bizName = document.getElementById('setBizName').value.trim(); settings.city = document.getElementById('setCity').value.trim(); settings.phone = document.getElementById('setPhone').value.trim();
       settings.currency = document.getElementById('setCurrency').value.trim() || 'Rs.'; settings.themeColor = document.getElementById('setThemeColor').value;
       settings.offerTitle = document.getElementById('setOfferTitle').value.trim() || 'WHOLESALE CATALOGUE'; settings.footerNote = document.getElementById('setFooter').value.trim(); settings.logo = tempLogoImage;
