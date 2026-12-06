@@ -1670,6 +1670,11 @@
           <div class="summary-tile" style="background:#fef9c3; border-color:#facc15;"><span>Total Expenses</span><strong id="arExpTotal" style="color:#a16207;">Rs. 0</strong></div>
         </div>
 
+        <div class="summary-tile" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:0.76rem; font-weight:800; color:#334155;">📦 Total Combined Stock (Sold)</span>
+          <strong id="arCombStock" style="color:#04153d; font-size:0.9rem; font-weight:900;">0 Pcs (Cat: 0 • Counter: 0)</strong>
+        </div>
+
         <div class="summary-tile" style="background:#04153d; border:2px solid #22c55e; border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <span style="color:#86efac; font-size:0.74rem; font-weight:800;">FINAL NET PROFIT (All Sales - Expenses)</span>
@@ -1679,23 +1684,23 @@
         </div>
 
         <div class="ar-section-card">
-          <div class="ar-section-head"><span>📦 1. Catalogue Booking Sales</span><span id="arCatBillsLbl" class="inv-code-badge">0 Bills</span></div>
+          <div class="ar-section-head"><span>📦 1. Catalogue Booking Sales</span><div style="display:flex;gap:5px;align-items:center;"><span id="arCatStockBadge" class="inv-code-badge" style="background:#dcfce7;color:#15803d;">0 Pcs</span><span id="arCatBillsLbl" class="inv-code-badge">0 Bills</span></div></div>
           <div class="ar-kpi-3">
             <div class="hisab-mini-box"><span>Net Supply</span><strong id="arCatNet" style="color:#1d4ed8;">Rs. 0</strong></div>
             <div class="hisab-mini-box"><span>Cost</span><strong id="arCatCost" style="color:#b91c1c;">Rs. 0</strong></div>
             <div class="hisab-mini-box" style="background:#f0fdf4; border-color:#86efac;"><span>Profit</span><strong id="arCatProfit" style="color:#15803d;">Rs. 0</strong></div>
           </div>
-          <div style="font-size:0.72rem; color:#64748b;" id="arCatExtraLbl">Supply: Rs. 0 • Return: Rs. 0</div>
+          <div style="font-size:0.72rem; color:#64748b;" id="arCatExtraLbl">Supply: Rs. 0 • Return: Rs. 0 • Stock: 0 Pcs</div>
         </div>
 
         <div class="ar-section-card">
-          <div class="ar-section-head"><span>🧾 2. Counter Sale (Separate)</span><span id="arCsBillsLbl" class="inv-code-badge">0 Bills</span></div>
+          <div class="ar-section-head"><span>🧾 2. Counter Sale (Separate)</span><div style="display:flex;gap:5px;align-items:center;"><span id="arCsStockBadge" class="inv-code-badge" style="background:#dcfce7;color:#15803d;">0 Pcs</span><span id="arCsBillsLbl" class="inv-code-badge">0 Bills</span></div></div>
           <div class="ar-kpi-3">
             <div class="hisab-mini-box"><span>Net Sale</span><strong id="arCsNet" style="color:#1d4ed8;">Rs. 0</strong></div>
             <div class="hisab-mini-box"><span>Cost</span><strong id="arCsCost" style="color:#b91c1c;">Rs. 0</strong></div>
             <div class="hisab-mini-box" style="background:#f0fdf4; border-color:#86efac;"><span>Profit</span><strong id="arCsProfit" style="color:#15803d;">Rs. 0</strong></div>
           </div>
-          <div style="font-size:0.72rem; color:#64748b;" id="arCsExtraLbl">Cash Received: Rs. 0 • Due: Rs. 0</div>
+          <div style="font-size:0.72rem; color:#64748b;" id="arCsExtraLbl">Cash Received: Rs. 0 • Due: Rs. 0 • Stock: 0 Pcs</div>
         </div>
 
         <div class="ar-section-card">
@@ -1703,9 +1708,14 @@
           <div style="font-size:0.78rem; color:#475569;" id="arExpBreakdownLbl">Is date range mein total expenses: Rs. 0</div>
         </div>
 
+        <div class="ar-section-card">
+          <div class="ar-section-head"><span>📊 4. Stock Summary (Catalogue vs Counter)</span><span id="arStockSkuCountLbl" class="inv-code-badge">0 SKUs</span></div>
+          <div id="arStockListBox" style="max-height:240px; overflow-y:auto; font-size:0.75rem;"></div>
+        </div>
+
         <div class="ops-actions-row">
-          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportAllReportPDF()">📕 Save PDF</button>
-          <button type="button" class="btn btn-gold btn-sm" onclick="printAllReport()">🖨️ Print</button>
+          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportAllReportPDF()">📕 Save PDF (3 Pages)</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printAllReport()">🖨️ Print (3 Pages)</button>
           <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareAllReportWA()">📲 WhatsApp</button>
         </div>
       </div>
@@ -7509,8 +7519,31 @@
       const hisabMap = {};
       (allHisab || []).forEach(h => { if (h && h.id) hisabMap[h.id] = h; });
 
+      const skuMap = {};
+      const getSkuRow = (prodId, name, unit) => {
+        const key = prodId || String(name || 'Unknown').trim();
+        if (!skuMap[key]) {
+          skuMap[key] = {
+            key,
+            name: name || 'Item',
+            unit: unit || '',
+            catQty: 0,
+            catFree: 0,
+            catRetQty: 0,
+            catSale: 0,
+            catCost: 0,
+            csQty: 0,
+            csSale: 0,
+            csCost: 0,
+            csProfit: 0
+          };
+        }
+        return skuMap[key];
+      };
+
       const catOrders = (allOrders || []).filter(o => o && dateSet.has(o.date));
       let catBooked = 0, catReturn = 0, catNet = 0, catCost = 0, catProfit = 0;
+      let catStockPaidQty = 0, catStockFreeQty = 0;
       catOrders.forEach(o => {
         const h = hisabMap[o.id] || null;
         const pm = calcOrderProfitMetrics(o, h);
@@ -7521,17 +7554,84 @@
         catNet += pm.revenue;
         catCost += pm.cost;
         catProfit += pm.profit;
+
+        const retQtyMap = {};
+        if (h && !h.shopClosed) {
+          for (const r of (h.returnItems || [])) {
+            if (r && r.productId) retQtyMap[r.productId] = (retQtyMap[r.productId] || 0) + (Number(r.qty) || 0);
+          }
+        }
+        const items = o.items || [];
+        const allClosed = Boolean(h && h.shopClosed);
+        let origSum = 0, keptSum = 0;
+        if (!allClosed) {
+          items.forEach(it => {
+            const oq = Math.max(0, Number(it.qty) || 0);
+            const rq = Math.min(oq, Math.max(0, Number(retQtyMap[it.productId] || 0)));
+            origSum += oq;
+            keptSum += Math.max(0, oq - rq);
+          });
+        }
+        const fullReturned = allClosed || (origSum > 0 && keptSum === 0);
+        items.forEach(it => {
+          const origQ = Math.max(0, Number(it.qty) || 0);
+          const freeQ = Math.max(0, Number(it.freeQty) || 0);
+          const retQ = fullReturned ? origQ : Math.min(origQ, Math.max(0, Number(retQtyMap[it.productId] || 0)));
+          const keptQ = fullReturned ? 0 : Math.max(0, origQ - retQ);
+          const keptFree = fullReturned ? 0 : freeQ;
+          const unitRate = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
+          const itemCost = keptQ * getProductUnitCost(it);
+          const row = getSkuRow(it.productId, it.name, it.unit);
+          row.catQty += keptQ;
+          row.catFree += keptFree;
+          row.catRetQty += retQ;
+          row.catSale += keptQ * unitRate;
+          row.catCost += itemCost;
+          catStockPaidQty += keptQ;
+          catStockFreeQty += keptFree;
+        });
       });
 
       const csInvs = (allCsInv || []).filter(i => i && dateSet.has(i.date));
       let csNet = 0, csCost = 0, csProfit = 0, csPaid = 0, csDue = 0;
+      let csStockQty = 0;
       csInvs.forEach(inv => {
         csNet += Number(inv.netTotal || 0);
         csCost += Number(inv.totalCost || 0);
         csProfit += Number(inv.profit || 0);
         csPaid += Number(inv.paidAmount || 0);
         csDue += Number(inv.balanceDue || 0);
+        (inv.items || []).forEach(it => {
+          const q = Math.max(0, Number(it.qty) || 0);
+          const sr = Math.max(0, Number(it.saleRate) || 0);
+          const pr = Math.max(0, Number(it.purchaseRate !== undefined && it.purchaseRate !== '' ? it.purchaseRate : getProductUnitCost(it)) || 0);
+          const lineSale = Number(it.lineTotal ?? (q * sr)) || 0;
+          const lineCost = q * pr;
+          const row = getSkuRow(it.productId, it.name, it.unit);
+          row.csQty += q;
+          row.csSale += lineSale;
+          row.csCost += lineCost;
+          row.csProfit += (lineSale - lineCost);
+          csStockQty += q;
+        });
       });
+
+      const skuRows = Object.values(skuMap).map(r => {
+        const catTotal = Math.round((r.catQty + r.catFree) * 100) / 100;
+        const csQty = Math.round(r.csQty * 100) / 100;
+        const totalStock = Math.round((catTotal + csQty) * 100) / 100;
+        return {
+          ...r,
+          catTotal,
+          csQty,
+          totalStock,
+          combSale: Math.round(r.catSale + r.csSale),
+          combCost: Math.round(r.catCost + r.csCost)
+        };
+      }).sort((a, b) => b.totalStock - a.totalStock || a.name.localeCompare(b.name));
+
+      const catStockQty = Math.round((catStockPaidQty + catStockFreeQty) * 100) / 100;
+      const combStockQty = Math.round((catStockQty + csStockQty) * 100) / 100;
 
       const expEntries = (allExpenses || []).filter(x => x && dateSet.has(x.date));
       const expTotal = expEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
@@ -7545,8 +7645,14 @@
         rangeLbl: getRangeLabel(fromStr, toStr),
         catCount: catOrders.length, catBooked: Math.round(catBooked), catReturn: Math.round(catReturn),
         catNet: Math.round(catNet), catCost: Math.round(catCost), catProfit: Math.round(catProfit),
+        catStockPaidQty: Math.round(catStockPaidQty * 100) / 100,
+        catStockFreeQty: Math.round(catStockFreeQty * 100) / 100,
+        catStockQty,
         csCount: csInvs.length, csNet: Math.round(csNet), csCost: Math.round(csCost),
         csProfit: Math.round(csProfit), csPaid: Math.round(csPaid), csDue: Math.round(csDue),
+        csStockQty: Math.round(csStockQty * 100) / 100,
+        combStockQty,
+        skuRows,
         expCount: expEntries.length, expTotal: Math.round(expTotal),
         combSale, combCost, combGrossProfit, finalNetProfit
       };
@@ -7556,98 +7662,375 @@
     function renderAllReportUI() {
       const d = arSummaryData; if (!d) return;
       const cur = escapeHtml(settings.currency || 'Rs.');
-      document.getElementById('arRangeMetaLbl').textContent = `Period: ${d.rangeLbl} • Total Bills: ${d.catCount + d.csCount}`;
+      document.getElementById('arRangeMetaLbl').textContent = `Period: ${d.rangeLbl} • Bills: ${d.catCount + d.csCount} • Stock: ${d.combStockQty} Pcs`;
       document.getElementById('arCombSale').textContent = `${cur} ${formatPrice(d.combSale)}`;
       document.getElementById('arCombCost').textContent = `${cur} ${formatPrice(d.combCost)}`;
       const gpEl = document.getElementById('arCombGrossProfit');
       if (gpEl) { gpEl.textContent = `${cur} ${formatPrice(d.combGrossProfit)}`; gpEl.style.color = d.combGrossProfit < 0 ? '#dc2626' : '#15803d'; }
       document.getElementById('arExpTotal').textContent = `${cur} ${formatPrice(d.expTotal)}`;
+      const csEl = document.getElementById('arCombStock');
+      if (csEl) csEl.textContent = `${d.combStockQty} Pcs (Cat: ${d.catStockQty} • Counter: ${d.csStockQty})`;
       const fnEl = document.getElementById('arFinalNetProfit');
       if (fnEl) { fnEl.textContent = `${cur} ${formatPrice(d.finalNetProfit)}`; fnEl.style.color = d.finalNetProfit < 0 ? '#fca5a5' : '#ffffff'; }
       document.getElementById('arNetProfitSub').textContent = `Catalogue (${cur} ${formatPrice(d.catProfit)}) + Counter (${cur} ${formatPrice(d.csProfit)}) - Exp (${cur} ${formatPrice(d.expTotal)})`;
 
       document.getElementById('arCatBillsLbl').textContent = `${d.catCount} Bills`;
+      const catStkBdg = document.getElementById('arCatStockBadge');
+      if (catStkBdg) catStkBdg.textContent = `${d.catStockQty} Pcs`;
       document.getElementById('arCatNet').textContent = `${cur} ${formatPrice(d.catNet)}`;
       document.getElementById('arCatCost').textContent = `${cur} ${formatPrice(d.catCost)}`;
       const cpEl = document.getElementById('arCatProfit');
       if (cpEl) { cpEl.textContent = `${cur} ${formatPrice(d.catProfit)}`; cpEl.style.color = d.catProfit < 0 ? '#dc2626' : '#15803d'; }
-      document.getElementById('arCatExtraLbl').textContent = `Supply: ${cur} ${formatPrice(d.catBooked)} • Return: ${cur} ${formatPrice(d.catReturn)}`;
+      document.getElementById('arCatExtraLbl').textContent = `Supply: ${cur} ${formatPrice(d.catBooked)} • Return: ${cur} ${formatPrice(d.catReturn)} • Stock: ${d.catStockPaidQty}${d.catStockFreeQty > 0 ? ' + ' + d.catStockFreeQty + ' Free' : ''} = ${d.catStockQty} Pcs`;
 
       document.getElementById('arCsBillsLbl').textContent = `${d.csCount} Bills`;
+      const csStkBdg = document.getElementById('arCsStockBadge');
+      if (csStkBdg) csStkBdg.textContent = `${d.csStockQty} Pcs`;
       document.getElementById('arCsNet').textContent = `${cur} ${formatPrice(d.csNet)}`;
       document.getElementById('arCsCost').textContent = `${cur} ${formatPrice(d.csCost)}`;
       const cspEl = document.getElementById('arCsProfit');
       if (cspEl) { cspEl.textContent = `${cur} ${formatPrice(d.csProfit)}`; cspEl.style.color = d.csProfit < 0 ? '#dc2626' : '#15803d'; }
-      document.getElementById('arCsExtraLbl').textContent = `Cash Paid: ${cur} ${formatPrice(d.csPaid)} • Due: ${cur} ${formatPrice(d.csDue)}`;
+      document.getElementById('arCsExtraLbl').textContent = `Cash Paid: ${cur} ${formatPrice(d.csPaid)} • Due: ${cur} ${formatPrice(d.csDue)} • Stock: ${d.csStockQty} Pcs`;
 
       document.getElementById('arExpCountLbl').textContent = `${d.expCount} Entries`;
       document.getElementById('arExpBreakdownLbl').textContent = `Is period mein total expenses: ${cur} ${formatPrice(d.expTotal)}`;
+
+      const skuCntEl = document.getElementById('arStockSkuCountLbl');
+      const skuBox = document.getElementById('arStockListBox');
+      const rows = d.skuRows || [];
+      if (skuCntEl) skuCntEl.textContent = `${rows.length} SKUs`;
+      if (skuBox) {
+        if (!rows.length) {
+          skuBox.innerHTML = '<p style="text-align:center;color:#64748b;padding:12px;">Is date range mein koi stock entry nahi hai.</p>';
+        } else {
+          const bodyHtml = rows.map(r => `
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:5px 4px; font-weight:700; color:#0f172a;">${escapeHtml(r.name)}${r.unit ? `<div style="font-size:0.65rem;color:#64748b;font-weight:500;">${escapeHtml(r.unit)}</div>` : ''}</td>
+              <td style="padding:5px 4px; text-align:center; color:#1d4ed8; font-weight:700;">${r.catTotal || 0}${r.catFree > 0 ? `<div style="font-size:0.62rem;color:#475569;">(${r.catQty}+${r.catFree}F)</div>` : ''}</td>
+              <td style="padding:5px 4px; text-align:center; color:#7c3aed; font-weight:700;">${r.csQty || 0}</td>
+              <td style="padding:5px 4px; text-align:center; color:#15803d; font-weight:900;">${r.totalStock}</td>
+            </tr>`).join('');
+          skuBox.innerHTML = `
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr style="background:#f1f5f9; color:#334155; font-size:0.71rem; border-bottom:1.5px solid #cbd5e1;">
+                  <th style="padding:6px 4px; text-align:left;">Product / SKU</th>
+                  <th style="padding:6px 4px; text-align:center;">Cat Qty</th>
+                  <th style="padding:6px 4px; text-align:center;">Counter</th>
+                  <th style="padding:6px 4px; text-align:center;">Total</th>
+                </tr>
+              </thead>
+              <tbody>${bodyHtml}</tbody>
+              <tfoot>
+                <tr style="background:#dcfce7; font-weight:900; color:#14532d; border-top:1.5px solid #86efac;">
+                  <td style="padding:6px 4px;">TOTAL STOCK</td>
+                  <td style="padding:6px 4px; text-align:center;">${d.catStockQty}</td>
+                  <td style="padding:6px 4px; text-align:center;">${d.csStockQty}</td>
+                  <td style="padding:6px 4px; text-align:center;">${d.combStockQty}</td>
+                </tr>
+              </tfoot>
+            </table>`;
+        }
+      }
     }
 
     async function exportAllReportPDF() {
       if (!arSummaryData) return;
       const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
       const d = arSummaryData, cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
-      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - ALL REPORT`, 10, 10.5);
-      doc.setFontSize(9); doc.text(`Period: ${d.rangeLbl}  |  Combined Catalogue + Counter Sale`, 10, 19);
+      const rows = d.skuRows || [];
 
-      let y = 36;
-      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 8, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(9);
-      doc.text('Category', 13, y + 5.5); doc.text('Bills', 84, y + 5.5, { align: 'center' }); doc.text('Net Sale', 120, y + 5.5, { align: 'right' }); doc.text('Cost', 158, y + 5.5, { align: 'right' }); doc.text('Profit', 197, y + 5.5, { align: 'right' });
-      y += 12; doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
-      const rows = [
-        ['1. Catalogue Bookings', d.catCount, d.catNet, d.catCost, d.catProfit],
-        ['2. Counter Sale (Separate)', d.csCount, d.csNet, d.csCost, d.csProfit]
+      // ---- PAGE 1: CATALOGUE BOOKING STOCK & SALES ----
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${bizUpper} - 1. CATALOGUE BOOKING STOCK & SALES`, 10, 10.5);
+      doc.setFontSize(9); doc.text(`Page 1/3  |  Period: ${d.rangeLbl}  |  Bills: ${d.catCount}  |  Stock: ${d.catStockQty} Pcs`, 10, 19);
+
+      let y = 34;
+      doc.setFillColor(240, 253, 244); doc.setDrawColor(134, 239, 172); doc.roundedRect(10, y, 190, 15, 2, 2, 'FD');
+      doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(`Net Supply: ${cur} ${formatPrice(d.catNet)}`, 14, y + 6);
+      doc.text(`Cost: ${cur} ${formatPrice(d.catCost)}`, 78, y + 6);
+      doc.setTextColor(21, 128, 61); doc.text(`Profit: ${cur} ${formatPrice(d.catProfit)}`, 196, y + 6, { align: 'right' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2); doc.setTextColor(71, 85, 105);
+      doc.text(`Supply: ${cur} ${formatPrice(d.catBooked)}  |  Return: ${cur} ${formatPrice(d.catReturn)}  |  Stock: ${d.catStockPaidQty} + ${d.catStockFreeQty} Free = ${d.catStockQty} Pcs`, 14, y + 12);
+
+      y += 20;
+      const drawCatHead = (topY) => {
+        doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.5, 'F');
+        doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
+        doc.text('#', 13, topY + 5.2); doc.text('Product / SKU', 21, topY + 5.2); doc.text('Qty', 114, topY + 5.2, { align: 'center' }); doc.text('Free', 130, topY + 5.2, { align: 'center' }); doc.text('Total Stock', 152, topY + 5.2, { align: 'center' }); doc.text('Net Sale', 197, topY + 5.2, { align: 'right' });
+      };
+      drawCatHead(y); y += 11;
+      const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+      if (!catSkus.length) {
+        doc.setTextColor(100, 116, 139); doc.text('Is period mein Catalogue Booking ka koi stock nahi hai.', 105, y + 4, { align: 'center' }); y += 10;
+      } else {
+        catSkus.forEach((s, idx) => {
+          if (y > 274) { doc.addPage(); y = 16; drawCatHead(y); y += 11; doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); }
+          doc.setTextColor(15, 23, 42);
+          doc.text(String(idx + 1), 13, y);
+          doc.text(String(s.name || '').slice(0, 46), 21, y);
+          doc.text(String(s.catQty), 114, y, { align: 'center' });
+          doc.text(String(s.catFree), 130, y, { align: 'center' });
+          doc.setFont('helvetica', 'bold'); doc.text(String(s.catTotal), 152, y, { align: 'center' }); doc.setFont('helvetica', 'normal');
+          doc.text(`${cur} ${formatPrice(s.catSale)}`, 197, y, { align: 'right' });
+          doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.5;
+        });
+      }
+      if (y > 274) { doc.addPage(); y = 18; }
+      doc.setFillColor(r, g, b); doc.rect(10, y, 190, 9, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(`CATALOGUE TOTAL STOCK: ${d.catStockQty} Pcs (${d.catStockPaidQty} + ${d.catStockFreeQty} Free)`, 14, y + 6);
+      doc.text(`Net Supply: ${cur} ${formatPrice(d.catNet)}`, 196, y + 6, { align: 'right' });
+
+      // ---- PAGE 2: COUNTER SALE STOCK & SALES ----
+      doc.addPage();
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${bizUpper} - 2. COUNTER SALE STOCK & SALES`, 10, 10.5);
+      doc.setFontSize(9); doc.text(`Page 2/3  |  Period: ${d.rangeLbl}  |  Bills: ${d.csCount}  |  Stock: ${d.csStockQty} Pcs`, 10, 19);
+
+      y = 34;
+      doc.setFillColor(239, 246, 255); doc.setDrawColor(147, 197, 253); doc.roundedRect(10, y, 190, 15, 2, 2, 'FD');
+      doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(`Net Sale: ${cur} ${formatPrice(d.csNet)}`, 14, y + 6);
+      doc.text(`Cost: ${cur} ${formatPrice(d.csCost)}`, 78, y + 6);
+      doc.setTextColor(21, 128, 61); doc.text(`Profit: ${cur} ${formatPrice(d.csProfit)}`, 196, y + 6, { align: 'right' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2); doc.setTextColor(71, 85, 105);
+      doc.text(`Cash Paid: ${cur} ${formatPrice(d.csPaid)}  |  Balance Due: ${cur} ${formatPrice(d.csDue)}  |  Stock: ${d.csStockQty} Pcs`, 14, y + 12);
+
+      y += 20;
+      const drawCsHead = (topY) => {
+        doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.5, 'F');
+        doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
+        doc.text('#', 13, topY + 5.2); doc.text('Product / SKU', 21, topY + 5.2); doc.text('Counter Stock', 124, topY + 5.2, { align: 'center' }); doc.text('Sale', 162, topY + 5.2, { align: 'right' }); doc.text('Profit', 197, topY + 5.2, { align: 'right' });
+      };
+      drawCsHead(y); y += 11;
+      const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+      if (!csSkus.length) {
+        doc.setTextColor(100, 116, 139); doc.text('Is period mein Counter Sale ka koi stock nahi hai.', 105, y + 4, { align: 'center' }); y += 10;
+      } else {
+        csSkus.forEach((s, idx) => {
+          if (y > 274) { doc.addPage(); y = 16; drawCsHead(y); y += 11; doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); }
+          doc.setTextColor(15, 23, 42);
+          doc.text(String(idx + 1), 13, y);
+          doc.text(String(s.name || '').slice(0, 48), 21, y);
+          doc.setFont('helvetica', 'bold'); doc.text(String(s.csQty), 124, y, { align: 'center' }); doc.setFont('helvetica', 'normal');
+          doc.text(`${cur} ${formatPrice(s.csSale)}`, 162, y, { align: 'right' });
+          doc.setTextColor(21, 128, 61); doc.text(`${cur} ${formatPrice(s.csProfit)}`, 197, y, { align: 'right' });
+          doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.5;
+        });
+      }
+      if (y > 274) { doc.addPage(); y = 18; }
+      doc.setFillColor(r, g, b); doc.rect(10, y, 190, 9, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(`COUNTER TOTAL STOCK: ${d.csStockQty} Pcs`, 14, y + 6);
+      doc.text(`Net Sale: ${cur} ${formatPrice(d.csNet)}  |  Profit: ${cur} ${formatPrice(d.csProfit)}`, 196, y + 6, { align: 'right' });
+
+      // ---- PAGE 3: COMBINED ALL REPORT (STOCK + SALES + EXPENSES + FINAL PROFIT) ----
+      doc.addPage();
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${bizUpper} - 3. COMBINED ALL REPORT`, 10, 10.5);
+      doc.setFontSize(9); doc.text(`Page 3/3  |  Period: ${d.rangeLbl}  |  Total Stock: ${d.combStockQty} Pcs`, 10, 19);
+
+      y = 34;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 8, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.5);
+      doc.text('Category', 13, y + 5.5); doc.text('Bills', 74, y + 5.5, { align: 'center' }); doc.text('Stock (Pcs)', 98, y + 5.5, { align: 'center' }); doc.text('Net Sale', 131, y + 5.5, { align: 'right' }); doc.text('Cost', 164, y + 5.5, { align: 'right' }); doc.text('Profit', 197, y + 5.5, { align: 'right' });
+      y += 12; doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+      const sumRows = [
+        ['1. Catalogue Bookings', d.catCount, d.catStockQty, d.catNet, d.catCost, d.catProfit],
+        ['2. Counter Sale (Separate)', d.csCount, d.csStockQty, d.csNet, d.csCost, d.csProfit]
       ];
-      rows.forEach(rw => {
-        doc.setTextColor(15, 23, 42); doc.text(rw[0], 13, y); doc.text(String(rw[1]), 84, y, { align: 'center' });
-        doc.text(`${cur} ${formatPrice(rw[2])}`, 120, y, { align: 'right' });
-        doc.text(`${cur} ${formatPrice(rw[3])}`, 158, y, { align: 'right' });
-        doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(rw[4])}`, 197, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
-        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.5, 200, y + 2.5); y += 8;
+      sumRows.forEach(rw => {
+        doc.setTextColor(15, 23, 42); doc.text(rw[0], 13, y);
+        doc.text(String(rw[1]), 74, y, { align: 'center' });
+        doc.setFont('helvetica', 'bold'); doc.text(String(rw[2]), 98, y, { align: 'center' }); doc.setFont('helvetica', 'normal');
+        doc.text(`${cur} ${formatPrice(rw[3])}`, 131, y, { align: 'right' });
+        doc.text(`${cur} ${formatPrice(rw[4])}`, 164, y, { align: 'right' });
+        doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(rw[5])}`, 197, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.5, 200, y + 2.5); y += 7.5;
       });
-      doc.setFont('helvetica', 'bold');
-      doc.text('COMBINED TOTAL SALE', 13, y); doc.text(String(d.catCount + d.csCount), 84, y, { align: 'center' });
-      doc.text(`${cur} ${formatPrice(d.combSale)}`, 120, y, { align: 'right' });
-      doc.text(`${cur} ${formatPrice(d.combCost)}`, 158, y, { align: 'right' });
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(15, 23, 42);
+      doc.text('COMBINED TOTAL', 13, y); doc.text(String(d.catCount + d.csCount), 74, y, { align: 'center' });
+      doc.text(String(d.combStockQty), 98, y, { align: 'center' });
+      doc.text(`${cur} ${formatPrice(d.combSale)}`, 131, y, { align: 'right' });
+      doc.text(`${cur} ${formatPrice(d.combCost)}`, 164, y, { align: 'right' });
       doc.text(`${cur} ${formatPrice(d.combGrossProfit)}`, 197, y, { align: 'right' });
-      y += 10;
+      y += 8;
       doc.setFont('helvetica', 'normal'); doc.setTextColor(180, 83, 9);
       doc.text(`Total Expenses (${d.expCount} entries):`, 13, y);
       doc.setFont('helvetica', 'bold'); doc.text(`- ${cur} ${formatPrice(d.expTotal)}`, 197, y, { align: 'right' });
-      y += 8;
-      doc.setFillColor(r, g, b); doc.roundedRect(10, y, 190, 14, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(11.5);
-      doc.text('FINAL NET PROFIT (All Sales - Expenses):', 14, y + 9);
-      doc.text(`${cur} ${formatPrice(d.finalNetProfit)}`, 196, y + 9, { align: 'right' });
+      y += 6;
+      doc.setFillColor(r, g, b); doc.roundedRect(10, y, 190, 12, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(11);
+      doc.text('FINAL NET PROFIT (All Sales - Expenses):', 14, y + 8);
+      doc.text(`${cur} ${formatPrice(d.finalNetProfit)}`, 196, y + 8, { align: 'right' });
+
+      y += 18;
+      const drawCombSkuHead = (topY) => {
+        doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.5, 'F');
+        doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.2);
+        doc.text('#', 13, topY + 5.2); doc.text('Combined SKU Stock', 21, topY + 5.2); doc.text('Cat Qty', 120, topY + 5.2, { align: 'center' }); doc.text('Counter', 142, topY + 5.2, { align: 'center' }); doc.text('Total Stock', 166, topY + 5.2, { align: 'center' }); doc.text('Total Sale', 197, topY + 5.2, { align: 'right' });
+      };
+      drawCombSkuHead(y); y += 11;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2);
+      rows.forEach((s, idx) => {
+        if (y > 274) { doc.addPage(); y = 16; drawCombSkuHead(y); y += 11; doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2); }
+        doc.setTextColor(15, 23, 42);
+        doc.text(String(idx + 1), 13, y);
+        doc.text(String(s.name || '').slice(0, 44), 21, y);
+        doc.text(String(s.catTotal), 120, y, { align: 'center' });
+        doc.text(String(s.csQty), 142, y, { align: 'center' });
+        doc.setFont('helvetica', 'bold'); doc.setTextColor(21, 128, 61); doc.text(String(s.totalStock), 166, y, { align: 'center' }); doc.setFont('helvetica', 'normal');
+        doc.setTextColor(15, 23, 42); doc.text(`${cur} ${formatPrice(s.combSale)}`, 197, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.2;
+      });
+      if (y > 274) { doc.addPage(); y = 18; }
+      doc.setFillColor(220, 252, 231); doc.rect(10, y, 190, 8.5, 'F'); doc.setTextColor(20, 83, 45); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.8);
+      doc.text('COMBINED TOTAL STOCK', 13, y + 5.8);
+      doc.text(String(d.catStockQty), 120, y + 5.8, { align: 'center' });
+      doc.text(String(d.csStockQty), 142, y + 5.8, { align: 'center' });
+      doc.text(String(d.combStockQty), 166, y + 5.8, { align: 'center' });
+      doc.text(`${cur} ${formatPrice(d.combSale)}`, 197, y + 5.8, { align: 'right' });
+
       triggerBlobDownload(doc.output('blob'), `Green-Traders-All-Report-${d.rangeLbl}.pdf`);
-      showToast('📕 All Report PDF saved!');
+      showToast('📕 All Report (3 Pages) PDF saved!');
     }
 
     function printAllReport() {
       if (!arSummaryData) return;
       const d = arSummaryData, cur = escapeHtml(settings.currency || 'Rs.');
-      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — ALL REPORT</h1><p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Combined Catalogue + Counter Sale</p></div>
-        <table class="print-table">
-          <thead><tr><th>Sales Category</th><th class="ctr">Bills</th><th class="num">Net Sale</th><th class="num">Purchase Cost</th><th class="num">Profit</th></tr></thead>
-          <tbody>
-            <tr><td><strong>1. Catalogue Booking Sales</strong><br><span style="font-size:10px;color:#475569;">Supply: ${cur} ${formatPrice(d.catBooked)} | Return: ${cur} ${formatPrice(d.catReturn)}</span></td><td class="ctr">${d.catCount}</td><td class="num">${cur} ${formatPrice(d.catNet)}</td><td class="num">${cur} ${formatPrice(d.catCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.catProfit)}</strong></td></tr>
-            <tr><td><strong>2. Counter Sale (Separate)</strong><br><span style="font-size:10px;color:#475569;">Paid: ${cur} ${formatPrice(d.csPaid)} | Due: ${cur} ${formatPrice(d.csDue)}</span></td><td class="ctr">${d.csCount}</td><td class="num">${cur} ${formatPrice(d.csNet)}</td><td class="num">${cur} ${formatPrice(d.csCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.csProfit)}</strong></td></tr>
-          </tbody>
-          <tfoot>
-            <tr style="background:#eff6ff;font-weight:900;"><td>COMBINED GROSS TOTAL</td><td class="ctr">${d.catCount + d.csCount}</td><td class="num">${cur} ${formatPrice(d.combSale)}</td><td class="num">${cur} ${formatPrice(d.combCost)}</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(d.combGrossProfit)}</td></tr>
-            <tr style="background:#fef9c3;font-weight:800;"><td colspan="4">LESS EXPENSES (${d.expCount} entries)</td><td class="num" style="color:#dc2626;">- ${cur} ${formatPrice(d.expTotal)}</td></tr>
-            <tr style="background:#dcfce7;font-weight:900;font-size:14px;"><td colspan="4">FINAL NET PROFIT</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(d.finalNetProfit)}</td></tr>
-          </tfoot>
-        </table>`;
-      printHtmlDocument(html, `All-Report-${d.rangeLbl}`);
+      const biz = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
+      const rows = d.skuRows || [];
+      const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal);
+      const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty);
+
+      const catRowsHtml = catSkus.length
+        ? catSkus.map((s, idx) => `<tr>
+            <td class="ctr">${idx + 1}</td>
+            <td><strong>${escapeHtml(s.name)}</strong>${s.unit ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(s.unit)})</span>` : ''}</td>
+            <td class="ctr">${s.catQty}</td>
+            <td class="ctr">${s.catFree > 0 ? s.catFree : '-'}</td>
+            <td class="ctr"><strong>${s.catTotal}</strong></td>
+            <td class="num">${cur} ${formatPrice(s.catSale)}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="6" class="ctr" style="padding:14px;color:#64748b;">Is period mein Catalogue Booking ka koi stock nahi hai.</td></tr>';
+
+      const csRowsHtml = csSkus.length
+        ? csSkus.map((s, idx) => `<tr>
+            <td class="ctr">${idx + 1}</td>
+            <td><strong>${escapeHtml(s.name)}</strong>${s.unit ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(s.unit)})</span>` : ''}</td>
+            <td class="ctr"><strong>${s.csQty}</strong></td>
+            <td class="num">${cur} ${formatPrice(s.csSale)}</td>
+            <td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(s.csProfit)}</strong></td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" class="ctr" style="padding:14px;color:#64748b;">Is period mein Counter Sale ka koi stock nahi hai.</td></tr>';
+
+      const combRowsHtml = rows.length
+        ? rows.map((s, idx) => `<tr>
+            <td class="ctr">${idx + 1}</td>
+            <td><strong>${escapeHtml(s.name)}</strong>${s.unit ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(s.unit)})</span>` : ''}</td>
+            <td class="ctr">${s.catTotal}${s.catFree > 0 ? ` <span style="font-size:10px;color:#475569;">(${s.catQty}+${s.catFree}F)</span>` : ''}</td>
+            <td class="ctr">${s.csQty}</td>
+            <td class="ctr" style="color:#15803d;"><strong>${s.totalStock}</strong></td>
+            <td class="num">${cur} ${formatPrice(s.combSale)}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="6" class="ctr" style="padding:14px;color:#64748b;">Is period mein koi combined stock entry nahi hai.</td></tr>';
+
+      const page1 = `
+        <div class="print-a4-page">
+          <div class="print-summary-head">
+            <h1>${biz} — PAGE 1/3: CATALOGUE BOOKING STOCK &amp; SALES</h1>
+            <p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Bills: <strong>${d.catCount}</strong> | Catalogue Stock: <strong>${d.catStockQty} Pcs</strong> (${d.catStockPaidQty} + ${d.catStockFreeQty} Free)</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;font-size:12px;">
+            <div style="border:1px solid #cbd5e1;border-radius:6px;padding:7px;background:#f8fafc;"><div>Catalogue Stock</div><strong style="font-size:14px;color:#04153d;">${d.catStockQty} Pcs</strong></div>
+            <div style="border:1px solid #93c5fd;border-radius:6px;padding:7px;background:#eff6ff;"><div>Net Supply</div><strong style="font-size:14px;color:#1d4ed8;">${cur} ${formatPrice(d.catNet)}</strong></div>
+            <div style="border:1px solid #fca5a5;border-radius:6px;padding:7px;background:#fef2f2;"><div>Purchase Cost</div><strong style="font-size:14px;color:#b91c1c;">${cur} ${formatPrice(d.catCost)}</strong></div>
+            <div style="border:1px solid #86efac;border-radius:6px;padding:7px;background:#dcfce7;"><div>Catalogue Profit</div><strong style="font-size:14px;color:#15803d;">${cur} ${formatPrice(d.catProfit)}</strong></div>
+          </div>
+          <table class="print-table">
+            <thead><tr><th class="ctr">#</th><th>Catalogue Product / SKU</th><th class="ctr">Qty</th><th class="ctr">Free</th><th class="ctr">Total Stock</th><th class="num">Net Sale</th></tr></thead>
+            <tbody>${catRowsHtml}</tbody>
+            <tfoot>
+              <tr style="background:#dcfce7;font-weight:900;">
+                <td colspan="2">CATALOGUE TOTAL (${d.catCount} Bills • Supply: ${cur} ${formatPrice(d.catBooked)} • Return: ${cur} ${formatPrice(d.catReturn)})</td>
+                <td class="ctr">${d.catStockPaidQty}</td>
+                <td class="ctr">${d.catStockFreeQty}</td>
+                <td class="ctr">${d.catStockQty} Pcs</td>
+                <td class="num">${cur} ${formatPrice(d.catNet)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>`;
+
+      const page2 = `
+        <div class="print-a4-page">
+          <div class="print-summary-head">
+            <h1>${biz} — PAGE 2/3: COUNTER SALE STOCK &amp; SALES</h1>
+            <p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Bills: <strong>${d.csCount}</strong> | Counter Stock: <strong>${d.csStockQty} Pcs</strong> | Paid: ${cur} ${formatPrice(d.csPaid)} | Due: ${cur} ${formatPrice(d.csDue)}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;font-size:12px;">
+            <div style="border:1px solid #cbd5e1;border-radius:6px;padding:7px;background:#f8fafc;"><div>Counter Stock</div><strong style="font-size:14px;color:#04153d;">${d.csStockQty} Pcs</strong></div>
+            <div style="border:1px solid #93c5fd;border-radius:6px;padding:7px;background:#eff6ff;"><div>Net Sale</div><strong style="font-size:14px;color:#1d4ed8;">${cur} ${formatPrice(d.csNet)}</strong></div>
+            <div style="border:1px solid #fca5a5;border-radius:6px;padding:7px;background:#fef2f2;"><div>Purchase Cost</div><strong style="font-size:14px;color:#b91c1c;">${cur} ${formatPrice(d.csCost)}</strong></div>
+            <div style="border:1px solid #86efac;border-radius:6px;padding:7px;background:#dcfce7;"><div>Counter Profit</div><strong style="font-size:14px;color:#15803d;">${cur} ${formatPrice(d.csProfit)}</strong></div>
+          </div>
+          <table class="print-table">
+            <thead><tr><th class="ctr">#</th><th>Counter Product / SKU</th><th class="ctr">Counter Stock (Pcs)</th><th class="num">Net Sale</th><th class="num">Profit</th></tr></thead>
+            <tbody>${csRowsHtml}</tbody>
+            <tfoot>
+              <tr style="background:#dcfce7;font-weight:900;">
+                <td colspan="2">COUNTER SALE TOTAL (${d.csCount} Bills)</td>
+                <td class="ctr">${d.csStockQty} Pcs</td>
+                <td class="num">${cur} ${formatPrice(d.csNet)}</td>
+                <td class="num" style="color:#15803d;">${cur} ${formatPrice(d.csProfit)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>`;
+
+      const page3 = `
+        <div class="print-a4-page">
+          <div class="print-summary-head">
+            <h1>${biz} — PAGE 3/3: COMBINED ALL REPORT (STOCK &amp; PROFIT)</h1>
+            <p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Total Bills: <strong>${d.catCount + d.csCount}</strong> | Combined Total Stock: <strong>${d.combStockQty} Pcs</strong></p>
+          </div>
+          <table class="print-table" style="margin-bottom:12px;">
+            <thead><tr><th>Sales Category</th><th class="ctr">Bills</th><th class="ctr">Stock (Pcs)</th><th class="num">Net Sale</th><th class="num">Purchase Cost</th><th class="num">Profit</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Catalogue Booking Sales</strong><br><span style="font-size:10px;color:#475569;">Supply: ${cur} ${formatPrice(d.catBooked)} | Return: ${cur} ${formatPrice(d.catReturn)}</span></td><td class="ctr">${d.catCount}</td><td class="ctr"><strong>${d.catStockQty}</strong></td><td class="num">${cur} ${formatPrice(d.catNet)}</td><td class="num">${cur} ${formatPrice(d.catCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.catProfit)}</strong></td></tr>
+              <tr><td><strong>2. Counter Sale (Separate)</strong><br><span style="font-size:10px;color:#475569;">Paid: ${cur} ${formatPrice(d.csPaid)} | Due: ${cur} ${formatPrice(d.csDue)}</span></td><td class="ctr">${d.csCount}</td><td class="ctr"><strong>${d.csStockQty}</strong></td><td class="num">${cur} ${formatPrice(d.csNet)}</td><td class="num">${cur} ${formatPrice(d.csCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.csProfit)}</strong></td></tr>
+            </tbody>
+            <tfoot>
+              <tr style="background:#eff6ff;font-weight:900;"><td>COMBINED GROSS TOTAL</td><td class="ctr">${d.catCount + d.csCount}</td><td class="ctr">${d.combStockQty} Pcs</td><td class="num">${cur} ${formatPrice(d.combSale)}</td><td class="num">${cur} ${formatPrice(d.combCost)}</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(d.combGrossProfit)}</td></tr>
+              <tr style="background:#fef9c3;font-weight:800;"><td colspan="5">LESS EXPENSES (${d.expCount} entries)</td><td class="num" style="color:#dc2626;">- ${cur} ${formatPrice(d.expTotal)}</td></tr>
+              <tr style="background:#dcfce7;font-weight:900;font-size:14px;"><td colspan="5">FINAL NET PROFIT</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(d.finalNetProfit)}</td></tr>
+            </tfoot>
+          </table>
+          <table class="print-table">
+            <thead><tr><th class="ctr">#</th><th>Combined SKU Stock Breakdown</th><th class="ctr">Catalogue Stock</th><th class="ctr">Counter Stock</th><th class="ctr">Total Stock</th><th class="num">Total Sale</th></tr></thead>
+            <tbody>${combRowsHtml}</tbody>
+            <tfoot>
+              <tr style="background:#dcfce7;font-weight:900;">
+                <td colspan="2">COMBINED STOCK TOTAL (${rows.length} SKUs)</td>
+                <td class="ctr">${d.catStockQty}</td>
+                <td class="ctr">${d.csStockQty}</td>
+                <td class="ctr">${d.combStockQty} Pcs</td>
+                <td class="num">${cur} ${formatPrice(d.combSale)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>`;
+
+      printHtmlDocument(page1 + page2 + page3, `All-Report-3Pages-${d.rangeLbl}`);
     }
 
     function shareAllReportWA() {
       if (!arSummaryData) return;
       const d = arSummaryData, cur = settings.currency || 'Rs.';
-      const txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - ALL REPORT*\n📅 Period: *${d.rangeLbl}*\n====================\n📦 *Catalogue Sales (${d.catCount} Bills)*\n   Sale: ${cur} ${formatPrice(d.catNet)} | Cost: ${cur} ${formatPrice(d.catCost)} | Profit: *${cur} ${formatPrice(d.catProfit)}*\n🧾 *Counter Sale (${d.csCount} Bills)*\n   Sale: ${cur} ${formatPrice(d.csNet)} | Cost: ${cur} ${formatPrice(d.csCost)} | Profit: *${cur} ${formatPrice(d.csProfit)}*\n====================\n📊 Combined Sale: *${cur} ${formatPrice(d.combSale)}*\n💰 Combined Gross Profit: *${cur} ${formatPrice(d.combGrossProfit)}*\n💸 Expenses (${d.expCount}): -${cur} ${formatPrice(d.expTotal)}\n🏆 *FINAL NET PROFIT: ${cur} ${formatPrice(d.finalNetProfit)}*`;
+      const skuLines = (d.skuRows || []).slice(0, 30).map((s, i) => `${i + 1}. ${s.name}: Cat ${s.catTotal} + Counter ${s.csQty} = *${s.totalStock} Pcs*`).join('\n');
+      const txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - ALL REPORT*\n📅 Period: *${d.rangeLbl}*\n====================\n📦 *Catalogue Sales (${d.catCount} Bills | Stock: ${d.catStockQty} Pcs)*\n   Sale: ${cur} ${formatPrice(d.catNet)} | Cost: ${cur} ${formatPrice(d.catCost)} | Profit: *${cur} ${formatPrice(d.catProfit)}*\n🧾 *Counter Sale (${d.csCount} Bills | Stock: ${d.csStockQty} Pcs)*\n   Sale: ${cur} ${formatPrice(d.csNet)} | Cost: ${cur} ${formatPrice(d.csCost)} | Profit: *${cur} ${formatPrice(d.csProfit)}*\n====================\n📦 Combined Total Stock: *${d.combStockQty} Pcs* (Cat: ${d.catStockQty} + Counter: ${d.csStockQty})\n📊 Combined Sale: *${cur} ${formatPrice(d.combSale)}*\n💰 Combined Gross Profit: *${cur} ${formatPrice(d.combGrossProfit)}*\n💸 Expenses (${d.expCount}): -${cur} ${formatPrice(d.expTotal)}\n🏆 *FINAL NET PROFIT: ${cur} ${formatPrice(d.finalNetProfit)}*${skuLines ? `\n\n*SKU STOCK BREAKDOWN:*\n${skuLines}` : ''}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
