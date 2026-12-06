@@ -187,6 +187,13 @@
     .modal-backdrop.modal-page-window .close-btn { color:#fff; width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,0.16); display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem; }
     .modal-backdrop.modal-page-window .modal-body { flex:1; overflow-y:auto; width:100%; max-width:960px; margin:0 auto; padding:14px; }
     .modal-backdrop.modal-page-window .modal-footer { width:100%; max-width:960px; margin:0 auto; background:#fff; border-top:1px solid #e2e8f0; flex-shrink:0; }
+    .modal-backdrop.compact-pass-modal { align-items:flex-start; justify-content:center; padding:max(14px, 7vh) 14px 14px; }
+    .modal-backdrop.compact-pass-modal .modal { max-width:340px !important; border-radius:14px; }
+    .modal-backdrop.compact-pass-modal .modal-header { padding:10px 13px; }
+    .modal-backdrop.compact-pass-modal .modal-header h2 { font-size:0.95rem; }
+    .modal-backdrop.compact-pass-modal .modal-body { padding:11px 13px; gap:8px; }
+    .modal-backdrop.compact-pass-modal .modal-footer { padding:9px 13px; gap:6px; }
+    .modal-backdrop.compact-pass-modal .modal-footer .btn { padding:7px 12px; font-size:0.82rem; }
     .modal-body { padding:14px; display:flex; flex-direction:column; gap:10px; }
     .form-group label { display:block; font-size:0.8rem; font-weight:600; margin-bottom:4px; color:#334155; }
     .form-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
@@ -624,7 +631,6 @@
       <div class="user-report-card">
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
           <input type="date" id="userReportDate" style="flex:1; min-width:130px;" onchange="loadUserReportsForDate(false)" />
-          <button type="button" class="btn btn-secondary btn-sm" onclick="refreshUserReportsCloud()">🔄 Refresh</button>
         </div>
         <div style="margin-bottom:9px;">
           <input type="text" id="userReportSearch" placeholder="🔍 Invoice # (e.g. GT01/021226) ya Shop Name..." oninput="renderUserReportsUI()" />
@@ -759,11 +765,7 @@
             <div class="form-group"><label>Login ID *</label><input type="text" id="newBkUser" placeholder="ali01" required /></div>
             <div class="form-group"><label>Password *</label><input type="text" id="newBkPass" placeholder="1122" required /></div>
           </div>
-          <label style="display:flex; align-items:center; gap:7px; background:#fefce8; border:1px solid #fde047; border-radius:8px; padding:7px 9px; font-size:0.78rem; font-weight:800; color:#713f12; cursor:pointer;">
-            <input type="checkbox" id="newBkIsAdmin" style="width:17px; height:17px; accent-color:#15803d;" />
-            <span>👑 Grant Full Admin Power (All Admin Features &amp; Menus)</span>
-          </label>
-          <button type="submit" class="btn btn-primary btn-sm">✅ Create & Sync Member</button>
+          <button type="submit" class="btn btn-primary btn-sm">✅ Save Member</button>
         </form>
         <div style="font-size:0.82rem; font-weight:700; color:#334155;">Saved Team List:</div>
         <div id="bookersListContainer" style="max-height:260px; overflow-y:auto;"></div>
@@ -777,7 +779,7 @@
       <div class="modal-header"><h2>🔑 Change My Password</h2><button class="close-btn" onclick="closeModal('userPassModal')">&times;</button></div>
       <form onsubmit="updateMyBookerPassword(event)">
         <div class="modal-body">
-          <p style="font-size:0.78rem; color:#475569;">Naya password save karne par Admin ke panel mein bhi auto update ho jayega.</p>
+          <p style="font-size:0.78rem; color:#475569;">Naya password locally save hoga (baad mein Cloud &amp; Sync se upload kar sakte hain).</p>
           <div class="form-group"><label>Current Password *</label><input type="password" id="myCurPass" placeholder="Maujooda password" required /></div>
           <div class="form-group"><label>New Password *</label><input type="text" id="myNewPass" placeholder="Naya password likhein" required /></div>
           <div class="form-group"><label>Confirm New Password *</label><input type="text" id="myConfirmPass" placeholder="Dobara naya password likhein" required /></div>
@@ -785,7 +787,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeModal('userPassModal')">Cancel</button>
-          <button type="submit" id="btnSaveMyPass" class="btn btn-primary">✅ Update & Sync</button>
+          <button type="submit" id="btnSaveMyPass" class="btn btn-primary">✅ Save Password</button>
         </div>
       </form>
     </div>
@@ -903,7 +905,6 @@
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <select id="reportBookerFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Bookers</option></select>
           <select id="reportAreaFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
-          <button class="btn btn-secondary btn-sm" onclick="refreshOrdersCloud()">🔄 Refresh</button>
           <button type="button" class="btn btn-whatsapp btn-sm" onclick="createInvoiceFromDayEnd()">➕ Create Invoice</button>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
@@ -1035,11 +1036,9 @@
           <!-- Admin-Only Shop, Firebase Setup & Backup Settings -->
           <div class="admin-only" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-group" style="background:#dcfce7; padding:10px; border-radius:10px; border:1px solid #22c55e;">
-              <label style="color:#14532d;">☁️ Firebase Cloud Sync URL &amp; Admin Tools</label>
+              <label style="color:#14532d;">☁️ Firebase Cloud URL</label>
               <input type="url" id="setCloudUrl" placeholder="https://green101-a9d1f-default-rtdb.firebaseio.com" />
               <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;">
-                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="pushAllToCloud()">⬆️ Full Initial Upload</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="forceFullSyncFromSettings()">🔄 Force Reload Catalogue</button>
                 <button type="button" class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="copyColleagueLink()">🔗 Share App Link</button>
               </div>
             </div>
@@ -1091,25 +1090,21 @@
       <div class="modal-header"><h2>🔄 Cloud &amp; Sync</h2><button class="close-btn" onclick="closeModal('cloudSyncModal')">&times;</button></div>
       <div class="modal-body">
         <div class="sync-status-card">
-          <div class="quota-note-box">
-            🛡️ <strong>Firebase 10 GB Quota Reminder:</strong> Free plan ki mahana download limit <strong>10 GB</strong> hai. App offline cache par chalti hai — sirf zaroorat par <strong>⬇️ Download</strong> (naye changes) ya <strong>⬆️ Upload</strong> (sirf naya/edited data) dabayein.
-          </div>
           <div class="sync-status-top">
             <span class="cloud-pill" id="syncModalStatusPill">📴 Offline Mode</span>
-            <span id="syncModalLastSyncedLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Offline Mode • Last synced: Not yet</span>
+            <span id="syncModalLastSyncedLbl" style="font-size:0.74rem; font-weight:700; color:#15803d;">Last synced: Not yet</span>
           </div>
-          <div class="sync-pending-grid">
-            <div class="sync-pending-tile"><span>Products (New/Edit)</span><strong id="syncPendProdCount">0</strong></div>
-            <div class="sync-pending-tile"><span>Today Pending</span><strong id="syncPendTodayCount">0</strong></div>
-            <div class="sync-pending-tile" style="background:#fffbeb;border-color:#fde68a;"><span>Past-Date Edits</span><strong id="syncPendPastCount" style="color:#b45309;">0</strong></div>
+          <p id="syncModalRoleHint" style="font-size:0.76rem; color:#475569; margin:0;"></p>
+          <div class="sync-pending-grid admin-only" style="grid-template-columns:1fr 1fr;">
+            <div class="sync-pending-tile"><span>Products / Settings</span><strong id="syncPendProdCount">0</strong></div>
+            <div class="sync-pending-tile"><span>Bills / Entries Pending</span><strong id="syncPendTodayCount">0</strong></div>
           </div>
-          <label style="display:flex; align-items:center; gap:7px; font-size:0.76rem; font-weight:700; color:#334155; cursor:pointer; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px 9px;">
-            <input type="checkbox" id="chkSyncIncludePast" style="width:16px; height:16px; accent-color:#15803d;" />
-            <span>Include Past-Date Edits / Open Report Dates (Optional)</span>
-          </label>
+          <div class="sync-pending-grid user-only" style="grid-template-columns:1fr;">
+            <div class="sync-pending-tile"><span>My Bills / Orders Pending Upload</span><strong id="syncPendUserOrdersCount">0</strong></div>
+          </div>
           <div class="sync-duobtn-grid">
-            <button type="button" class="btn btn-primary" id="btnSyncDownload" onclick="runQuotaSafeDownload()">⬇️ Download (New)</button>
-            <button type="button" class="btn btn-whatsapp" id="btnSyncUpload" onclick="runQuotaSafeUpload()">⬆️ Upload (Pending)</button>
+            <button type="button" class="btn btn-primary" id="btnSyncDownload" onclick="runQuotaSafeDownload()">⬇️ Download Updates</button>
+            <button type="button" class="btn btn-whatsapp" id="btnSyncUpload" onclick="runQuotaSafeUpload()">⬆️ Upload Changes</button>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
             <strong style="font-size:0.78rem; color:#334155;">🕒 Sync History</strong>
@@ -1144,7 +1139,6 @@
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <select id="hisabBookerFilter" style="flex:1; min-width:110px;" onchange="renderHisabUI()"><option value="ALL">All Bookers</option></select>
             <select id="hisabAreaFilter" style="flex:1; min-width:110px;" onchange="renderHisabUI()"><option value="ALL">All Areas</option></select>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="refreshHisabCloud()">🔄 Refresh</button>
           </div>
           <input type="text" id="hisabSearchInput" placeholder="🔍 Invoice # (GT01...) ya Shop Name search karein..." oninput="renderHisabUI()" />
           <div class="summary-grid hisab-kpi-grid">
@@ -1239,8 +1233,8 @@
   </div>
 
   <!-- Hisab Password Unlock Modal -->
-  <div class="modal-backdrop" id="hisabUnlockModal">
-    <div class="modal" style="max-width:380px;">
+  <div class="modal-backdrop compact-pass-modal" id="hisabUnlockModal">
+    <div class="modal" style="max-width:340px;">
       <div class="modal-header"><h2>🔓 Unlock Hisab for Edit</h2><button class="close-btn" onclick="closeModal('hisabUnlockModal')">&times;</button></div>
       <form onsubmit="confirmHisabUnlockModal(event)">
         <div class="modal-body">
@@ -1307,8 +1301,8 @@
   <!-- Sync Choice Modal consolidated into Setting (#settingsModal) -->
 
   <!-- Sync Now Password Modal -->
-  <div class="modal-backdrop" id="syncPassModal">
-    <div class="modal" style="max-width:360px;">
+  <div class="modal-backdrop compact-pass-modal" id="syncPassModal">
+    <div class="modal" style="max-width:340px;">
       <div class="modal-header"><h2>🔐 Cloud Sync Password</h2><button class="close-btn" onclick="closeModal('syncPassModal')">&times;</button></div>
       <form onsubmit="confirmSyncPassModal(event)">
         <div class="modal-body">
@@ -1388,18 +1382,18 @@
     </div>
   </div>
 
-  <!-- Reusable App Password Confirmation Modal (Tab Delete etc.) -->
-  <div class="modal-backdrop" id="appPassConfirmModal">
-    <div class="modal" style="max-width:370px;">
+  <!-- Reusable App Password Confirmation Modal (Tab Delete, Purchase Lock, Master Lock etc.) -->
+  <div class="modal-backdrop compact-pass-modal" id="appPassConfirmModal">
+    <div class="modal" style="max-width:340px;">
       <div class="modal-header"><h2 id="appPassConfirmTitle">🔐 Enter App Password</h2><button class="close-btn" onclick="closeModal('appPassConfirmModal')">&times;</button></div>
       <form onsubmit="submitAppPassConfirm(event)">
         <div class="modal-body">
-          <p id="appPassConfirmMsg" style="font-size:0.8rem; color:#475569;">Is action ko confirm karne ke liye App Password darj karein:</p>
+          <p id="appPassConfirmMsg" style="font-size:0.78rem; color:#475569; margin:0;">Is action ko confirm karne ke liye App Password darj karein:</p>
           <div class="form-group">
             <label>App Password *</label>
             <input type="password" id="appPassConfirmInput" placeholder="Enter app password..." autocomplete="off" required />
           </div>
-          <div id="appPassConfirmErr" style="display:none;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;font-size:0.78rem;font-weight:700;">❌ Galat App Password!</div>
+          <div id="appPassConfirmErr" style="display:none;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:6px 8px;font-size:0.76rem;font-weight:700;">❌ Galat App Password!</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeModal('appPassConfirmModal')">Cancel</button>
@@ -1410,8 +1404,8 @@
   </div>
 
   <!-- Admin Team Member Password Reset Modal -->
-  <div class="modal-backdrop" id="memberPassResetModal">
-    <div class="modal" style="max-width:370px;">
+  <div class="modal-backdrop compact-pass-modal" id="memberPassResetModal">
+    <div class="modal" style="max-width:340px;">
       <div class="modal-header"><h2>🔑 Reset Member Password</h2><button class="close-btn" onclick="closeModal('memberPassResetModal')">&times;</button></div>
       <form onsubmit="submitMemberPassReset(event)">
         <div class="modal-body">
@@ -1600,7 +1594,6 @@
         <div id="csPanelInvoices" style="display:none; flex-direction:column; gap:9px;">
           <div style="display:flex; gap:6px; align-items:center;">
             <select id="csInvCustFilter" onchange="renderCounterInvoicesList()" style="flex:1;"><option value="ALL">All Customers</option></select>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="refreshCounterCloud()">🔄 Cloud</button>
           </div>
           <input type="text" id="csInvSearch" placeholder="🔍 CS Invoice # (CS01/041226), Customer ya SKU..." oninput="onCounterInvoiceSearchInput()" />
 
@@ -1658,10 +1651,16 @@
           <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="arFromDate" onchange="loadAllReportData(false)" /></div>
           <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="arToDate" onchange="loadAllReportData(false)" /></div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="arRangeMetaLbl" style="font-size:0.76rem; font-weight:700; color:#475569;">Catalogue + Counter Sale Combined</span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="refreshAllReportCloud()">🔄 Cloud Refresh</button>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:7px 10px;">
+          <label for="arSourceFilter" style="font-size:0.74rem; font-weight:800; color:#334155; margin:0;">📊 Report Source:</label>
+          <select id="arSourceFilter" onchange="onAllReportSourceChange(this.value)" style="flex:1; min-width:170px; font-weight:800; padding:5px 8px;">
+            <option value="both">📊 Combined / Both (Catalogue + Counter)</option>
+            <option value="catalogue">📦 Catalogue Only</option>
+            <option value="counter">🧾 Counter Only</option>
+          </select>
         </div>
+        <span id="arRangeMetaLbl" style="font-size:0.75rem; font-weight:700; color:#475569;">Catalogue + Counter Sale Combined</span>
 
         <div class="report-tabs">
           <button type="button" class="report-tab active" id="arTabBtnSales" onclick="switchAllReportTab('sales')">📈 Sales &amp; Profit</button>
@@ -1671,21 +1670,21 @@
         <!-- Tab 1: Sales & Profit -->
         <div id="arPanelSales" style="display:flex; flex-direction:column; gap:10px;">
           <div class="summary-grid">
-            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Combined Net Sale</span><strong id="arCombSale" style="color:#1d4ed8;">Rs. 0</strong></div>
-            <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Combined Purchase Cost</span><strong id="arCombCost" style="color:#b91c1c;">Rs. 0</strong></div>
-            <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Combined Gross Profit</span><strong id="arCombGrossProfit" style="color:#15803d;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span id="arCombSaleLbl">Combined Net Sale</span><strong id="arCombSale" style="color:#1d4ed8;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span id="arCombCostLbl">Combined Purchase Cost</span><strong id="arCombCost" style="color:#b91c1c;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span id="arCombProfitLbl">Combined Gross Profit</span><strong id="arCombGrossProfit" style="color:#15803d;">Rs. 0</strong></div>
             <div class="summary-tile" style="background:#fef9c3; border-color:#facc15;"><span>Total Expenses</span><strong id="arExpTotal" style="color:#a16207;">Rs. 0</strong></div>
           </div>
 
           <div class="summary-tile" style="background:#04153d; border:2px solid #22c55e; border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div>
-              <span style="color:#86efac; font-size:0.74rem; font-weight:800;">FINAL NET PROFIT (All Sales - Expenses)</span>
+              <span style="color:#86efac; font-size:0.74rem; font-weight:800;" id="arNetProfitTitle">FINAL NET PROFIT (All Sales - Expenses)</span>
               <div style="font-size:0.7rem; color:#cbd5e1;" id="arNetProfitSub">Catalogue + Counter Sale</div>
             </div>
             <strong id="arFinalNetProfit" style="color:#fff; font-size:1.25rem; font-weight:900;">Rs. 0</strong>
           </div>
 
-          <div class="ar-section-card">
+          <div class="ar-section-card" id="arCardCatalogueSale">
             <div class="ar-section-head"><span>📦 1. Catalogue Booking Sales</span><span id="arCatBillsLbl" class="inv-code-badge">0 Bills</span></div>
             <div class="ar-kpi-3">
               <div class="hisab-mini-box"><span>Net Supply</span><strong id="arCatNet" style="color:#1d4ed8;">Rs. 0</strong></div>
@@ -1695,7 +1694,7 @@
             <div style="font-size:0.72rem; color:#64748b;" id="arCatExtraLbl">Supply: Rs. 0 • Return: Rs. 0</div>
           </div>
 
-          <div class="ar-section-card">
+          <div class="ar-section-card" id="arCardCounterSale">
             <div class="ar-section-head"><span>🧾 2. Counter Sale (Separate)</span><span id="arCsBillsLbl" class="inv-code-badge">0 Bills</span></div>
             <div class="ar-kpi-3">
               <div class="hisab-mini-box"><span>Net Sale</span><strong id="arCsNet" style="color:#1d4ed8;">Rs. 0</strong></div>
@@ -1705,8 +1704,8 @@
             <div style="font-size:0.72rem; color:#64748b;" id="arCsExtraLbl">Cash Received: Rs. 0 • Due: Rs. 0</div>
           </div>
 
-          <div class="ar-section-card">
-            <div class="ar-section-head"><span>💸 3. Expenses</span><span id="arExpCountLbl" class="inv-code-badge" style="background:#fef9c3; color:#854d0e;">0 Entries</span></div>
+          <div class="ar-section-card" id="arCardExpenses">
+            <div class="ar-section-head"><span>💸 Expenses</span><span id="arExpCountLbl" class="inv-code-badge" style="background:#fef9c3; color:#854d0e;">0 Entries</span></div>
             <div style="font-size:0.78rem; color:#475569;" id="arExpBreakdownLbl">Is date range mein total expenses: Rs. 0</div>
           </div>
 
@@ -1719,23 +1718,23 @@
 
         <!-- Tab 2: All Stock Report -->
         <div id="arPanelStock" style="display:none; flex-direction:column; gap:10px;">
-          <div class="ar-kpi-3">
-            <div class="hisab-mini-box" style="background:#eff6ff; border-color:#93c5fd;"><span>Catalogue Stock</span><strong id="arStkCatTotalLbl" style="color:#1d4ed8;">0 Pcs</strong></div>
-            <div class="hisab-mini-box" style="background:#f5f3ff; border-color:#c4b5fd;"><span>Counter Stock</span><strong id="arStkCsTotalLbl" style="color:#7c3aed;">0 Pcs</strong></div>
-            <div class="hisab-mini-box" style="background:#dcfce7; border-color:#4ade80;"><span>Both Total</span><strong id="arStkBothTotalLbl" style="color:#15803d;">0 Pcs</strong></div>
+          <div class="ar-kpi-3" id="arStkKpiGrid">
+            <div class="hisab-mini-box" id="arStkKpiCat" style="background:#eff6ff; border-color:#93c5fd;"><span>Catalogue Stock</span><strong id="arStkCatTotalLbl" style="color:#1d4ed8;">0 Pcs</strong></div>
+            <div class="hisab-mini-box" id="arStkKpiCs" style="background:#f5f3ff; border-color:#c4b5fd;"><span>Counter Stock</span><strong id="arStkCsTotalLbl" style="color:#7c3aed;">0 Pcs</strong></div>
+            <div class="hisab-mini-box" id="arStkKpiBoth" style="background:#dcfce7; border-color:#4ade80;"><span>Both Total</span><strong id="arStkBothTotalLbl" style="color:#15803d;">0 Pcs</strong></div>
           </div>
 
-          <div class="ar-section-card">
+          <div class="ar-section-card" id="arStkCardCat">
             <div class="ar-section-head"><span>📦 1. Catalogue Booking Stock</span><span id="arStkCatMetaLbl" class="inv-code-badge">0 SKUs • 0 Pcs</span></div>
             <div id="arStkCatListBox" style="max-height:220px; overflow-y:auto; font-size:0.76rem;"></div>
           </div>
 
-          <div class="ar-section-card">
+          <div class="ar-section-card" id="arStkCardCs">
             <div class="ar-section-head"><span>🧾 2. Counter Sale Stock</span><span id="arStkCsMetaLbl" class="inv-code-badge">0 SKUs • 0 Pcs</span></div>
             <div id="arStkCsListBox" style="max-height:220px; overflow-y:auto; font-size:0.76rem;"></div>
           </div>
 
-          <div class="summary-tile" style="background:#04153d; border:2px solid #22c55e; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div class="summary-tile" id="arStkBothBanner" style="background:#04153d; border:2px solid #22c55e; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div>
               <span style="color:#86efac; font-size:0.74rem; font-weight:800;">COMBINED BOTH STOCK (Catalogue + Counter)</span>
               <div style="font-size:0.7rem; color:#cbd5e1;" id="arStkBothSubLbl">Catalogue: 0 + Counter: 0</div>
@@ -1743,12 +1742,12 @@
             <strong id="arStkBothBigLbl" style="color:#fff; font-size:1.15rem; font-weight:900;">0 Pcs</strong>
           </div>
 
-          <div class="form-group" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px;">
-            <label style="font-size:0.74rem; color:#334155; margin-bottom:4px;">🖨️ Print / PDF Option (Catalogue, Counter, or Both)</label>
-            <select id="arStockScopeSelect" style="font-weight:700;">
-              <option value="both">📊 Catalogue &amp; Counter = Both (Alag Pages + Combined)</option>
-              <option value="catalogue">📦 Catalogue Stock Only</option>
-              <option value="counter">🧾 Counter Sale Stock Only</option>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:6px 10px;">
+            <span style="font-size:0.73rem; font-weight:700; color:#475569;">🖨️ Export Scope (Top filter se synced):</span>
+            <select id="arStockScopeSelect" onchange="onAllReportSourceChange(this.value)" style="width:auto; font-weight:700; padding:4px 8px; font-size:0.76rem;">
+              <option value="both">Combined / Both</option>
+              <option value="catalogue">Catalogue Only</option>
+              <option value="counter">Counter Only</option>
             </select>
           </div>
 
@@ -1776,7 +1775,6 @@
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <input type="text" id="purSearchInput" placeholder="🔍 Master Catalogue SKU search..." oninput="renderPurchaseProductsList()" style="flex:1; min-width:130px;" />
             <select id="purCatFilter" onchange="renderPurchaseProductsList()" style="width:auto; max-width:140px;"><option value="ALL">All Categories</option></select>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="refreshPurchaseCloud()">🔄 Cloud</button>
             <button type="button" class="btn btn-primary btn-sm" onclick="openProductFromPurchase()">➕ Add Product</button>
           </div>
           <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:9px; padding:7px 9px; font-size:0.74rem; color:#14532d; font-weight:700;">
@@ -1788,7 +1786,6 @@
         <div id="purPanelReport" style="display:none; flex-direction:column; gap:9px;">
           <div style="display:flex; gap:6px; align-items:center;">
             <input type="text" id="purRepSearch" placeholder="🔍 Search SKU in Purchase Report..." oninput="renderPurchaseReport()" style="flex:1;" />
-            <button type="button" class="btn btn-secondary btn-sm" onclick="refreshPurchaseCloud()">🔄 Cloud</button>
           </div>
           <div class="summary-grid">
             <div class="summary-tile"><span>Total SKUs</span><strong id="purRepSkuCount">0</strong></div>
@@ -1932,11 +1929,10 @@
           if (latest && (latest.active === false || String(latest.password) !== String(s.booker.password))) {
             clearAuthSession(); return false;
           }
-          const delegatedAdmin = latest ? Boolean(latest.isAdmin) : Boolean(s.booker.isAdmin);
-          isAdminUnlocked = delegatedAdmin;
+          isAdminUnlocked = false;
           bookerSession = latest
-            ? { id: latest.id, username: latest.username, name: latest.name, designation: latest.designation || 'Order Booker', area: latest.area || '', password: latest.password, isAdmin: delegatedAdmin }
-            : { ...s.booker, designation: s.booker.designation || 'Order Booker', isAdmin: delegatedAdmin };
+            ? { id: latest.id, username: latest.username, name: latest.name, designation: latest.designation || 'Order Booker', area: latest.area || '', password: latest.password, isAdmin: false }
+            : { ...s.booker, designation: s.booker.designation || 'Order Booker', isAdmin: false };
           localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ role: 'booker', booker: bookerSession, loggedInAt: s.loggedInAt || Date.now() }));
           return true;
         }
@@ -2050,6 +2046,7 @@
     const LAST_BOOKERS_VER_KEY = 'gt_last_bookers_ver_v1';
     const LAST_CCUST_VER_KEY = 'gt_last_ccust_ver_v1';
     const LAST_PUR_VER_KEY = 'gt_last_purchases_ver_v1';
+    const LAST_DATE_VERS_KEY = 'gt_last_date_vers_v1';
     const PENDING_DELETES_KEY = 'gt_pending_deletes_v1';
     const PENDING_FLAGS_KEY = 'gt_pending_sync_flags_v1';
     const PENDING_PROD_IDS_KEY = 'gt_pending_product_ids_v1';
@@ -2060,6 +2057,34 @@
     const SYNC_HISTORY_KEY = 'gt_sync_history_v1';
     const DATE_SYNC_MAP_KEY = 'gt_date_sync_map_v1';
     const syncedDatesSession = new Set();
+
+    function getSyncSourceMeta() {
+      if (bookerSession && !isAdminUnlocked) {
+        return {
+          sourceRole: 'booker',
+          sourceId: bookerSession.id,
+          sourceUsername: bookerSession.username || bookerSession.id,
+          sourceName: bookerSession.name || 'Order Booker'
+        };
+      }
+      return {
+        sourceRole: 'admin',
+        sourceId: 'admin',
+        sourceUsername: String(settings.adminId || DEFAULT_ADMIN_ID),
+        sourceName: 'Admin'
+      };
+    }
+    function makeUniqueRecordId(prefix) {
+      const src = getSyncSourceMeta();
+      const tag = String(src.sourceId || 'adm').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 12);
+      return `${prefix}-${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+    function getDownloadedDateVers() {
+      try { const o = JSON.parse(localStorage.getItem(LAST_DATE_VERS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (_) { return {}; }
+    }
+    function saveDownloadedDateVers(map) {
+      localStorage.setItem(LAST_DATE_VERS_KEY, JSON.stringify(map || {}));
+    }
 
     function getPendingDeletes() {
       try {
@@ -2234,55 +2259,47 @@
     }
 
     async function refreshSyncPendingCounters() {
-      const today = getTodayDateStr();
       const dels = getPendingDeletes();
+      const flags = getPendingSyncFlags();
       const pIds = new Set(getPendingIdList(PENDING_PROD_IDS_KEY));
       for (const p of products) { if (p && p.pendingSync) pIds.add(p.id); }
       const patchKeys = Object.keys(getPendingProdPatches());
-      const prodCount = pIds.size + dels.products.length + (dels.clearAllProducts ? 1 : 0) + (patchKeys.length ? 1 : 0);
+      const prodCount = pIds.size + dels.products.length + (dels.clearAllProducts ? 1 : 0) + (patchKeys.length ? 1 : 0)
+        + (flags.settings ? 1 : 0) + getPendingIdList(PENDING_BOOKER_IDS_KEY).length + dels.bookers.length;
 
-      let todayCount = 0, pastCount = 0;
+      let adminEntriesCount = 0;
+      let userOrdersCount = 0;
       try {
         const [allOrders, allHisab, allExpenses, allCsInv, allCsLedg, allPur] = await Promise.all([
           dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses'),
           dbGetAll('counterInvoices'), dbGetAll('counterLedger'), dbGetAll('purchaseHistory')
         ]);
         for (const o of allOrders) {
-          if (o && o.pendingSync) { if ((o.date || today) >= today) todayCount++; else pastCount++; }
+          if (o && o.pendingSync) {
+            adminEntriesCount++;
+            if (!isAdminUnlocked && (!bookerSession || o.bookerId === bookerSession.id)) userOrdersCount++;
+          }
         }
         if (isAdminUnlocked) {
-          for (const h of allHisab) {
-            const hd = h?.date || h?.orderDate || today;
-            if (h && h.pendingSync) { if (hd >= today) todayCount++; else pastCount++; }
-          }
-          for (const ex of allExpenses) {
-            if (ex && ex.pendingSync) { if ((ex.date || today) >= today) todayCount++; else pastCount++; }
-          }
-          for (const ci of allCsInv) {
-            if (ci && ci.pendingSync) { if ((ci.date || today) >= today) todayCount++; else pastCount++; }
-          }
-          for (const cl of allCsLedg) {
-            if (cl && cl.pendingSync) { if ((cl.date || today) >= today) todayCount++; else pastCount++; }
-          }
-          for (const ph of allPur) {
-            if (ph && ph.pendingSync) { if ((ph.date || today) >= today) todayCount++; else pastCount++; }
-          }
-          todayCount += getPendingIdList(PENDING_CCUST_IDS_KEY).length + dels.counterCustomers.length;
+          for (const h of allHisab) { if (h && h.pendingSync) adminEntriesCount++; }
+          for (const ex of allExpenses) { if (ex && ex.pendingSync) adminEntriesCount++; }
+          for (const ci of allCsInv) { if (ci && ci.pendingSync) adminEntriesCount++; }
+          for (const cl of allCsLedg) { if (cl && cl.pendingSync) adminEntriesCount++; }
+          for (const ph of allPur) { if (ph && ph.pendingSync) adminEntriesCount++; }
+          adminEntriesCount += getPendingIdList(PENDING_CCUST_IDS_KEY).length + dels.counterCustomers.length;
         }
       } catch (_) {}
-      for (const od of dels.orders) { if ((od.date || today) >= today) todayCount++; else pastCount++; }
+      adminEntriesCount += dels.orders.length;
+      if (!isAdminUnlocked) userOrdersCount += dels.orders.length + (flags.myBookerPass ? 1 : 0);
       if (isAdminUnlocked) {
-        for (const ed of dels.expenses) { if ((ed.date || today) >= today) todayCount++; else pastCount++; }
-        for (const cid of dels.counterInvoices) { if ((cid.date || today) >= today) todayCount++; else pastCount++; }
-        for (const cld of dels.counterLedger) { if ((cld.date || today) >= today) todayCount++; else pastCount++; }
-        for (const pd of dels.purchases) { if ((pd.date || today) >= today) todayCount++; else pastCount++; }
+        adminEntriesCount += dels.expenses.length + dels.counterInvoices.length + dels.counterLedger.length + dels.purchases.length;
       }
       const pEl = document.getElementById('syncPendProdCount');
       const tEl = document.getElementById('syncPendTodayCount');
-      const paEl = document.getElementById('syncPendPastCount');
+      const uEl = document.getElementById('syncPendUserOrdersCount');
       if (pEl) pEl.textContent = prodCount;
-      if (tEl) tEl.textContent = todayCount;
-      if (paEl) paEl.textContent = pastCount;
+      if (tEl) tEl.textContent = adminEntriesCount;
+      if (uEl) uEl.textContent = userOrdersCount;
     }
 
     function renderSyncMenuStatusAndHistory() {
@@ -2291,13 +2308,24 @@
       const formatted = formatLastSyncedLabel(ts);
       const pill = document.getElementById('syncModalStatusPill');
       const lbl = document.getElementById('syncModalLastSyncedLbl');
+      const hint = document.getElementById('syncModalRoleHint');
+      const btnD = document.getElementById('btnSyncDownload');
+      const btnU = document.getElementById('btnSyncUpload');
       if (pill) {
-        pill.textContent = hasCloud ? '📴 Offline Mode • Manual Sync' : '📴 Local Only';
+        pill.textContent = hasCloud ? '📴 Manual Cloud Sync' : '📴 Local Only';
         pill.classList.remove('live');
       }
       if (lbl) {
-        lbl.textContent = hasCloud ? `Offline Mode • Last synced: ${formatted}` : 'Local Cache Only';
+        lbl.textContent = hasCloud ? `Last synced: ${formatted}` : 'Local Cache Only';
       }
+      if (hint) {
+        hint.textContent = isAdminUnlocked
+          ? 'Admin: Upload se Settings, Products, Rates & Team Cloud par jate hain; Download se Bookers ke Bills safe ID merge hote hain.'
+          : 'Order Booker: Download se Admin ke naye Products, Rates & Settings milte hain; Upload se aapke Bills Cloud par jate hain.';
+      }
+      if (btnD) btnD.textContent = isAdminUnlocked ? '⬇️ Download Updates & Bills' : '⬇️ Download Admin Updates';
+      if (btnU) btnU.textContent = isAdminUnlocked ? '⬆️ Upload Master & Bills' : '⬆️ Upload My Bills';
+
       const box = document.getElementById('syncHistoryList');
       if (box) {
         const list = getSyncHistory();
@@ -2308,8 +2336,7 @@
             const mLbl = item.mode === 'download' ? '⬇️ Download'
               : (item.mode === 'upload' ? '⬆️ Upload'
                 : (item.mode === 'all' ? 'Sync All'
-                  : (item.mode === 'upload-all' ? 'Upload All'
-                    : (item.mode === 'refresh' ? 'Date Refresh' : 'Sync Needed'))));
+                  : (item.mode === 'upload-all' ? 'Upload All' : 'Sync')));
             const badgeCls = (item.mode === 'all' || item.mode === 'upload-all' || item.mode === 'upload') ? 'sync-mode-badge all' : 'sync-mode-badge';
             return `<div class="sync-history-item">
               <div class="sync-history-head"><span>${escapeHtml(formatLastSyncedLabel(item.at))}</span><span class="${badgeCls}">${escapeHtml(mLbl)}</span></div>
@@ -2326,7 +2353,7 @@
       openModal('cloudSyncModal');
     }
 
-    async function cloudRequest(path, method = 'GET', body = undefined) {
+    async function cloudRequest(path, method = 'GET', body = undefined, query = '') {
       if (!activeSyncAuthorized) return null;
       const base = getCloudUrl(); if (!base) return null;
       const opts = { method, cache: 'no-store' };
@@ -2334,7 +2361,7 @@
         opts.headers = { 'Content-Type': 'application/json' };
         opts.body = JSON.stringify(body);
       }
-      const res = await fetch(`${base}/${path}.json`, opts);
+      const res = await fetch(`${base}/${path}.json${query ? '?' + query : ''}`, opts);
       if (!res.ok) throw new Error('Cloud error ' + res.status);
       return await res.json();
     }
@@ -2376,9 +2403,10 @@
         const cachedBookersVer = localStorage.getItem(LAST_BOOKERS_VER_KEY) || '';
         const cachedCcustVer = localStorage.getItem(LAST_CCUST_VER_KEY) || '';
 
+        const flagsNow = getPendingSyncFlags();
         const needProducts = forceCatalog || products.length === 0 || (remoteProdVer && remoteProdVer !== cachedProdVer);
         const needSettings = forceCatalog || !settings.bizName || (remoteSetVer && remoteSetVer !== cachedSetVer);
-        const needShops = forceCatalog || Object.keys(getSavedShopsMap()).length === 0 || !remoteShopsVer || remoteShopsVer !== cachedShopsVer;
+        const needShops = isAdminUnlocked && (forceCatalog || Object.keys(getSavedShopsMap()).length === 0 || !remoteShopsVer || remoteShopsVer !== cachedShopsVer);
         const needBookers = forceCatalog || Object.keys(getBookersMap()).length === 0 || !remoteBookersVer || remoteBookersVer !== cachedBookersVer;
         const needCcust = isAdminUnlocked && (forceCatalog || !cachedCcustVer || (remoteCcustVer && remoteCcustVer !== cachedCcustVer));
 
@@ -2390,21 +2418,29 @@
           needCcust ? cloudRequest('counterCustomers') : Promise.resolve(null)
         ]);
 
-        if (cloudSettings && typeof cloudSettings === 'object') {
+        if (cloudSettings && typeof cloudSettings === 'object' && !(isAdminUnlocked && flagsNow.settings)) {
           settings = { ...settings, ...cloudSettings, key: 'appSettings', cloudUrl: base };
           if (!Array.isArray(settings.catalogTabs)) settings.catalogTabs = [];
           if (!settings.appPassword || !String(settings.appPassword).trim()) settings.appPassword = 'green';
           await dbPut('settings', settings); applySettingsUI(); normalizeTabSelection(); renderWorkspaceTabs(); renderSideNavMenu();
           if (remoteSetVer) localStorage.setItem(LAST_SET_VER_KEY, remoteSetVer);
         }
-        if (cloudShops && typeof cloudShops === 'object') {
+        if (isAdminUnlocked && cloudShops && typeof cloudShops === 'object') {
           localStorage.setItem('gt_saved_shops_v1', JSON.stringify({ ...getSavedShopsMap(), ...cloudShops }));
           renderShopsDatalist();
           if (remoteShopsVer) localStorage.setItem(LAST_SHOPS_VER_KEY, remoteShopsVer);
         }
         if (cloudBookers && typeof cloudBookers === 'object') {
-          saveBookersMap(cloudBookers);
-          validateActiveBookerSession(cloudBookers);
+          const sanitizedCloudBookers = {};
+          for (const [bkKey, bkVal] of Object.entries(cloudBookers)) {
+            if (bkVal && typeof bkVal === 'object') sanitizedCloudBookers[bkKey] = { ...bkVal, isAdmin: false };
+          }
+          const localBookers = getBookersMap();
+          if (flagsNow.myBookerPass && bookerSession && localBookers[bookerSession.id]) {
+            sanitizedCloudBookers[bookerSession.id] = { ...localBookers[bookerSession.id], isAdmin: false };
+          }
+          saveBookersMap(sanitizedCloudBookers);
+          validateActiveBookerSession(sanitizedCloudBookers);
           if (isAdminUnlocked && document.getElementById('usersModal')?.classList.contains('open')) renderBookersList();
           if (remoteBookersVer) localStorage.setItem(LAST_BOOKERS_VER_KEY, remoteBookersVer);
         }
@@ -2452,8 +2488,13 @@
       }
     }
 
-    async function pushPendingOfflineChanges(scope = 'needed') {
-      const stats = { prodUp: 0, prodPatch: 0, prodDel: 0, ordersUp: 0, hisabUp: 0, expUp: 0, csInvUp: 0, csLedgUp: 0, ccustUp: 0, purUp: 0, dels: 0, shopsUp: 0, bookersUp: 0, touchedDates: new Set() };
+    async function pushPendingOfflineChanges(scope = 'all') {
+      const stats = {
+        prodUp: 0, prodPatch: 0, prodDel: 0, ordersUp: 0, hisabUp: 0, expUp: 0,
+        csInvUp: 0, csLedgUp: 0, ccustUp: 0, purUp: 0, dels: 0, shopsUp: 0, bookersUp: 0,
+        touchedDates: new Set(),
+        touchedDateVers: { orders: new Set(), hisab: new Set(), expenses: new Set(), counterInvoices: new Set(), counterLedger: new Set() }
+      };
       if (!activeSyncAuthorized || !getCloudUrl()) return stats;
       const today = getTodayDateStr();
       const dateAllowed = (d) => scope === 'all' ? true : ((d || today) >= today);
@@ -2478,29 +2519,31 @@
       }
       for (const ordDel of dels.orders) {
         if (dateAllowed(ordDel.date)) {
-          try { await cloudRequest(`orders/${ordDel.date}/${ordDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(ordDel.date); }
-          catch (_) { remainingOrderDels.push(ordDel); }
+          try {
+            await cloudRequest(`orders/${ordDel.date}/${ordDel.id}`, 'DELETE');
+            stats.dels++; stats.touchedDates.add(ordDel.date); stats.touchedDateVers.orders.add(ordDel.date);
+          } catch (_) { remainingOrderDels.push(ordDel); }
         } else remainingOrderDels.push(ordDel);
       }
       dels.orders = remainingOrderDels;
       if (isAdminUnlocked) {
         for (const expDel of dels.expenses) {
           if (dateAllowed(expDel.date)) {
-            try { await cloudRequest(`expenses/${expDel.date}/${expDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(expDel.date); }
+            try { await cloudRequest(`expenses/${expDel.date}/${expDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(expDel.date); stats.touchedDateVers.expenses.add(expDel.date); }
             catch (_) { remainingExpDels.push(expDel); }
           } else remainingExpDels.push(expDel);
         }
         dels.expenses = remainingExpDels;
         for (const csDel of dels.counterInvoices) {
           if (dateAllowed(csDel.date)) {
-            try { await cloudRequest(`counterInvoices/${csDel.date}/${csDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(csDel.date); }
+            try { await cloudRequest(`counterInvoices/${csDel.date}/${csDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(csDel.date); stats.touchedDateVers.counterInvoices.add(csDel.date); }
             catch (_) { remainingCsInvDels.push(csDel); }
           } else remainingCsInvDels.push(csDel);
         }
         dels.counterInvoices = remainingCsInvDels;
         for (const clDel of dels.counterLedger) {
           if (dateAllowed(clDel.date)) {
-            try { await cloudRequest(`counterLedger/${clDel.date}/${clDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(clDel.date); }
+            try { await cloudRequest(`counterLedger/${clDel.date}/${clDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(clDel.date); stats.touchedDateVers.counterLedger.add(clDel.date); }
             catch (_) { remainingCsLedgDels.push(clDel); }
           } else remainingCsLedgDels.push(clDel);
         }
@@ -2527,7 +2570,6 @@
       }
       savePendingDeletes(dels);
 
-      // Incremental product uploads by unique ID (only new or edited products, NEVER unchanged products)
       if (isAdminUnlocked) {
         const prodIdSet = new Set(getPendingIdList(PENDING_PROD_IDS_KEY));
         for (const p of products) { if (p && p.pendingSync) prodIdSet.add(p.id); }
@@ -2575,7 +2617,7 @@
         const bkIds = getPendingIdList(PENDING_BOOKER_IDS_KEY);
         if (bkIds.length) {
           const bkMap = getBookersMap(), bkPatch = {};
-          for (const bid of bkIds) { if (bkMap[bid]) bkPatch[bid] = bkMap[bid]; }
+          for (const bid of bkIds) { if (bkMap[bid]) bkPatch[bid] = { ...bkMap[bid], isAdmin: false }; }
           try {
             if (Object.keys(bkPatch).length) { await cloudRequest('bookers', 'PATCH', bkPatch); stats.bookersUp = Object.keys(bkPatch).length; bookersChanged = true; }
             setPendingIdList(PENDING_BOOKER_IDS_KEY, []);
@@ -2600,24 +2642,24 @@
       } else if (flags.myBookerPass && bookerSession) {
         const map = getBookersMap(), me = map[bookerSession.id];
         if (me) {
-          try { await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', me); bookersChanged = true; stats.bookersUp = 1; } catch (_) {}
+          try { await cloudRequest(`bookers/${bookerSession.id}`, 'PUT', { ...me, isAdmin: false }); bookersChanged = true; stats.bookersUp = 1; } catch (_) {}
         }
         markPendingSyncFlag('myBookerPass', false);
       }
 
-      // Date-wise uploads (orders/{date}, hisab/{date}, expenses/{date}, counterInvoices/{date}, counterLedger/{date})
       const [allOrders, allHisab, allExpenses, allCsInv, allCsLedg] = await Promise.all([
         dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses'),
         dbGetAll('counterInvoices'), dbGetAll('counterLedger')
       ]);
       for (const o of allOrders) {
         const od = o?.date || today;
-        if (o && o.pendingSync && dateAllowed(od)) {
+        const canUploadOrder = isAdminUnlocked || !bookerSession || o.bookerId === bookerSession.id;
+        if (o && o.pendingSync && canUploadOrder && dateAllowed(od)) {
           try {
             await cloudRequest(`orders/${od}/${o.id}`, 'PUT', { ...o, pendingSync: false });
             o.pendingSync = false;
             await dbPut('orders', o);
-            stats.ordersUp++; stats.touchedDates.add(od);
+            stats.ordersUp++; stats.touchedDates.add(od); stats.touchedDateVers.orders.add(od);
           } catch (_) {}
         }
       }
@@ -2629,7 +2671,7 @@
               await cloudRequest(`hisab/${hd}/${h.id}`, 'PUT', { ...h, pendingSync: false });
               h.pendingSync = false;
               await dbPut('hisab', h);
-              stats.hisabUp++; stats.touchedDates.add(hd);
+              stats.hisabUp++; stats.touchedDates.add(hd); stats.touchedDateVers.hisab.add(hd);
             } catch (_) {}
           }
         }
@@ -2640,7 +2682,7 @@
               await cloudRequest(`expenses/${ed}/${ex.id}`, 'PUT', { ...ex, pendingSync: false });
               ex.pendingSync = false;
               await dbPut('expenses', ex);
-              stats.expUp++; stats.touchedDates.add(ed);
+              stats.expUp++; stats.touchedDates.add(ed); stats.touchedDateVers.expenses.add(ed);
             } catch (_) {}
           }
         }
@@ -2651,7 +2693,7 @@
               await cloudRequest(`counterInvoices/${cd}/${ci.id}`, 'PUT', { ...ci, pendingSync: false });
               ci.pendingSync = false;
               await dbPut('counterInvoices', ci);
-              stats.csInvUp++; stats.touchedDates.add(cd);
+              stats.csInvUp++; stats.touchedDates.add(cd); stats.touchedDateVers.counterInvoices.add(cd);
             } catch (_) {}
           }
         }
@@ -2662,7 +2704,7 @@
               await cloudRequest(`counterLedger/${ld}/${cl.id}`, 'PUT', { ...cl, pendingSync: false });
               cl.pendingSync = false;
               await dbPut('counterLedger', cl);
-              stats.csLedgUp++; stats.touchedDates.add(ld);
+              stats.csLedgUp++; stats.touchedDates.add(ld); stats.touchedDateVers.counterLedger.add(ld);
             } catch (_) {}
           }
         }
@@ -2687,7 +2729,8 @@
       if (bookersChanged) metaKinds.push('bookers');
       if (ccustChanged) metaKinds.push('counterCustomers');
       if (purChanged) metaKinds.push('purchases');
-      if (metaKinds.length) await touchCloudMeta(metaKinds);
+      const hasDateVers = Object.values(stats.touchedDateVers).some(s => s && s.size > 0);
+      if (metaKinds.length || hasDateVers) await touchCloudMeta(metaKinds, stats.touchedDateVers);
       return stats;
     }
 
@@ -2712,13 +2755,12 @@
       if (!b || b.active === false || String(b.password) !== String(bookerSession.password)) {
         logoutFullApp(false, 'Admin ne aap ki ID block kar di hai ya Password tabdeel kar diya hai.');
       } else {
-        const nextAdmin = Boolean(b.isAdmin);
-        const roleChanged = nextAdmin !== isAdminUnlocked;
-        isAdminUnlocked = nextAdmin;
+        const roleChanged = Boolean(isAdminUnlocked);
+        isAdminUnlocked = false;
         bookerSession.name = b.name;
         bookerSession.designation = b.designation || 'Order Booker';
         bookerSession.area = b.area || '';
-        bookerSession.isAdmin = nextAdmin;
+        bookerSession.isAdmin = false;
         const raw = localStorage.getItem(AUTH_SESSION_KEY);
         if (raw) { try { const s = JSON.parse(raw); s.booker = bookerSession; localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); } catch (_) {} }
         if (roleChanged) applyRoleAccessUI();
@@ -2726,7 +2768,7 @@
       }
     }
 
-    async function touchCloudMeta(kinds = 'all') {
+    async function touchCloudMeta(kinds = 'all', touchedDateVers = null) {
       if (!activeSyncAuthorized || !getCloudUrl()) return;
       const list = Array.isArray(kinds) ? kinds : [kinds];
       const now = Date.now();
@@ -2754,6 +2796,15 @@
       if (list.includes('purchases') || list.includes('all')) {
         patch.purchasesUpdatedAt = now;
         localStorage.setItem(LAST_PUR_VER_KEY, String(now));
+      }
+      if (touchedDateVers && typeof touchedDateVers === 'object') {
+        for (const [kind, setObj] of Object.entries(touchedDateVers)) {
+          if (setObj && setObj.size > 0) {
+            for (const dStr of setObj) {
+              patch[`dateVers/${kind}/${dStr}`] = now;
+            }
+          }
+        }
       }
       try { await cloudRequest('meta', 'PATCH', patch); } catch (_) {}
       markSyncedNow();
@@ -2793,57 +2844,11 @@
       try { await cloudRequest('settings', 'PUT', settings); await touchCloudMeta('settings'); } catch (_) { markPendingSyncFlag('settings', true); }
     }
 
-    function pushAllToCloud() {
-      const inputUrl = cleanCloudUrl(document.getElementById('setCloudUrl').value || DEFAULT_CLOUD_URL);
-      if (!inputUrl) { alert('Pehle apna naya Firebase Database URL paste karein!'); return; }
-      requestSyncWithPassword(async () => {
-        settings.cloudUrl = inputUrl; await dbPut('settings', settings);
-        showToast('Uploading to Cloud...', 4500);
-        try {
-          const prodMap = {};
-          for (const p of products) {
-            p.pendingSync = false;
-            prodMap[p.id] = { ...p, pendingSync: false };
-            await dbPut('products', p);
-          }
-          const allCcust = await dbGetAll('counterCustomers');
-          const ccustMap = {};
-          for (const cc of allCcust) {
-            cc.pendingSync = false;
-            ccustMap[cc.id] = { ...cc, pendingSync: false };
-            await dbPut('counterCustomers', cc);
-          }
-          await cloudRequest('settings', 'PUT', settings);
-          await cloudRequest('products', 'PUT', prodMap);
-          await cloudRequest('shops', 'PUT', getSavedShopsMap());
-          await cloudRequest('bookers', 'PUT', getBookersMap());
-          await cloudRequest('counterCustomers', 'PUT', ccustMap);
-          setPendingIdList(PENDING_PROD_IDS_KEY, []);
-          localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
-          setPendingIdList(PENDING_SHOP_KEYS_KEY, []);
-          setPendingIdList(PENDING_BOOKER_IDS_KEY, []);
-          setPendingIdList(PENDING_CCUST_IDS_KEY, []);
-          markPendingSyncFlag('settings', false);
-          markPendingSyncFlag('products', false);
-          markPendingSyncFlag('shops', false);
-          markPendingSyncFlag('bookers', false);
-          await pushPendingOfflineChanges('all');
-          await touchCloudMeta('all');
-          addSyncHistoryEntry('upload-all', `Uploaded ${products.length} products, settings, shops, team & counter customers`);
-          applySettingsUI(); showToast(`✅ ${products.length} products & Bookers Cloud par upload ho gaye!`);
-        } catch (err) { alert('Upload Failed: ' + (err.message || err)); }
-      });
-    }
-
     function copyColleagueLink() {
       const urlVal = cleanCloudUrl(document.getElementById('setCloudUrl').value || getCloudUrl()), basePage = window.location.href.split('?')[0].split('#')[0];
       const link = urlVal ? `${basePage}?cloud=${encodeURIComponent(urlVal)}` : basePage;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => showToast('Link copied!')).catch(() => prompt('Copy link:', link));
       else prompt('Copy link:', link);
-    }
-
-    async function manualSync() {
-      await openSyncMenuModal();
     }
 
     async function syncAllPurchasesFromCloud(force = false, prefetchedMeta = null) {
@@ -2874,11 +2879,10 @@
       } catch (_) { return 0; }
     }
 
-    function collectDatesToPull(includePast = false, touchedDates = null) {
+    function collectDatesToPull(includeOpenRanges = true) {
       const today = getTodayDateStr();
       const datesToPull = new Set([today]);
-      if (touchedDates) { for (const td of touchedDates) datesToPull.add(td); }
-      if (includePast) {
+      if (includeOpenRanges) {
         if (document.getElementById('dayEndModal')?.classList.contains('open')) {
           enumerateDateRange(document.getElementById('reportFromDate')?.value, document.getElementById('reportToDate')?.value).forEach(d => datesToPull.add(d));
         }
@@ -2901,8 +2905,42 @@
       return datesToPull;
     }
 
+    async function resolveChangedDatesForKind(kind, meta, baseDates) {
+      const out = new Set(baseDates);
+      const localVers = getDownloadedDateVers();
+      const kindLocal = (localVers[kind] && typeof localVers[kind] === 'object') ? localVers[kind] : {};
+      const kindRemote = (meta?.dateVers && meta.dateVers[kind] && typeof meta.dateVers[kind] === 'object') ? meta.dateVers[kind] : null;
+      if (kindRemote) {
+        for (const [dStr, rVer] of Object.entries(kindRemote)) {
+          if (Number(rVer || 0) > Number(kindLocal[dStr] || 0)) out.add(dStr);
+        }
+      } else {
+        try {
+          const shallowMap = await cloudRequest(kind, 'GET', undefined, 'shallow=true');
+          if (shallowMap && typeof shallowMap === 'object') {
+            const keys = Object.keys(shallowMap).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-14);
+            for (const dStr of keys) {
+              if (!kindLocal[dStr]) out.add(dStr);
+            }
+          }
+        } catch (_) {}
+      }
+      return out;
+    }
+
+    function recordDownloadedDates(kind, dateSet, meta) {
+      const localVers = getDownloadedDateVers();
+      if (!localVers[kind] || typeof localVers[kind] !== 'object') localVers[kind] = {};
+      const kindRemote = meta?.dateVers?.[kind] || {};
+      const now = Date.now();
+      for (const dStr of dateSet) {
+        localVers[kind][dStr] = Number(kindRemote[dStr] || now);
+        markDateSynced(dStr);
+      }
+      saveDownloadedDateVers(localVers);
+    }
+
     function runQuotaSafeDownload() {
-      const includePast = Boolean(document.getElementById('chkSyncIncludePast')?.checked);
       requestSyncWithPassword(async () => {
         const btnD = document.getElementById('btnSyncDownload');
         const btnU = document.getElementById('btnSyncUpload');
@@ -2910,13 +2948,12 @@
         if (btnU) btnU.disabled = true;
         try {
           const metaBefore = await cloudRequest('meta').catch(() => null);
-          // Preserve any local unsynced product edits before refreshing changed catalog
           const localDirtyProducts = [];
           const dirtyIds = new Set(getPendingIdList(PENDING_PROD_IDS_KEY));
-          for (const p of products) { if (dirtyIds.has(p.id) || p.pendingSync) localDirtyProducts.push({ ...p }); }
+          for (const p of products) { if (p && (dirtyIds.has(p.id) || p.pendingSync)) localDirtyProducts.push({ ...p }); }
 
           const res = await syncFromCloud(false, false, metaBefore);
-          if (localDirtyProducts.length) {
+          if (isAdminUnlocked && localDirtyProducts.length) {
             for (const dp of localDirtyProducts) {
               const idx = products.findIndex(x => x.id === dp.id);
               if (idx >= 0) products[idx] = dp; else products.push(dp);
@@ -2930,16 +2967,29 @@
             purDown = await syncAllPurchasesFromCloud(false, metaBefore);
           }
 
-          const datesToPull = collectDatesToPull(includePast);
-          for (const dStr of datesToPull) {
-            await syncOrdersForDateFromCloud(dStr);
-            if (isAdminUnlocked) {
-              await syncStoreForDateFromCloud('hisab', 'hisab', dStr);
-              await syncStoreForDateFromCloud('expenses', 'expenses', dStr);
-              await syncStoreForDateFromCloud('counterInvoices', 'counterInvoices', dStr);
-              await syncStoreForDateFromCloud('counterLedger', 'counterLedger', dStr);
-            }
-            markDateSynced(dStr);
+          const baseDates = collectDatesToPull(true);
+          const orderDates = await resolveChangedDatesForKind('orders', metaBefore, baseDates);
+          let mergedOrders = 0;
+          for (const dStr of orderDates) {
+            mergedOrders += await syncOrdersForDateFromCloud(dStr);
+          }
+          recordDownloadedDates('orders', orderDates, metaBefore);
+
+          if (isAdminUnlocked) {
+            const [hisabDates, expDates, csInvDates, csLedgDates] = await Promise.all([
+              resolveChangedDatesForKind('hisab', metaBefore, baseDates),
+              resolveChangedDatesForKind('expenses', metaBefore, baseDates),
+              resolveChangedDatesForKind('counterInvoices', metaBefore, baseDates),
+              resolveChangedDatesForKind('counterLedger', metaBefore, baseDates)
+            ]);
+            for (const dStr of hisabDates) await syncStoreForDateFromCloud('hisab', 'hisab', dStr);
+            for (const dStr of expDates) await syncStoreForDateFromCloud('expenses', 'expenses', dStr);
+            for (const dStr of csInvDates) await syncStoreForDateFromCloud('counterInvoices', 'counterInvoices', dStr);
+            for (const dStr of csLedgDates) await syncStoreForDateFromCloud('counterLedger', 'counterLedger', dStr);
+            recordDownloadedDates('hisab', hisabDates, metaBefore);
+            recordDownloadedDates('expenses', expDates, metaBefore);
+            recordDownloadedDates('counterInvoices', csInvDates, metaBefore);
+            recordDownloadedDates('counterLedger', csLedgDates, metaBefore);
           }
 
           await refreshTodayOrdersCount();
@@ -2953,14 +3003,15 @@
 
           const dnParts = [];
           if (res?.prodDownloaded) dnParts.push(`${res.prodDownloaded} products`);
+          if (mergedOrders) dnParts.push(`${mergedOrders} bills merged`);
           if (purDown) dnParts.push(`${purDown} purchases`);
-          dnParts.push(`${datesToPull.size} date(s)`);
-          addSyncHistoryEntry('download', `↓ ${dnParts.join(', ')} (Quota-safe delta)`);
+          if (!dnParts.length) dnParts.push(`${orderDates.size} date(s) checked`);
+          addSyncHistoryEntry('download', `↓ ${dnParts.join(', ')}`);
           markSyncedNow();
           await refreshSyncPendingCounters();
-          showToast(res?.prodDownloaded
-            ? `⬇️ Downloaded ${res.prodDownloaded} changed products & ${datesToPull.size} date(s)!`
-            : `⬇️ Up to date! ${datesToPull.size} date(s) checked.`);
+          showToast(res?.prodDownloaded || mergedOrders
+            ? `⬇️ Downloaded: ${dnParts.join(', ')}!`
+            : `⬇️ Up to date!`);
         } finally {
           if (btnD) btnD.disabled = false;
           if (btnU) btnU.disabled = false;
@@ -2969,19 +3020,52 @@
     }
 
     function runQuotaSafeUpload() {
-      const includePast = Boolean(document.getElementById('chkSyncIncludePast')?.checked);
-      const scope = includePast ? 'all' : 'needed';
       requestSyncWithPassword(async () => {
         const btnD = document.getElementById('btnSyncDownload');
         const btnU = document.getElementById('btnSyncUpload');
         if (btnD) btnD.disabled = true;
         if (btnU) btnU.disabled = true;
         try {
-          const upStats = await pushPendingOfflineChanges(scope);
+          if (isAdminUnlocked) {
+            const metaNow = await cloudRequest('meta').catch(() => null);
+            if (!metaNow || !metaNow.initialized) {
+              const prodMap = {};
+              for (const p of products) {
+                p.pendingSync = false;
+                prodMap[p.id] = { ...p, pendingSync: false };
+                await dbPut('products', p);
+              }
+              const allCcust = await dbGetAll('counterCustomers');
+              const ccustMap = {};
+              for (const cc of allCcust) {
+                cc.pendingSync = false;
+                ccustMap[cc.id] = { ...cc, pendingSync: false };
+                await dbPut('counterCustomers', cc);
+              }
+              const cleanBookers = {};
+              for (const [bkId, bkVal] of Object.entries(getBookersMap())) {
+                if (bkVal && typeof bkVal === 'object') cleanBookers[bkId] = { ...bkVal, isAdmin: false };
+              }
+              await cloudRequest('settings', 'PUT', settings);
+              await cloudRequest('products', 'PUT', prodMap);
+              await cloudRequest('shops', 'PUT', getSavedShopsMap());
+              await cloudRequest('bookers', 'PUT', cleanBookers);
+              await cloudRequest('counterCustomers', 'PUT', ccustMap);
+              setPendingIdList(PENDING_PROD_IDS_KEY, []);
+              localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
+              setPendingIdList(PENDING_SHOP_KEYS_KEY, []);
+              setPendingIdList(PENDING_BOOKER_IDS_KEY, []);
+              setPendingIdList(PENDING_CCUST_IDS_KEY, []);
+              markPendingSyncFlag('settings', false);
+              await touchCloudMeta('all');
+            }
+          }
+
+          const upStats = await pushPendingOfflineChanges('all');
           const parts = [];
           if (upStats.prodUp) parts.push(`${upStats.prodUp} products`);
           if (upStats.prodPatch) parts.push(`${upStats.prodPatch} product edits`);
-          if (upStats.ordersUp) parts.push(`${upStats.ordersUp} orders`);
+          if (upStats.ordersUp) parts.push(`${upStats.ordersUp} bills`);
           if (upStats.hisabUp) parts.push(`${upStats.hisabUp} hisab`);
           if (upStats.expUp) parts.push(`${upStats.expUp} expenses`);
           if (upStats.purUp) parts.push(`${upStats.purUp} purchases`);
@@ -2989,129 +3073,15 @@
           if (upStats.shopsUp) parts.push(`${upStats.shopsUp} shops`);
           if (upStats.bookersUp) parts.push(`${upStats.bookersUp} team`);
           if (upStats.prodDel || upStats.dels) parts.push(`${upStats.prodDel + upStats.dels} deletes`);
-          const summary = parts.length ? `↑ ${parts.join(', ')}` : '↑ 0 pending changes (Nothing re-uploaded)';
+          const summary = parts.length ? `↑ ${parts.join(', ')}` : '↑ Up to date (0 pending)';
           addSyncHistoryEntry('upload', summary);
           markSyncedNow();
           await refreshSyncPendingCounters();
-          showToast(parts.length ? `⬆️ Uploaded: ${parts.join(', ')}` : '✅ Koi pending upload nahi mila — quota saved!');
+          showToast(parts.length ? `⬆️ Uploaded: ${parts.join(', ')}` : '✅ Sab data pehle se uploaded hai!');
         } finally {
           if (btnD) btnD.disabled = false;
           if (btnU) btnU.disabled = false;
         }
-      });
-    }
-
-    function runSyncChoice(scope = 'needed') {
-      requestSyncWithPassword(async () => {
-        const btnD = document.getElementById('btnSyncDownload');
-        const btnU = document.getElementById('btnSyncUpload');
-        if (btnD) btnD.disabled = true;
-        if (btnU) btnU.disabled = true;
-        try {
-          const today = getTodayDateStr();
-          const metaBefore = await cloudRequest('meta').catch(() => null);
-          const remoteProdVerBefore = String(metaBefore?.productsUpdatedAt ?? metaBefore?.updatedAt ?? '');
-          const cachedProdVerBefore = localStorage.getItem(LAST_PROD_VER_KEY) || '';
-          const remoteChanged = Boolean(products.length === 0 || (remoteProdVerBefore && remoteProdVerBefore !== cachedProdVerBefore));
-
-          if (remoteChanged) {
-            const localDirtyProducts = [];
-            const dirtyIds = new Set(getPendingIdList(PENDING_PROD_IDS_KEY));
-            for (const p of products) { if (dirtyIds.has(p.id) || p.pendingSync) localDirtyProducts.push({ ...p }); }
-            await syncFromCloud(true, false, metaBefore);
-            for (const dp of localDirtyProducts) {
-              const idx = products.findIndex(x => x.id === dp.id);
-              if (idx >= 0) products[idx] = dp; else products.push(dp);
-              await dbPut('products', dp);
-            }
-            sortProductsList(); populateCategoryFilter(); renderProducts();
-          }
-
-          const upStats = await pushPendingOfflineChanges(scope);
-          const res = await syncFromCloud(false, false, remoteChanged ? undefined : metaBefore);
-          if (isAdminUnlocked) await syncAllPurchasesFromCloud(false, metaBefore);
-
-          const datesToPull = collectDatesToPull(scope === 'all', upStats.touchedDates);
-          for (const dStr of datesToPull) {
-            await syncOrdersForDateFromCloud(dStr);
-            if (isAdminUnlocked) {
-              await syncStoreForDateFromCloud('hisab', 'hisab', dStr);
-              await syncStoreForDateFromCloud('expenses', 'expenses', dStr);
-              await syncStoreForDateFromCloud('counterInvoices', 'counterInvoices', dStr);
-              await syncStoreForDateFromCloud('counterLedger', 'counterLedger', dStr);
-            }
-            markDateSynced(dStr);
-          }
-
-          await refreshTodayOrdersCount();
-          if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
-          if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
-          if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
-          if (document.getElementById('counterSaleModal')?.classList.contains('open')) await loadCounterSaleData(false);
-          if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
-          if (document.getElementById('purchaseModal')?.classList.contains('open')) await loadPurchaseData(false);
-          if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
-
-          const parts = [];
-          if (upStats.prodUp) parts.push(`${upStats.prodUp} products`);
-          if (upStats.prodPatch) parts.push(`${upStats.prodPatch} product edits`);
-          if (upStats.ordersUp) parts.push(`${upStats.ordersUp} orders`);
-          if (upStats.hisabUp) parts.push(`${upStats.hisabUp} hisab`);
-          if (upStats.expUp) parts.push(`${upStats.expUp} expenses`);
-          if (upStats.purUp) parts.push(`${upStats.purUp} purchases`);
-          if (upStats.csInvUp || upStats.csLedgUp || upStats.ccustUp) parts.push(`${upStats.csInvUp + upStats.csLedgUp + upStats.ccustUp} counter`);
-          if (upStats.prodDel || upStats.dels) parts.push(`${upStats.prodDel + upStats.dels} deletes`);
-          const upTxt = parts.length ? `↑ ${parts.join(', ')}` : '↑ 0 changes';
-          const dnTxt = res?.prodDownloaded ? `↓ ${res.prodDownloaded} products + ${datesToPull.size} date(s)` : `↓ ${datesToPull.size} date(s) checked`;
-          addSyncHistoryEntry(scope, `${upTxt} • ${dnTxt}`);
-          markSyncedNow();
-          await refreshSyncPendingCounters();
-          showToast(scope === 'all' ? '✅ Sync All complete!' : `✅ Today (${today}) & new changes synced!`);
-        } finally {
-          if (btnD) btnD.disabled = false;
-          if (btnU) btnU.disabled = false;
-        }
-      });
-    }
-
-    function forceFullSyncFromSettings() {
-      if (!isAdminUnlocked) return;
-      requestSyncWithPassword(async () => {
-        const upStats = await pushPendingOfflineChanges('all');
-        const res = await syncFromCloud(false, true);
-        addSyncHistoryEntry('all', `Force reload catalogue (${res?.prodDownloaded || products.length} items)`);
-        await refreshSyncPendingCounters();
-      });
-    }
-
-    function refreshOrdersCloud() {
-      requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges('all');
-        await loadOrdersForDate(true);
-        const f = document.getElementById('reportFromDate')?.value, t = document.getElementById('reportToDate')?.value;
-        enumerateDateRange(f, t).forEach(d => markDateSynced(d));
-        addSyncHistoryEntry('refresh', `Orders refreshed (${getRangeLabel(f, t)})`);
-        markSyncedNow();
-      });
-    }
-    function refreshHisabCloud() {
-      requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges('all');
-        await loadHisabData(true);
-        const f = document.getElementById('hisabFromDate')?.value, t = document.getElementById('hisabToDate')?.value;
-        enumerateDateRange(f, t).forEach(d => markDateSynced(d));
-        addSyncHistoryEntry('refresh', `Hisab refreshed (${getRangeLabel(f, t)})`);
-        markSyncedNow();
-      });
-    }
-    function refreshUserReportsCloud() {
-      requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges('needed');
-        await loadUserReportsForDate(true);
-        const d = document.getElementById('userReportDate')?.value || getTodayDateStr();
-        markDateSynced(d);
-        addSyncHistoryEntry('refresh', `My Reports refreshed (${d})`);
-        markSyncedNow();
       });
     }
 
@@ -3448,17 +3418,16 @@
 
         const found = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
         if (found) {
-          const delegatedAdmin = Boolean(found.isAdmin);
-          isAdminUnlocked = delegatedAdmin;
+          isAdminUnlocked = false;
           const desig = found.designation || 'Order Booker';
-          bookerSession = { id: found.id, username: found.username, name: found.name, designation: desig, area: found.area || '', password: found.password, isAdmin: delegatedAdmin };
+          bookerSession = { id: found.id, username: found.username, name: found.name, designation: desig, area: found.area || '', password: found.password, isAdmin: false };
           saveAuthSession('booker', bookerSession);
           document.getElementById('gatePassInput').value = '';
           document.getElementById('gatePassInput').type = 'password';
-          await playFingerprintUnlockFX(delegatedAdmin ? `👑 ${found.name} (Admin) • Unlocking...` : `🔓 ${found.name} (${desig}) • Unlocking...`);
+          await playFingerprintUnlockFX(`🔓 ${found.name} (${desig}) • Unlocking...`);
           document.body.classList.remove('auth-locked');
           await loadProductsAndBootUI(false);
-          showToast(delegatedAdmin ? `👑 Welcome ${found.name} (Admin)!` : `🔓 Welcome ${found.name} (${desig})!`);
+          showToast(`🔓 Welcome ${found.name} (${desig})!`);
           return;
         }
 
@@ -3674,7 +3643,7 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('users')">
             <span class="side-nav-ico">👥</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Team Management</div><div class="side-nav-item-sub">${teamCount} member${teamCount === 1 ? '' : 's'}, passwords &amp; Admin power</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Team Management</div><div class="side-nav-item-sub">${teamCount} Order Booker${teamCount === 1 ? '' : 's'} • Passwords &amp; Status</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('manage_pass')">
             <span class="side-nav-ico">🔐</span>
@@ -4073,10 +4042,9 @@
       errEl.style.display = 'none';
       const map = getBookersMap(), found = Object.values(map).find(b => (b.username || '').toLowerCase() === u && String(b.password) === p && b.active !== false);
       if (found) {
-        const delegatedAdmin = Boolean(found.isAdmin);
-        bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password, isAdmin: delegatedAdmin };
-        isAdminUnlocked = delegatedAdmin; saveAuthSession('booker', bookerSession);
-        closeModal('bookerLoginModal'); switchTab('customer'); showToast(delegatedAdmin ? `👑 Welcome ${found.name} (Admin)!` : `🔓 Welcome ${found.name} (${bookerSession.designation})!`);
+        bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password, isAdmin: false };
+        isAdminUnlocked = false; saveAuthSession('booker', bookerSession);
+        closeModal('bookerLoginModal'); switchTab('customer'); showToast(`🔓 Welcome ${found.name} (${bookerSession.designation})!`);
       } else errEl.style.display = 'block';
     }
 
@@ -4095,14 +4063,13 @@
       const area = document.getElementById('newBkArea').value.trim();
       const username = document.getElementById('newBkUser').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
       const password = document.getElementById('newBkPass').value.trim();
-      const isAdmin = Boolean(document.getElementById('newBkIsAdmin')?.checked);
       if (!username || !password || !name) { alert('Name, Designation, User ID aur Password zaroori hai!'); return; }
       const map = getBookersMap(), id = 'bk_' + username;
       if (map[id] && !confirm(`User ID "${username}" pehle se maujood hai. Update karein?`)) return;
-      const userObj = { id, username, name, designation, area, password, isAdmin, active: true, createdAt: Date.now() };
+      const userObj = { id, username, name, designation, area, password, isAdmin: false, active: true, createdAt: map[id]?.createdAt || Date.now(), updatedAt: Date.now() };
       map[id] = userObj; saveBookersMap(map);
       queuePendingBookerId(id);
-      e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${isAdmin ? 'Admin Power' : designation}) saved locally!`);
+      e.target.reset(); renderBookersList(); showToast(`✅ ${name} (${designation}) saved locally!`);
     }
 
     function renderBookersList() {
@@ -4111,11 +4078,10 @@
       box.innerHTML = list.map(b => `
         <div class="user-row ${b.active === false ? 'blocked' : ''}">
           <div style="min-width:0;">
-            <strong>${escapeHtml(b.name)}</strong><span class="desig-pill">${escapeHtml(b.designation || 'Order Booker')}</span>${b.isAdmin ? '<span class="desig-pill" style="background:#fef3c7;color:#92400e;">👑 Admin Access</span>' : ''} <span class="user-badge">${b.active === false ? 'BLOCKED' : 'ACTIVE'}</span>
+            <strong>${escapeHtml(b.name)}</strong><span class="desig-pill">${escapeHtml(b.designation || 'Order Booker')}</span> <span class="user-badge">${b.active === false ? 'BLOCKED' : 'ACTIVE'}</span>
             <div style="font-size:0.76rem; color:#334155;">ID: <strong>${escapeHtml(b.username)}</strong> | Pass: <strong>${escapeHtml(b.password)}</strong>${b.area ? ' | ' + escapeHtml(b.area) : ''}</div>
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
-            <button class="btn ${b.isAdmin ? 'btn-gold' : 'btn-secondary'} btn-sm" onclick="toggleBookerAdmin('${b.id}')" title="Toggle Admin Role">${b.isAdmin ? '👑 Admin' : '👤 User'}</button>
             <button class="btn btn-secondary btn-sm" onclick="editBookerDesignation('${b.id}')" title="Edit Designation">🏷️</button>
             <button class="btn btn-secondary btn-sm" onclick="changeBookerPass('${b.id}')" title="Reset Member Password">🔑 Pass</button>
             <button class="btn btn-secondary btn-sm" onclick="toggleBookerBlock('${b.id}')">${b.active === false ? '✅' : '🚫'}</button>
@@ -4124,23 +4090,12 @@
         </div>`).join('');
     }
 
-    async function toggleBookerAdmin(id) {
-      if (!isAdminUnlocked) return;
-      const map = getBookersMap(), b = map[id]; if (!b) return;
-      b.isAdmin = !Boolean(b.isAdmin);
-      map[id] = b; saveBookersMap(map);
-      queuePendingBookerId(id);
-      if (bookerSession && bookerSession.id === id) validateActiveBookerSession(map);
-      renderBookersList();
-      showToast(b.isAdmin ? `👑 ${b.name} ko Full Admin power mil gayi!` : `👤 ${b.name} ab normal member hain.`);
-    }
-
     async function editBookerDesignation(id) {
       if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
       const nd = prompt(`"${b.name}" (${b.username}) ki Designation likhein:`, b.designation || 'Order Booker');
       if (!nd || !nd.trim()) return;
-      b.designation = nd.trim(); map[id] = b; saveBookersMap(map);
+      b.designation = nd.trim(); b.isAdmin = false; map[id] = b; saveBookersMap(map);
       queuePendingBookerId(id);
       renderBookersList(); showToast(`✅ Designation updated: ${b.designation}`);
     }
@@ -4163,18 +4118,19 @@
       if (!id || !np) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
       b.password = np;
+      b.isAdmin = false;
       b.passwordUpdatedAt = Date.now();
       map[id] = b;
       saveBookersMap(map);
       queuePendingBookerId(id);
       closeModal('memberPassResetModal');
       renderBookersList();
-      showToast(`✅ "${b.name}" ka password update ho gaya! Sync se cloud par save hoga.`);
+      showToast(`✅ "${b.name}" ka password locally save ho gaya!`);
     }
     async function toggleBookerBlock(id) {
       if (!isAdminUnlocked) return;
       const map = getBookersMap(), b = map[id]; if (!b) return;
-      b.active = b.active === false ? true : false; map[id] = b; saveBookersMap(map);
+      b.active = b.active === false ? true : false; b.isAdmin = false; map[id] = b; saveBookersMap(map);
       queuePendingBookerId(id);
       renderBookersList(); showToast(b.active ? 'Member Enabled!' : 'Member Blocked!');
     }
@@ -4223,15 +4179,18 @@
           name: bookerSession.name,
           designation: bookerSession.designation || 'Order Booker',
           area: bookerSession.area || '',
+          isAdmin: false,
           active: true,
           createdAt: Date.now()
         };
         latest.password = newP;
+        latest.isAdmin = false;
         latest.passwordUpdatedAt = Date.now();
         map[bookerSession.id] = latest;
         saveBookersMap(map);
 
         bookerSession.password = newP;
+        bookerSession.isAdmin = false;
         try {
           const raw = localStorage.getItem(AUTH_SESSION_KEY);
           if (raw) {
@@ -4243,9 +4202,9 @@
 
         markPendingSyncFlag('myBookerPass', true);
         closeModal('userPassModal');
-        showToast('✅ Password saved locally! Sync Now se cloud par update hoga.');
+        showToast('✅ Password locally save ho gaya! Cloud & Sync se upload kar sakte hain.');
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '✅ Update & Sync'; }
+        if (btn) { btn.disabled = false; btn.textContent = '✅ Save Password'; }
       }
     }
 
@@ -4669,10 +4628,15 @@
         : (existingOrd ? existingOrd.date : getTodayDateStr());
       const dateChanged = Boolean(existingOrd && existingOrd.date && existingOrd.date !== dateStr);
       const invoiceNo = (existingOrd && existingOrd.invoiceNo && !dateChanged) ? existingOrd.invoiceNo : await allocateNextInvoiceNo(dateStr);
+      const srcMeta = getSyncSourceMeta();
       const order = {
-        id: currentEditingOrderId || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        id: currentEditingOrderId || makeUniqueRecordId('ord'),
         invoiceNo,
-        date: dateStr, createdAt: existingOrd ? existingOrd.createdAt : Date.now(),
+        date: dateStr,
+        createdAt: existingOrd ? existingOrd.createdAt : Date.now(),
+        updatedAt: Date.now(),
+        sourceRole: existingOrd?.sourceRole || srcMeta.sourceRole,
+        sourceId: existingOrd?.sourceId || srcMeta.sourceId,
         shopName, shopArea, shopPhone,
         bookerId: existingOrd ? (existingOrd.bookerId || bk.id) : bk.id,
         bookerName: existingOrd ? (existingOrd.bookerName || bk.name) : bk.name,
@@ -4720,33 +4684,35 @@
     }
 
     async function syncOrdersForDateFromCloud(dateStr) {
-      if (!getCloudUrl()) return;
+      if (!getCloudUrl()) return 0;
       try {
         const cm = await cloudRequest(`orders/${dateStr}`);
         const cloudMap = (cm && typeof cm === 'object') ? cm : {};
         const allLocal = await dbGetAll('orders');
-        const localForDate = allLocal.filter(o => o.date === dateStr);
-        const protectedIds = new Set();
-        for (const loc of localForDate) {
-          if (loc.pendingSync) protectedIds.add(loc.id);
-          if (!cloudMap[loc.id]) {
-            if (loc.pendingSync) {
-              try {
-                await cloudRequest(`orders/${dateStr}/${loc.id}`, 'PUT', { ...loc, pendingSync: false });
-                loc.pendingSync = false;
-                protectedIds.delete(loc.id);
-                await dbPut('orders', loc);
-              } catch (_) {}
-            } else {
-              await dbDelete('orders', loc.id);
+        const localById = {};
+        for (const loc of allLocal) {
+          if (loc && loc.id) localById[loc.id] = loc;
+        }
+        const delIds = new Set(getPendingDeletes().orders.map(x => x.id));
+        let merged = 0;
+        for (const co of Object.values(cloudMap)) {
+          if (!co || !co.id || delIds.has(co.id)) continue;
+          const loc = localById[co.id];
+          if (!loc) {
+            await dbPut('orders', { ...co, pendingSync: false });
+            merged++;
+          } else if (!loc.pendingSync) {
+            const cTs = Number(co.updatedAt || co.createdAt || 0);
+            const lTs = Number(loc.updatedAt || loc.createdAt || 0);
+            if (cTs > lTs) {
+              await dbPut('orders', { ...co, pendingSync: false });
+              merged++;
             }
           }
         }
-        for (const co of Object.values(cloudMap)) {
-          if (co && co.id && !protectedIds.has(co.id)) await dbPut('orders', { ...co, pendingSync: false });
-        }
         syncedDatesSession.add('orders:' + dateStr);
-      } catch (_) {}
+        return merged;
+      } catch (_) { return 0; }
     }
 
     function enumerateDateRange(fromStr, toStr, maxDays = 62) {
@@ -4803,34 +4769,37 @@
       return { revenue, cost: Math.round(cost * 100) / 100, profit: Math.round((revenue - cost) * 100) / 100 };
     }
 
-    async function syncStoreForDateFromCloud(cloudRoot, storeName, dateStr, extraFilterFn = null) {
-      if (!getCloudUrl()) return;
+    async function syncStoreForDateFromCloud(cloudRoot, storeName, dateStr) {
+      if (!getCloudUrl()) return 0;
       try {
         const cm = await cloudRequest(`${cloudRoot}/${dateStr}`);
         const cloudMap = (cm && typeof cm === 'object') ? cm : {};
         const allLocal = await dbGetAll(storeName);
-        const localForDate = allLocal.filter(x => x && x.date === dateStr && (!extraFilterFn || extraFilterFn(x)));
-        const protectedIds = new Set();
-        for (const loc of localForDate) {
-          if (loc.pendingSync) protectedIds.add(loc.id);
-          if (!cloudMap[loc.id]) {
-            if (loc.pendingSync) {
-              try {
-                await cloudRequest(`${cloudRoot}/${dateStr}/${loc.id}`, 'PUT', { ...loc, pendingSync: false });
-                loc.pendingSync = false;
-                protectedIds.delete(loc.id);
-                await dbPut(storeName, loc);
-              } catch (_) {}
-            } else {
-              await dbDelete(storeName, loc.id);
+        const localById = {};
+        for (const loc of allLocal) {
+          if (loc && loc.id) localById[loc.id] = loc;
+        }
+        const pendDels = getPendingDeletes()[cloudRoot] || [];
+        const delIds = new Set(pendDels.map(x => x.id));
+        let merged = 0;
+        for (const co of Object.values(cloudMap)) {
+          if (!co || !co.id || delIds.has(co.id)) continue;
+          const loc = localById[co.id];
+          if (!loc) {
+            await dbPut(storeName, { ...co, pendingSync: false });
+            merged++;
+          } else if (!loc.pendingSync) {
+            const cTs = Number(co.updatedAt || co.createdAt || 0);
+            const lTs = Number(loc.updatedAt || loc.createdAt || 0);
+            if (cTs > lTs) {
+              await dbPut(storeName, { ...co, pendingSync: false });
+              merged++;
             }
           }
         }
-        for (const co of Object.values(cloudMap)) {
-          if (co && co.id && !protectedIds.has(co.id)) await dbPut(storeName, { ...co, pendingSync: false });
-        }
         syncedDatesSession.add(`${cloudRoot}:${dateStr}`);
-      } catch (_) {}
+        return merged;
+      } catch (_) { return 0; }
     }
 
     function filterOrdersForRole(ordersList) {
@@ -5496,6 +5465,7 @@
       const locked = opts.locked !== undefined ? Boolean(opts.locked) : Boolean(existing?.locked);
       const unlockReason = String(opts.unlockReason !== undefined ? opts.unlockReason : (existing?.unlockReason || '')).slice(0, 120);
 
+      const srcMeta = getSyncSourceMeta();
       const synthetic = {
         id: order.id,
         orderId: order.id,
@@ -5504,7 +5474,10 @@
         hisabDate: getTodayDateStr(),
         shopName: order.shopName || '',
         shopArea: order.shopArea || '',
+        bookerId: existing?.bookerId || order.bookerId || 'admin',
         bookerName: order.bookerName || 'Admin',
+        sourceRole: existing?.sourceRole || order.sourceRole || srcMeta.sourceRole,
+        sourceId: existing?.sourceId || order.sourceId || srcMeta.sourceId,
         bookedTotal,
         shopClosed,
         returnReason,
@@ -5976,9 +5949,12 @@
       if (existing && existing.date !== dateStr && getCloudUrl()) {
         queuePendingDelete('expenses', { date: existing.date, id: existing.id });
       }
+      const srcMeta = getSyncSourceMeta();
       const entry = {
-        id: editId || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        id: editId || makeUniqueRecordId('exp'),
         date: dateStr, category, description, amount,
+        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
+        sourceId: existing?.sourceId || srcMeta.sourceId,
         createdAt: existing ? existing.createdAt : Date.now(), updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
       };
@@ -6183,17 +6159,6 @@
       renderCounterCustomersList();
       renderCounterInvoicesList();
       if (csKhataCustId) renderCustomerKhataView();
-    }
-
-    function refreshCounterCloud() {
-      requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges('all');
-        await loadCounterSaleData(true);
-        const f = document.getElementById('csInvFromDate')?.value, t = document.getElementById('csInvToDate')?.value;
-        enumerateDateRange(f, t).forEach(d => markDateSynced(d));
-        addSyncHistoryEntry('refresh', `Counter Sale refreshed (${getRangeLabel(f, t)})`);
-        showToast('✅ Counter Sale cloud se refresh ho gaya!');
-      });
     }
 
     function populateCounterCustomerSelects() {
@@ -6459,8 +6424,9 @@
           lineTotal: lineSale, lineCost, lineProfit: lineSale - lineCost
         };
       });
+      const srcMeta = getSyncSourceMeta();
       const inv = {
-        id: editId || ('cs-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        id: editId || makeUniqueRecordId('cs'),
         invoiceNo,
         date: dateStr,
         customerId: custId,
@@ -6476,6 +6442,8 @@
         profit: m.profit,
         paidAmount: m.paidAmount,
         balanceDue: m.balanceDue,
+        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
+        sourceId: existing?.sourceId || srcMeta.sourceId,
         createdAt: existing ? existing.createdAt : Date.now(),
         updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
@@ -6522,12 +6490,15 @@
       const name = document.getElementById('csCustName').value.trim();
       if (!name) return;
       const existing = editId ? csCustomers.find(c => c.id === editId) : null;
+      const srcMeta = getSyncSourceMeta();
       const cust = {
-        id: editId || ('cc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        id: editId || makeUniqueRecordId('cc'),
         name,
         phone: document.getElementById('csCustPhone').value.trim(),
         area: document.getElementById('csCustArea').value.trim(),
         openingBalance: Math.round(parseFloat(document.getElementById('csCustOpening').value) || 0),
+        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
+        sourceId: existing?.sourceId || srcMeta.sourceId,
         createdAt: existing ? existing.createdAt : Date.now(),
         updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
@@ -6650,14 +6621,17 @@
         queuePendingDelete('counterLedger', { date: existing.date, id: existing.id });
       }
       const cust = csCustomers.find(c => c.id === csKhataCustId);
+      const srcMeta = getSyncSourceMeta();
       const entry = {
-        id: editId || ('clg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        id: editId || makeUniqueRecordId('clg'),
         customerId: csKhataCustId,
         customerName: cust ? cust.name : 'Customer',
         date: dateStr,
         type,
         amount,
         note: note || (type === 'in' ? 'Cash Received (Vasooli)' : 'Cash Paid Out'),
+        sourceRole: existing?.sourceRole || srcMeta.sourceRole,
+        sourceId: existing?.sourceId || srcMeta.sourceId,
         createdAt: existing ? existing.createdAt : Date.now(),
         updatedAt: Date.now(),
         pendingSync: Boolean(getCloudUrl())
@@ -7159,16 +7133,6 @@
       renderPurchaseReport();
     }
 
-    function refreshPurchaseCloud() {
-      requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges('all');
-        await loadPurchaseData(true);
-        addSyncHistoryEntry('refresh', `Purchase & Catalogue refreshed (${purchaseHistoryList.length} entries)`);
-        await refreshSyncPendingCounters();
-        showToast('✅ Purchase history cloud se refresh ho gayi!');
-      });
-    }
-
     function populatePurchaseCategoryFilter() {
       const sel = document.getElementById('purCatFilter');
       if (!sel) return;
@@ -7312,8 +7276,9 @@
       const totalAmount = (!isNaN(totalRaw) && totalRaw >= 0) ? Math.round(totalRaw * 100) / 100 : Math.round(qty * ratePerUnit * 100) / 100;
       const hasCloud = Boolean(getCloudUrl());
       const nowTs = Date.now();
+      const srcMeta = getSyncSourceMeta();
       const entry = {
-        id: 'pur-' + nowTs + '-' + Math.random().toString(36).slice(2, 5),
+        id: makeUniqueRecordId('pur'),
         productId: p.id,
         productName: p.name,
         unit: p.unit || '',
@@ -7323,6 +7288,8 @@
         ratePerUnit,
         totalAmount,
         note,
+        sourceRole: srcMeta.sourceRole,
+        sourceId: srcMeta.sourceId,
         createdAt: nowTs,
         pendingSync: hasCloud
       };
@@ -7517,6 +7484,23 @@
 
     // ---- Admin All Report (Sales & Profit Tab + All Stock Report Tab) ----
     let arActiveSubTab = 'sales';
+    let arSourceScope = 'both';
+
+    function getAllReportSourceScope() {
+      const top = document.getElementById('arSourceFilter')?.value;
+      const val = top || document.getElementById('arStockScopeSelect')?.value || arSourceScope || 'both';
+      return (val === 'catalogue' || val === 'counter') ? val : 'both';
+    }
+
+    function onAllReportSourceChange(val) {
+      const scope = (val === 'catalogue' || val === 'counter') ? val : 'both';
+      arSourceScope = scope;
+      const topSel = document.getElementById('arSourceFilter');
+      const botSel = document.getElementById('arStockScopeSelect');
+      if (topSel && topSel.value !== scope) topSel.value = scope;
+      if (botSel && botSel.value !== scope) botSel.value = scope;
+      renderAllReportUI();
+    }
 
     function switchAllReportTab(tab) {
       arActiveSubTab = tab === 'stock' ? 'stock' : 'sales';
@@ -7532,20 +7516,13 @@
       const f = document.getElementById('arFromDate'), t = document.getElementById('arToDate');
       if (f && !f.value) f.value = getTodayDateStr();
       if (t && !t.value) t.value = f ? f.value : getTodayDateStr();
+      const topSel = document.getElementById('arSourceFilter');
+      const botSel = document.getElementById('arStockScopeSelect');
+      if (topSel) topSel.value = arSourceScope;
+      if (botSel) botSel.value = arSourceScope;
       switchAllReportTab(initialTab || 'sales');
       await loadAllReportData(false);
       openModal('allReportModal');
-    }
-
-    function refreshAllReportCloud() {
-      requestSyncWithPassword(async () => {
-        await pushPendingOfflineChanges('all');
-        await loadAllReportData(true);
-        const f = document.getElementById('arFromDate')?.value, t = document.getElementById('arToDate')?.value;
-        enumerateDateRange(f, t).forEach(d => markDateSynced(d));
-        addSyncHistoryEntry('refresh', `All Report refreshed (${getRangeLabel(f, t)})`);
-        showToast('✅ All Report cloud se refresh ho gaya!');
-      });
     }
 
     async function loadAllReportData(fetchCloud = false) {
@@ -7714,15 +7691,49 @@
     function renderAllReportUI() {
       const d = arSummaryData; if (!d) return;
       const cur = escapeHtml(settings.currency || 'Rs.');
-      document.getElementById('arRangeMetaLbl').textContent = `Period: ${d.rangeLbl} • Total Bills: ${d.catCount + d.csCount} • Stock: ${d.combStockQty} Pcs`;
-      document.getElementById('arCombSale').textContent = `${cur} ${formatPrice(d.combSale)}`;
-      document.getElementById('arCombCost').textContent = `${cur} ${formatPrice(d.combCost)}`;
+      const scope = getAllReportSourceScope();
+      const topSel = document.getElementById('arSourceFilter');
+      const botSel = document.getElementById('arStockScopeSelect');
+      if (topSel && topSel.value !== scope) topSel.value = scope;
+      if (botSel && botSel.value !== scope) botSel.value = scope;
+
+      const isCatOnly = scope === 'catalogue';
+      const isCsOnly = scope === 'counter';
+      const dispBills = isCatOnly ? d.catCount : (isCsOnly ? d.csCount : (d.catCount + d.csCount));
+      const dispStock = isCatOnly ? d.catStockQty : (isCsOnly ? d.csStockQty : d.combStockQty);
+      const dispSale = isCatOnly ? d.catNet : (isCsOnly ? d.csNet : d.combSale);
+      const dispCost = isCatOnly ? d.catCost : (isCsOnly ? d.csCost : d.combCost);
+      const dispGross = isCatOnly ? d.catProfit : (isCsOnly ? d.csProfit : d.combGrossProfit);
+      const dispNetProfit = isCatOnly ? Math.round(d.catProfit - d.expTotal) : (isCsOnly ? Math.round(d.csProfit - d.expTotal) : d.finalNetProfit);
+      const scopeLabel = isCatOnly ? 'Catalogue Only' : (isCsOnly ? 'Counter Only' : 'Catalogue + Counter Combined');
+
+      document.getElementById('arRangeMetaLbl').textContent = `Period: ${d.rangeLbl} • ${scopeLabel} • Bills: ${dispBills} • Stock: ${dispStock} Pcs`;
+      const saleLblEl = document.getElementById('arCombSaleLbl');
+      const costLblEl = document.getElementById('arCombCostLbl');
+      const profLblEl = document.getElementById('arCombProfitLbl');
+      const netTitEl = document.getElementById('arNetProfitTitle');
+      if (saleLblEl) saleLblEl.textContent = isCatOnly ? 'Catalogue Net Sale' : (isCsOnly ? 'Counter Net Sale' : 'Combined Net Sale');
+      if (costLblEl) costLblEl.textContent = isCatOnly ? 'Catalogue Purchase Cost' : (isCsOnly ? 'Counter Purchase Cost' : 'Combined Purchase Cost');
+      if (profLblEl) profLblEl.textContent = isCatOnly ? 'Catalogue Gross Profit' : (isCsOnly ? 'Counter Gross Profit' : 'Combined Gross Profit');
+      if (netTitEl) netTitEl.textContent = isCatOnly ? 'FINAL NET PROFIT (Catalogue - Expenses)' : (isCsOnly ? 'FINAL NET PROFIT (Counter - Expenses)' : 'FINAL NET PROFIT (All Sales - Expenses)');
+
+      document.getElementById('arCombSale').textContent = `${cur} ${formatPrice(dispSale)}`;
+      document.getElementById('arCombCost').textContent = `${cur} ${formatPrice(dispCost)}`;
       const gpEl = document.getElementById('arCombGrossProfit');
-      if (gpEl) { gpEl.textContent = `${cur} ${formatPrice(d.combGrossProfit)}`; gpEl.style.color = d.combGrossProfit < 0 ? '#dc2626' : '#15803d'; }
+      if (gpEl) { gpEl.textContent = `${cur} ${formatPrice(dispGross)}`; gpEl.style.color = dispGross < 0 ? '#dc2626' : '#15803d'; }
       document.getElementById('arExpTotal').textContent = `${cur} ${formatPrice(d.expTotal)}`;
       const fnEl = document.getElementById('arFinalNetProfit');
-      if (fnEl) { fnEl.textContent = `${cur} ${formatPrice(d.finalNetProfit)}`; fnEl.style.color = d.finalNetProfit < 0 ? '#fca5a5' : '#ffffff'; }
-      document.getElementById('arNetProfitSub').textContent = `Catalogue (${cur} ${formatPrice(d.catProfit)}) + Counter (${cur} ${formatPrice(d.csProfit)}) - Exp (${cur} ${formatPrice(d.expTotal)})`;
+      if (fnEl) { fnEl.textContent = `${cur} ${formatPrice(dispNetProfit)}`; fnEl.style.color = dispNetProfit < 0 ? '#fca5a5' : '#ffffff'; }
+      document.getElementById('arNetProfitSub').textContent = isCatOnly
+        ? `Catalogue (${cur} ${formatPrice(d.catProfit)}) - Exp (${cur} ${formatPrice(d.expTotal)})`
+        : (isCsOnly
+          ? `Counter (${cur} ${formatPrice(d.csProfit)}) - Exp (${cur} ${formatPrice(d.expTotal)})`
+          : `Catalogue (${cur} ${formatPrice(d.catProfit)}) + Counter (${cur} ${formatPrice(d.csProfit)}) - Exp (${cur} ${formatPrice(d.expTotal)})`);
+
+      const catCard = document.getElementById('arCardCatalogueSale');
+      const csCard = document.getElementById('arCardCounterSale');
+      if (catCard) catCard.style.display = isCsOnly ? 'none' : '';
+      if (csCard) csCard.style.display = isCatOnly ? 'none' : '';
 
       document.getElementById('arCatBillsLbl').textContent = `${d.catCount} Bills`;
       document.getElementById('arCatNet').textContent = `${cur} ${formatPrice(d.catNet)}`;
@@ -7741,7 +7752,22 @@
       document.getElementById('arExpCountLbl').textContent = `${d.expCount} Entries`;
       document.getElementById('arExpBreakdownLbl').textContent = `Is period mein total expenses: ${cur} ${formatPrice(d.expTotal)}`;
 
-      // Render Tab 2: All Stock Report (Catalogue separate + Counter separate + Combined Both)
+      // Render Tab 2: All Stock Report (Filtered live by Catalogue / Counter / Both)
+      const kpiGrid = document.getElementById('arStkKpiGrid');
+      const kpiCat = document.getElementById('arStkKpiCat');
+      const kpiCs = document.getElementById('arStkKpiCs');
+      const kpiBoth = document.getElementById('arStkKpiBoth');
+      const stkCardCat = document.getElementById('arStkCardCat');
+      const stkCardCs = document.getElementById('arStkCardCs');
+      const stkBothBanner = document.getElementById('arStkBothBanner');
+      if (kpiCat) kpiCat.style.display = isCsOnly ? 'none' : '';
+      if (kpiCs) kpiCs.style.display = isCatOnly ? 'none' : '';
+      if (kpiBoth) kpiBoth.style.display = scope === 'both' ? '' : 'none';
+      if (kpiGrid) kpiGrid.style.gridTemplateColumns = scope === 'both' ? 'repeat(3, 1fr)' : '1fr';
+      if (stkCardCat) stkCardCat.style.display = isCsOnly ? 'none' : '';
+      if (stkCardCs) stkCardCs.style.display = isCatOnly ? 'none' : '';
+      if (stkBothBanner) stkBothBanner.style.display = scope === 'both' ? 'flex' : 'none';
+
       const rows = d.skuRows || [];
       const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal || a.name.localeCompare(b.name));
       const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty || a.name.localeCompare(b.name));
@@ -7832,19 +7858,27 @@
       if (!arSummaryData) return;
       const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
       const d = arSummaryData, cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      const scope = getAllReportSourceScope();
+      const isCatOnly = scope === 'catalogue', isCsOnly = scope === 'counter';
+      const dispBills = isCatOnly ? d.catCount : (isCsOnly ? d.csCount : (d.catCount + d.csCount));
+      const dispSale = isCatOnly ? d.catNet : (isCsOnly ? d.csNet : d.combSale);
+      const dispCost = isCatOnly ? d.catCost : (isCsOnly ? d.csCost : d.combCost);
+      const dispGross = isCatOnly ? d.catProfit : (isCsOnly ? d.csProfit : d.combGrossProfit);
+      const dispNet = isCatOnly ? Math.round(d.catProfit - d.expTotal) : (isCsOnly ? Math.round(d.csProfit - d.expTotal) : d.finalNetProfit);
+      const scopeTitle = isCatOnly ? 'Catalogue Only' : (isCsOnly ? 'Counter Only' : 'Combined Catalogue + Counter Sale');
+
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 27, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
       doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - ALL REPORT`, 10, 10.5);
-      doc.setFontSize(9); doc.text(`Period: ${d.rangeLbl}  |  Combined Catalogue + Counter Sale`, 10, 19);
+      doc.setFontSize(9); doc.text(`Period: ${d.rangeLbl}  |  ${scopeTitle}`, 10, 19);
 
       let y = 36;
       doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 8, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(9);
       doc.text('Category', 13, y + 5.5); doc.text('Bills', 84, y + 5.5, { align: 'center' }); doc.text('Net Sale', 120, y + 5.5, { align: 'right' }); doc.text('Cost', 158, y + 5.5, { align: 'right' }); doc.text('Profit', 197, y + 5.5, { align: 'right' });
       y += 12; doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
-      const rows = [
-        ['1. Catalogue Bookings', d.catCount, d.catNet, d.catCost, d.catProfit],
-        ['2. Counter Sale (Separate)', d.csCount, d.csNet, d.csCost, d.csProfit]
-      ];
+      const rows = [];
+      if (!isCsOnly) rows.push(['1. Catalogue Bookings', d.catCount, d.catNet, d.catCost, d.catProfit]);
+      if (!isCatOnly) rows.push([isCsOnly ? '1. Counter Sale' : '2. Counter Sale (Separate)', d.csCount, d.csNet, d.csCost, d.csProfit]);
       rows.forEach(rw => {
         doc.setTextColor(15, 23, 42); doc.text(rw[0], 13, y); doc.text(String(rw[1]), 84, y, { align: 'center' });
         doc.text(`${cur} ${formatPrice(rw[2])}`, 120, y, { align: 'right' });
@@ -7853,45 +7887,65 @@
         doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.5, 200, y + 2.5); y += 8;
       });
       doc.setFont('helvetica', 'bold');
-      doc.text('COMBINED TOTAL SALE', 13, y); doc.text(String(d.catCount + d.csCount), 84, y, { align: 'center' });
-      doc.text(`${cur} ${formatPrice(d.combSale)}`, 120, y, { align: 'right' });
-      doc.text(`${cur} ${formatPrice(d.combCost)}`, 158, y, { align: 'right' });
-      doc.text(`${cur} ${formatPrice(d.combGrossProfit)}`, 197, y, { align: 'right' });
+      doc.text(isCatOnly ? 'CATALOGUE TOTAL SALE' : (isCsOnly ? 'COUNTER TOTAL SALE' : 'COMBINED TOTAL SALE'), 13, y);
+      doc.text(String(dispBills), 84, y, { align: 'center' });
+      doc.text(`${cur} ${formatPrice(dispSale)}`, 120, y, { align: 'right' });
+      doc.text(`${cur} ${formatPrice(dispCost)}`, 158, y, { align: 'right' });
+      doc.text(`${cur} ${formatPrice(dispGross)}`, 197, y, { align: 'right' });
       y += 10;
       doc.setFont('helvetica', 'normal'); doc.setTextColor(180, 83, 9);
       doc.text(`Total Expenses (${d.expCount} entries):`, 13, y);
       doc.setFont('helvetica', 'bold'); doc.text(`- ${cur} ${formatPrice(d.expTotal)}`, 197, y, { align: 'right' });
       y += 8;
       doc.setFillColor(r, g, b); doc.roundedRect(10, y, 190, 14, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(11.5);
-      doc.text('FINAL NET PROFIT (All Sales - Expenses):', 14, y + 9);
-      doc.text(`${cur} ${formatPrice(d.finalNetProfit)}`, 196, y + 9, { align: 'right' });
-      triggerBlobDownload(doc.output('blob'), `Green-Traders-All-Report-${d.rangeLbl}.pdf`);
-      showToast('📕 All Report PDF saved!');
+      doc.text(`FINAL NET PROFIT (${isCatOnly ? 'Catalogue' : (isCsOnly ? 'Counter' : 'All Sales')} - Exp):`, 14, y + 9);
+      doc.text(`${cur} ${formatPrice(dispNet)}`, 196, y + 9, { align: 'right' });
+      const fileTag = isCatOnly ? 'Catalogue-Report' : (isCsOnly ? 'Counter-Report' : 'All-Report');
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-${fileTag}-${d.rangeLbl}.pdf`);
+      showToast(`📕 ${fileTag} PDF saved!`);
     }
 
     function printAllReport() {
       if (!arSummaryData) return;
       const d = arSummaryData, cur = escapeHtml(settings.currency || 'Rs.');
-      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — ALL REPORT</h1><p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | Combined Catalogue + Counter Sale</p></div>
+      const scope = getAllReportSourceScope();
+      const isCatOnly = scope === 'catalogue', isCsOnly = scope === 'counter';
+      const dispBills = isCatOnly ? d.catCount : (isCsOnly ? d.csCount : (d.catCount + d.csCount));
+      const dispSale = isCatOnly ? d.catNet : (isCsOnly ? d.csNet : d.combSale);
+      const dispCost = isCatOnly ? d.catCost : (isCsOnly ? d.csCost : d.combCost);
+      const dispGross = isCatOnly ? d.catProfit : (isCsOnly ? d.csProfit : d.combGrossProfit);
+      const dispNet = isCatOnly ? Math.round(d.catProfit - d.expTotal) : (isCsOnly ? Math.round(d.csProfit - d.expTotal) : d.finalNetProfit);
+      const scopeTitle = isCatOnly ? 'Catalogue Only' : (isCsOnly ? 'Counter Only' : 'Combined Catalogue + Counter Sale');
+
+      const catRowHtml = !isCsOnly ? `<tr><td><strong>1. Catalogue Booking Sales</strong><br><span style="font-size:10px;color:#475569;">Supply: ${cur} ${formatPrice(d.catBooked)} | Return: ${cur} ${formatPrice(d.catReturn)}</span></td><td class="ctr">${d.catCount}</td><td class="num">${cur} ${formatPrice(d.catNet)}</td><td class="num">${cur} ${formatPrice(d.catCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.catProfit)}</strong></td></tr>` : '';
+      const csRowHtml = !isCatOnly ? `<tr><td><strong>${isCsOnly ? '1. Counter Sale' : '2. Counter Sale (Separate)'}</strong><br><span style="font-size:10px;color:#475569;">Paid: ${cur} ${formatPrice(d.csPaid)} | Due: ${cur} ${formatPrice(d.csDue)}</span></td><td class="ctr">${d.csCount}</td><td class="num">${cur} ${formatPrice(d.csNet)}</td><td class="num">${cur} ${formatPrice(d.csCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.csProfit)}</strong></td></tr>` : '';
+
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — ALL REPORT</h1><p>Period: <strong>${escapeHtml(d.rangeLbl)}</strong> | ${scopeTitle}</p></div>
         <table class="print-table">
           <thead><tr><th>Sales Category</th><th class="ctr">Bills</th><th class="num">Net Sale</th><th class="num">Purchase Cost</th><th class="num">Profit</th></tr></thead>
-          <tbody>
-            <tr><td><strong>1. Catalogue Booking Sales</strong><br><span style="font-size:10px;color:#475569;">Supply: ${cur} ${formatPrice(d.catBooked)} | Return: ${cur} ${formatPrice(d.catReturn)}</span></td><td class="ctr">${d.catCount}</td><td class="num">${cur} ${formatPrice(d.catNet)}</td><td class="num">${cur} ${formatPrice(d.catCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.catProfit)}</strong></td></tr>
-            <tr><td><strong>2. Counter Sale (Separate)</strong><br><span style="font-size:10px;color:#475569;">Paid: ${cur} ${formatPrice(d.csPaid)} | Due: ${cur} ${formatPrice(d.csDue)}</span></td><td class="ctr">${d.csCount}</td><td class="num">${cur} ${formatPrice(d.csNet)}</td><td class="num">${cur} ${formatPrice(d.csCost)}</td><td class="num" style="color:#15803d;"><strong>${cur} ${formatPrice(d.csProfit)}</strong></td></tr>
-          </tbody>
+          <tbody>${catRowHtml}${csRowHtml}</tbody>
           <tfoot>
-            <tr style="background:#eff6ff;font-weight:900;"><td>COMBINED GROSS TOTAL</td><td class="ctr">${d.catCount + d.csCount}</td><td class="num">${cur} ${formatPrice(d.combSale)}</td><td class="num">${cur} ${formatPrice(d.combCost)}</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(d.combGrossProfit)}</td></tr>
+            <tr style="background:#eff6ff;font-weight:900;"><td>${isCatOnly ? 'CATALOGUE GROSS TOTAL' : (isCsOnly ? 'COUNTER GROSS TOTAL' : 'COMBINED GROSS TOTAL')}</td><td class="ctr">${dispBills}</td><td class="num">${cur} ${formatPrice(dispSale)}</td><td class="num">${cur} ${formatPrice(dispCost)}</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(dispGross)}</td></tr>
             <tr style="background:#fef9c3;font-weight:800;"><td colspan="4">LESS EXPENSES (${d.expCount} entries)</td><td class="num" style="color:#dc2626;">- ${cur} ${formatPrice(d.expTotal)}</td></tr>
-            <tr style="background:#dcfce7;font-weight:900;font-size:14px;"><td colspan="4">FINAL NET PROFIT</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(d.finalNetProfit)}</td></tr>
+            <tr style="background:#dcfce7;font-weight:900;font-size:14px;"><td colspan="4">FINAL NET PROFIT</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(dispNet)}</td></tr>
           </tfoot>
         </table>`;
-      printHtmlDocument(html, `All-Report-${d.rangeLbl}`);
+      printHtmlDocument(html, `All-Report-${scope}-${d.rangeLbl}`);
     }
 
     function shareAllReportWA() {
       if (!arSummaryData) return;
       const d = arSummaryData, cur = settings.currency || 'Rs.';
-      const txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - ALL REPORT*\n📅 Period: *${d.rangeLbl}*\n====================\n📦 *Catalogue Sales (${d.catCount} Bills)*\n   Sale: ${cur} ${formatPrice(d.catNet)} | Cost: ${cur} ${formatPrice(d.catCost)} | Profit: *${cur} ${formatPrice(d.catProfit)}*\n🧾 *Counter Sale (${d.csCount} Bills)*\n   Sale: ${cur} ${formatPrice(d.csNet)} | Cost: ${cur} ${formatPrice(d.csCost)} | Profit: *${cur} ${formatPrice(d.csProfit)}*\n====================\n📊 Combined Sale: *${cur} ${formatPrice(d.combSale)}*\n💰 Combined Gross Profit: *${cur} ${formatPrice(d.combGrossProfit)}*\n💸 Expenses (${d.expCount}): -${cur} ${formatPrice(d.expTotal)}\n🏆 *FINAL NET PROFIT: ${cur} ${formatPrice(d.finalNetProfit)}*`;
+      const scope = getAllReportSourceScope();
+      const isCatOnly = scope === 'catalogue', isCsOnly = scope === 'counter';
+      const dispSale = isCatOnly ? d.catNet : (isCsOnly ? d.csNet : d.combSale);
+      const dispGross = isCatOnly ? d.catProfit : (isCsOnly ? d.csProfit : d.combGrossProfit);
+      const dispNet = isCatOnly ? Math.round(d.catProfit - d.expTotal) : (isCsOnly ? Math.round(d.csProfit - d.expTotal) : d.finalNetProfit);
+      const scopeTitle = isCatOnly ? 'Catalogue Only' : (isCsOnly ? 'Counter Only' : 'Combined Catalogue + Counter');
+      let txt = `*${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - ALL REPORT*\n📅 Period: *${d.rangeLbl}* (${scopeTitle})\n====================\n`;
+      if (!isCsOnly) txt += `📦 *Catalogue Sales (${d.catCount} Bills)*\n   Sale: ${cur} ${formatPrice(d.catNet)} | Cost: ${cur} ${formatPrice(d.catCost)} | Profit: *${cur} ${formatPrice(d.catProfit)}*\n`;
+      if (!isCatOnly) txt += `🧾 *Counter Sale (${d.csCount} Bills)*\n   Sale: ${cur} ${formatPrice(d.csNet)} | Cost: ${cur} ${formatPrice(d.csCost)} | Profit: *${cur} ${formatPrice(d.csProfit)}*\n`;
+      txt += `====================\n📊 Total Sale: *${cur} ${formatPrice(dispSale)}*\n💰 Gross Profit: *${cur} ${formatPrice(dispGross)}*\n💸 Expenses (${d.expCount}): -${cur} ${formatPrice(d.expTotal)}\n🏆 *FINAL NET PROFIT: ${cur} ${formatPrice(dispNet)}*`;
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
@@ -7901,7 +7955,7 @@
       const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
       const d = arSummaryData, cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
-      const scope = document.getElementById('arStockScopeSelect')?.value || 'both';
+      const scope = getAllReportSourceScope();
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const rows = d.skuRows || [];
       const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal || a.name.localeCompare(b.name));
@@ -8027,7 +8081,7 @@
       if (!arSummaryData) return;
       const d = arSummaryData;
       const biz = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
-      const scope = document.getElementById('arStockScopeSelect')?.value || 'both';
+      const scope = getAllReportSourceScope();
       const rows = d.skuRows || [];
       const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal || a.name.localeCompare(b.name));
       const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty || a.name.localeCompare(b.name));
@@ -8126,7 +8180,7 @@
     function shareAllStockWA() {
       if (!arSummaryData) return;
       const d = arSummaryData;
-      const scope = document.getElementById('arStockScopeSelect')?.value || 'both';
+      const scope = getAllReportSourceScope();
       const rows = d.skuRows || [];
       const catSkus = rows.filter(x => x.catTotal > 0 || x.catRetQty > 0).sort((a, b) => b.catTotal - a.catTotal);
       const csSkus = rows.filter(x => x.csQty > 0).sort((a, b) => b.csQty - a.csQty);
@@ -8157,10 +8211,6 @@
       if (sp) sp.style.display = tab === 'skus' ? 'block' : 'none';
       if (ip) ip.style.display = tab === 'invoices' ? 'block' : 'none';
       saveUIState();
-    }
-
-    function syncUserReportsNow() {
-      openSyncMenuModal();
     }
 
     function getFilteredUserOrders() {
@@ -9133,6 +9183,7 @@
         for (const ph of allPur) {
           if (ph && ph.productId === item.id && (ph.productName !== item.name || ph.unit !== item.unit || ph.category !== item.category)) {
             ph.productName = item.name; ph.unit = item.unit; ph.category = item.category;
+            ph.pendingSync = Boolean(getCloudUrl());
             await dbPut('purchaseHistory', ph);
           }
         }
