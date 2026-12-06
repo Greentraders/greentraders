@@ -210,9 +210,11 @@
     .user-row.blocked .user-badge { background:#dc2626; color:#fff; }
 
     .viewer-body { touch-action:pan-y; }
-    .viewer-img-box { width:100%; height:38vh; max-height:340px; background:#fff; border-radius:12px; border:1px solid #e2e8f0; display:flex; align-items:center; justify-content:center; padding:6px; position:relative; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
-    .viewer-img-box img { width:100%; height:100%; object-fit:contain; pointer-events:none; transition:transform 0.15s ease, opacity 0.12s; }
+    .viewer-img-box { width:100%; height:38vh; max-height:340px; background:#fff; border-radius:12px; border:1px solid #e2e8f0; display:flex; align-items:center; justify-content:center; padding:6px; position:relative; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; cursor:zoom-in; }
+    .viewer-img-box img { width:100%; height:100%; object-fit:contain; pointer-events:none; transform-origin:center center; will-change:transform; transition:transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s; }
     .swipe-hint { font-size:0.73rem; color:var(--accent); font-weight:700; text-align:center; margin-top:-4px; }
+    .catalog-end-tab-bar { display:none; margin-top:12px; padding:10px 12px; border-radius:11px; border:1.5px dashed #93c5fd; background:#eff6ff; color:#1e3a8a; font-size:0.82rem; font-weight:800; align-items:center; justify-content:center; gap:6px; cursor:pointer; text-align:center; }
+    .catalog-end-tab-bar:active { transform:scale(0.99); }
     .viewer-title { font-size:1.38rem; font-weight:900; color:var(--text); line-height:1.2; }
     .viewer-meta { font-size:0.86rem; color:var(--muted); }
     .viewer-price-card { background:#f0fdf4; border:2px solid var(--accent); border-radius:12px; padding:10px 13px; }
@@ -646,6 +648,7 @@
       <span id="catalogLiveCount" style="font-size:0.78rem; font-weight:700; color:#475569;">Catalogue</span>
     </div>
     <div id="productGrid" class="product-grid catalogue-only"></div>
+    <button type="button" id="catalogEndTabBar" class="catalog-end-tab-bar catalogue-only" onclick="advanceCatalogTab(1)"></button>
     <div class="catalogue-only admin-only" style="display:flex; justify-content:flex-end; margin-top:14px; padding-bottom:6px;">
       <button type="button" id="btnDeleteCurrentTab" class="btn btn-danger btn-sm" style="display:none; width:34px; height:34px; padding:0; border-radius:9px; font-size:0.95rem; align-items:center; justify-content:center;" onclick="promptDeleteCurrentCatalogTab()" title="Delete Current Tab" aria-label="Delete Current Tab">🗑️</button>
     </div>
@@ -847,7 +850,7 @@
       <div class="modal-header"><h2 id="viewHeaderBiz">GREEN TRADERS</h2><button class="close-btn" onclick="closeModal('productViewModal')">&times;</button></div>
       <div class="modal-body viewer-body" id="viewerSwipeArea">
         <div class="viewer-img-box"><img id="viewImg" alt="Product" /><span id="viewBadge" class="card-badge" style="position:absolute; top:10px; right:10px; display:none;"></span></div>
-        <div class="swipe-hint">👈 Tasveer par Left / Right swipe karein 👉</div>
+        <div class="swipe-hint">👈 Swipe: Next/Prev • 🤏 Pinch ya Hold: Zoom</div>
         <div><div class="viewer-meta" id="viewMeta"></div><div class="viewer-title" id="viewTitle"></div></div>
         <div class="viewer-price-card" id="viewPriceCard"></div>
         <!-- Live Order Strip inside Zoom (Shows Item Qty + ALL Items Total Bill) -->
@@ -3352,7 +3355,7 @@
       applySettingsUI(); populateCategoryFilter(); renderWorkspaceTabs();
       const restored = shouldRestoreUI ? await restoreUIState() : false;
       if (!restored) switchTab('customer');
-      if (!appInitializedAfterLogin) { initDragAndDrop(); initViewerSwipe(); appInitializedAfterLogin = true; }
+      if (!appInitializedAfterLogin) { initDragAndDrop(); initViewerSwipe(); initCatalogEndTabAutoShift(); appInitializedAfterLogin = true; }
       refreshTodayOrdersCount();
       updateLastSyncedUI();
       renderSideNavMenu();
@@ -3822,6 +3825,10 @@
           </button>`).join('');
       }
       bar.innerHTML = html;
+      const activeBtn = bar.querySelector('.workspace-tab.active');
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+      }
 
       const delBtn = document.getElementById('btnDeleteCurrentTab');
       if (delBtn) {
@@ -3867,6 +3874,99 @@
       updateCartBottomBar();
       renderSideNavMenu();
       saveUIState();
+    }
+    let lastAutoTabShiftAt = 0;
+    function getOrderedNonEmptyCatalogTabs() {
+      const tabs = getCatalogTabs();
+      const nonEmpty = tabs.filter(t => products.some(p => {
+        if (!isAdminUnlocked && p.included === false) return false;
+        return Array.isArray(p.tabIds) && p.tabIds.includes(t.id);
+      }));
+      return nonEmpty.length > 0 ? nonEmpty : tabs;
+    }
+    function getNextCatalogTab(dir = 1) {
+      if (activeCatalogTab === '__master__' || activeCatalogTab === '__none__') return null;
+      const list = getOrderedNonEmptyCatalogTabs();
+      if (list.length <= 1) return null;
+      const idx = list.findIndex(t => t.id === activeCatalogTab);
+      if (idx < 0) return list[0];
+      const nextIdx = (idx + (dir >= 0 ? 1 : -1) + list.length) % list.length;
+      return list[nextIdx] || null;
+    }
+    function canAutoShiftCatalogTab() {
+      if (activeTab === 'reports') return false;
+      if (activeCatalogTab === '__master__' || activeCatalogTab === '__none__') return false;
+      if (isMultiMoveMode) return false;
+      if (document.querySelector('.modal-backdrop.open')) return false;
+      if (document.body.classList.contains('side-menu-open')) return false;
+      const q = (document.getElementById('searchInput')?.value || '').trim();
+      const cat = document.getElementById('categoryFilter')?.value || 'ALL';
+      if (q || cat !== 'ALL') return false;
+      return Boolean(getNextCatalogTab(1));
+    }
+    function renderCatalogEndTabBar() {
+      const bar = document.getElementById('catalogEndTabBar');
+      if (!bar) return;
+      const nextTab = getNextCatalogTab(1);
+      const q = (document.getElementById('searchInput')?.value || '').trim();
+      const cat = document.getElementById('categoryFilter')?.value || 'ALL';
+      if (!nextTab || activeTab === 'reports' || activeCatalogTab === '__master__' || activeCatalogTab === '__none__' || q || cat !== 'ALL' || !currentFilteredList.length) {
+        bar.style.display = 'none';
+        return;
+      }
+      const tabs = getCatalogTabs();
+      const curTab = tabs.find(t => t.id === activeCatalogTab);
+      bar.style.display = 'flex';
+      bar.innerHTML = `<span>⬇️ ${escapeHtml(curTab ? curTab.name : 'Tab')} End • Next Tab: <strong>${escapeHtml(nextTab.name)} →</strong></span>`;
+    }
+    function advanceCatalogTab(dir = 1, opts = {}) {
+      const now = Date.now();
+      if (now - lastAutoTabShiftAt < 650) return false;
+      const targetTab = getNextCatalogTab(dir);
+      if (!targetTab || targetTab.id === activeCatalogTab) return false;
+      lastAutoTabShiftAt = now;
+      selectCatalogTab(targetTab.id);
+      if (!opts.keepScroll) {
+        try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) { window.scrollTo(0, 0); }
+      }
+      showToast(`${dir >= 0 ? '➡️' : '⬅️'} ${targetTab.name}`, 1300);
+      return true;
+    }
+    function initCatalogEndTabAutoShift() {
+      let touchStartY = 0, touchStartX = 0, startedAtBottom = false, reachedBottomAt = 0;
+      const isAtCatalogPageBottom = () => (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 28);
+      window.addEventListener('scroll', () => {
+        if (isAtCatalogPageBottom()) {
+          if (!reachedBottomAt) reachedBottomAt = Date.now();
+        } else {
+          reachedBottomAt = 0;
+        }
+      }, { passive: true });
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1 || !canAutoShiftCatalogTab()) {
+          startedAtBottom = false;
+          return;
+        }
+        touchStartY = e.touches[0].clientY;
+        touchStartX = e.touches[0].clientX;
+        startedAtBottom = isAtCatalogPageBottom();
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (!startedAtBottom || !e.changedTouches || e.changedTouches.length !== 1) return;
+        startedAtBottom = false;
+        if (!canAutoShiftCatalogTab() || !isAtCatalogPageBottom()) return;
+        const dy = touchStartY - e.changedTouches[0].clientY;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (dy > 48 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+          advanceCatalogTab(1);
+        }
+      }, { passive: true });
+      window.addEventListener('wheel', (e) => {
+        if (!canAutoShiftCatalogTab() || e.deltaY <= 36) return;
+        if (isAtCatalogPageBottom() && (!reachedBottomAt || (Date.now() - reachedBottomAt) > 220)) {
+          advanceCatalogTab(1);
+        }
+      }, { passive: true });
     }
     function openCreateTabModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin tab bana sakta hai!'); return; }
@@ -4391,6 +4491,7 @@
             ? 'Abhi koi category tab nahi bana hua. <strong>☰ Menu → Master Catalogue</strong> mein ja kar <strong>"📁 + New Tab"</strong> banayein.'
             : 'Abhi koi category tab nahi banaya gaya hai.';
           grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-size:1rem;font-weight:700;margin-bottom:6px;color:#334155;">No Category Tab Selected</p><p style="font-size:0.86rem;">${blankHint}</p></div>`;
+          renderCatalogEndTabBar();
           return;
         }
         const emptyHint = activeCatalogTab === '__master__'
@@ -4399,6 +4500,7 @@
             ? 'Is tab mein abhi koi product nahi hai. <strong>☰ Menu → Master Catalogue</strong> mein ja kar <strong>"☑️ Move"</strong> se products yahan shift karein.'
             : 'Is category tab mein abhi koi product nahi hai.');
         grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-size:1.05rem;font-weight:600;margin-bottom:8px;">No products found</p><p style="font-size:0.88rem;">${emptyHint}</p></div>`;
+        renderCatalogEndTabBar();
         return;
       }
       const cur = escapeHtml(settings.currency || 'Rs.');
@@ -4446,6 +4548,7 @@
             </div>
           </div>`;
       }).join('');
+      renderCatalogEndTabBar();
     }
 
     function addToCart(id, delta) {
@@ -9787,15 +9890,172 @@
     async function jumpProductOrder(id) { sortProductsList(); const f = products.findIndex(p => p.id === id); if (f < 0) return; const inp = prompt(`Move "${products[f].name}" to number (1-${products.length}):`, String(f + 1)); if (!inp) return; let n = parseInt(inp, 10); if (isNaN(n)) return; n = Math.max(1, Math.min(products.length, n)); const t = n - 1; if (t === f) return; const [m] = products.splice(f, 1); products.splice(t, 0, m); await saveNewOrder(); showToast(`Moved to #${n}!`); }
     async function moveProduct(id, dir) { sortProductsList(); const i = products.findIndex(p => p.id === id), t = i + dir; if (i < 0 || t < 0 || t >= products.length) return; [products[i], products[t]] = [products[t], products[i]]; await saveNewOrder(); }
 
+    let resetViewerZoomFn = null;
     function initViewerSwipe() {
       const area = document.getElementById('viewerSwipeArea'), imgEl = document.getElementById('viewImg');
-      let sX = 0, sY = 0, trk = false, mH = false;
-      area.addEventListener('touchstart', (e) => { if (!e.touches || e.touches.length !== 1) return; sX = e.touches[0].clientX; sY = e.touches[0].clientY; trk = true; mH = false; imgEl.style.transition = 'none'; }, { passive: true });
-      area.addEventListener('touchmove', (e) => { if (!trk || !e.touches || e.touches.length !== 1) return; const dx = e.touches[0].clientX - sX, dy = e.touches[0].clientY - sY; if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) { mH = true; imgEl.style.transform = `translateX(${Math.max(-80, Math.min(80, dx * 0.45))}px)`; } }, { passive: true });
-      area.addEventListener('touchend', (e) => { if (!trk || !e.changedTouches || e.changedTouches.length !== 1) return; trk = false; imgEl.style.transition = 'transform 0.15s ease, opacity 0.12s'; imgEl.style.transform = 'translateX(0)'; const dx = e.changedTouches[0].clientX - sX, dy = e.changedTouches[0].clientY - sY; if (Math.abs(dx) > 38 && (mH || Math.abs(dx) > Math.abs(dy))) { if (dx < 0) stepViewer(1); else stepViewer(-1); } }, { passive: true });
+      const box = area ? area.querySelector('.viewer-img-box') : null;
+      if (!area || !imgEl || !box) return;
+
+      let mode = 'idle'; // 'idle' | 'swipe' | 'pinch' | 'holdzoom' | 'mousezoom' | 'areaswipe'
+      let sX = 0, sY = 0, curScale = 1, panX = 0, panY = 0;
+      let startDist = 0, startScale = 1, startMidX = 0, startMidY = 0, startPanX = 0, startPanY = 0;
+      let holdTimer = null, movedBeforeHold = false;
+
+      const applyTransform = (animate) => {
+        imgEl.style.transition = animate ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s' : 'none';
+        imgEl.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${curScale})`;
+      };
+      const clampPan = (px, py, sc) => {
+        const rect = box.getBoundingClientRect();
+        const maxX = Math.max(0, (rect.width * (sc - 1)) / 2 + 24);
+        const maxY = Math.max(0, (rect.height * (sc - 1)) / 2 + 24);
+        return { x: Math.max(-maxX, Math.min(maxX, px)), y: Math.max(-maxY, Math.min(maxY, py)) };
+      };
+      const resetZoom = (animate = true) => {
+        clearTimeout(holdTimer); holdTimer = null;
+        mode = 'idle';
+        curScale = 1; panX = 0; panY = 0;
+        applyTransform(animate);
+      };
+      resetViewerZoomFn = resetZoom;
+
+      box.addEventListener('touchstart', (e) => {
+        if (imgEl.style.display === 'none') return;
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          clearTimeout(holdTimer); holdTimer = null;
+          mode = 'pinch';
+          const t1 = e.touches[0], t2 = e.touches[1];
+          startDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+          startScale = curScale;
+          startMidX = (t1.clientX + t2.clientX) / 2;
+          startMidY = (t1.clientY + t2.clientY) / 2;
+          startPanX = panX; startPanY = panY;
+          return;
+        }
+        if (e.touches.length === 1) {
+          sX = e.touches[0].clientX; sY = e.touches[0].clientY;
+          movedBeforeHold = false;
+          mode = 'swipe';
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => {
+            if (mode !== 'swipe' || movedBeforeHold) return;
+            mode = 'holdzoom';
+            const rect = box.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+            curScale = 2.25;
+            const cl = clampPan(-(sX - cx) * 0.9, -(sY - cy) * 0.9, curScale);
+            panX = cl.x; panY = cl.y;
+            startPanX = panX; startPanY = panY;
+            applyTransform(true);
+          }, 180);
+        }
+      }, { passive: false });
+
+      box.addEventListener('touchmove', (e) => {
+        if (mode === 'pinch' && e.touches.length >= 2) {
+          e.preventDefault();
+          const t1 = e.touches[0], t2 = e.touches[1];
+          const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+          curScale = Math.max(1, Math.min(4, startScale * (dist / startDist)));
+          const midX = (t1.clientX + t2.clientX) / 2, midY = (t1.clientY + t2.clientY) / 2;
+          const cl = clampPan(startPanX + (midX - startMidX), startPanY + (midY - startMidY), curScale);
+          panX = cl.x; panY = cl.y;
+          applyTransform(false);
+          return;
+        }
+        if (mode === 'holdzoom' && e.touches.length === 1) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - sX, dy = e.touches[0].clientY - sY;
+          const cl = clampPan(startPanX + dx * 1.15, startPanY + dy * 1.15, curScale);
+          panX = cl.x; panY = cl.y;
+          applyTransform(false);
+          return;
+        }
+        if (mode === 'swipe' && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - sX, dy = e.touches[0].clientY - sY;
+          if (Math.hypot(dx, dy) > 10) {
+            movedBeforeHold = true;
+            clearTimeout(holdTimer); holdTimer = null;
+          }
+          if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+            imgEl.style.transition = 'none';
+            imgEl.style.transform = `translate3d(${Math.max(-80, Math.min(80, dx * 0.45))}px, 0, 0)`;
+          }
+        }
+      }, { passive: false });
+
+      const finishBoxTouch = (e) => {
+        clearTimeout(holdTimer); holdTimer = null;
+        if (mode === 'pinch' || mode === 'holdzoom') {
+          if (!e.touches || e.touches.length === 0) {
+            resetZoom(true);
+          } else if (mode === 'pinch' && e.touches.length === 1) {
+            mode = 'holdzoom';
+            sX = e.touches[0].clientX; sY = e.touches[0].clientY;
+            startPanX = panX; startPanY = panY;
+          }
+          return;
+        }
+        if (mode === 'swipe') {
+          resetZoom(true);
+          if (e.changedTouches && e.changedTouches.length === 1) {
+            const dx = e.changedTouches[0].clientX - sX, dy = e.changedTouches[0].clientY - sY;
+            if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy)) {
+              if (dx < 0) stepViewer(1); else stepViewer(-1);
+            }
+          }
+        }
+      };
+      box.addEventListener('touchend', finishBoxTouch, { passive: true });
+      box.addEventListener('touchcancel', () => resetZoom(true), { passive: true });
+
+      // Desktop mouse press-and-hold zoom with instant snap-back on release
+      box.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || imgEl.style.display === 'none') return;
+        e.preventDefault();
+        mode = 'mousezoom';
+        sX = e.clientX; sY = e.clientY;
+        const rect = box.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+        curScale = 2.25;
+        const cl = clampPan(-(sX - cx) * 0.9, -(sY - cy) * 0.9, curScale);
+        panX = cl.x; panY = cl.y;
+        startPanX = panX; startPanY = panY;
+        applyTransform(true);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (mode !== 'mousezoom') return;
+        const dx = e.clientX - sX, dy = e.clientY - sY;
+        const cl = clampPan(startPanX + dx * 1.15, startPanY + dy * 1.15, curScale);
+        panX = cl.x; panY = cl.y;
+        applyTransform(false);
+      });
+      window.addEventListener('mouseup', () => {
+        if (mode === 'mousezoom') resetZoom(true);
+      });
+      box.addEventListener('mouseleave', () => {
+        if (mode === 'mousezoom') resetZoom(true);
+      });
+
+      // Fallback horizontal swipe anywhere below the image inside viewer modal
+      let areaSX = 0, areaSY = 0, areaTrk = false;
+      area.addEventListener('touchstart', (e) => {
+        if (e.target.closest('.viewer-img-box') || !e.touches || e.touches.length !== 1) return;
+        areaSX = e.touches[0].clientX; areaSY = e.touches[0].clientY; areaTrk = true;
+      }, { passive: true });
+      area.addEventListener('touchend', (e) => {
+        if (!areaTrk || !e.changedTouches || e.changedTouches.length !== 1) return;
+        areaTrk = false;
+        const dx = e.changedTouches[0].clientX - areaSX, dy = e.changedTouches[0].clientY - areaSY;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          if (dx < 0) stepViewer(1); else stepViewer(-1);
+        }
+      }, { passive: true });
     }
 
     function renderViewerContent() {
+      if (typeof resetViewerZoomFn === 'function') resetViewerZoomFn(false);
       if (!currentFilteredList.length) return;
       currentViewIndex = (currentViewIndex + currentFilteredList.length) % currentFilteredList.length;
       const p = currentFilteredList[currentViewIndex], cur = escapeHtml(settings.currency || 'Rs.');
@@ -9818,7 +10078,28 @@
     }
 
     function openProductViewer(idx) { if (!currentFilteredList.length) return; currentViewIndex = idx; renderViewerContent(); openModal('productViewModal'); }
-    function stepViewer(dir) { currentViewIndex += dir; renderViewerContent(); }
+    function stepViewer(dir) {
+      if (!currentFilteredList.length) return;
+      const nextIdx = currentViewIndex + dir;
+      if (nextIdx >= currentFilteredList.length || nextIdx < 0) {
+        const q = (document.getElementById('searchInput')?.value || '').trim();
+        const cat = document.getElementById('categoryFilter')?.value || 'ALL';
+        if (activeCatalogTab !== '__master__' && activeCatalogTab !== '__none__' && !q && cat === 'ALL') {
+          const targetTab = getNextCatalogTab(dir >= 0 ? 1 : -1);
+          if (targetTab && targetTab.id !== activeCatalogTab) {
+            selectCatalogTab(targetTab.id);
+            if (currentFilteredList.length > 0) {
+              currentViewIndex = dir >= 0 ? 0 : currentFilteredList.length - 1;
+              renderViewerContent();
+              showToast(`${dir >= 0 ? '➡️' : '⬅️'} ${targetTab.name}`, 1300);
+              return;
+            }
+          }
+        }
+      }
+      currentViewIndex += dir;
+      renderViewerContent();
+    }
     function addFromViewer(delta = 1) {
       const p = currentFilteredList[currentViewIndex]; if (!p) return;
       addToCart(p.id, delta); renderViewerContent();
