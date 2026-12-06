@@ -305,10 +305,32 @@
     .cs-sku-dropdown { max-height:210px; overflow-y:auto; border:1.5px solid #86efac; border-radius:10px; background:#fff; }
     .cs-sku-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 9px; border-bottom:1px solid #e2e8f0; font-size:0.8rem; }
     .cs-sku-row:last-child { border-bottom:none; }
-    .cs-line-card { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:9px; margin-bottom:7px; }
-    .cs-line-inputs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:6px; }
-    .cs-line-inputs label { font-size:0.68rem; color:#475569; font-weight:700; display:block; margin-bottom:2px; }
-    .cs-line-inputs input { padding:6px; font-size:0.84rem; font-weight:700; text-align:center; }
+    .cs-bill-table { border:1px solid #cbd5e1; border-radius:9px; background:#fff; overflow:hidden; }
+    .cs-line-hdr { display:grid; grid-template-columns:minmax(78px,1.55fr) 44px 54px 52px 58px 22px; gap:4px; align-items:center; padding:5px 6px; background:#f1f5f9; border-bottom:1px solid #cbd5e1; font-size:0.65rem; font-weight:800; color:#475569; text-transform:uppercase; }
+    .cs-line-row { display:grid; grid-template-columns:minmax(78px,1.55fr) 44px 54px 52px 58px 22px; gap:4px; align-items:center; padding:5px 6px; border-bottom:1px solid #e2e8f0; background:#fff; }
+    .cs-line-row:nth-child(even) { background:#f8fafc; }
+    .cs-line-row:last-child { border-bottom:none; }
+    .cs-line-name { min-width:0; display:flex; flex-direction:column; gap:1px; }
+    .cs-line-title { font-size:0.76rem; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; }
+    .cs-line-meta { display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:0.64rem; line-height:1.15; }
+    .cs-last-rate-chip { display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; border-radius:4px; padding:0 4px; font-size:0.62rem; font-weight:800; cursor:pointer; }
+    .cs-last-rate-chip:hover { background:#dbeafe; }
+    .cs-line-row input { width:100%; padding:4px 2px; font-size:0.76rem; font-weight:700; text-align:center; border:1px solid #cbd5e1; border-radius:5px; background:#fff; min-width:0; }
+    .cs-line-tot { font-size:0.74rem; font-weight:800; color:#0f172a; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cs-line-del { border:none; background:#fee2e2; color:#dc2626; border-radius:5px; width:22px; height:24px; font-size:0.72rem; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+    @media (max-width: 400px) {
+      .cs-line-hdr, .cs-line-row { grid-template-columns:minmax(68px,1.4fr) 38px 48px 46px 52px 20px; gap:3px; padding:4px 5px; }
+      .cs-line-row input { font-size:0.72rem; padding:3px 1px; }
+      .cs-line-tot { font-size:0.7rem; }
+      .cs-line-del { width:20px; height:22px; font-size:0.68rem; }
+    }
+    .cs-cust-card { cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+    .cs-cust-card:hover { border-color:var(--primary); box-shadow:0 2px 8px rgba(15,23,42,0.08); }
+    .cs-khata-subtabs { display:grid; grid-template-columns:1fr 1fr; gap:5px; background:#e2e8f0; padding:3px; border-radius:9px; }
+    .cs-khata-subtab { border:none; background:transparent; padding:6px 4px; border-radius:7px; font-size:0.76rem; font-weight:800; cursor:pointer; color:#334155; }
+    .cs-khata-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+    .cs-ret-row { display:grid; grid-template-columns:minmax(90px,1.6fr) 46px 58px 66px; gap:6px; align-items:center; padding:6px 8px; border-bottom:1px solid #e2e8f0; font-size:0.78rem; }
+    .cs-ret-row:last-child { border-bottom:none; }
     .cs-bal-badge { display:inline-block; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:6px; }
     .cs-bal-badge.due { background:#fef3c7; color:#b45309; }
     .cs-bal-badge.adv { background:#dbeafe; color:#1d4ed8; }
@@ -1588,7 +1610,13 @@
               <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareCustomerKhataWA()">📲 WhatsApp</button>
             </div>
 
-            <div id="csKhataLedgerList" class="ops-list-box" style="max-height:300px;"></div>
+            <div class="cs-khata-subtabs">
+              <button type="button" class="cs-khata-subtab active" id="csKhataTabInvoices" onclick="switchCustomerKhataSubTab('invoices')">🧾 All Invoices (<span id="csKhataInvCnt">0</span>)</button>
+              <button type="button" class="cs-khata-subtab" id="csKhataTabLedger" onclick="switchCustomerKhataSubTab('khata')">📒 Khata History (<span id="csKhataTimelineCnt">0</span>)</button>
+            </div>
+
+            <div id="csKhataInvoicesList" class="ops-list-box" style="max-height:320px;"></div>
+            <div id="csKhataLedgerList" class="ops-list-box" style="max-height:320px; display:none;"></div>
           </div>
         </div>
 
@@ -1639,6 +1667,41 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeModal('counterCustomerModal')">Cancel</button>
           <button type="submit" class="btn btn-primary">✅ Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Counter Invoice Item Return Sub-Modal -->
+  <div class="modal-backdrop" id="csReturnModal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header"><h2 id="csRetModalTitle">↩️ Invoice Return</h2><button class="close-btn" onclick="closeModal('csReturnModal')">&times;</button></div>
+      <form onsubmit="saveCounterInvoiceReturn(event)">
+        <div class="modal-body" style="gap:8px;">
+          <div id="csRetInvMeta" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:7px 9px; font-size:0.78rem; color:#334155;"></div>
+          <div style="border:1px solid #cbd5e1; border-radius:9px; overflow:hidden; background:#fff;">
+            <div class="cs-ret-row" style="background:#f1f5f9; font-size:0.67rem; font-weight:800; color:#475569; text-transform:uppercase;">
+              <div>Product</div>
+              <div style="text-align:center;">Orig</div>
+              <div style="text-align:center;">Return</div>
+              <div style="text-align:right;">Net Amt</div>
+            </div>
+            <div id="csRetItemsBox" style="max-height:240px; overflow-y:auto;"></div>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Return Note / Reason (Optional)</label>
+            <input type="text" id="csReturnNote" placeholder="e.g. Damaged / Expiry / Wapsi..." />
+          </div>
+          <div class="summary-grid" id="csRetPreviewGrid">
+            <div class="summary-tile" style="background:#f8fafc; border-color:#cbd5e1;"><span>Return Amt</span><strong id="csRetAmtLbl" style="color:#dc2626;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>New Net Bill</span><strong id="csRetNetLbl" style="color:#1d4ed8;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>New Profit</span><strong id="csRetProfLbl" style="color:#15803d;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Due / Overpaid</span><strong id="csRetDueLbl" style="color:#b45309;">Rs. 0</strong></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('csReturnModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">✅ Save Return</button>
         </div>
       </form>
     </div>
@@ -1901,7 +1964,7 @@
     let appInitializedAfterLogin = false;
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
     let expensesList = [];
-    let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csKhataCustId = '';
+    let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
     let purchaseHistoryList = [], purActiveSubTab = 'entry';
     let arSummaryData = null;
     let appPassConfirmCallback = null, pendingPdfTabAction = 'download', todayOrdersCount = 0;
@@ -3472,6 +3535,8 @@
       csAllLedger = [];
       csBillLines = [];
       csKhataCustId = '';
+      csKhataSubTab = 'invoices';
+      csReturnTargetInvId = '';
       arSummaryData = null;
       pendingSharePdf = null;
       if (isMultiMoveMode) toggleMultiMoveMode(true);
@@ -6446,22 +6511,58 @@
       return { cust, invs, ledg, opening, totalBilled, paidAtBill, ledgerIn, ledgerOut, totalCashIn, totalCashOut, totalProfit, netBalance };
     }
 
+    function getCustomerPreviousCounterRate(custId, productId, prodName = '', excludeInvId = '') {
+      if (!custId || custId === 'walkin') return null;
+      const normName = (prodName || '').trim().toLowerCase();
+      for (let i = csAllInvoices.length - 1; i >= 0; i--) {
+        const inv = csAllInvoices[i];
+        if (!inv || (excludeInvId && inv.id === excludeInvId)) continue;
+        if ((inv.customerId || 'walkin') !== custId) continue;
+        const found = (inv.items || []).find(it =>
+          (productId && it.productId === productId) ||
+          (normName && (it.name || '').trim().toLowerCase() === normName)
+        );
+        if (found && found.saleRate !== undefined && found.saleRate !== '' && !isNaN(Number(found.saleRate))) {
+          return { rate: Math.max(0, Number(found.saleRate) || 0), date: inv.date || '', invoiceNo: getCounterInvoiceNo(inv) };
+        }
+      }
+      return null;
+    }
+
+    function applyCounterLineLastRate(lineId, rate) {
+      const line = csBillLines.find(x => x.lineId === lineId);
+      if (!line) return;
+      const val = Math.max(0, Number(rate) || 0);
+      line.saleRate = val;
+      const inp = document.querySelector(`.cs-line-row[data-line-id="${lineId}"] input[data-field="saleRate"]`);
+      if (inp) inp.value = String(val);
+      updateCounterLineField(lineId, 'saleRate', val);
+      showToast(`Last rate applied: ${settings.currency || 'Rs.'} ${formatPrice(val)}`, 1100);
+    }
+
     function updateCounterCustomerBalBadge() {
       const el = document.getElementById('csSelectedCustBalLbl');
       const cid = document.getElementById('csCustomerSelect')?.value || 'walkin';
-      if (!el) return;
-      if (cid === 'walkin') { el.textContent = 'Walk-in Counter Sale (Catalogue se bilkul alag)'; el.style.color = '#475569'; return; }
-      const s = computeCounterCustomerSummary(cid), cur = settings.currency || 'Rs.';
-      if (s.netBalance > 0) {
-        el.textContent = `⏳ Maujooda Baqi (Receivable): ${cur} ${formatPrice(s.netBalance)}`;
-        el.style.color = '#b45309';
-      } else if (s.netBalance < 0) {
-        el.textContent = `💎 Advance / Jama Balance: ${cur} ${formatPrice(Math.abs(s.netBalance))}`;
-        el.style.color = '#1d4ed8';
-      } else {
-        el.textContent = `✅ Account Settled (${cur} 0)`;
-        el.style.color = '#15803d';
+      if (el) {
+        if (cid === 'walkin') {
+          el.textContent = 'Walk-in Counter Sale (Catalogue se bilkul alag)';
+          el.style.color = '#475569';
+        } else {
+          const s = computeCounterCustomerSummary(cid), cur = settings.currency || 'Rs.';
+          if (s.netBalance > 0) {
+            el.textContent = `⏳ Maujooda Baqi (Receivable): ${cur} ${formatPrice(s.netBalance)}`;
+            el.style.color = '#b45309';
+          } else if (s.netBalance < 0) {
+            el.textContent = `💎 Advance / Jama Balance: ${cur} ${formatPrice(Math.abs(s.netBalance))}`;
+            el.style.color = '#1d4ed8';
+          } else {
+            el.textContent = `✅ Account Settled (${cur} 0)`;
+            el.style.color = '#15803d';
+          }
+        }
       }
+      if (document.getElementById('csSkuResultsBox')?.style.display !== 'none') renderCounterSkuSearchResults();
+      if (csBillLines.length) renderCounterBillLines();
     }
 
     function refreshCounterInvPreview() {
@@ -6487,13 +6588,16 @@
         return;
       }
       const cur = escapeHtml(settings.currency || 'Rs.');
+      const cid = document.getElementById('csCustomerSelect')?.value || 'walkin';
+      const editId = document.getElementById('csEditingInvId')?.value?.trim() || '';
       box.innerHTML = matches.slice(0, 30).map(p => {
         const pur = getDefaultProductPurchaseRate(p);
         const existing = csBillLines.find(x => x.productId === p.id);
+        const prev = getCustomerPreviousCounterRate(cid, p.id, p.name, editId);
         return `<div class="cs-sku-row">
           <div style="min-width:0; flex:1;">
             <div style="font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
-            <div style="font-size:0.7rem; color:#475569;">Sale: <strong>${cur} ${formatPrice(p.price)}</strong> • Cost: <strong>${cur} ${formatPrice(pur)}</strong>${p.unit ? ' • ' + escapeHtml(p.unit) : ''}${existing ? ` <span style="color:#15803d;font-weight:800;">(Added: ${existing.qty})</span>` : ''}</div>
+            <div style="font-size:0.7rem; color:#475569;">Sale: <strong>${cur} ${formatPrice(p.price)}</strong> • Cost: <strong>${cur} ${formatPrice(pur)}</strong>${prev ? ` • <span style="color:#1d4ed8;font-weight:800;">Last: ${cur} ${formatPrice(prev.rate)}</span>` : ''}${p.unit ? ' • ' + escapeHtml(p.unit) : ''}${existing ? ` <span style="color:#15803d;font-weight:800;">(Added: ${existing.qty})</span>` : ''}</div>
           </div>
           <button type="button" class="btn ${existing ? 'btn-whatsapp' : 'btn-primary'} btn-sm" onclick="addCounterSkuLine('${p.id}')">${existing ? '+1' : '+ Add'}</button>
         </div>`;
@@ -6549,13 +6653,19 @@
       const val = Math.max(0, parseFloat(rawVal) || 0);
       line[field] = val;
       recalcCounterBillTotals();
-      const rowEl = document.querySelector(`.cs-line-card[data-line-id="${lineId}"] .cs-line-summary`);
-      if (rowEl) {
+      const row = document.querySelector(`.cs-line-row[data-line-id="${lineId}"]`);
+      if (row) {
         const cur = settings.currency || 'Rs.';
         const saleTotal = Math.round((Number(line.qty) || 0) * (Number(line.saleRate) || 0));
         const costTotal = Math.round((Number(line.qty) || 0) * (Number(line.purchaseRate) || 0));
         const prof = saleTotal - costTotal;
-        rowEl.innerHTML = `Total: <strong>${cur} ${formatPrice(saleTotal)}</strong> • <span class="profit-pill ${prof < 0 ? 'loss' : ''}">${prof < 0 ? 'Loss' : 'Profit'}: ${cur} ${formatPrice(prof)}</span>`;
+        const totEl = row.querySelector('.cs-line-tot');
+        const profEl = row.querySelector('.cs-line-prof');
+        if (totEl) totEl.textContent = `${cur} ${formatPrice(saleTotal)}`;
+        if (profEl) {
+          profEl.textContent = `${prof < 0 ? 'L' : 'P'}: ${cur} ${formatPrice(prof)}`;
+          profEl.style.color = prof < 0 ? '#dc2626' : '#15803d';
+        }
       }
     }
 
@@ -6585,7 +6695,15 @@
       if (netEl) netEl.textContent = `${cur} ${formatPrice(m.netTotal)}`;
       if (costEl) costEl.textContent = `${cur} ${formatPrice(m.totalCost)}`;
       if (profEl) { profEl.textContent = `${cur} ${formatPrice(m.profit)}`; profEl.style.color = m.profit < 0 ? '#dc2626' : '#15803d'; }
-      if (dueEl) { dueEl.textContent = `${cur} ${formatPrice(m.balanceDue)}`; dueEl.style.color = m.balanceDue > 0 ? '#b45309' : '#15803d'; }
+      if (dueEl) {
+        if (m.paidAmount > m.netTotal) {
+          dueEl.textContent = `Adv ${cur} ${formatPrice(m.paidAmount - m.netTotal)}`;
+          dueEl.style.color = '#1d4ed8';
+        } else {
+          dueEl.textContent = `${cur} ${formatPrice(m.balanceDue)}`;
+          dueEl.style.color = m.balanceDue > 0 ? '#b45309' : '#15803d';
+        }
+      }
     }
 
     function setCounterPaidFull() {
@@ -6606,25 +6724,42 @@
         return;
       }
       const cur = escapeHtml(settings.currency || 'Rs.');
-      box.innerHTML = csBillLines.map(it => {
+      const cid = document.getElementById('csCustomerSelect')?.value || 'walkin';
+      const editId = document.getElementById('csEditingInvId')?.value?.trim() || '';
+      const rowsHtml = csBillLines.map(it => {
+        const lid = escapeHtml(it.lineId);
         const saleTot = Math.round((Number(it.qty) || 0) * (Number(it.saleRate) || 0));
         const costTot = Math.round((Number(it.qty) || 0) * (Number(it.purchaseRate) || 0));
         const prof = saleTot - costTot;
-        return `<div class="cs-line-card" data-line-id="${escapeHtml(it.lineId)}">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-            <div style="min-width:0;">
-              <strong style="font-size:0.86rem;">${escapeHtml(it.name)}</strong>${it.unit ? ` <span style="font-size:0.7rem;color:#64748b;">(${escapeHtml(it.unit)})</span>` : ''}
-              <div class="cs-line-summary" style="font-size:0.74rem; color:#475569; margin-top:2px;">Total: <strong>${cur} ${formatPrice(saleTot)}</strong> • <span class="profit-pill ${prof < 0 ? 'loss' : ''}">${prof < 0 ? 'Loss' : 'Profit'}: ${cur} ${formatPrice(prof)}</span></div>
+        const prev = getCustomerPreviousCounterRate(cid, it.productId, it.name, editId);
+        const retQty = Math.max(0, Number(it.returnQty || 0));
+        return `<div class="cs-line-row" data-line-id="${lid}">
+          <div class="cs-line-name">
+            <div class="cs-line-title" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}${it.unit ? ' <span style="font-weight:600;color:#64748b;font-size:0.65rem;">(' + escapeHtml(it.unit) + ')</span>' : ''}</div>
+            <div class="cs-line-meta">
+              <span class="cs-line-prof" style="font-weight:800;color:${prof < 0 ? '#dc2626' : '#15803d'};">${prof < 0 ? 'L' : 'P'}: ${cur} ${formatPrice(prof)}</span>
+              ${prev ? `<span class="cs-last-rate-chip" onclick="applyCounterLineLastRate('${lid}',${prev.rate})" title="Tap to apply last rate">Last: ${cur} ${formatPrice(prev.rate)}</span>` : ''}
+              ${retQty > 0 ? `<span style="color:#dc2626;font-weight:800;">Ret:${retQty}</span>` : ''}
             </div>
-            <button type="button" class="btn btn-danger btn-sm" onclick="removeCounterBillLine('${escapeHtml(it.lineId)}')" style="padding:4px 7px;">🗑️</button>
           </div>
-          <div class="cs-line-inputs">
-            <div><label>Qty</label><input type="number" step="any" min="0.01" value="${it.qty}" oninput="updateCounterLineField('${escapeHtml(it.lineId)}','qty',this.value)" /></div>
-            <div><label>Sale Rate</label><input type="number" step="any" min="0" value="${it.saleRate}" oninput="updateCounterLineField('${escapeHtml(it.lineId)}','saleRate',this.value)" /></div>
-            <div><label>Purchase Rate</label><input type="number" step="any" min="0" value="${it.purchaseRate}" oninput="updateCounterLineField('${escapeHtml(it.lineId)}','purchaseRate',this.value)" /></div>
-          </div>
+          <input type="number" step="any" min="0.01" data-field="qty" value="${it.qty}" oninput="updateCounterLineField('${lid}','qty',this.value)" />
+          <input type="number" step="any" min="0" data-field="saleRate" value="${it.saleRate}" oninput="updateCounterLineField('${lid}','saleRate',this.value)" />
+          <input type="number" step="any" min="0" data-field="purchaseRate" value="${it.purchaseRate}" oninput="updateCounterLineField('${lid}','purchaseRate',this.value)" />
+          <div class="cs-line-tot">${cur} ${formatPrice(saleTot)}</div>
+          <button type="button" class="cs-line-del" onclick="removeCounterBillLine('${lid}')" title="Remove">&times;</button>
         </div>`;
       }).join('');
+      box.innerHTML = `<div class="cs-bill-table">
+        <div class="cs-line-hdr">
+          <div>Product</div>
+          <div style="text-align:center;">Qty</div>
+          <div style="text-align:center;">Rate</div>
+          <div style="text-align:center;">Cost</div>
+          <div style="text-align:right;">Total</div>
+          <div></div>
+        </div>
+        ${rowsHtml}
+      </div>`;
       recalcCounterBillTotals();
     }
 
@@ -6655,15 +6790,22 @@
       const dateChanged = Boolean(existing && existing.date && existing.date !== dateStr);
       const invoiceNo = (existing && existing.invoiceNo && !dateChanged) ? existing.invoiceNo : allocateNextCounterInvoiceNo(dateStr);
       const m = computeCounterBillMetrics();
+      let origGross = 0;
       const items = csBillLines.map(it => {
         const q = Number(it.qty) || 0, sr = Number(it.saleRate) || 0, pr = Number(it.purchaseRate) || 0;
+        const retQ = Math.max(0, Number(it.returnQty || 0));
+        const origQ = Math.round((q + retQ) * 100) / 100;
+        origGross += origQ * sr;
         const lineSale = Math.round(q * sr), lineCost = Math.round(q * pr);
         return {
           productId: it.productId, name: it.name, unit: it.unit || '',
-          qty: q, saleRate: sr, purchaseRate: pr,
+          qty: q, originalQty: origQ, returnQty: retQ,
+          saleRate: sr, purchaseRate: pr,
           lineTotal: lineSale, lineCost, lineProfit: lineSale - lineCost
         };
       });
+      origGross = Math.round(origGross);
+      const returnTotal = Math.max(0, origGross - m.grossTotal);
       const srcMeta = getSyncSourceMeta();
       const inv = {
         id: editId || makeUniqueRecordId('cs'),
@@ -6675,6 +6817,10 @@
         customerArea: custObj?.area || '',
         note: (document.getElementById('csBillNote')?.value || '').trim(),
         items,
+        originalGrossTotal: origGross,
+        returnTotal,
+        returnNote: existing?.returnNote || '',
+        returnedAt: existing?.returnedAt || 0,
         grossTotal: m.grossTotal,
         billDiscount: m.billDiscount,
         netTotal: m.netTotal,
@@ -6695,6 +6841,7 @@
       if (tEl && tEl.value && dateStr > tEl.value) tEl.value = dateStr;
       resetCounterBillForm();
       await loadCounterSaleData(false);
+      if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
       if (mode === 'pdf') { showToast(`✅ Counter Bill ${invoiceNo} saved! Preparing PDF...`); await shareCounterInvoicePDF(inv); }
       else if (mode === 'print') { showToast(`✅ Counter Bill ${invoiceNo} saved! Opening Print...`); printCounterInvoice(inv); }
       else if (mode === 'wa') { showToast(`✅ Counter Bill ${invoiceNo} saved!`); sendCounterInvoiceWA(inv); }
@@ -6776,7 +6923,7 @@
         const s = computeCounterCustomerSummary(c.id);
         totIn += s.totalCashIn; totOut += s.totalCashOut;
         if (s.netBalance > 0) totRec += s.netBalance;
-        return { c, s };
+        return { c, s, isWalkin: false };
       });
       const walkinS = computeCounterCustomerSummary('walkin');
       totIn += walkinS.totalCashIn; totOut += walkinS.totalCashOut;
@@ -6787,15 +6934,20 @@
       document.getElementById('csTotReceivable').textContent = `${cur} ${formatPrice(totRec)}`;
       document.getElementById('csTotCustLbl').textContent = csCustomers.length;
 
-      const filtered = rows.filter(({ c }) => !q || (`${c.name || ''} ${c.phone || ''} ${c.area || ''}`).toLowerCase().includes(q));
+      const listWithWalkin = [...rows];
+      if (walkinS.invs.length > 0 || walkinS.ledg.length > 0) {
+        listWithWalkin.push({ c: walkinS.cust, s: walkinS, isWalkin: true });
+      }
+      const filtered = listWithWalkin.filter(({ c }) => !q || (`${c.name || ''} ${c.phone || ''} ${c.area || ''}`).toLowerCase().includes(q));
       if (!filtered.length) {
         box.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Koi Counter Customer nahi mila. Upar "+ Add Customer" se customer add karein.</p>';
         return;
       }
-      box.innerHTML = filtered.map(({ c, s }) => {
+      box.innerHTML = filtered.map(({ c, s, isWalkin }) => {
         const balCls = s.netBalance > 0 ? 'due' : (s.netBalance < 0 ? 'adv' : 'ok');
         const balTxt = s.netBalance > 0 ? `Baqi: ${cur} ${formatPrice(s.netBalance)}` : (s.netBalance < 0 ? `Advance: ${cur} ${formatPrice(Math.abs(s.netBalance))}` : `Settled (${cur} 0)`);
-        return `<div class="ops-card">
+        const cidEsc = escapeHtml(c.id);
+        return `<div class="ops-card cs-cust-card" onclick="openCustomerKhataView('${cidEsc}')">
           <div class="ops-card-head">
             <div style="min-width:0;">
               <strong>${escapeHtml(c.name)}</strong>
@@ -6809,10 +6961,10 @@
             <div class="hisab-mini-box"><span>Cash Out</span><strong style="color:#dc2626;">${cur} ${formatPrice(s.totalCashOut)}</strong></div>
           </div>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="openCustomerKhataView('${c.id}')">📒 Khata / Cash In-Out</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="startBillForCounterCustomer('${c.id}')">🧾 New Bill</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openCounterCustomerModal('${c.id}')">✏️</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCounterCustomer('${c.id}')">🗑️</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation();openCustomerKhataView('${cidEsc}')">🧾 Bills &amp; Khata</button>
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="event.stopPropagation();startBillForCounterCustomer('${cidEsc}')">➕ New Bill</button>
+            ${!isWalkin ? `<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openCounterCustomerModal('${cidEsc}')">✏️</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteCounterCustomer('${cidEsc}')">🗑️</button>` : ''}
           </div>
         </div>`;
       }).join('');
@@ -6824,10 +6976,22 @@
       if (sel) { sel.value = custId; updateCounterCustomerBalBadge(); }
     }
 
+    function switchCustomerKhataSubTab(tab) {
+      csKhataSubTab = tab === 'khata' ? 'khata' : 'invoices';
+      document.getElementById('csKhataTabInvoices')?.classList.toggle('active', csKhataSubTab === 'invoices');
+      document.getElementById('csKhataTabLedger')?.classList.toggle('active', csKhataSubTab === 'khata');
+      const invBox = document.getElementById('csKhataInvoicesList');
+      const ledgBox = document.getElementById('csKhataLedgerList');
+      if (invBox) invBox.style.display = csKhataSubTab === 'invoices' ? 'flex' : 'none';
+      if (ledgBox) ledgBox.style.display = csKhataSubTab === 'khata' ? 'flex' : 'none';
+    }
+
     function openCustomerKhataView(custId) {
       csKhataCustId = custId;
+      csKhataSubTab = 'invoices';
       document.getElementById('csCustomersListView').style.display = 'none';
       document.getElementById('csCustomerKhataView').style.display = 'flex';
+      switchCustomerKhataSubTab('invoices');
       resetCounterLedgerForm();
       renderCustomerKhataView();
     }
@@ -6865,7 +7029,7 @@
       const entry = {
         id: editId || makeUniqueRecordId('clg'),
         customerId: csKhataCustId,
-        customerName: cust ? cust.name : 'Customer',
+        customerName: cust ? cust.name : (csKhataCustId === 'walkin' ? 'Walk-in / Cash Customer' : 'Customer'),
         date: dateStr,
         type,
         amount,
@@ -6878,6 +7042,7 @@
       };
       await dbPut('counterLedger', entry);
       resetCounterLedgerForm();
+      switchCustomerKhataSubTab('khata');
       await loadCounterSaleData(false);
       showToast(`✅ ${type === 'in' ? 'Cash In' : 'Cash Out'} saved in Khata!`);
     }
@@ -6906,12 +7071,18 @@
 
     function buildCustomerKhataTimeline(custId) {
       const s = computeCounterCustomerSummary(custId);
+      const cur = settings.currency || 'Rs.';
       const events = [];
       s.invs.forEach(inv => {
+        const retTot = Number(inv.returnTotal || 0);
+        const subParts = [`${(inv.items || []).length} SKUs`];
+        if (retTot > 0) subParts.push(`Return: -${cur} ${formatPrice(retTot)}`);
+        if (inv.returnNote) subParts.push(inv.returnNote);
+        if (inv.note) subParts.push(inv.note);
         events.push({
           kind: 'invoice', id: inv.id, date: inv.date, ts: inv.createdAt || 0,
           title: `🧾 ${getCounterInvoiceNo(inv)} Counter Bill`,
-          sub: `${(inv.items || []).length} SKUs${inv.note ? ' • ' + inv.note : ''}`,
+          sub: subParts.join(' • '),
           debit: Number(inv.netTotal || 0),
           credit: Number(inv.paidAmount || 0)
         });
@@ -6931,13 +7102,22 @@
       return { summary: s, rows: events.map(ev => { running = Math.round(running + ev.debit - ev.credit); return { ...ev, balanceAfter: running }; }) };
     }
 
+    function renderCounterInvoiceItemsSummaryHtml(inv, cur) {
+      return (inv.items || []).map(it => {
+        const retQ = Math.max(0, Number(it.returnQty || 0));
+        const origQ = Number(it.originalQty ?? (Number(it.qty || 0) + retQ));
+        const retInfo = retQ > 0 ? ` <span style="color:#dc2626;font-size:0.68rem;">(Orig ${origQ}, Ret -${retQ})</span>` : '';
+        return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${retInfo} × ${formatPrice(it.saleRate)} = <strong>${cur} ${formatPrice(it.lineTotal)}</strong>`;
+      }).join('<br>');
+    }
+
     function renderCustomerKhataView() {
       if (!csKhataCustId) return;
       const { summary: s, rows } = buildCustomerKhataTimeline(csKhataCustId);
       if (!s.cust) { closeCustomerKhataView(); return; }
       const cur = escapeHtml(settings.currency || 'Rs.');
       document.getElementById('csKhataCustName').textContent = s.cust.name;
-      document.getElementById('csKhataCustMeta').textContent = [s.cust.phone, s.cust.area, s.opening !== 0 ? `Opening: ${cur} ${formatPrice(s.opening)}` : ''].filter(Boolean).join(' • ');
+      document.getElementById('csKhataCustMeta').textContent = [s.cust.phone, s.cust.area, `${s.invs.length} Invoices`, s.opening !== 0 ? `Opening: ${cur} ${formatPrice(s.opening)}` : ''].filter(Boolean).join(' • ');
       document.getElementById('csKhataBilled').textContent = `${cur} ${formatPrice(s.totalBilled)}`;
       document.getElementById('csKhataIn').textContent = `${cur} ${formatPrice(s.totalCashIn)}`;
       document.getElementById('csKhataOut').textContent = `${cur} ${formatPrice(s.totalCashOut)}`;
@@ -6946,28 +7126,222 @@
         balEl.textContent = s.netBalance < 0 ? `Adv ${cur} ${formatPrice(Math.abs(s.netBalance))}` : `${cur} ${formatPrice(s.netBalance)}`;
         balEl.style.color = s.netBalance > 0 ? '#b45309' : (s.netBalance < 0 ? '#1d4ed8' : '#15803d');
       }
-      const listEl = document.getElementById('csKhataLedgerList');
-      if (!listEl) return;
-      if (!rows.length && s.opening === 0) {
-        listEl.innerHTML = '<p style="text-align:center;color:#64748b;padding:18px;">Abhi is customer ka koi bill ya cash in/out entry nahi hai.</p>';
-        return;
+      const invCntEl = document.getElementById('csKhataInvCnt');
+      const tlCntEl = document.getElementById('csKhataTimelineCnt');
+      if (invCntEl) invCntEl.textContent = s.invs.length;
+      if (tlCntEl) tlCntEl.textContent = rows.length;
+
+      const invBox = document.getElementById('csKhataInvoicesList');
+      if (invBox) {
+        if (!s.invs.length) {
+          invBox.innerHTML = '<p style="text-align:center;color:#64748b;padding:18px;">Is customer ka abhi tak koi Counter Invoice nahi hai.</p>';
+        } else {
+          const allCustInvs = [...s.invs].reverse();
+          invBox.innerHTML = allCustInvs.map(inv => {
+            const invNo = getCounterInvoiceNo(inv);
+            const netTot = Number(inv.netTotal || 0);
+            const paidAmt = Number(inv.paidAmount || 0);
+            const dueAmt = Math.max(0, Number(inv.balanceDue ?? Math.max(0, netTot - paidAmt)));
+            const retTot = Math.max(0, Number(inv.returnTotal || 0));
+            const statusBadge = paidAmt > netTot
+              ? `<span class="cs-bal-badge adv">Adv: ${cur} ${formatPrice(paidAmt - netTot)}</span>`
+              : (dueAmt > 0 ? `<span class="cs-bal-badge due">Due: ${cur} ${formatPrice(dueAmt)}</span>` : `<span class="cs-bal-badge ok">Paid</span>`);
+            return `<div class="order-card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">
+                <div style="min-width:0;">
+                  <span class="inv-code-badge">${escapeHtml(invNo)}</span>
+                  <strong style="font-size:0.8rem; color:#334155;">${escapeHtml(inv.date || '')}</strong>
+                  ${statusBadge}
+                  ${retTot > 0 ? `<span class="cs-bal-badge" style="background:#fee2e2;color:#b91c1c;margin-left:3px;">↩️ Ret: -${cur} ${formatPrice(retTot)}</span>` : ''}
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <strong style="color:var(--primary);">${cur} ${formatPrice(netTot)}</strong>
+                  <div style="font-size:0.69rem;color:#15803d;font-weight:700;">Paid: ${cur} ${formatPrice(paidAmt)}</div>
+                </div>
+              </div>
+              <div style="font-size:0.74rem; color:#334155; margin-bottom:5px; line-height:1.38;">
+                ${renderCounterInvoiceItemsSummaryHtml(inv, cur)}
+                ${Number(inv.billDiscount) > 0 ? `<br><span style="color:#dc2626;">Discount: -${cur} ${formatPrice(inv.billDiscount)}</span>` : ''}
+                ${inv.returnNote ? `<br><span style="color:#b91c1c;font-size:0.7rem;">Return Note: ${escapeHtml(inv.returnNote)}</span>` : ''}
+              </div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="editCounterInvoice('${inv.id}')">✏️ View/Edit</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Return</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="printCounterInvoiceById('${inv.id}')">🖨️ Print</button>
+                <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="shareCounterInvoiceById('${inv.id}')">📕 PDF</button>
+                <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendCounterInvoiceWaById('${inv.id}')">📲 WA</button>
+              </div>
+            </div>`;
+          }).join('');
+        }
       }
-      const displayRows = [...rows].reverse();
-      listEl.innerHTML = displayRows.map(ev => `
-        <div class="ops-card">
-          <div class="ops-card-head">
-            <div>
-              <strong style="font-size:0.84rem;">${escapeHtml(ev.title)}</strong>
-              <div style="font-size:0.71rem; color:#64748b;">${escapeHtml(ev.date)}${ev.sub ? ' • ' + escapeHtml(ev.sub) : ''}</div>
+
+      const listEl = document.getElementById('csKhataLedgerList');
+      if (listEl) {
+        if (!rows.length && s.opening === 0) {
+          listEl.innerHTML = '<p style="text-align:center;color:#64748b;padding:18px;">Abhi is customer ka koi bill ya cash in/out entry nahi hai.</p>';
+        } else {
+          const displayRows = [...rows].reverse();
+          listEl.innerHTML = displayRows.map(ev => `
+            <div class="ops-card">
+              <div class="ops-card-head">
+                <div>
+                  <strong style="font-size:0.84rem;">${escapeHtml(ev.title)}</strong>
+                  <div style="font-size:0.71rem; color:#64748b;">${escapeHtml(ev.date)}${ev.sub ? ' • ' + escapeHtml(ev.sub) : ''}</div>
+                </div>
+                <div style="text-align:right;">
+                  ${ev.debit > 0 ? `<div style="font-size:0.78rem;font-weight:800;color:#b45309;">+${cur} ${formatPrice(ev.debit)} (Out/Bill)</div>` : ''}
+                  ${ev.credit > 0 ? `<div style="font-size:0.78rem;font-weight:800;color:#15803d;">-${cur} ${formatPrice(ev.credit)} (In)</div>` : ''}
+                  <div style="font-size:0.71rem;font-weight:700;color:#334155;">Bal: ${cur} ${formatPrice(ev.balanceAfter)}</div>
+                </div>
+              </div>
+              ${ev.kind === 'ledger' ? `<div style="display:flex;gap:5px;margin-top:4px;"><button type="button" class="btn btn-secondary btn-sm" onclick="editCounterLedgerEntry('${ev.id}')">✏️ Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteCounterLedgerEntry('${ev.id}')">🗑️</button></div>` : `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;"><button type="button" class="btn btn-secondary btn-sm" onclick="editCounterInvoice('${ev.id}')">✏️ Edit</button><button type="button" class="btn btn-primary btn-sm" onclick="openCounterInvoiceReturnModal('${ev.id}')">↩️ Return</button><button type="button" class="btn btn-gold btn-sm" onclick="printCounterInvoiceById('${ev.id}')">🖨️ Print</button><button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="shareCounterInvoiceById('${ev.id}')">📕 PDF</button></div>`}
+            </div>`).join('');
+        }
+      }
+      switchCustomerKhataSubTab(csKhataSubTab);
+    }
+
+    function openCounterInvoiceReturnModal(invId) {
+      if (!isAdminUnlocked) return;
+      const inv = csAllInvoices.find(x => x.id === invId);
+      if (!inv) return;
+      csReturnTargetInvId = inv.id;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      document.getElementById('csRetModalTitle').textContent = `↩️ Return — ${getCounterInvoiceNo(inv)}`;
+      document.getElementById('csRetInvMeta').innerHTML = `<strong>${escapeHtml(inv.customerName || 'Walk-in')}</strong> • Date: <strong>${escapeHtml(inv.date || '')}</strong> • Paid Cash: <strong style="color:#15803d;">${cur} ${formatPrice(inv.paidAmount || 0)}</strong>`;
+      document.getElementById('csReturnNote').value = inv.returnNote || '';
+      const box = document.getElementById('csRetItemsBox');
+      if (box) {
+        box.innerHTML = (inv.items || []).map((it, idx) => {
+          const retQ = Math.max(0, Number(it.returnQty || 0));
+          const origQ = Number(it.originalQty ?? (Number(it.qty || 0) + retQ));
+          const clampedRet = Math.min(origQ, retQ);
+          const netQ = Math.round((origQ - clampedRet) * 100) / 100;
+          const netAmt = Math.round(netQ * (Number(it.saleRate) || 0));
+          return `<div class="cs-ret-row" data-ret-row="${idx}">
+            <div style="min-width:0;">
+              <div style="font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.name)}</div>
+              <div style="font-size:0.67rem; color:#64748b;">Rate: ${cur} ${formatPrice(it.saleRate)} • Net: <strong class="cs-ret-net-q">${netQ}</strong></div>
             </div>
-            <div style="text-align:right;">
-              ${ev.debit > 0 ? `<div style="font-size:0.78rem;font-weight:800;color:#b45309;">+${cur} ${formatPrice(ev.debit)} (Out/Bill)</div>` : ''}
-              ${ev.credit > 0 ? `<div style="font-size:0.78rem;font-weight:800;color:#15803d;">-${cur} ${formatPrice(ev.credit)} (In)</div>` : ''}
-              <div style="font-size:0.71rem;font-weight:700;color:#334155;">Bal: ${cur} ${formatPrice(ev.balanceAfter)}</div>
-            </div>
-          </div>
-          ${ev.kind === 'ledger' ? `<div style="display:flex;gap:5px;margin-top:4px;"><button type="button" class="btn btn-secondary btn-sm" onclick="editCounterLedgerEntry('${ev.id}')">✏️ Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteCounterLedgerEntry('${ev.id}')">🗑️</button></div>` : `<div style="display:flex;gap:5px;margin-top:4px;"><button type="button" class="btn btn-primary btn-sm" onclick="printCounterInvoiceById('${ev.id}')">🖨️ Print Bill</button><button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="shareCounterInvoiceById('${ev.id}')">📕 PDF</button></div>`}
-        </div>`).join('');
+            <div style="text-align:center; font-weight:800; color:#334155;">${origQ}</div>
+            <input type="number" step="any" min="0" max="${origQ}" data-ret-idx="${idx}" value="${clampedRet}" oninput="recalcCounterReturnPreview()" style="padding:4px 2px; text-align:center; font-weight:800; font-size:0.78rem; border:1px solid #cbd5e1; border-radius:6px;" />
+            <div class="cs-ret-net-amt" style="text-align:right; font-weight:800; color:#0f172a;">${cur} ${formatPrice(netAmt)}</div>
+          </div>`;
+        }).join('');
+      }
+      recalcCounterReturnPreview();
+      openModal('csReturnModal');
+    }
+
+    function recalcCounterReturnPreview() {
+      const inv = csAllInvoices.find(x => x.id === csReturnTargetInvId);
+      if (!inv) return;
+      const cur = settings.currency || 'Rs.';
+      let origGross = 0, newGross = 0, newCost = 0;
+      (inv.items || []).forEach((it, idx) => {
+        const retQPrev = Math.max(0, Number(it.returnQty || 0));
+        const origQ = Number(it.originalQty ?? (Number(it.qty || 0) + retQPrev));
+        const inp = document.querySelector(`#csRetItemsBox input[data-ret-idx="${idx}"]`);
+        let retQ = Math.max(0, parseFloat(inp?.value) || 0);
+        if (retQ > origQ) { retQ = origQ; if (inp) inp.value = String(origQ); }
+        const netQ = Math.round((origQ - retQ) * 100) / 100;
+        const sr = Number(it.saleRate) || 0, pr = Number(it.purchaseRate) || 0;
+        const lineSale = Math.round(netQ * sr);
+        origGross += origQ * sr;
+        newGross += lineSale;
+        newCost += netQ * pr;
+        const rowEl = document.querySelector(`#csRetItemsBox .cs-ret-row[data-ret-row="${idx}"]`);
+        if (rowEl) {
+          const nqEl = rowEl.querySelector('.cs-ret-net-q');
+          const naEl = rowEl.querySelector('.cs-ret-net-amt');
+          if (nqEl) nqEl.textContent = String(netQ);
+          if (naEl) naEl.textContent = `${cur} ${formatPrice(lineSale)}`;
+        }
+      });
+      origGross = Math.round(origGross);
+      newGross = Math.round(newGross);
+      newCost = Math.round(newCost);
+      const disc = Math.max(0, Number(inv.billDiscount || 0));
+      const newNet = Math.max(0, newGross - disc);
+      const retAmt = Math.max(0, origGross - newGross);
+      const newProf = newNet - newCost;
+      const paid = Math.max(0, Number(inv.paidAmount || 0));
+      const due = Math.max(0, newNet - paid);
+      document.getElementById('csRetAmtLbl').textContent = `-${cur} ${formatPrice(retAmt)}`;
+      document.getElementById('csRetNetLbl').textContent = `${cur} ${formatPrice(newNet)}`;
+      const profEl = document.getElementById('csRetProfLbl');
+      if (profEl) { profEl.textContent = `${cur} ${formatPrice(newProf)}`; profEl.style.color = newProf < 0 ? '#dc2626' : '#15803d'; }
+      const dueEl = document.getElementById('csRetDueLbl');
+      if (dueEl) {
+        if (paid > newNet) {
+          dueEl.textContent = `Adv ${cur} ${formatPrice(paid - newNet)}`;
+          dueEl.style.color = '#1d4ed8';
+        } else {
+          dueEl.textContent = `${cur} ${formatPrice(due)}`;
+          dueEl.style.color = due > 0 ? '#b45309' : '#15803d';
+        }
+      }
+    }
+
+    async function saveCounterInvoiceReturn(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked || !csReturnTargetInvId) return;
+      const inv = csAllInvoices.find(x => x.id === csReturnTargetInvId);
+      if (!inv) return;
+      let origGross = 0, newGross = 0, newCost = 0;
+      const updatedItems = (inv.items || []).map((it, idx) => {
+        const prevRet = Math.max(0, Number(it.returnQty || 0));
+        const origQ = Number(it.originalQty ?? (Number(it.qty || 0) + prevRet));
+        const inp = document.querySelector(`#csRetItemsBox input[data-ret-idx="${idx}"]`);
+        const retQ = Math.round(Math.min(origQ, Math.max(0, parseFloat(inp?.value) || 0)) * 100) / 100;
+        const netQ = Math.round((origQ - retQ) * 100) / 100;
+        const sr = Number(it.saleRate) || 0, pr = Number(it.purchaseRate) || 0;
+        const lineTotal = Math.round(netQ * sr), lineCost = Math.round(netQ * pr);
+        origGross += origQ * sr;
+        newGross += lineTotal;
+        newCost += lineCost;
+        return {
+          ...it,
+          originalQty: origQ,
+          returnQty: retQ,
+          qty: netQ,
+          lineTotal,
+          lineCost,
+          lineProfit: lineTotal - lineCost
+        };
+      });
+      origGross = Math.round(origGross);
+      newGross = Math.round(newGross);
+      newCost = Math.round(newCost);
+      const disc = Math.max(0, Number(inv.billDiscount || 0));
+      const netTotal = Math.max(0, newGross - disc);
+      const returnTotal = Math.max(0, origGross - newGross);
+      const paidAmount = Math.max(0, Number(inv.paidAmount || 0));
+      const balanceDue = Math.max(0, netTotal - paidAmount);
+      const profit = netTotal - newCost;
+      const updatedInv = {
+        ...inv,
+        items: updatedItems,
+        originalGrossTotal: origGross,
+        returnTotal,
+        returnNote: (document.getElementById('csReturnNote')?.value || '').trim(),
+        returnedAt: returnTotal > 0 ? Date.now() : 0,
+        grossTotal: newGross,
+        netTotal,
+        totalCost: newCost,
+        profit,
+        paidAmount,
+        balanceDue,
+        updatedAt: Date.now(),
+        pendingSync: Boolean(getCloudUrl())
+      };
+      await dbPut('counterInvoices', updatedInv);
+      csReturnTargetInvId = '';
+      closeModal('csReturnModal');
+      await loadCounterSaleData(false);
+      if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
+      showToast(`✅ Return saved on ${getCounterInvoiceNo(updatedInv)} — Net Bill: ${settings.currency || 'Rs.'} ${formatPrice(netTotal)}`);
     }
 
     function getFilteredCounterInvoices() {
@@ -7021,6 +7395,9 @@
       box.innerHTML = visible.map((inv, idx) => {
         const invNo = getCounterInvoiceNo(inv, idx + 1);
         const pf = Number(inv.profit || 0);
+        const retTot = Math.max(0, Number(inv.returnTotal || 0));
+        const netTot = Number(inv.netTotal || 0);
+        const paidAmt = Number(inv.paidAmount || 0);
         return `<div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">
             <div style="min-width:0;">
@@ -7029,19 +7406,26 @@
               <div style="font-size:0.71rem; color:#64748b;">${[inv.date, inv.customerPhone, inv.customerArea].filter(Boolean).map(escapeHtml).join(' • ')}</div>
             </div>
             <div style="text-align:right; flex-shrink:0;">
-              <strong style="color:var(--primary);">${cur} ${formatPrice(inv.netTotal)}</strong>
+              <strong style="color:var(--primary);">${cur} ${formatPrice(netTot)}</strong>
               <div><span class="profit-pill ${pf < 0 ? 'loss' : ''}">Profit: ${cur} ${formatPrice(pf)}</span></div>
             </div>
           </div>
           <div style="font-size:0.75rem; color:#334155; margin-bottom:5px;">
-            ${(inv.items || []).map(it => `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong> × ${formatPrice(it.saleRate)} (Cost: ${formatPrice(it.purchaseRate)}) = <strong>${cur} ${formatPrice(it.lineTotal)}</strong>`).join('<br>')}
+            ${(inv.items || []).map(it => {
+              const retQ = Math.max(0, Number(it.returnQty || 0));
+              const origQ = Number(it.originalQty ?? (Number(it.qty || 0) + retQ));
+              const retTxt = retQ > 0 ? ` <span style="color:#dc2626;">(Orig ${origQ}, Ret -${retQ})</span>` : '';
+              return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${retTxt} × ${formatPrice(it.saleRate)} (Cost: ${formatPrice(it.purchaseRate)}) = <strong>${cur} ${formatPrice(it.lineTotal)}</strong>`;
+            }).join('<br>')}
+            ${retTot > 0 ? `<br><span style="color:#b91c1c;font-weight:700;">↩️ Return: -${cur} ${formatPrice(retTot)}</span>` : ''}
             ${Number(inv.billDiscount) > 0 ? `<br><span style="color:#dc2626;">Discount: -${cur} ${formatPrice(inv.billDiscount)}</span>` : ''}
-            <div style="margin-top:3px; font-size:0.72rem; color:#475569;">Cost: ${cur} ${formatPrice(inv.totalCost)} • Paid: <strong style="color:#15803d;">${cur} ${formatPrice(inv.paidAmount)}</strong>${Number(inv.balanceDue) > 0 ? ` • <strong style="color:#b45309;">Due: ${cur} ${formatPrice(inv.balanceDue)}</strong>` : ''}</div>
+            <div style="margin-top:3px; font-size:0.72rem; color:#475569;">Cost: ${cur} ${formatPrice(inv.totalCost)} • Paid: <strong style="color:#15803d;">${cur} ${formatPrice(paidAmt)}</strong>${paidAmt > netTot ? ` • <strong style="color:#1d4ed8;">Adv: ${cur} ${formatPrice(paidAmt - netTot)}</strong>` : (Number(inv.balanceDue) > 0 ? ` • <strong style="color:#b45309;">Due: ${cur} ${formatPrice(inv.balanceDue)}</strong>` : '')}</div>
           </div>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
             <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="shareCounterInvoiceById('${inv.id}')">📕 PDF</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="printCounterInvoiceById('${inv.id}')">🖨️ Print</button>
             <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendCounterInvoiceWaById('${inv.id}')">📲 WA</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Return</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="editCounterInvoice('${inv.id}')">✏️ Edit</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="deleteCounterInvoice('${inv.id}')">🗑️</button>
           </div>
@@ -7062,7 +7446,8 @@
       csBillLines = (inv.items || []).map(it => ({
         lineId: 'cl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         productId: it.productId, name: it.name, unit: it.unit || '',
-        qty: Number(it.qty) || 1,
+        qty: Number(it.qty) || 0,
+        returnQty: Number(it.returnQty || 0),
         saleRate: Number(it.saleRate) || 0,
         purchaseRate: Number(it.purchaseRate) || 0
       }));
@@ -7080,6 +7465,7 @@
       await dbDelete('counterInvoices', id);
       if (getCloudUrl()) queuePendingDelete('counterInvoices', { date: inv.date, id });
       await loadCounterSaleData(false);
+      if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
       showToast('Counter Invoice deleted locally.');
     }
 
@@ -7089,13 +7475,22 @@
       const logo = safeImgUrl(settings.logo);
       const items = inv.items || [];
       const invCode = escapeHtml(getCounterInvoiceNo(inv));
-      const rows = items.map((it, i) => `<tr>
-        <td class="ctr">${i + 1}</td>
-        <td><strong>${escapeHtml(it.name)}</strong>${it.unit ? `<br><span style="font-size:10px;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
-        <td class="ctr"><strong>${it.qty}</strong></td>
-        <td class="num">${cur} ${formatPrice(it.saleRate)}</td>
-        <td class="num"><strong>${cur} ${formatPrice(it.lineTotal)}</strong></td>
-      </tr>`).join('');
+      const retTot = Math.max(0, Number(inv.returnTotal || 0));
+      const origGross = Number(inv.originalGrossTotal ?? (Number(inv.grossTotal || 0) + retTot));
+      const netTot = Number(inv.netTotal || 0);
+      const paidAmt = Number(inv.paidAmount || 0);
+      const rows = items.map((it, i) => {
+        const rq = Math.max(0, Number(it.returnQty || 0));
+        const oq = Number(it.originalQty ?? (Number(it.qty || 0) + rq));
+        const qtyCell = rq > 0 ? `<strong>${it.qty}</strong><br><span style="font-size:9px;color:#b91c1c;">Orig ${oq} / Ret -${rq}</span>` : `<strong>${it.qty}</strong>`;
+        return `<tr>
+          <td class="ctr">${i + 1}</td>
+          <td><strong>${escapeHtml(it.name)}</strong>${it.unit ? `<br><span style="font-size:10px;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
+          <td class="ctr">${qtyCell}</td>
+          <td class="num">${cur} ${formatPrice(it.saleRate)}</td>
+          <td class="num"><strong>${cur} ${formatPrice(it.lineTotal)}</strong></td>
+        </tr>`;
+      }).join('');
       return `
         <div class="print-invoice">
           <div class="print-inv-header">
@@ -7115,7 +7510,7 @@
             <div class="print-inv-meta-shop"><span>Customer:</span> ${escapeHtml(inv.customerName || 'Walk-in')}</div>
             <div><strong>Phone:</strong> ${escapeHtml(inv.customerPhone || '-')}</div>
             <div><strong>Items:</strong> ${items.length} SKUs</div>
-            <div style="grid-column:span 2;"><strong>Area / Note:</strong> ${escapeHtml([inv.customerArea, inv.note].filter(Boolean).join(' • ') || '-')}</div>
+            <div style="grid-column:span 2;"><strong>Area / Note:</strong> ${escapeHtml([inv.customerArea, inv.note, inv.returnNote ? 'Return: ' + inv.returnNote : ''].filter(Boolean).join(' • ') || '-')}</div>
           </div>
           <table class="print-table">
             <thead><tr><th class="ctr">#</th><th>Product Description</th><th class="ctr">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
@@ -7124,11 +7519,12 @@
           <div class="print-totals-wrap">
             <div class="print-sign-note">${settings.footerNote ? `<div>${escapeHtml(settings.footerNote)}</div>` : ''}<div style="margin-top:16px;">Signature: ___________________</div></div>
             <div class="print-totals-box">
+              ${retTot > 0 ? `<div class="print-totals-row"><span>Original Gross:</span><strong>${cur} ${formatPrice(origGross)}</strong></div><div class="print-totals-row" style="color:#dc2626;"><span>Return Adj:</span><strong>- ${cur} ${formatPrice(retTot)}</strong></div>` : ''}
               <div class="print-totals-row"><span>Gross Total:</span><strong>${cur} ${formatPrice(inv.grossTotal)}</strong></div>
               ${Number(inv.billDiscount) > 0 ? `<div class="print-totals-row" style="color:#dc2626;"><span>Discount:</span><strong>- ${cur} ${formatPrice(inv.billDiscount)}</strong></div>` : ''}
-              <div class="print-totals-row net"><span>NET BILL:</span><span>${cur} ${formatPrice(inv.netTotal)}</span></div>
-              <div class="print-totals-row" style="margin-top:4px;color:#15803d;"><span>Cash Paid:</span><strong>${cur} ${formatPrice(inv.paidAmount)}</strong></div>
-              ${Number(inv.balanceDue) > 0 ? `<div class="print-totals-row" style="color:#b45309;"><span>Balance Due:</span><strong>${cur} ${formatPrice(inv.balanceDue)}</strong></div>` : ''}
+              <div class="print-totals-row net"><span>NET BILL:</span><span>${cur} ${formatPrice(netTot)}</span></div>
+              <div class="print-totals-row" style="margin-top:4px;color:#15803d;"><span>Cash Paid:</span><strong>${cur} ${formatPrice(paidAmt)}</strong></div>
+              ${paidAmt > netTot ? `<div class="print-totals-row" style="color:#1d4ed8;"><span>Overpaid / Adv:</span><strong>${cur} ${formatPrice(paidAmt - netTot)}</strong></div>` : (Number(inv.balanceDue) > 0 ? `<div class="print-totals-row" style="color:#b45309;"><span>Balance Due:</span><strong>${cur} ${formatPrice(inv.balanceDue)}</strong></div>` : '')}
             </div>
           </div>
         </div>`;
@@ -7179,24 +7575,30 @@
       y += 11.5; doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8);
       (inv.items || []).forEach((it, idx) => {
         if (y > 260) { doc.addPage(); y = 16; }
+        const rq = Math.max(0, Number(it.returnQty || 0));
+        const qtyTxt = rq > 0 ? `${it.qty} (-${rq})` : String(it.qty);
         doc.text(String(idx + 1), 13, y);
         doc.text(String(it.name || '').slice(0, 52), 22, y);
-        doc.setFont('helvetica', 'bold'); doc.text(String(it.qty), 124, y, { align: 'center' });
+        doc.setFont('helvetica', 'bold'); doc.text(qtyTxt, 124, y, { align: 'center' });
         doc.setFont('helvetica', 'normal'); doc.text(`${cur} ${formatPrice(it.saleRate)}`, 160, y, { align: 'right' });
         doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(it.lineTotal)}`, 197, y, { align: 'right' });
         doc.setFont('helvetica', 'normal'); doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
       });
-      if (y > 250) { doc.addPage(); y = 18; }
+      if (y > 246) { doc.addPage(); y = 18; }
       y += 4;
-      const boxH = Number(inv.billDiscount) > 0 ? 28 : 23;
+      const retTot = Math.max(0, Number(inv.returnTotal || 0));
+      const boxH = 23 + (Number(inv.billDiscount) > 0 ? 5 : 0) + (retTot > 0 ? 5 : 0);
       doc.setFillColor(240, 253, 244); doc.setDrawColor(r, g, b); doc.roundedRect(116, y, 84, boxH, 2, 2, 'FD');
       let ty = y + 5.5;
       doc.setFontSize(9); doc.text('Gross Total:', 120, ty); doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(inv.grossTotal)}`, 197, ty, { align: 'right' });
+      if (retTot > 0) { ty += 5; doc.setFont('helvetica', 'normal'); doc.setTextColor(220, 38, 38); doc.text('Return Adj:', 120, ty); doc.text(`- ${cur} ${formatPrice(retTot)}`, 197, ty, { align: 'right' }); }
       if (Number(inv.billDiscount) > 0) { ty += 5; doc.setFont('helvetica', 'normal'); doc.setTextColor(220, 38, 38); doc.text('Discount:', 120, ty); doc.text(`- ${cur} ${formatPrice(inv.billDiscount)}`, 197, ty, { align: 'right' }); }
       ty += 6; doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(21, 128, 61);
       doc.text('NET BILL:', 120, ty); doc.text(`${cur} ${formatPrice(inv.netTotal)}`, 197, ty, { align: 'right' });
       ty += 5.5; doc.setFontSize(8.8); doc.setTextColor(15, 23, 42);
-      doc.text(`Paid: ${cur} ${formatPrice(inv.paidAmount)}   |   Due: ${cur} ${formatPrice(inv.balanceDue)}`, 197, ty, { align: 'right' });
+      const paidAmt = Number(inv.paidAmount || 0), netTot = Number(inv.netTotal || 0);
+      const dueTxt = paidAmt > netTot ? `Adv: ${cur} ${formatPrice(paidAmt - netTot)}` : `Due: ${cur} ${formatPrice(inv.balanceDue)}`;
+      doc.text(`Paid: ${cur} ${formatPrice(paidAmt)}   |   ${dueTxt}`, 197, ty, { align: 'right' });
       const safeInv = invCode.replace(/[^a-z0-9]+/gi, '-');
       return { blob: doc.output('blob'), fileName: `Counter-${safeInv}-${(inv.customerName || 'Customer').replace(/[^a-z0-9]+/gi, '-').slice(0, 20)}.pdf` };
     }
@@ -7216,12 +7618,18 @@
     function sendCounterInvoiceWA(inv) {
       if (!inv) return;
       const cur = settings.currency || 'Rs.', invNo = getCounterInvoiceNo(inv);
+      const retTot = Math.max(0, Number(inv.returnTotal || 0));
       let msg = `*COUNTER BILL - ${settings.bizName}*\n🧾 Invoice #: *${invNo}*\n👤 Customer: *${inv.customerName}*\n📅 Date: ${inv.date}\n------------------------\n`;
-      (inv.items || []).forEach((it, i) => { msg += `${i + 1}. *${it.name}*\n   ${it.qty} × ${cur} ${formatPrice(it.saleRate)} = *${cur} ${formatPrice(it.lineTotal)}*\n`; });
+      (inv.items || []).forEach((it, i) => {
+        const rq = Math.max(0, Number(it.returnQty || 0));
+        msg += `${i + 1}. *${it.name}*\n   ${it.qty}${rq > 0 ? ` (Ret -${rq})` : ''} × ${cur} ${formatPrice(it.saleRate)} = *${cur} ${formatPrice(it.lineTotal)}*\n`;
+      });
       msg += `------------------------\n`;
+      if (retTot > 0) msg += `↩️ Return: -${cur} ${formatPrice(retTot)}\n`;
       if (Number(inv.billDiscount) > 0) msg += `Discount: -${cur} ${formatPrice(inv.billDiscount)}\n`;
       msg += `💰 *NET BILL: ${cur} ${formatPrice(inv.netTotal)}*\n💵 Paid: ${cur} ${formatPrice(inv.paidAmount)}`;
-      if (Number(inv.balanceDue) > 0) msg += ` | ⏳ Due: *${cur} ${formatPrice(inv.balanceDue)}*`;
+      if (Number(inv.paidAmount || 0) > Number(inv.netTotal || 0)) msg += ` | 💎 Adv: *${cur} ${formatPrice(Number(inv.paidAmount) - Number(inv.netTotal))}*`;
+      else if (Number(inv.balanceDue) > 0) msg += ` | ⏳ Due: *${cur} ${formatPrice(inv.balanceDue)}*`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
     function sendCounterInvoiceWaById(id) { const inv = csAllInvoices.find(x => x.id === id); if (inv) sendCounterInvoiceWA(inv); }
