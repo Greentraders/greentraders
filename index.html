@@ -183,11 +183,13 @@
     .modal-backdrop.modal-page-window { padding:0; align-items:stretch; justify-content:stretch; z-index:175; background:var(--bg); }
     .modal-backdrop.modal-page-window .modal { width:100% !important; max-width:100% !important; height:100%; max-height:100vh; max-height:100dvh; border-radius:0; box-shadow:none; display:flex; flex-direction:column; background:var(--bg); }
     .modal-backdrop.modal-page-window .modal > form { display:flex; flex-direction:column; flex:1; min-height:0; }
-    .modal-backdrop.modal-page-window .modal-header { background:var(--primary); color:#fff; border-bottom:none; padding:14px 16px; flex-shrink:0; }
-    .modal-backdrop.modal-page-window .modal-header h2 { color:#fff; font-size:1.08rem; }
-    .modal-backdrop.modal-page-window .close-btn { color:#fff; width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,0.16); display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem; }
-    .modal-backdrop.modal-page-window .modal-body { flex:1; overflow-y:auto; width:100%; max-width:960px; margin:0 auto; padding:14px; }
-    .modal-backdrop.modal-page-window .modal-footer { width:100%; max-width:960px; margin:0 auto; background:#fff; border-top:1px solid #e2e8f0; flex-shrink:0; }
+    .modal-backdrop.modal-page-window .modal-header { background:var(--primary); color:#fff; border-bottom:none; padding:10px 13px; flex-shrink:0; }
+    .modal-backdrop.modal-page-window .modal-header h2 { color:#fff; font-size:1rem; }
+    .modal-backdrop.modal-page-window .close-btn { color:#fff; width:30px; height:30px; border-radius:7px; background:rgba(255,255,255,0.16); display:inline-flex; align-items:center; justify-content:center; font-size:1.25rem; }
+    .modal-backdrop.modal-page-window .modal-body { flex:1; overflow-y:auto; width:100%; max-width:960px; margin:0 auto; padding:9px 10px; gap:6px; }
+    .modal-backdrop.modal-page-window .modal-body input,
+    .modal-backdrop.modal-page-window .modal-body select { padding:6px 8px; font-size:0.8rem; min-height:32px; border-radius:7px; }
+    .modal-backdrop.modal-page-window .modal-footer { width:100%; max-width:960px; margin:0 auto; background:#fff; border-top:1px solid #e2e8f0; padding:8px 10px; flex-shrink:0; }
     .modal-backdrop.compact-pass-modal { align-items:flex-start; justify-content:center; padding:max(14px, 7vh) 14px 14px; }
     .modal-backdrop.compact-pass-modal .modal { max-width:340px !important; border-radius:14px; }
     .modal-backdrop.compact-pass-modal .modal-header { padding:10px 13px; }
@@ -254,19 +256,22 @@
       .cart-line-tot { font-size:0.7rem; }
     }
 
-    .report-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#e2e8f0; padding:4px; border-radius:10px; }
-    .report-tab { border:none; background:transparent; padding:8px; border-radius:7px; font-size:0.82rem; font-weight:700; cursor:pointer; color:#334155; }
-    .report-tab.active { background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,0.1); }
-    .summary-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
-    .summary-tile { background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:8px 10px; }
-    .summary-tile span { font-size:0.72rem; color:#475569; display:block; }
-    .summary-tile strong { font-size:1.05rem; color:var(--primary); }
-    .order-card { border:1px solid #cbd5e1; border-radius:10px; padding:10px; background:#fff; margin-bottom:8px; }
-    .sku-table { width:100%; border-collapse:collapse; font-size:0.8rem; }
-    .sku-table th, .sku-table td { border-bottom:1px solid #e2e8f0; padding:7px 4px; text-align:left; }
-    .sku-table th { background:#f1f5f9; font-size:0.74rem; color:#334155; }
-    .user-report-card { background:#fff; border-radius:13px; border:1px solid #cbd5e1; padding:11px; box-shadow:0 1px 5px rgba(0,0,0,0.06); margin-bottom:10px; }
-    .user-profile-strip { background:#f0fdf4; border:1.5px solid #86efac; border-radius:11px; padding:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .report-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:9px; }
+    .report-tab { border:none; background:transparent; padding:6px 4px; border-radius:7px; font-size:0.76rem; font-weight:800; cursor:pointer; color:#334155; }
+    .report-tab.active { background:#fff; color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+    .summary-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:5px; }
+    .summary-grid-3 { grid-template-columns:repeat(3, 1fr); gap:4px; }
+    .summary-tile { background:#f0fdf4; border:1px solid #86efac; border-radius:7px; padding:5px 7px; text-align:center; min-width:0; }
+    .summary-tile span { font-size:0.61rem; font-weight:700; color:#475569; display:block; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .summary-tile strong { font-size:0.83rem; font-weight:800; color:var(--primary); display:block; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .order-card { border:1px solid #cbd5e1; border-radius:9px; padding:7px 9px; background:#fff; margin-bottom:6px; }
+    .sku-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+    .sku-table th, .sku-table td { border-bottom:1px solid #e2e8f0; padding:5px 4px; text-align:left; vertical-align:middle; }
+    .sku-table th { background:#f1f5f9; font-size:0.69rem; color:#334155; position:sticky; top:0; z-index:1; }
+    .sku-table tr.sku-selected { background:#fffbeb; }
+    .sku-chk { width:16px; height:16px; accent-color:#b45309; cursor:pointer; vertical-align:middle; }
+    .user-report-card { background:#fff; border-radius:11px; border:1px solid #cbd5e1; padding:9px; box-shadow:0 1px 4px rgba(0,0,0,0.06); margin-bottom:8px; }
+    .user-profile-strip { background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:7px 9px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px; }
     .desig-pill { display:inline-block; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:999px; background:#dbeafe; color:#1e40af; margin-left:4px; vertical-align:middle; }
 
     .toast { position:fixed; top:82px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:10px 18px; border-radius:999px; font-size:0.85rem; z-index:220; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.28); text-align:center; max-width:90%; }
@@ -304,27 +309,28 @@
     .hisab-badge.settled { background:#dcfce7; color:#15803d; }
     .hisab-badge.pending { background:#fef3c7; color:#b45309; }
     .hisab-badge.returned { background:#fee2e2; color:#dc2626; }
-    .hisab-card { border:1.5px solid #cbd5e1; border-radius:11px; padding:10px; background:#fff; margin-bottom:8px; }
+    .hisab-card { border:1.5px solid #cbd5e1; border-radius:9px; padding:8px 9px; background:#fff; margin-bottom:6px; }
     .hisab-card.is-pending { border-color:#f59e0b; background:#fffbeb; }
     .hisab-card.is-returned { border-color:#fca5a5; background:#fef2f2; }
-    .hisab-kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
-    .hisab-kpi-tile { padding:4px 7px; border-radius:8px; }
-    .hisab-kpi-tile span { font-size:0.64rem; line-height:1.15; }
-    .hisab-kpi-tile strong { font-size:0.84rem; }
+    .hisab-kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+    .hisab-kpi-tile { padding:4px 6px; border-radius:7px; }
+    .hisab-kpi-tile span { font-size:0.61rem; line-height:1.15; }
+    .hisab-kpi-tile strong { font-size:0.82rem; }
     .hisab-lock-badge { display:inline-block; font-size:0.66rem; font-weight:800; padding:1px 6px; border-radius:5px; background:#0f172a; color:#fff; margin-left:4px; }
     .hisab-history-box { background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:6px 8px; margin-top:6px; font-size:0.71rem; }
     .hisab-history-row { display:flex; justify-content:space-between; gap:6px; padding:2px 0; border-bottom:1px dashed #e2e8f0; font-variant-numeric:tabular-nums; }
     .hisab-history-row:last-child { border-bottom:none; }
-    .hisab-mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:7px 0; }
-    .hisab-mini-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:5px 6px; }
-    .hisab-mini-box span { display:block; font-size:0.64rem; color:#64748b; font-weight:700; }
-    .hisab-mini-box strong { font-size:0.8rem; color:#0f172a; }
-    .hisab-pay-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; align-items:end; margin-top:6px; }
-    .date-range-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-    .ops-list-box { max-height:290px; overflow-y:auto; display:flex; flex-direction:column; gap:7px; }
-    .ops-card { border:1px solid #cbd5e1; border-radius:10px; padding:9px 10px; background:#fff; }
+    .hisab-mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin:5px 0; }
+    .hisab-mini-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:4px 6px; }
+    .hisab-mini-box span { display:block; font-size:0.61rem; color:#64748b; font-weight:700; }
+    .hisab-mini-box strong { font-size:0.78rem; color:#0f172a; }
+    .hisab-pay-row { display:grid; grid-template-columns:1fr 1fr; gap:5px; align-items:end; margin-top:5px; }
+    .date-range-row { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+    .date-range-row label { font-size:0.66rem !important; font-weight:700; color:#475569; display:block; margin-bottom:2px; }
+    .ops-list-box { max-height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
+    .ops-card { border:1px solid #cbd5e1; border-radius:9px; padding:7px 9px; background:#fff; }
     .ops-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px; }
-    .ops-actions-row { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:4px; }
+    .ops-actions-row { display:grid; grid-template-columns:repeat(2,1fr); gap:5px; margin-top:2px; }
     .cs-subtabs { display:grid; grid-template-columns:0.88fr 1.25fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:10px; }
     .cs-subtab { display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border:none; background:transparent; padding:7px 5px; border-radius:7px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; min-height:34px; }
     .cs-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,0.12); }
@@ -393,10 +399,20 @@
     .pur-prod-thumb { width:44px; height:44px; border-radius:8px; border:1px solid #e2e8f0; background:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
     .pur-prod-thumb img { width:100%; height:100%; object-fit:contain; }
     .pur-hist-chip { display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:3px 7px; font-size:0.71rem; font-weight:700; color:#334155; margin:2px 4px 2px 0; }
-    .prod-var-box { background:#fdf4ff; border:1.5px solid #e9d5ff; border-radius:10px; padding:9px 10px; }
-    .prod-var-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+    .prod-var-box { background:#fdf4ff; border:1.5px solid #e9d5ff; border-radius:10px; padding:8px 9px; }
+    .prod-var-chips { display:flex; flex-direction:column; gap:5px; margin-top:7px; }
     .prod-var-chip { display:inline-flex; align-items:center; gap:5px; background:#fff; border:1.5px solid #a855f7; color:#6b21a8; border-radius:999px; padding:3px 8px 3px 10px; font-size:0.75rem; font-weight:800; }
     .prod-var-chip button { border:none; background:#f3e8ff; color:#7e22ce; border-radius:50%; width:18px; height:18px; font-size:0.78rem; font-weight:900; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+    .prod-var-card { background:#fff; border:1.5px solid #d8b4fe; border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:5px; }
+    .prod-var-card-head { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    .prod-var-name { font-size:0.77rem; font-weight:800; color:#6b21a8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .prod-var-del { border:none; background:#f3e8ff; color:#7e22ce; border-radius:50%; width:20px; height:20px; font-size:0.82rem; font-weight:900; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; flex-shrink:0; }
+    .prod-var-rate-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
+    .prod-var-rate-field label { display:block; font-size:0.62rem; font-weight:700; color:#475569; margin-bottom:1px; }
+    .prod-var-rate-field input { width:100%; padding:4px 5px; font-size:0.75rem; font-weight:700; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; min-width:0; }
+    .prod-var-rate-field input:focus { background:#fff; border-color:#a855f7; outline:none; }
+    .prod-var-margin { font-size:0.65rem; font-weight:800; padding:1px 6px; border-radius:999px; background:#dcfce7; color:#15803d; white-space:nowrap; }
+    .prod-var-margin.loss { background:#fee2e2; color:#dc2626; }
     .card-var-row { display:flex; flex-wrap:wrap; gap:3px; margin:3px 0 5px; }
     .card-var-pill { font-size:0.64rem; font-weight:700; padding:1px 6px; border-radius:999px; background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
     .card-var-pill.ordered { background:#dcfce7; color:#15803d; border-color:#4ade80; font-weight:800; }
@@ -1017,58 +1033,78 @@
       <div class="modal-header"><h2>🧾 Invoices &amp; Reports</h2><button class="close-btn" onclick="closeModal('dayEndModal')">&times;</button></div>
       <div class="modal-body">
         <div class="date-range-row">
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="reportFromDate" onchange="loadOrdersForDate(false)" /></div>
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="reportToDate" onchange="loadOrdersForDate(false)" /></div>
+          <div><label>From Date</label><input type="date" id="reportFromDate" onchange="loadOrdersForDate(false)" /></div>
+          <div><label>To Date</label><input type="date" id="reportToDate" onchange="loadOrdersForDate(false)" /></div>
         </div>
-        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <select id="reportBookerFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Bookers</option></select>
-          <select id="reportAreaFilter" style="flex:1; min-width:120px; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
-          <button type="button" class="btn btn-whatsapp btn-sm" onclick="createInvoiceFromDayEnd()">➕ Create Invoice</button>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <select id="reportBookerFilter" style="flex:1; min-width:0; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Bookers</option></select>
+          <select id="reportAreaFilter" style="flex:1; min-width:0; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
+          <button type="button" class="btn btn-whatsapp btn-sm" style="padding:5px 9px; white-space:nowrap; flex-shrink:0;" onclick="createInvoiceFromDayEnd()">➕ Bill</button>
         </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <input type="text" id="reportInvoiceSearch" placeholder="🔍 Invoice # (e.g. GT01/011226 ya GT05) ya Shop..." oninput="onInvoiceSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();findOrderByInvoiceSearch();}" style="flex:1;" />
-          <button type="button" class="btn btn-primary btn-sm" onclick="findOrderByInvoiceSearch()">🔍 Find</button>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <input type="text" id="reportInvoiceSearch" placeholder="🔍 Invoice # (GT01/...) ya Shop..." oninput="onInvoiceSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();findOrderByInvoiceSearch();}" style="flex:1;" />
+          <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px; white-space:nowrap;" onclick="findOrderByInvoiceSearch()">🔍 Find</button>
         </div>
-        <div class="summary-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">
+        <div class="summary-grid summary-grid-3">
           <div class="summary-tile"><span>Total Shops</span><strong id="deShopsCount">0</strong></div>
-          <div class="summary-tile"><span>Total Qty (+ Free)</span><strong id="deQtyCount">0</strong></div>
-          <div class="summary-tile"><span>Total Discount</span><strong id="deDiscTotal" style="color:#dc2626;">Rs. 0</strong></div>
-          <div class="summary-tile"><span>Grand Net Sale</span><strong id="deNetTotal">Rs. 0</strong></div>
-          <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Est. Gross Profit</span><strong id="deProfitTotal" style="color:#15803d;">Rs. 0</strong></div>
+          <div class="summary-tile"><span>Qty (+Free)</span><strong id="deQtyCount">0</strong></div>
+          <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Discount</span><strong id="deDiscTotal" style="color:#dc2626;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#fff7ed; border-color:#fdba74;"><span>Est. Cost</span><strong id="deCostTotal" style="color:#b45309;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Sale</span><strong id="deNetTotal" style="color:#1d4ed8;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Est. Profit</span><strong id="deProfitTotal" style="color:#15803d;">Rs. 0</strong></div>
         </div>
         <div class="report-tabs">
           <button class="report-tab active" id="rtabShops" onclick="switchReportTab('shops')">🏪 Shop-Wise List</button>
           <button class="report-tab" id="rtabSkus" onclick="switchReportTab('skus')">📦 Total SKU-Wise</button>
         </div>
         <div id="reportShopPanel">
-          <div id="shopExportBtns" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('shop-txt')">📄 .TXT</button>
-            <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('shop-pdf')">📕 PDF</button>
-            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openExportPrompt('shop-print')">🖨️ Print List</button>
-          </div>
-          <div id="orderSelectBar" class="order-select-bar">
-            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSelectAllOrders()">☑️ Select All</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="clearSelectedOrders()">Clear</button>
-              <span id="selectedOrderCountLbl" style="font-weight:700; color:#334155;">0 selected</span>
+          <div class="cs-action-menu-wrap" id="dayEndShopMenuWrap" style="margin-bottom:6px;">
+            <div class="cs-menu-bar">
+              <div style="display:flex; align-items:center; gap:5px; min-width:0;">
+                <label class="cs-menu-sel-lbl">
+                  <input type="checkbox" id="orderSelectAllChk" onchange="toggleSelectAllOrdersChk(this.checked)" />
+                  <span>Select (<span id="selectedOrderCountLbl">0/0</span>)</span>
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnClearSelOrders" style="display:none; padding:2px 6px; font-size:0.66rem;" onclick="clearSelectedOrders()">Clear</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                <select id="printBillsPerPage" style="width:auto; min-height:28px; padding:3px 5px; font-size:0.71rem; font-weight:800;" title="A4 Page Layout">
+                  <option value="2" selected>2/A4</option>
+                  <option value="1">1/A4</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" style="padding:5px 8px; font-size:0.72rem; white-space:nowrap;" onclick="toggleDayEndActionMenu('shop', event)">📄 Print / PDF ▾</button>
+              </div>
             </div>
-            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-              <select id="printBillsPerPage" style="width:auto; padding:4px 6px; font-size:0.75rem; font-weight:700;" title="A4 Page Layout">
-                <option value="2" selected>2 Bills / A4 Page</option>
-                <option value="1">1 Bill / A4 Page</option>
-              </select>
-              <button type="button" class="btn btn-primary btn-sm" id="btnPrintSelectedOrders" onclick="printSelectedOrders()">🖨️ Print Selected (0)</button>
+            <div class="cs-menu-dropdown" id="dayEndShopMenuDropdown">
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); printSelectedOrders()"><span id="deShopMenuPrintSelLbl">🖨️ Print Selected (0)</span></button>
+              <div class="cs-menu-divider"></div>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('shop-pdf')"><span>📕 Shop-Wise List PDF</span></button>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('shop-print')"><span>🖨️ Print Shop-Wise List</span></button>
             </div>
           </div>
-          <div id="shopOrdersList" style="max-height:245px; overflow-y:auto;"></div>
+          <div id="shopOrdersList" style="max-height:430px; overflow-y:auto;"></div>
         </div>
         <div id="reportSkuPanel" style="display:none;">
-          <div id="skuExportBtns" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('sku-txt')">📄 .TXT</button>
-            <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('sku-pdf')">📕 PDF</button>
-            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openExportPrompt('sku-print')">🖨️ Print SKU</button>
+          <div class="cs-action-menu-wrap" id="dayEndSkuMenuWrap" style="margin-bottom:6px;">
+            <div class="cs-menu-bar">
+              <div style="display:flex; align-items:center; gap:5px; min-width:0;">
+                <label class="cs-menu-sel-lbl">
+                  <input type="checkbox" id="skuSelectAllChk" onchange="toggleSelectAllSkus(this.checked)" />
+                  <span>Select Short (<span id="skuSelectCntLbl">0/0</span>)</span>
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnClearSelSkus" style="display:none; padding:2px 6px; font-size:0.66rem;" onclick="clearSelectedSkus()">Clear</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" style="padding:5px 8px; font-size:0.72rem; white-space:nowrap;" onclick="toggleDayEndActionMenu('sku', event)">📄 Print / PDF ▾</button>
+            </div>
+            <div class="cs-menu-dropdown" id="dayEndSkuMenuDropdown">
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); downloadShortSkuPurchasePDF()"><span id="deSkuMenuShortPdfLbl">🛒 Short Items PDF (0)</span></button>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); printShortSkuPurchaseList()"><span id="deSkuMenuShortPrintLbl">🖨️ Short Items Print (0)</span></button>
+              <div class="cs-menu-divider"></div>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('sku-pdf')"><span>📕 All SKUs PDF</span></button>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('sku-print')"><span>🖨️ Print All SKUs</span></button>
+            </div>
           </div>
-          <div id="skuSummaryTableWrap" style="max-height:260px; overflow-y:auto;"></div>
+          <div id="skuSummaryTableWrap" style="max-height:430px; overflow-y:auto;"></div>
         </div>
       </div>
     </div>
@@ -1137,13 +1173,13 @@
             <div id="prodTabCheckGroup" style="display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px;"></div>
           </div>
           <div class="form-group prod-var-box">
-            <label>🎨 Variants / Shades / Flavours (Optional — 1 Photo Par Multiple Options)</label>
+            <label>🎨 Variants / Shades / Flavours (Optional — Alag Rate Bhi Set Kar Sakte Hain)</label>
             <div style="display:flex; gap:6px; align-items:center;">
               <input type="text" id="prodVariantInput" placeholder="e.g. Dark Brown, Natural Black, Burgundy..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();addProdFormVariant();}" />
               <button type="button" class="btn btn-primary btn-sm" onclick="addProdFormVariant()" style="white-space:nowrap;">+ Add</button>
             </div>
             <div id="prodVariantsChips" class="prod-var-chips"></div>
-            <div style="font-size:0.7rem; color:#475569; margin-top:4px;">💡 Comma (,) se ek saath multiple shades/variants likhein. Order par customer/booker shade select karega aur invoice par wahi naam aayega!</div>
+            <div style="font-size:0.69rem; color:#475569; margin-top:4px;">💡 Har variant ka T.P., Sale aur Purchase rate alag likh sakte hain; khali chhorne par main product wala rate chalega.</div>
           </div>
           <div class="form-group"><label>Badge / Tag</label><select id="prodBadge"><option value="">None</option><option value="HOT OFFER">HOT OFFER</option><option value="NEW">NEW ARRIVAL</option><option value="WHOLESALE">WHOLESALE RATE</option><option value="OUT OF STOCK">OUT OF STOCK</option></select></div>
         </div>
@@ -1880,19 +1916,20 @@
       <div class="modal-header"><h2>📈 All Report</h2><button class="close-btn" onclick="closeModal('allReportModal')">&times;</button></div>
       <div class="modal-body">
         <div class="date-range-row">
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="arFromDate" onchange="loadAllReportData(false)" /></div>
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="arToDate" onchange="loadAllReportData(false)" /></div>
+          <div><label style="font-size:0.7rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="arFromDate" onchange="loadAllReportData(false)" /></div>
+          <div><label style="font-size:0.7rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="arToDate" onchange="loadAllReportData(false)" /></div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:7px 10px;">
-          <label for="arSourceFilter" style="font-size:0.74rem; font-weight:800; color:#334155; margin:0;">📊 Report Source:</label>
-          <select id="arSourceFilter" onchange="onAllReportSourceChange(this.value)" style="flex:1; min-width:170px; font-weight:800; padding:5px 8px;">
-            <option value="both">📊 Combined / Both (Catalogue + Counter)</option>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:5px 8px;">
+          <label for="arSourceFilter" style="font-size:0.72rem; font-weight:800; color:#334155; margin:0; white-space:nowrap;">📊 Source:</label>
+          <select id="arSourceFilter" onchange="onAllReportSourceChange(this.value)" style="flex:1; min-width:120px; font-weight:800; padding:4px 6px; font-size:0.78rem;">
+            <option value="both">📊 Both (Catalogue + Counter)</option>
             <option value="catalogue">📦 Catalogue Only</option>
             <option value="counter">🧾 Counter Only</option>
           </select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="loadAllReportData(true)" style="white-space:nowrap;">🔄 Sync</button>
         </div>
-        <span id="arRangeMetaLbl" style="font-size:0.75rem; font-weight:700; color:#475569;">Catalogue + Counter Sale Combined</span>
+        <span id="arRangeMetaLbl" style="font-size:0.72rem; font-weight:700; color:#475569;">Catalogue + Counter Sale Combined</span>
 
         <div class="report-tabs">
           <button type="button" class="report-tab active" id="arTabBtnSales" onclick="switchAllReportTab('sales')">📈 Sales &amp; Profit</button>
@@ -2124,7 +2161,7 @@
     let isMultiMoveMode = false, selectedForMove = new Set();
     let tempProductImage = '', tempLogoImage = '';
     let cartItems = {}, currentEditingOrderId = '', currentOrderDate = '', dayEndOrders = [], submitMode = 'save';
-    let selectedOrderIds = new Set(), gateLoginBusy = false, printRestoreTimer = null;
+    let selectedOrderIds = new Set(), selectedSkuKeys = new Set(), returnToAfterOrderSave = '', gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
     let expensesList = [];
@@ -2673,6 +2710,72 @@
       return out;
     }
 
+    function normalizeVariantPricesMap(rawMap, variantsList = null) {
+      const out = {};
+      if (!rawMap || typeof rawMap !== 'object') return out;
+      const allowed = Array.isArray(variantsList) ? normalizeVariantsList(variantsList) : null;
+      const canonicalByLow = {};
+      if (allowed) {
+        allowed.forEach(v => { canonicalByLow[v.toLowerCase()] = v; });
+      }
+      for (const [rawKey, rawVal] of Object.entries(rawMap)) {
+        const cleanKey = String(rawKey || '').trim().replace(/\s+/g, ' ');
+        if (!cleanKey || !rawVal || typeof rawVal !== 'object') continue;
+        const targetKey = allowed ? canonicalByLow[cleanKey.toLowerCase()] : cleanKey;
+        if (!targetKey) continue;
+        const entry = {};
+        if (rawVal.oldPrice !== undefined && rawVal.oldPrice !== '' && !isNaN(Number(rawVal.oldPrice)) && Number(rawVal.oldPrice) >= 0) {
+          entry.oldPrice = Number(rawVal.oldPrice);
+        }
+        if (rawVal.price !== undefined && rawVal.price !== '' && !isNaN(Number(rawVal.price)) && Number(rawVal.price) >= 0) {
+          entry.price = Number(rawVal.price);
+        }
+        if (rawVal.purchasePrice !== undefined && rawVal.purchasePrice !== '' && !isNaN(Number(rawVal.purchasePrice)) && Number(rawVal.purchasePrice) >= 0) {
+          entry.purchasePrice = Math.max(0, Number(rawVal.purchasePrice));
+        }
+        if (Object.keys(entry).length > 0) out[targetKey] = entry;
+      }
+      return out;
+    }
+
+    function getProductVariantPricing(product, variant = '') {
+      const baseTp = (product && product.oldPrice !== undefined && product.oldPrice !== '' && !isNaN(Number(product.oldPrice))) ? Number(product.oldPrice) : 0;
+      const baseSale = (product && product.price !== undefined && product.price !== '' && !isNaN(Number(product.price))) ? Number(product.price) : 0;
+      const basePur = (product && product.purchasePrice !== undefined && product.purchasePrice !== '' && !isNaN(Number(product.purchasePrice))) ? Math.max(0, Number(product.purchasePrice)) : '';
+      const cleanVar = String(variant || '').trim();
+      let vp = null;
+      if (cleanVar && product && product.variantPrices && typeof product.variantPrices === 'object') {
+        vp = product.variantPrices[cleanVar] || null;
+        if (!vp) {
+          const low = cleanVar.toLowerCase();
+          for (const [k, val] of Object.entries(product.variantPrices)) {
+            if (String(k || '').trim().toLowerCase() === low) { vp = val; break; }
+          }
+        }
+      }
+      const tp = (vp && vp.oldPrice !== undefined && vp.oldPrice !== '' && !isNaN(Number(vp.oldPrice))) ? Number(vp.oldPrice) : baseTp;
+      const price = (vp && vp.price !== undefined && vp.price !== '' && !isNaN(Number(vp.price))) ? Number(vp.price) : baseSale;
+      const purchasePrice = (vp && vp.purchasePrice !== undefined && vp.purchasePrice !== '' && !isNaN(Number(vp.purchasePrice))) ? Math.max(0, Number(vp.purchasePrice)) : basePur;
+      return { tp, price, purchasePrice };
+    }
+
+    function getProductVariantPriceRange(product) {
+      const vars = normalizeVariantsList(product?.variants);
+      if (!vars.length) {
+        const s = Number(product?.price || 0);
+        return { minSale: s, maxSale: s, differs: false };
+      }
+      const prices = vars.map(v => getProductVariantPricing(product, v).price);
+      const minSale = Math.min(...prices);
+      const maxSale = Math.max(...prices);
+      return { minSale, maxSale, differs: minSale !== maxSale };
+    }
+
+    function serializeVariantPrices(mapObj, variantsList) {
+      const norm = normalizeVariantPricesMap(mapObj, variantsList);
+      return Object.keys(norm).sort().map(k => `${k}:${norm[k].oldPrice ?? ''}:${norm[k].price ?? ''}:${norm[k].purchasePrice ?? ''}`).join('|');
+    }
+
     function getCartItemKey(productId, variant = '') {
       const pid = String(productId || '').trim();
       const v = String(variant || '').trim();
@@ -2701,8 +2804,12 @@
       if (!a || !b) return true;
       const tabsA = Array.isArray(a.tabIds) ? [...new Set(a.tabIds.filter(Boolean))].sort().join(',') : '';
       const tabsB = Array.isArray(b.tabIds) ? [...new Set(b.tabIds.filter(Boolean))].sort().join(',') : '';
-      const varsA = normalizeVariantsList(a.variants).join('|');
-      const varsB = normalizeVariantsList(b.variants).join('|');
+      const varsListA = normalizeVariantsList(a.variants);
+      const varsListB = normalizeVariantsList(b.variants);
+      const varsA = varsListA.join('|');
+      const varsB = varsListB.join('|');
+      const vPricesA = serializeVariantPrices(a.variantPrices, varsListA);
+      const vPricesB = serializeVariantPrices(b.variantPrices, varsListB);
       return String(a.name || '').trim() !== String(b.name || '').trim()
         || Number(a.price || 0) !== Number(b.price || 0)
         || String(a.oldPrice ?? '') !== String(b.oldPrice ?? '')
@@ -2714,7 +2821,8 @@
         || (a.included !== false) !== (b.included !== false)
         || Number(a.sortOrder || 0) !== Number(b.sortOrder || 0)
         || tabsA !== tabsB
-        || varsA !== varsB;
+        || varsA !== varsB
+        || vPricesA !== vPricesB;
     }
 
     function mergeDeletedCatalogTabsMap(cloudDelMap, localDelMap) {
@@ -2841,7 +2949,10 @@
           }
           const fallbackList = Object.values(fallbackProd)
             .filter(p => p && p.id && String(p.name || '').trim())
-            .map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], pendingSync: false }));
+            .map(p => {
+              const nv = normalizeVariantsList(p.variants);
+              return { ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], variants: nv, variantPrices: normalizeVariantPricesMap(p.variantPrices, nv), pendingSync: false };
+            });
           await dbClear('products');
           for (const p of fallbackList) await dbPut('products', p);
           products = fallbackList; localStorage.setItem('gt_seeded', '1');
@@ -2966,7 +3077,10 @@
         if (needProducts && cloudProducts && typeof cloudProducts === 'object') {
           const validCloudList = Object.values(cloudProducts)
             .filter(p => p && p.id && String(p.name || '').trim())
-            .map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], variants: normalizeVariantsList(p.variants), pendingSync: false }));
+            .map(p => {
+              const nv = normalizeVariantsList(p.variants);
+              return { ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], variants: nv, variantPrices: normalizeVariantPricesMap(p.variantPrices, nv), pendingSync: false };
+            });
           const prevScrollY = window.scrollY;
           if (isAdminUnlocked && products.length > 0 && !forceCatalog) {
             prodDownloaded = await mergeCloudProductsIntoLocal(validCloudList, cloudDeletedProds, Number(meta?.productsClearedAt || 0));
@@ -3540,7 +3654,7 @@
         try {
           const shallowMap = await cloudRequest(kind, 'GET', undefined, 'shallow=true');
           if (shallowMap && typeof shallowMap === 'object') {
-            const keys = Object.keys(shallowMap).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-62);
+            const keys = Object.keys(shallowMap).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
             for (const dStr of keys) {
               if (!kindLocal[dStr]) out.add(dStr);
             }
@@ -3784,7 +3898,10 @@
               if (cloudProds && typeof cloudProds === 'object') {
                 const validCloudList = Object.values(cloudProds)
                   .filter(p => p && p.id && String(p.name || '').trim())
-                  .map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], variants: normalizeVariantsList(p.variants), pendingSync: false }));
+                  .map(p => {
+                    const nv = normalizeVariantsList(p.variants);
+                    return { ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], variants: nv, variantPrices: normalizeVariantPricesMap(p.variantPrices, nv), pendingSync: false };
+                  });
                 mergedFromOthers = await mergeCloudProductsIntoLocal(validCloudList, cloudDelProds, Number(metaBeforeUpload?.productsClearedAt || 0));
               }
             } catch (_) {}
@@ -5453,6 +5570,7 @@
         const ordVars = hasVars ? getProductOrderedVariantSummary(p.id) : [];
         let bCls = ''; if (p.badge === 'NEW') bCls = 'new'; if (p.badge === 'OUT OF STOCK') bCls = 'oos';
         const tpVal = p.oldPrice ? Number(p.oldPrice) : 0, saleVal = Number(p.price), offPct = calcDiscountPercent(tpVal, saleVal);
+        const vRange = hasVars ? getProductVariantPriceRange(p) : { minSale: saleVal, maxSale: saleVal, differs: false };
         const assignedNames = Array.isArray(p.tabIds) ? p.tabIds.map(tid => tabNameMap[tid]).filter(Boolean) : [];
         const tabChipsHtml = isAdminUnlocked && activeCatalogTab === '__master__'
           ? `<div style="margin-bottom:4px;">${assignedNames.length ? assignedNames.map(tn => `<span class="tab-chip-badge">📁 ${escapeHtml(tn)}</span>`).join('') : `<span class="tab-chip-badge unassigned">Master Only</span>`}</div>`
@@ -5461,7 +5579,9 @@
         if (hasVars) {
           const shown = vars.slice(0, 4).map(v => {
             const ov = ordVars.find(x => x.variant === v);
-            return `<span class="card-var-pill${ov ? ' ordered' : ''}">${escapeHtml(v)}${ov ? ' ×' + ov.qty : ''}</span>`;
+            const vp = getProductVariantPricing(p, v);
+            const hasDiffP = vp.price !== saleVal;
+            return `<span class="card-var-pill${ov ? ' ordered' : ''}">${escapeHtml(v)}${hasDiffP ? ` • ${formatPrice(vp.price)}` : ''}${ov ? ' ×' + ov.qty : ''}</span>`;
           }).join('');
           const extra = vars.length > 4 ? `<span class="card-var-pill">+${vars.length - 4} more</span>` : '';
           varRowHtml = `<div class="card-var-row">${shown}${extra}</div>`;
@@ -5491,8 +5611,8 @@
                 ${p.unit ? `<div class="card-unit">${escapeHtml(p.unit)}</div>` : ''}
                 ${varRowHtml}
                 <div class="card-price-box">
-                  ${tpVal > 0 ? `<div class="card-tp-row"><span>T.P: <span class="${tpVal > saleVal ? 'card-tp-strike' : ''}">${cur} ${formatPrice(tpVal)}</span></span>${offPct > 0 ? `<span class="card-off-pill">${offPct}% OFF</span>` : ''}</div>` : ''}
-                  <div class="card-sale-row">Sale: ${cur} ${formatPrice(saleVal)}</div>
+                  ${tpVal > 0 && !vRange.differs ? `<div class="card-tp-row"><span>T.P: <span class="${tpVal > saleVal ? 'card-tp-strike' : ''}">${cur} ${formatPrice(tpVal)}</span></span>${offPct > 0 ? `<span class="card-off-pill">${offPct}% OFF</span>` : ''}</div>` : ''}
+                  <div class="card-sale-row">${vRange.differs ? `Sale: ${cur} ${formatPrice(vRange.minSale)} – ${formatPrice(vRange.maxSale)}` : `Sale: ${cur} ${formatPrice(saleVal)}`}</div>
                 </div>
               </div>
             </div>
@@ -5523,7 +5643,11 @@
       if (thumb) thumb.innerHTML = p.image ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:contain;" />` : '📦';
       document.getElementById('varOrderTitle').textContent = `🎨 Select Variants (${vars.length})`;
       document.getElementById('varOrderProdName').textContent = p.name;
-      document.getElementById('varOrderProdMeta').textContent = `Sale: ${settings.currency || 'Rs.'} ${formatPrice(p.price)}${p.unit ? ' • ' + p.unit : ''}`;
+      const vRange = getProductVariantPriceRange(p);
+      const rateMeta = vRange.differs
+        ? `Sale: ${settings.currency || 'Rs.'} ${formatPrice(vRange.minSale)} – ${formatPrice(vRange.maxSale)}`
+        : `Sale: ${settings.currency || 'Rs.'} ${formatPrice(p.price)}`;
+      document.getElementById('varOrderProdMeta').textContent = `${rateMeta}${p.unit ? ' • ' + p.unit : ''}`;
       renderVariantOrderModalRows();
       openModal('variantOrderModal');
     }
@@ -5534,15 +5658,20 @@
       if (!p || !listEl) return;
       const vars = normalizeVariantsList(p.variants);
       const cur = escapeHtml(settings.currency || 'Rs.');
-      let totQty = 0;
+      let totQty = 0, totAmt = 0;
       listEl.innerHTML = vars.map((v, vIdx) => {
         const key = getCartItemKey(p.id, v);
+        const vp = getProductVariantPricing(p, v);
         const q = cartItems[key] ? (Number(cartItems[key].qty) || 0) : 0;
+        const unitRate = cartItems[key] ? Number(cartItems[key].basePrice ?? vp.price) : vp.price;
         totQty += q;
+        totAmt += q * unitRate;
+        const tpTag = vp.tp > 0 ? `<span style="color:#64748b;${vp.tp > vp.price ? 'text-decoration:line-through;' : ''}">T.P ${cur} ${formatPrice(vp.tp)}</span> • ` : '';
         return `<div class="var-picker-row${q > 0 ? ' has-qty' : ''}">
           <div style="min-width:0; flex:1;">
             <strong style="font-size:0.86rem; color:#0f172a;">${escapeHtml(v)}</strong>
-            ${q > 0 ? `<div style="font-size:0.7rem; color:#15803d; font-weight:800;">${q} × ${cur} ${formatPrice(p.price)} = ${cur} ${formatPrice(q * Number(p.price))}</div>` : `<div style="font-size:0.69rem; color:#64748b;">Tap + ya number likhein</div>`}
+            <div style="font-size:0.69rem; color:#475569; font-weight:700;">${tpTag}Sale: <strong style="color:#04153d;">${cur} ${formatPrice(unitRate)}</strong></div>
+            ${q > 0 ? `<div style="font-size:0.7rem; color:#15803d; font-weight:800;">${q} × ${cur} ${formatPrice(unitRate)} = ${cur} ${formatPrice(q * unitRate)}</div>` : ''}
           </div>
           <div class="qty-box" style="width:128px; flex-shrink:0;">
             <button type="button" class="qty-btn" onclick="stepVariantModalQty(${vIdx}, -1)">−</button>
@@ -5552,7 +5681,7 @@
         </div>`;
       }).join('');
       if (sumEl) {
-        sumEl.textContent = `${totQty} Pcs • ${settings.currency || 'Rs.'} ${formatPrice(totQty * Number(p.price || 0))}`;
+        sumEl.textContent = `${totQty} Pcs • ${settings.currency || 'Rs.'} ${formatPrice(totAmt)}`;
       }
     }
     function stepVariantModalQty(vIdx, delta) {
@@ -5571,6 +5700,7 @@
       const v = vars[vIdx];
       if (!v) return;
       const key = getCartItemKey(p.id, v);
+      const vp = getProductVariantPricing(p, v);
       const q = Math.max(0, parseInt(rawVal, 10) || 0);
       if (q === 0) {
         delete cartItems[key];
@@ -5582,8 +5712,8 @@
             baseName: p.name,
             name: `${p.name} (${v})`,
             unit: p.unit || '',
-            basePrice: Number(p.price),
-            purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '',
+            basePrice: Number(vp.price),
+            purchasePrice: vp.purchasePrice,
             lessPerUnit: 0,
             qty: q,
             freeQty: 0
@@ -5601,6 +5731,7 @@
       const p = products.find(x => x.id === id); if (!p) return;
       const v = String(variant || '').trim();
       const key = getCartItemKey(id, v);
+      const vp = getProductVariantPricing(p, v);
       if (!cartItems[key]) {
         cartItems[key] = {
           productId: id,
@@ -5608,8 +5739,8 @@
           baseName: p.name,
           name: v ? `${p.name} (${v})` : p.name,
           unit: p.unit || '',
-          basePrice: Number(p.price),
-          purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '',
+          basePrice: Number(vp.price),
+          purchasePrice: vp.purchasePrice,
           lessPerUnit: 0,
           qty: 0,
           freeQty: 0
@@ -5626,7 +5757,8 @@
       else {
         const p = products.find(x => x.id === keyOrId);
         if (p) {
-          cartItems[keyOrId] = { productId: p.id, variant: '', baseName: p.name, name: p.name, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: q, freeQty: 0 };
+          const vp = getProductVariantPricing(p, '');
+          cartItems[keyOrId] = { productId: p.id, variant: '', baseName: p.name, name: p.name, unit: p.unit || '', basePrice: Number(vp.price), purchasePrice: vp.purchasePrice, lessPerUnit: 0, qty: q, freeQty: 0 };
         }
       }
       updateCartBottomBar(); renderProducts();
@@ -5634,6 +5766,7 @@
     function clearCart() {
       cartItems = {};
       currentEditingOrderId = '';
+      returnToAfterOrderSave = '';
       currentOrderDate = getTodayDateStr();
       const cShop = document.getElementById('cartShopName');
       if (cShop) cShop.value = '';
@@ -5712,17 +5845,21 @@
       box.innerHTML = list.slice(0, 40).map(p => {
         const vars = normalizeVariantsList(p.variants);
         if (vars.length) {
+          const vRange = getProductVariantPriceRange(p);
           const varBtns = vars.map((v, vIdx) => {
             const k = getCartItemKey(p.id, v);
             const vq = cartItems[k] ? cartItems[k].qty : 0;
-            return `<button type="button" class="inline-var-btn${vq > 0 ? ' has-qty' : ''}" onclick="addCartVariantIdx('${p.id}', ${vIdx})">+ ${escapeHtml(v)}${vq > 0 ? ` (${vq})` : ''}</button>`;
+            const vp = getProductVariantPricing(p, v);
+            const priceTag = vp.price !== Number(p.price) ? ` (${formatPrice(vp.price)})` : '';
+            return `<button type="button" class="inline-var-btn${vq > 0 ? ' has-qty' : ''}" onclick="addCartVariantIdx('${p.id}', ${vIdx})">+ ${escapeHtml(v)}${priceTag}${vq > 0 ? ` [${vq}]` : ''}</button>`;
           }).join('');
+          const rateTxt = vRange.differs ? `${cur} ${formatPrice(vRange.minSale)}–${formatPrice(vRange.maxSale)}` : `${cur} ${formatPrice(p.price)}`;
           return `
             <div class="cart-add-item" style="flex-direction:column; align-items:stretch; gap:4px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <div style="min-width:0; flex:1;">
                   <div style="font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
-                  <div style="font-size:0.69rem; color:#475569;">Rate: <strong>${cur} ${formatPrice(p.price)}</strong>${p.unit ? ' • ' + escapeHtml(p.unit) : ''}</div>
+                  <div style="font-size:0.69rem; color:#475569;">Rate: <strong>${rateTxt}</strong>${p.unit ? ' • ' + escapeHtml(p.unit) : ''}</div>
                 </div>
                 <span style="font-size:0.66rem; font-weight:800; color:#6b21a8;">${vars.length} Variants</span>
               </div>
@@ -5755,8 +5892,9 @@
       const v = String(variant || '').trim();
       const key = getCartItemKey(productId, v);
       const dispName = v ? `${p.name} (${v})` : p.name;
+      const vp = getProductVariantPricing(p, v);
       if (!cartItems[key]) {
-        cartItems[key] = { productId, variant: v, baseName: p.name, name: dispName, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: 1, freeQty: 0 };
+        cartItems[key] = { productId, variant: v, baseName: p.name, name: dispName, unit: p.unit || '', basePrice: Number(vp.price), purchasePrice: vp.purchasePrice, lessPerUnit: 0, qty: 1, freeQty: 0 };
       } else {
         cartItems[key].qty = (Number(cartItems[key].qty) || 0) + 1;
       }
@@ -5908,6 +6046,7 @@
       const targetDate = document.getElementById('reportFromDate')?.value || getTodayDateStr();
       cartItems = {};
       currentEditingOrderId = '';
+      returnToAfterOrderSave = 'dayEnd';
       currentOrderDate = targetDate;
       const cShop = document.getElementById('cartShopName');
       if (cShop) cShop.value = '';
@@ -5977,9 +6116,18 @@
       localStorage.removeItem('gt_draft_shop');
       document.getElementById('cartBillDiscount').value = 0; document.getElementById('cartShopArea').value = ''; document.getElementById('cartShopPhone').value = '';
       updateCartBottomBar(); renderProducts(); refreshTodayOrdersCount();
-      if (activeTab === 'reports' && !isAdminUnlocked) await loadUserReportsForDate(false);
+      if (returnToAfterOrderSave === 'dayEnd' && isAdminUnlocked) {
+        returnToAfterOrderSave = '';
+        await loadOrdersForDate(false);
+        openModal('dayEndModal');
+      } else if (returnToAfterOrderSave === 'userReports' && !isAdminUnlocked) {
+        returnToAfterOrderSave = '';
+        switchTab('reports');
+        await loadUserReportsForDate(false);
+      } else if (activeTab === 'reports' && !isAdminUnlocked) {
+        await loadUserReportsForDate(false);
+      }
       if (submitMode === 'share-pdf') { showToast(`✅ Saved (${invoiceNo})! Preparing PDF...`); await shareSingleOrderInvoicePDF(order); }
-      else if (submitMode === 'wa') sendSingleOrderWhatsApp(order);
       else if (submitMode === 'print') { showToast(`✅ Invoice ${invoiceNo} saved! Opening Print...`); printSingleOrderInvoice(order); }
       else showToast(`✅ Saved (${invoiceNo}) for ${shopName} (${dateStr})!`);
     }
@@ -6020,10 +6168,25 @@
       } catch (_) { return 0; }
     }
 
-    function enumerateDateRange(fromStr, toStr, maxDays = 62) {
-      let a = (fromStr || getTodayDateStr()).trim(), b = (toStr || a).trim();
+    function normalizeDateRangeBounds(fromStr, toStr) {
+      let a = String(fromStr || getTodayDateStr()).trim().slice(0, 10);
+      let b = String(toStr || a).trim().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a)) a = getTodayDateStr();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(b)) b = a;
       if (a > b) { const t = a; a = b; b = t; }
-      const out = [], d = new Date(a + 'T12:00:00Z'), end = new Date(b + 'T12:00:00Z');
+      return { from: a, to: b };
+    }
+
+    function isDateInRange(dateStr, fromStr, toStr) {
+      const d = String(dateStr || '').trim().slice(0, 10);
+      if (!d) return false;
+      const { from, to } = normalizeDateRangeBounds(fromStr, toStr);
+      return d >= from && d <= to;
+    }
+
+    function enumerateDateRange(fromStr, toStr, maxDays = 3660) {
+      const { from, to } = normalizeDateRangeBounds(fromStr, toStr);
+      const out = [], d = new Date(from + 'T12:00:00Z'), end = new Date(to + 'T12:00:00Z');
       while (d <= end && out.length < maxDays) {
         out.push(d.toISOString().slice(0, 10));
         d.setUTCDate(d.getUTCDate() + 1);
@@ -6032,10 +6195,61 @@
       return out;
     }
 
+    let _cachedMetaForRange = { ts: 0, meta: null };
+    async function syncCloudDatesInRange(kinds, fromStr, toStr, forceAll = false) {
+      if (!getCloudUrl()) return 0;
+      const { from, to } = normalizeDateRangeBounds(fromStr, toStr);
+      const kindList = Array.isArray(kinds) ? kinds : [kinds];
+      let meta = null;
+      const now = Date.now();
+      if (!forceAll && _cachedMetaForRange.meta && (now - _cachedMetaForRange.ts) < 15000) {
+        meta = _cachedMetaForRange.meta;
+      } else {
+        meta = await cloudRequest('meta').catch(() => null);
+        if (meta) _cachedMetaForRange = { ts: now, meta };
+      }
+      const localVers = getDownloadedDateVers();
+      let totalMerged = 0;
+      for (const kind of kindList) {
+        const kindLocal = (localVers[kind] && typeof localVers[kind] === 'object') ? localVers[kind] : {};
+        const kindRemote = (meta?.dateVers && meta.dateVers[kind] && typeof meta.dateVers[kind] === 'object') ? meta.dateVers[kind] : null;
+        let datesToFetch = [];
+        if (kindRemote) {
+          datesToFetch = Object.keys(kindRemote).filter(dStr => {
+            if (dStr < from || dStr > to) return false;
+            return forceAll || Number(kindRemote[dStr] || 0) > Number(kindLocal[dStr] || 0);
+          });
+        } else {
+          try {
+            const shallowMap = await cloudRequest(kind, 'GET', undefined, 'shallow=true');
+            if (shallowMap && typeof shallowMap === 'object') {
+              datesToFetch = Object.keys(shallowMap).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= from && k <= to && (forceAll || !kindLocal[k]));
+            }
+          } catch (_) {}
+        }
+        if (forceAll && !datesToFetch.length) {
+          const allDates = enumerateDateRange(from, to, 120);
+          if (allDates.length <= 31) datesToFetch = allDates;
+        }
+        if (!datesToFetch.length) continue;
+        datesToFetch.sort();
+        for (let i = 0; i < datesToFetch.length; i += 8) {
+          const chunk = datesToFetch.slice(i, i + 8);
+          const counts = await Promise.all(chunk.map(dStr =>
+            kind === 'orders'
+              ? syncOrdersForDateFromCloud(dStr)
+              : syncStoreForDateFromCloud(kind, kind, dStr)
+          ));
+          counts.forEach(c => { totalMerged += (Number(c) || 0); });
+        }
+        recordDownloadedDates(kind, new Set(datesToFetch), meta);
+      }
+      return totalMerged;
+    }
+
     function getRangeLabel(fromStr, toStr) {
-      let a = fromStr || getTodayDateStr(), b = toStr || a;
-      if (a > b) { const t = a; a = b; b = t; }
-      return a === b ? a : `${a} to ${b}`;
+      const { from, to } = normalizeDateRangeBounds(fromStr, toStr);
+      return from === to ? from : `${from} to ${to}`;
     }
 
     function getReportRangeLabel() {
@@ -6047,7 +6261,9 @@
         return Math.max(0, Number(item.purchasePrice));
       }
       const p = products.find(x => (item?.productId && x.id === item.productId) || (item?.name && x.name === item.name));
-      return (p && p.purchasePrice !== undefined && p.purchasePrice !== '' && !isNaN(Number(p.purchasePrice))) ? Math.max(0, Number(p.purchasePrice)) : 0;
+      if (!p) return 0;
+      const vp = getProductVariantPricing(p, item?.variant || '');
+      return (vp.purchasePrice !== '' && !isNaN(Number(vp.purchasePrice))) ? Math.max(0, Number(vp.purchasePrice)) : 0;
     }
 
     function calcOrderProfitMetrics(order, hisabEntry = null) {
@@ -6180,23 +6396,32 @@
       const toStr = (tInp && tInp.value) ? tInp.value : fromStr;
       if (fInp && !fInp.value) fInp.value = fromStr;
       if (tInp && !tInp.value) tInp.value = toStr;
-      const dates = enumerateDateRange(fromStr, toStr);
+      const { from, to } = normalizeDateRangeBounds(fromStr, toStr);
       if (fetchCloud) {
-        await Promise.all(dates.map(d => syncOrdersForDateFromCloud(d)));
+        await syncCloudDatesInRange('orders', from, to, true);
         if (getCloudUrl()) markSyncedNow();
       }
       const all = await dbGetAll('orders');
+      const byDate = {};
+      for (const o of (all || [])) {
+        if (o && isDateInRange(o.date, from, to)) {
+          const dKey = String(o.date).trim().slice(0, 10);
+          if (!byDate[dKey]) byDate[dKey] = [];
+          byDate[dKey].push(o);
+        }
+      }
       const merged = [];
-      for (const d of dates) {
-        const assigned = await assignMissingInvoiceNumbers(all.filter(o => o.date === d), d);
+      for (const d of Object.keys(byDate).sort()) {
+        const assigned = await assignMissingInvoiceNumbers(byDate[d], d);
         merged.push(...assigned);
       }
       dayEndOrders = merged.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
       const validIds = new Set(dayEndOrders.map(o => o.id));
       for (const id of [...selectedOrderIds]) { if (!validIds.has(id)) selectedOrderIds.delete(id); }
 
-      if (dates.includes(getTodayDateStr())) {
-        const todayList = dayEndOrders.filter(o => o.date === getTodayDateStr());
+      const todayStr = getTodayDateStr();
+      if (isDateInRange(todayStr, from, to)) {
+        const todayList = dayEndOrders.filter(o => o.date === todayStr);
         todayOrdersCount = isAdminUnlocked ? todayList.length : (bookerSession ? todayList.filter(o => o.bookerId === bookerSession.id).length : 0);
         renderSideNavMenu();
       }
@@ -6228,48 +6453,123 @@
       const map = {};
       for (const ord of list) for (const it of (ord.items || [])) {
         const key = getCartItemKey(it.productId || it.name, it.variant);
-        if (!map[key]) map[key] = { name: it.name, unit: it.unit || '', qty: 0, freeQty: 0, discount: 0, net: 0 };
+        if (!map[key]) {
+          const prod = products.find(p => (it.productId && p.id === it.productId) || p.name === it.name);
+          const purRate = prod ? getDefaultProductPurchaseRate(prod, it.variant || '') : Math.max(0, Number(it.purchasePrice || 0));
+          map[key] = { key, productId: it.productId || '', variant: it.variant || '', name: it.name, unit: it.unit || (prod?.unit || ''), qty: 0, freeQty: 0, discount: 0, net: 0, purchaseRate: purRate };
+        }
         const q = Number(it.qty) || 0, f = Number(it.freeQty) || 0, bp = Number(it.basePrice) || 0, less = Number(it.lessPerUnit) || 0;
         map[key].qty += q; map[key].freeQty += f; map[key].discount += q * less; map[key].net += q * Math.max(0, bp - less);
       }
       return Object.values(map).sort((a, b) => b.qty - a.qty);
     }
 
+    function closeDayEndActionMenus() {
+      document.getElementById('dayEndShopMenuDropdown')?.classList.remove('open');
+      document.getElementById('dayEndSkuMenuDropdown')?.classList.remove('open');
+    }
+    function toggleDayEndActionMenu(scope = 'shop', ev = null) {
+      if (ev) ev.stopPropagation();
+      const targetId = scope === 'sku' ? 'dayEndSkuMenuDropdown' : 'dayEndShopMenuDropdown';
+      const otherId = scope === 'sku' ? 'dayEndShopMenuDropdown' : 'dayEndSkuMenuDropdown';
+      document.getElementById(otherId)?.classList.remove('open');
+      document.getElementById(targetId)?.classList.toggle('open');
+    }
+    if (!window._dayEndMenuOutsideBound) {
+      window._dayEndMenuOutsideBound = true;
+      document.addEventListener('click', (e) => {
+        if (!e.target?.closest?.('#dayEndModal .cs-action-menu-wrap')) closeDayEndActionMenus();
+      });
+    }
+
     function updateOrderSelectionUI() {
-      const visibleIds = new Set(filterOrdersForRole(dayEndOrders).map(o => o.id));
+      const visible = filterOrdersForRole(dayEndOrders);
+      const visibleIds = new Set(visible.map(o => o.id));
       let count = 0;
       for (const id of selectedOrderIds) { if (visibleIds.has(id)) count++; }
       const lbl = document.getElementById('selectedOrderCountLbl');
-      const btn = document.getElementById('btnPrintSelectedOrders');
-      if (lbl) lbl.textContent = `${count} selected`;
-      if (btn) btn.textContent = `🖨️ Print Selected (${count})`;
+      const allChk = document.getElementById('orderSelectAllChk');
+      const clrBtn = document.getElementById('btnClearSelOrders');
+      const menuPrintLbl = document.getElementById('deShopMenuPrintSelLbl');
+      if (lbl) lbl.textContent = `${count}/${visible.length}`;
+      if (allChk) {
+        allChk.checked = visible.length > 0 && count === visible.length;
+        allChk.indeterminate = count > 0 && count < visible.length;
+      }
+      if (clrBtn) clrBtn.style.display = count > 0 ? 'inline-flex' : 'none';
+      if (menuPrintLbl) menuPrintLbl.textContent = `🖨️ Print Selected (${count})`;
     }
     function toggleOrderSelect(id, checked) {
       if (checked) selectedOrderIds.add(id); else selectedOrderIds.delete(id);
-      const card = document.querySelector(`.order-card[data-ord-id="${id}"]`);
+      const card = document.querySelector(`.order-card[data-ord-id="${CSS.escape(id)}"]`);
       if (card) card.classList.toggle('order-selected', checked);
       updateOrderSelectionUI();
+    }
+    function toggleSelectAllOrdersChk(checked) {
+      const visible = filterOrdersForRole(dayEndOrders);
+      visible.forEach(o => { if (checked) selectedOrderIds.add(o.id); else selectedOrderIds.delete(o.id); });
+      renderDayEndUI();
     }
     function toggleSelectAllOrders() {
       const visible = filterOrdersForRole(dayEndOrders);
       if (!visible.length) return;
       const allSel = visible.every(o => selectedOrderIds.has(o.id));
-      visible.forEach(o => { if (allSel) selectedOrderIds.delete(o.id); else selectedOrderIds.add(o.id); });
-      renderDayEndUI();
+      toggleSelectAllOrdersChk(!allSel);
     }
     function clearSelectedOrders() { selectedOrderIds.clear(); renderDayEndUI(); }
 
+    function updateSkuSelectionUI() {
+      const visible = filterOrdersForRole(dayEndOrders);
+      const skus = buildSkuSummaryList(visible);
+      const validKeys = new Set(skus.map(s => s.key));
+      for (const k of [...selectedSkuKeys]) { if (!validKeys.has(k)) selectedSkuKeys.delete(k); }
+      const selCnt = skus.filter(s => selectedSkuKeys.has(s.key)).length;
+      const lbl = document.getElementById('skuSelectCntLbl');
+      const allChk = document.getElementById('skuSelectAllChk');
+      const clrBtn = document.getElementById('btnClearSelSkus');
+      const pdfLbl = document.getElementById('deSkuMenuShortPdfLbl');
+      const prtLbl = document.getElementById('deSkuMenuShortPrintLbl');
+      if (lbl) lbl.textContent = `${selCnt}/${skus.length}`;
+      if (allChk) {
+        allChk.checked = skus.length > 0 && selCnt === skus.length;
+        allChk.indeterminate = selCnt > 0 && selCnt < skus.length;
+      }
+      if (clrBtn) clrBtn.style.display = selCnt > 0 ? 'inline-flex' : 'none';
+      if (pdfLbl) pdfLbl.textContent = `🛒 Short Items PDF (${selCnt})`;
+      if (prtLbl) prtLbl.textContent = `🖨️ Short Items Print (${selCnt})`;
+    }
+    function toggleSkuSelectByRow(chkEl) {
+      const key = chkEl?.getAttribute('data-sku-key');
+      if (!key) return;
+      const checked = Boolean(chkEl.checked);
+      if (checked) selectedSkuKeys.add(key); else selectedSkuKeys.delete(key);
+      const tr = chkEl.closest('tr');
+      if (tr) tr.classList.toggle('sku-selected', checked);
+      updateSkuSelectionUI();
+    }
+    function toggleSelectAllSkus(checked) {
+      const visible = filterOrdersForRole(dayEndOrders);
+      const skus = buildSkuSummaryList(visible);
+      skus.forEach(s => { if (checked) selectedSkuKeys.add(s.key); else selectedSkuKeys.delete(s.key); });
+      renderDayEndUI();
+    }
+    function clearSelectedSkus() { selectedSkuKeys.clear(); renderDayEndUI(); }
+
     function renderDayEndUI() {
       const visible = filterOrdersForRole(dayEndOrders), cur = escapeHtml(settings.currency || 'Rs.');
-      let tQ = 0, tF = 0, tD = 0, tN = 0, tProfit = 0;
+      let tQ = 0, tF = 0, tD = 0, tN = 0, tCost = 0, tProfit = 0;
       for (const o of visible) {
         tD += Number(o.totalDiscount || 0); tN += Number(o.netTotal || 0);
-        tProfit += calcOrderProfitMetrics(o, null).profit;
+        const m = calcOrderProfitMetrics(o, null);
+        tCost += m.cost;
+        tProfit += m.profit;
         for (const it of (o.items || [])) { tQ += Number(it.qty || 0); tF += Number(it.freeQty || 0); }
       }
       document.getElementById('deShopsCount').textContent = visible.length;
-      document.getElementById('deQtyCount').textContent = tF > 0 ? `${tQ} (+${tF} Free)` : tQ;
+      document.getElementById('deQtyCount').textContent = tF > 0 ? `${tQ}+${tF}F` : tQ;
       document.getElementById('deDiscTotal').textContent = `${cur} ${formatPrice(tD)}`;
+      const dcEl = document.getElementById('deCostTotal');
+      if (dcEl) dcEl.textContent = `${cur} ${formatPrice(tCost)}`;
       document.getElementById('deNetTotal').textContent = `${cur} ${formatPrice(tN)}`;
       const dpEl = document.getElementById('deProfitTotal');
       if (dpEl) { dpEl.textContent = `${cur} ${formatPrice(tProfit)}`; dpEl.style.color = tProfit < 0 ? '#dc2626' : '#15803d'; }
@@ -6282,11 +6582,11 @@
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px;">
             <div style="display:flex; align-items:flex-start; gap:7px; min-width:0; flex:1;">
               <input type="checkbox" class="order-chk" ${isSel ? 'checked' : ''} onchange="toggleOrderSelect('${o.id}', this.checked)" aria-label="Select invoice" />
-              <div style="min-width:0;"><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><span style="background:#dbeafe;color:#1e40af;font-size:0.68rem;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:5px;white-space:nowrap;">${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</span><div style="font-size:0.72rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
+              <div style="min-width:0;"><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><span style="background:#dbeafe;color:#1e40af;font-size:0.68rem;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:5px;white-space:nowrap;">${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</span><div style="font-size:0.71rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
             </div>
             <strong style="color:var(--accent); flex-shrink:0;">${cur} ${formatPrice(o.netTotal)}</strong>
           </div>
-          <div style="font-size:0.78rem; color:#334155; margin-bottom:6px;">
+          <div style="font-size:0.76rem; color:#334155; margin-bottom:5px;">
             ${(o.items || []).map(it => { const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0)); return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} × ${formatPrice(nr)} = ${formatPrice(nr * it.qty)}`; }).join('<br>')}
             ${o.billDiscount > 0 ? `<br><span style="color:#dc2626;">Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}</span>` : ''}
           </div>
@@ -6302,9 +6602,13 @@
 
       const skus = buildSkuSummaryList(visible), skuWrap = document.getElementById('skuSummaryTableWrap');
       skuWrap.innerHTML = skus.length === 0 ? '<p style="text-align:center;color:var(--muted);padding:20px;">No SKUs for this date.</p>' : `
-        <table class="sku-table"><thead><tr><th>#</th><th>Product</th><th>Qty</th><th>Free</th><th>Total</th><th>Net</th></tr></thead><tbody>
-        ${skus.map((s, idx) => `<tr><td>${idx + 1}</td><td><strong>${escapeHtml(s.name)}</strong>${s.discount > 0 ? `<br><span style="color:#dc2626;font-size:0.7rem;">Less: ${cur}${formatPrice(s.discount)}</span>` : ''}</td><td>${s.qty}</td><td>${s.freeQty}</td><td><strong>${s.qty + s.freeQty}</strong></td><td><strong>${cur} ${formatPrice(s.net)}</strong></td></tr>`).join('')}
+        <table class="sku-table"><thead><tr><th style="width:24px;text-align:center;">✓</th><th>#</th><th>Product</th><th>Qty</th><th>Free</th><th>Total</th><th>Net</th></tr></thead><tbody>
+        ${skus.map((s, idx) => {
+          const isSel = selectedSkuKeys.has(s.key);
+          return `<tr class="${isSel ? 'sku-selected' : ''}"><td style="text-align:center;"><input type="checkbox" class="sku-chk" data-sku-key="${escapeHtml(s.key)}" ${isSel ? 'checked' : ''} onchange="toggleSkuSelectByRow(this)" aria-label="Select short item" /></td><td>${idx + 1}</td><td><strong>${escapeHtml(s.name)}</strong>${s.discount > 0 ? `<br><span style="color:#dc2626;font-size:0.68rem;">Less: ${cur}${formatPrice(s.discount)}</span>` : ''}</td><td>${s.qty}</td><td>${s.freeQty}</td><td><strong>${s.qty + s.freeQty}</strong></td><td><strong>${cur} ${formatPrice(s.net)}</strong></td></tr>`;
+        }).join('')}
         </tbody></table>`;
+      updateSkuSelectionUI();
     }
 
     function findAccessibleOrderById(id) {
@@ -6315,7 +6619,6 @@
       return null;
     }
 
-    function shareSavedOrderWA(id) { const o = findAccessibleOrderById(id); if (o) sendSingleOrderWhatsApp(o); }
     async function shareSavedOrderPDF(id) { const o = findAccessibleOrderById(id); if (o) await shareSingleOrderInvoicePDF(o); }
     function printSavedOrder(id) {
       const o = findAccessibleOrderById(id);
@@ -6324,12 +6627,16 @@
     }
     function editSavedOrder(id) {
       const o = findAccessibleOrderById(id); if (!o) return;
+      const fromDayEnd = Boolean(document.getElementById('dayEndModal')?.classList.contains('open'));
+      const fromUserReports = Boolean(!fromDayEnd && activeTab === 'reports' && !isAdminUnlocked);
+      returnToAfterOrderSave = fromDayEnd ? 'dayEnd' : (fromUserReports ? 'userReports' : '');
       currentEditingOrderId = o.id;
       currentOrderDate = o.date || getTodayDateStr();
       cartItems = {}; for (const it of (o.items || [])) { const k = getCartItemKey(it.productId, it.variant); cartItems[k] = { ...it }; }
       document.getElementById('cartShopName').value = o.shopName;
       document.getElementById('cartBillDiscount').value = o.billDiscount || 0; document.getElementById('cartPaymentType').value = o.paymentType || 'Cash';
-      closeModal('dayEndModal'); switchTab('customer'); openOrderCartModal();
+      if (!fromDayEnd && !fromUserReports) { closeModal('dayEndModal'); switchTab('customer'); }
+      openOrderCartModal();
       document.getElementById('cartShopArea').value = o.shopArea || ''; document.getElementById('cartShopPhone').value = o.shopPhone || '';
       document.getElementById('cartBookerName').value = o.bookerName ? `${o.bookerName}${o.bookerDesignation ? ' (' + o.bookerDesignation + ')' : ''}` : 'Admin';
     }
@@ -6432,19 +6739,27 @@
       const toStr = (t && t.value) ? t.value : fromStr;
       if (f && !f.value) f.value = fromStr;
       if (t && !t.value) t.value = toStr;
-      const dates = enumerateDateRange(fromStr, toStr);
+      const { from, to } = normalizeDateRangeBounds(fromStr, toStr);
       if (fetchCloud) {
         await Promise.all([
-          ...dates.map(d => syncOrdersForDateFromCloud(d)),
+          syncCloudDatesInRange('orders', from, to, true),
           hisabActiveSubTab === 'pending' && hisabPendingScope === 'all'
             ? syncAllHisabFromCloud()
-            : syncHisabForDatesFromCloud(dates)
+            : syncCloudDatesInRange('hisab', from, to, true)
         ]);
       }
       const [allOrd, allHisab] = await Promise.all([dbGetAll('orders'), dbGetAll('hisab')]);
+      const byDate = {};
+      for (const o of (allOrd || [])) {
+        if (o && isDateInRange(o.date, from, to)) {
+          const dKey = String(o.date).trim().slice(0, 10);
+          if (!byDate[dKey]) byDate[dKey] = [];
+          byDate[dKey].push(o);
+        }
+      }
       const mergedRange = [];
-      for (const d of dates) {
-        const assigned = await assignMissingInvoiceNumbers(allOrd.filter(o => o.date === d), d);
+      for (const d of Object.keys(byDate).sort()) {
+        const assigned = await assignMissingInvoiceNumbers(byDate[d], d);
         mergedRange.push(...assigned);
       }
       hisabRangeOrders = mergedRange.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
@@ -6452,6 +6767,7 @@
       hisabMapById = {};
       for (const h of allHisab) {
         if (h && h.id) hisabMapById[h.id] = h;
+        if (h && h.orderId) hisabMapById[h.orderId] = h;
       }
 
       const bfSel = document.getElementById('hisabBookerFilter'), afSel = document.getElementById('hisabAreaFilter');
@@ -6528,8 +6844,7 @@
         const pf = document.getElementById('pendFromDate')?.value || document.getElementById('hisabFromDate')?.value || '';
         const pt = document.getElementById('pendToDate')?.value || document.getElementById('hisabToDate')?.value || pf;
         if (pf && pt) {
-          const dSet = new Set(enumerateDateRange(pf, pt));
-          src = hisabAllOrders.filter(o => dSet.has(o.date));
+          src = hisabAllOrders.filter(o => isDateInRange(o.date, pf, pt));
         }
       }
       return src.map((o, idx) => ({ ...computeHisabRow(o, hisabMapById[o.id]), refNo: getOrderInvoiceNo(o, idx + 1) }))
@@ -7462,11 +7777,10 @@
       const f = document.getElementById('expFromDate'), t = document.getElementById('expToDate');
       const fromStr = f?.value || getTodayDateStr(), toStr = t?.value || fromStr;
       if (f && !f.value) f.value = fromStr; if (t && !t.value) t.value = toStr;
-      const dates = enumerateDateRange(fromStr, toStr);
-      if (fetchCloud) await Promise.all(dates.map(d => syncStoreForDateFromCloud('expenses', 'expenses', d)));
-      const dateSet = new Set(dates);
+      const { from, to } = normalizeDateRangeBounds(fromStr, toStr);
+      if (fetchCloud) await syncCloudDatesInRange('expenses', from, to, true);
       const all = await dbGetAll('expenses');
-      expensesList = all.filter(x => x && dateSet.has(x.date)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      expensesList = all.filter(x => x && isDateInRange(x.date, from, to)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
       renderExpensesUI();
     }
 
@@ -7590,9 +7904,11 @@
     }
 
     // ---- Admin Counter Sale Module (Strictly Separate from Catalogue Orders) ----
-    function getDefaultProductPurchaseRate(p) {
-      if (!p || p.purchasePrice === undefined || p.purchasePrice === '' || isNaN(Number(p.purchasePrice))) return 0;
-      return Math.max(0, Number(p.purchasePrice));
+    function getDefaultProductPurchaseRate(p, variant = '') {
+      if (!p) return 0;
+      const vp = getProductVariantPricing(p, variant);
+      if (vp.purchasePrice === '' || isNaN(Number(vp.purchasePrice))) return 0;
+      return Math.max(0, Number(vp.purchasePrice));
     }
     function extractCounterInvSeqNum(invNo) {
       const m = /^CS(\d+)(?:\/|$)/i.exec(String(invNo || '').trim());
@@ -7845,20 +8161,27 @@
       }
     }
 
-    async function loadCounterSaleData(fetchCloud = false) {
+    async function loadCounterSaleData(fetchCloud = false, skipCloudCheck = false) {
       if (!isAdminUnlocked) return;
       const f = document.getElementById('csInvFromDate'), t = document.getElementById('csInvToDate');
-      const fromStr = f?.value || getTodayDateStr(), toStr = t?.value || fromStr;
-      if (f && !f.value) f.value = fromStr;
-      if (t && !t.value) t.value = toStr;
-      const dates = enumerateDateRange(fromStr, toStr);
+      const { from, to } = normalizeDateRangeBounds(f?.value || getTodayDateStr(), t?.value || f?.value || getTodayDateStr());
+      if (f) f.value = from;
+      if (t) t.value = to;
       if (fetchCloud) {
         await Promise.all([
           syncFromCloud(true, false),
-          ...dates.map(d => syncStoreForDateFromCloud('counterInvoices', 'counterInvoices', d)),
-          ...dates.map(d => syncStoreForDateFromCloud('counterLedger', 'counterLedger', d))
+          syncCloudDatesInRange(['counterInvoices', 'counterLedger'], from, to, true)
         ]);
         if (getCloudUrl()) markSyncedNow();
+      } else if (!skipCloudCheck && getCloudUrl()) {
+        const reqKey = `${from}|${to}`;
+        syncCloudDatesInRange(['counterInvoices', 'counterLedger'], from, to, false).then(cnt => {
+          const cf = document.getElementById('csInvFromDate')?.value || '';
+          const ct = document.getElementById('csInvToDate')?.value || '';
+          if (cnt > 0 && document.getElementById('counterSaleModal')?.classList.contains('open') && `${cf}|${ct}` === reqKey) {
+            loadCounterSaleData(false, true);
+          }
+        }).catch(() => {});
       }
       const [custs, invs, ledg] = await Promise.all([
         dbGetAll('counterCustomers'),
@@ -7878,8 +8201,7 @@
       csCustomers = (custs || []).filter(c => c && c.id).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       csAllInvoices = (invs || []).filter(i => i && i.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
       csAllLedger = (ledg || []).filter(l => l && l.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
-      const dateSet = new Set(dates);
-      csRangeInvoices = csAllInvoices.filter(i => dateSet.has(i.date));
+      csRangeInvoices = csAllInvoices.filter(i => i && isDateInRange(i.date, from, to));
 
       const ccEl = document.getElementById('csCustCountTabLbl');
       const icEl = document.getElementById('csInvCountTabLbl');
@@ -8027,17 +8349,21 @@
       };
     }
 
-    function getCustomerPreviousCounterRate(custId, productId, prodName = '', excludeInvId = '') {
+    function getCustomerPreviousCounterRate(custId, productId, prodName = '', excludeInvId = '', variant = '') {
       if (!custId || custId === 'walkin') return null;
       const normName = (prodName || '').trim().toLowerCase();
+      const normVar = String(variant || '').trim().toLowerCase();
       for (let i = csAllInvoices.length - 1; i >= 0; i--) {
         const inv = csAllInvoices[i];
         if (!inv || (excludeInvId && inv.id === excludeInvId)) continue;
         if ((inv.customerId || 'walkin') !== custId) continue;
-        const found = (inv.items || []).find(it =>
-          (productId && it.productId === productId) ||
-          (normName && (it.name || '').trim().toLowerCase() === normName)
-        );
+        const found = (inv.items || []).find(it => {
+          const idMatch = productId && it.productId === productId;
+          const nameMatch = normName && (it.name || '').trim().toLowerCase() === normName;
+          if (!idMatch && !nameMatch) return false;
+          if (!normVar) return true;
+          return String(it.variant || '').trim().toLowerCase() === normVar;
+        });
         if (found && found.saleRate !== undefined && found.saleRate !== '' && !isNaN(Number(found.saleRate))) {
           return { rate: Math.max(0, Number(found.saleRate) || 0), date: inv.date || '', invoiceNo: getCounterInvoiceNo(inv) };
         }
@@ -8109,23 +8435,29 @@
       box.innerHTML = matches.slice(0, 30).map(p => {
         const pur = getDefaultProductPurchaseRate(p);
         const vars = normalizeVariantsList(p.variants);
-        const prev = getCustomerPreviousCounterRate(cid, p.id, p.name, editId);
+        const range = getProductVariantPriceRange(p);
         if (vars.length) {
+          const saleRangeText = range.differs
+            ? `${cur} ${formatPrice(range.minSale)}–${formatPrice(range.maxSale)}`
+            : `${cur} ${formatPrice(p.price)}`;
           const varBtns = vars.map((v, vIdx) => {
             const ex = csBillLines.find(x => x.productId === p.id && (x.variant || '') === v);
-            return `<button type="button" class="inline-var-btn${ex ? ' has-qty' : ''}" onclick="addCounterSkuVariantIdx('${p.id}', ${vIdx})">+ ${escapeHtml(v)}${ex ? ` (${ex.qty})` : ''}</button>`;
+            const vp = getProductVariantPricing(p, v);
+            const vTag = range.differs ? ` (${cur} ${formatPrice(vp.price)})` : '';
+            return `<button type="button" class="inline-var-btn${ex ? ' has-qty' : ''}" onclick="addCounterSkuVariantIdx('${p.id}', ${vIdx})">+ ${escapeHtml(v)}${vTag}${ex ? ` [${ex.qty}]` : ''}</button>`;
           }).join('');
           return `<div class="cs-sku-row" style="flex-direction:column; align-items:stretch; gap:4px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <div style="min-width:0; flex:1;">
                 <div style="font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
-                <div style="font-size:0.7rem; color:#475569;">Sale: <strong>${cur} ${formatPrice(p.price)}</strong> • Cost: <strong>${cur} ${formatPrice(pur)}</strong>${prev ? ` • <span style="color:#1d4ed8;font-weight:800;">Last: ${cur} ${formatPrice(prev.rate)}</span>` : ''}${p.unit ? ' • ' + escapeHtml(p.unit) : ''}</div>
+                <div style="font-size:0.7rem; color:#475569;">Sale: <strong>${saleRangeText}</strong>${!range.differs ? ` • Cost: <strong>${cur} ${formatPrice(pur)}</strong>` : ''}${p.unit ? ' • ' + escapeHtml(p.unit) : ''}</div>
               </div>
               <span style="font-size:0.66rem; font-weight:800; color:#6b21a8;">${vars.length} Variants</span>
             </div>
             <div class="inline-var-chips">${varBtns}</div>
           </div>`;
         }
+        const prev = getCustomerPreviousCounterRate(cid, p.id, p.name, editId, '');
         const existing = csBillLines.find(x => x.productId === p.id && !(x.variant || ''));
         return `<div class="cs-sku-row">
           <div style="min-width:0; flex:1;">
@@ -8154,6 +8486,7 @@
       if (existing) {
         existing.qty = Math.round(((Number(existing.qty) || 0) + 1) * 100) / 100;
       } else {
+        const vp = getProductVariantPricing(p, v);
         csBillLines.push({
           lineId: 'cl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
           productId: p.id,
@@ -8161,8 +8494,8 @@
           name: dispName,
           unit: p.unit || '',
           qty: 1,
-          saleRate: Math.max(0, Number(p.price) || 0),
-          purchaseRate: getDefaultProductPurchaseRate(p)
+          saleRate: Math.max(0, Number(vp.price) || 0),
+          purchaseRate: getDefaultProductPurchaseRate(p, v)
         });
       }
       renderCounterBillLines();
@@ -8275,7 +8608,7 @@
         const saleTot = Math.round((Number(it.qty) || 0) * (Number(it.saleRate) || 0));
         const costTot = Math.round((Number(it.qty) || 0) * (Number(it.purchaseRate) || 0));
         const prof = saleTot - costTot;
-        const prev = getCustomerPreviousCounterRate(cid, it.productId, it.name, editId);
+        const prev = getCustomerPreviousCounterRate(cid, it.productId, it.name, editId, it.variant || '');
         const retQty = Math.max(0, Number(it.returnQty || 0));
         return `<div class="cs-line-row" data-line-id="${lid}">
           <div class="cs-line-name">
@@ -9800,29 +10133,34 @@
       openModal('allReportModal');
     }
 
-    async function loadAllReportData(fetchCloud = false) {
+    async function loadAllReportData(fetchCloud = false, skipCloudCheck = false) {
       if (!isAdminUnlocked) return;
       const f = document.getElementById('arFromDate'), t = document.getElementById('arToDate');
-      const fromStr = f?.value || getTodayDateStr(), toStr = t?.value || fromStr;
-      if (f && !f.value) f.value = fromStr;
-      if (t && !t.value) t.value = toStr;
-      const dates = enumerateDateRange(fromStr, toStr);
+      const { from, to } = normalizeDateRangeBounds(f?.value || getTodayDateStr(), t?.value || f?.value || getTodayDateStr());
+      if (f) f.value = from;
+      if (t) t.value = to;
       if (fetchCloud) {
-        await Promise.all([
-          ...dates.map(d => syncOrdersForDateFromCloud(d)),
-          ...dates.map(d => syncStoreForDateFromCloud('hisab', 'hisab', d)),
-          ...dates.map(d => syncStoreForDateFromCloud('expenses', 'expenses', d)),
-          ...dates.map(d => syncStoreForDateFromCloud('counterInvoices', 'counterInvoices', d)),
-          ...dates.map(d => syncStoreForDateFromCloud('counterLedger', 'counterLedger', d))
-        ]);
+        await syncCloudDatesInRange(['orders', 'hisab', 'expenses', 'counterInvoices', 'counterLedger'], from, to, true);
         if (getCloudUrl()) markSyncedNow();
+      } else if (!skipCloudCheck && getCloudUrl()) {
+        const reqKey = `${from}|${to}`;
+        syncCloudDatesInRange(['orders', 'hisab', 'expenses', 'counterInvoices', 'counterLedger'], from, to, false).then(cnt => {
+          const cf = document.getElementById('arFromDate')?.value || '';
+          const ct = document.getElementById('arToDate')?.value || '';
+          if (cnt > 0 && document.getElementById('allReportModal')?.classList.contains('open') && `${cf}|${ct}` === reqKey) {
+            loadAllReportData(false, true);
+          }
+        }).catch(() => {});
       }
-      const dateSet = new Set(dates);
       const [allOrders, allHisab, allExpenses, allCsInv, allCsCust, allCsLedg] = await Promise.all([
         dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses'), dbGetAll('counterInvoices'), dbGetAll('counterCustomers'), dbGetAll('counterLedger')
       ]);
       const hisabMap = {};
-      (allHisab || []).forEach(h => { if (h && h.id) hisabMap[h.id] = h; });
+      (allHisab || []).forEach(h => {
+        if (!h) return;
+        if (h.id) hisabMap[h.id] = h;
+        if (h.orderId) hisabMap[h.orderId] = h;
+      });
 
       const skuMap = {};
       const skuNameIndex = {};
@@ -9857,7 +10195,7 @@
         return skuMap[key];
       };
 
-      const catOrders = (allOrders || []).filter(o => o && dateSet.has(o.date));
+      const catOrders = (allOrders || []).filter(o => o && isDateInRange(o.date, from, to));
       let catBooked = 0, catReturn = 0, catNet = 0, catCost = 0, catProfit = 0;
       let catStockPaidQty = 0, catStockFreeQty = 0;
       catOrders.forEach(o => {
@@ -9915,23 +10253,20 @@
         });
       });
 
-      const csInvs = (allCsInv || []).filter(i => i && dateSet.has(i.date));
+      const csInvs = (allCsInv || []).filter(i => i && isDateInRange(i.date, from, to));
       const csSettleMap = computeCounterInvoiceSettlementMap(allCsCust || [], allCsInv || [], allCsLedg || []);
       let csNet = 0, csCost = 0, csProfit = 0, csPaid = 0, csDue = 0;
       let csStockQty = 0;
       csInvs.forEach(inv => {
         const st = getCounterInvoiceSettlement(inv, csSettleMap);
-        csNet += Number(inv.netTotal || 0);
-        csCost += Number(inv.totalCost || 0);
-        csProfit += Number(inv.profit || 0);
-        csPaid += st.effectivePaid;
-        csDue += st.effectiveDue;
+        let invItemsCost = 0;
         (inv.items || []).forEach(it => {
           const q = Math.max(0, Number(it.qty) || 0);
           const sr = Math.max(0, Number(it.saleRate) || 0);
           const pr = Math.max(0, Number(it.purchaseRate !== undefined && it.purchaseRate !== '' ? it.purchaseRate : getProductUnitCost(it)) || 0);
           const lineSale = Number(it.lineTotal ?? (q * sr)) || 0;
           const lineCost = q * pr;
+          invItemsCost += lineCost;
           const row = getSkuRow(it.productId, it.name, it.unit, it.variant);
           row.csQty += q;
           row.csSale += lineSale;
@@ -9939,6 +10274,14 @@
           row.csProfit += (lineSale - lineCost);
           csStockQty += q;
         });
+        const invNetVal = Number(inv.netTotal || 0);
+        const invCostVal = (inv.totalCost !== undefined && inv.totalCost !== '' && !isNaN(Number(inv.totalCost))) ? Number(inv.totalCost) : invItemsCost;
+        const invProfitVal = (inv.profit !== undefined && inv.profit !== '' && !isNaN(Number(inv.profit))) ? Number(inv.profit) : (invNetVal - invCostVal);
+        csNet += invNetVal;
+        csCost += invCostVal;
+        csProfit += invProfitVal;
+        csPaid += st.effectivePaid;
+        csDue += st.effectiveDue;
       });
 
       const skuRows = Object.values(skuMap).map(r => {
@@ -9958,7 +10301,7 @@
       const catStockQty = Math.round((catStockPaidQty + catStockFreeQty) * 100) / 100;
       const combStockQty = Math.round((catStockQty + csStockQty) * 100) / 100;
 
-      const expEntries = (allExpenses || []).filter(x => x && dateSet.has(x.date));
+      const expEntries = (allExpenses || []).filter(x => x && isDateInRange(x.date, from, to));
       const expTotal = expEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
 
       const combSale = Math.round(catNet + csNet);
@@ -9967,7 +10310,7 @@
       const finalNetProfit = Math.round(combGrossProfit - expTotal);
 
       arSummaryData = {
-        rangeLbl: getRangeLabel(fromStr, toStr),
+        rangeLbl: getRangeLabel(from, to),
         catCount: catOrders.length, catBooked: Math.round(catBooked), catReturn: Math.round(catReturn),
         catNet: Math.round(catNet), catCost: Math.round(catCost), catProfit: Math.round(catProfit),
         catStockPaidQty: Math.round(catStockPaidQty * 100) / 100,
@@ -10731,13 +11074,9 @@
       const action = pendingExportAction;
       closeModal('exportPromptModal');
       const meta = { areaName, bookedBy };
-      if (action === 'shop-txt') downloadShopWiseTXT(meta);
-      else if (action === 'shop-pdf') await downloadShopWisePDF(meta);
-      else if (action === 'shop-wa') shareShopWiseWhatsApp(meta);
+      if (action === 'shop-pdf') await downloadShopWisePDF(meta);
       else if (action === 'shop-print') printShopWiseReport(meta);
-      else if (action === 'sku-txt') downloadSkuTXT(meta);
       else if (action === 'sku-pdf') await downloadSkuPDF(meta);
-      else if (action === 'sku-wa') shareSkuWhatsApp(meta);
       else if (action === 'sku-print') printSkuWiseReport(meta);
     }
 
@@ -11099,6 +11438,8 @@
       const todayStr = new Date().toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' });
       const cards = selected.map(p => {
         const tp = p.oldPrice ? Number(p.oldPrice) : 0, sale = Number(p.price || 0), off = calcDiscountPercent(tp, sale);
+        const range = getProductVariantPriceRange(p);
+        const saleDisp = range.differs ? `${cur} ${formatPrice(range.minSale)} – ${formatPrice(range.maxSale)}` : `${cur} ${formatPrice(sale)}`;
         const img = safeImgUrl(p.image);
         return `
           <div class="print-cat-card">
@@ -11106,8 +11447,8 @@
             <div style="font-size:13px; font-weight:800; color:#0f172a;">${escapeHtml(p.name)}</div>
             ${p.unit ? `<div style="font-size:11px; color:#475569; margin-bottom:4px;">${escapeHtml(p.unit)}</div>` : ''}
             <div style="margin-top:auto; background:#f0fdf4; border:1px solid #86efac; border-radius:6px; padding:5px 7px;">
-              ${tp > 0 ? `<div style="font-size:11px; color:#475569;">T.P: <span style="${tp > sale ? 'text-decoration:line-through;' : ''}">${cur} ${formatPrice(tp)}</span>${off > 0 ? ` <strong style="color:#dc2626;">(${off}% OFF)</strong>` : ''}</div>` : ''}
-              <div style="font-size:14px; font-weight:900; color:#15803d;">Sale: ${cur} ${formatPrice(sale)}</div>
+              ${tp > 0 && !range.differs ? `<div style="font-size:11px; color:#475569;">T.P: <span style="${tp > sale ? 'text-decoration:line-through;' : ''}">${cur} ${formatPrice(tp)}</span>${off > 0 ? ` <strong style="color:#dc2626;">(${off}% OFF)</strong>` : ''}</div>` : ''}
+              <div style="font-size:14px; font-weight:900; color:#15803d;">Sale: ${saleDisp}</div>
             </div>
           </div>`;
       }).join('');
@@ -11120,40 +11461,112 @@
       printHtmlDocument(html, `Green-Traders-Catalogue-${getTodayDateStr()}`);
     }
 
-    function buildShopWiseText(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders), dateStr = getReportRangeLabel(), cur = settings.currency || 'Rs.';
+    function getSelectedShortSkusList() {
+      const visible = filterOrdersForRole(dayEndOrders);
+      const allSkus = buildSkuSummaryList(visible);
+      const picked = allSkus.filter(s => selectedSkuKeys.has(s.key));
+      if (!picked.length) {
+        showToast('Pehle short items select karein (checkbox tick karein)!', 2800);
+        return null;
+      }
+      return picked;
+    }
+
+    function getShortSkuFilterLabel() {
+      const afVal = document.getElementById('reportAreaFilter')?.value || 'ALL';
+      const bfSel = document.getElementById('reportBookerFilter');
+      const bfVal = bfSel ? bfSel.value : 'ALL';
+      const areaLbl = afVal !== 'ALL' ? afVal : 'All Areas';
+      const bookerLbl = (bfVal !== 'ALL' && bfSel) ? (bfSel.options[bfSel.selectedIndex]?.textContent || 'Admin') : 'All Bookers';
+      return { areaName: areaLbl, bookedBy: bookerLbl, dateStr: getReportRangeLabel() };
+    }
+
+    function printShortSkuPurchaseList() {
+      const picked = getSelectedShortSkusList();
+      if (!picked) return;
+      const meta = getShortSkuFilterLabel();
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const bizUpper = escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase());
+      let tQ = 0, tF = 0, tEstCost = 0;
+      const rows = picked.map((s, idx) => {
+        const tot = s.qty + s.freeQty;
+        tQ += s.qty; tF += s.freeQty;
+        const estCost = s.purchaseRate > 0 ? Math.round(tot * s.purchaseRate) : 0;
+        tEstCost += estCost;
+        return `<tr>
+          <td class="ctr">${idx + 1}</td>
+          <td>${escapeHtml(s.name)}${s.unit ? ` <span style="font-size:10px;color:#475569;">(${escapeHtml(s.unit)})</span>` : ''}</td>
+          <td class="ctr">${s.qty}</td>
+          <td class="ctr">${s.freeQty}</td>
+          <td class="ctr"><strong>${tot}</strong></td>
+          <td class="num">${s.purchaseRate > 0 ? cur + ' ' + formatPrice(s.purchaseRate) : '-'}</td>
+          <td class="num"><strong>${estCost > 0 ? cur + ' ' + formatPrice(estCost) : '-'}</strong></td>
+        </tr>`;
+      }).join('');
+      const html = `
+        <div class="print-summary-head">
+          <h1>${bizUpper} — SHORT ITEMS / PURCHASE LIST</h1>
+          <p>For Date: <strong>${escapeHtml(meta.dateStr)}</strong> &nbsp;|&nbsp; Area: <strong>${escapeHtml(meta.areaName)}</strong> &nbsp;|&nbsp; Booker: <strong>${escapeHtml(meta.bookedBy)}</strong></p>
+          <p style="margin-top:2px;">Short Items Selected: <strong>${picked.length} SKUs</strong> &nbsp;|&nbsp; Total Pcs Needed: <strong>${tQ + tF}</strong></p>
+        </div>
+        <table class="print-table">
+          <thead><tr><th class="ctr">#</th><th>Short Product Name</th><th class="ctr">Order Qty</th><th class="ctr">Free</th><th class="ctr">Total Needed</th><th class="num">Pur. Rate</th><th class="num">Est. Cost</th></tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr style="background:#fffbeb; font-weight:900;">
+              <td colspan="2">TOTAL SHORT ITEMS (${picked.length})</td>
+              <td class="ctr">${tQ}</td>
+              <td class="ctr">${tF}</td>
+              <td class="ctr">${tQ + tF}</td>
+              <td class="num">-</td>
+              <td class="num" style="color:#b45309;">${tEstCost > 0 ? cur + ' ' + formatPrice(tEstCost) : '-'}</td>
+            </tr>
+          </tfoot>
+        </table>`;
+      printHtmlDocument(html, `Green-Traders-Short-Items-${meta.dateStr}`);
+    }
+
+    async function downloadShortSkuPurchasePDF() {
+      const picked = getSelectedShortSkusList();
+      if (!picked) return;
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const meta = getShortSkuFilterLabel();
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
-      let txt = `${bizUpper} - SHOP-WISE SUMMARY\nFor Date: ${dateStr} | Area: ${meta.areaName} | Booked By: ${meta.bookedBy}\nTotal Shops: ${visible.length}\n========================================\n\n`, gD = 0, gN = 0;
-      visible.forEach((o, idx) => {
-        gD += Number(o.totalDiscount || 0); gN += Number(o.netTotal || 0);
-        txt += `${idx + 1}. [${getOrderInvoiceNo(o, idx + 1)}] SHOP: ${o.shopName} [${o.paymentType || 'Cash'}]`;
-        if (o.shopArea) txt += ` | Area: ${o.shopArea}`;
-        if (o.shopPhone) txt += ` | Tel: ${o.shopPhone}`;
-        if (o.bookerName) txt += ` (Booker: ${o.bookerName})`;
-        txt += `\n`;
-        (o.items || []).forEach(it => { const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0)); txt += `   - ${it.name}: ${it.qty}${it.freeQty > 0 ? ` + ${it.freeQty} Free` : ''} x ${cur} ${formatPrice(nr)}${it.lessPerUnit > 0 ? ` (Less ${it.lessPerUnit})` : ''} = ${cur} ${formatPrice(nr * it.qty)}\n`; });
-        if (o.billDiscount > 0) txt += `   Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}\n`;
-        txt += `   NET BILL: ${cur} ${formatPrice(o.netTotal)}\n----------------------------------------\n`;
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 28, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${bizUpper} - SHORT ITEMS / PURCHASE LIST`, 10, 10);
+      doc.setFontSize(9); doc.setTextColor(254, 243, 199);
+      doc.text(`Date: ${meta.dateStr}   |   Area: ${meta.areaName}   |   Booker: ${meta.bookedBy}`.slice(0, 95), 10, 17);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+      doc.text(`Selected Short SKUs: ${picked.length}`, 10, 23.5);
+      let y = 34; doc.setFillColor(254, 243, 199); doc.rect(10, y, 190, 8, 'F'); doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.8);
+      doc.text('#', 12, y + 5.5); doc.text('Short Product Name', 20, y + 5.5); doc.text('Qty', 112, y + 5.5); doc.text('Free', 127, y + 5.5); doc.text('Needed', 143, y + 5.5); doc.text('Pur. Rate', 170, y + 5.5, { align: 'right' }); doc.text('Est. Cost', 197, y + 5.5, { align: 'right' });
+      y += 11; let tQ = 0, tF = 0, tEstCost = 0;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+      picked.forEach((s, idx) => {
+        if (y > 274) { doc.addPage(); y = 18; }
+        const tot = s.qty + s.freeQty;
+        const estCost = s.purchaseRate > 0 ? Math.round(tot * s.purchaseRate) : 0;
+        tQ += s.qty; tF += s.freeQty; tEstCost += estCost;
+        doc.setTextColor(15, 23, 42);
+        doc.text(String(idx + 1), 12, y);
+        doc.text(`${s.name}${s.unit ? ' (' + s.unit + ')' : ''}`.slice(0, 44), 20, y);
+        doc.text(String(s.qty), 112, y);
+        doc.text(String(s.freeQty), 127, y);
+        doc.setFont('helvetica', 'bold'); doc.text(String(tot), 143, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(s.purchaseRate > 0 ? formatPrice(s.purchaseRate) : '-', 170, y, { align: 'right' });
+        doc.text(estCost > 0 ? `${cur} ${formatPrice(estCost)}` : '-', 197, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 7;
       });
-      txt += `\nTOTAL DISCOUNT GIVEN: ${cur} ${formatPrice(gD)}\nGRAND TOTAL SALE: ${cur} ${formatPrice(gN)}\n`;
-      return { txt, dateStr };
+      if (y > 266) { doc.addPage(); y = 20; }
+      doc.setFillColor(r, g, b); doc.roundedRect(10, y + 2, 190, 12, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+      doc.text(`Short SKUs: ${picked.length}   |   Total Needed: ${tQ + tF} Pcs`, 14, y + 9.5);
+      doc.text(tEstCost > 0 ? `EST. PURCHASE: ${cur} ${formatPrice(tEstCost)}` : `READY TO PURCHASE`, 196, y + 9.5, { align: 'right' });
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Short-Items-${meta.dateStr}.pdf`);
+      showToast('Short Items Purchase PDF saved!');
     }
-
-    function buildSkuWiseText(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders), dateStr = getReportRangeLabel(), cur = settings.currency || 'Rs.', skus = buildSkuSummaryList(visible);
-      const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
-      let tQ = 0, tF = 0, tN = 0, tD = 0; visible.forEach(o => { tN += Number(o.netTotal || 0); tD += Number(o.totalDiscount || 0); });
-      let txt = `${bizUpper} SKU SUMMARY\nFor Date: ${dateStr} | Area: ${meta.areaName} | Booked By: ${meta.bookedBy}\nTotal Shops: ${visible.length} | Total SKUs: ${skus.length}\n========================================\n\n`;
-      skus.forEach((s, idx) => { tQ += s.qty; tF += s.freeQty; txt += `${idx + 1}. ${s.name}\n   Order: ${s.qty} | Free: ${s.freeQty} | TOTAL DISPATCH: ${s.qty + s.freeQty} | Net: ${cur} ${formatPrice(s.net)}\n`; });
-      txt += `========================================\nTOTAL PIECES: ${tQ} (+ ${tF} Free = ${tQ + tF})\nTOTAL DISCOUNT: ${cur} ${formatPrice(tD)}\nGRAND NET SALE: ${cur} ${formatPrice(tN)}\n`;
-      return { txt, dateStr };
-    }
-
-    function downloadTextFile(txt, fn) { triggerBlobDownload(new Blob([txt], { type: 'text/plain;charset=utf-8' }), fn); showToast('Text file saved!'); }
-    function downloadShopWiseTXT(meta) { const v = filterOrdersForRole(dayEndOrders); if (!v.length) { showToast('No orders.'); return; } const r = buildShopWiseText(meta); downloadTextFile(r.txt, `Green-Traders-ShopWise-${r.dateStr}.txt`); }
-    function shareShopWiseWhatsApp(meta) { const v = filterOrdersForRole(dayEndOrders); if (!v.length) { showToast('No orders.'); return; } window.open(`https://wa.me/?text=${encodeURIComponent(buildShopWiseText(meta).txt)}`, '_blank'); }
-    function downloadSkuTXT(meta) { const v = filterOrdersForRole(dayEndOrders); if (!v.length) { showToast('No orders.'); return; } const r = buildSkuWiseText(meta); downloadTextFile(r.txt, `Green-Traders-SKU-Summary-${r.dateStr}.txt`); }
-    function shareSkuWhatsApp(meta) { const v = filterOrdersForRole(dayEndOrders); if (!v.length) { showToast('No orders.'); return; } window.open(`https://wa.me/?text=${encodeURIComponent(buildSkuWiseText(meta).txt)}`, '_blank'); }
 
     async function downloadShopWisePDF(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
       const visible = filterOrdersForRole(dayEndOrders);
@@ -11471,18 +11884,22 @@
       const bEl = document.getElementById('viewBadge'); if (p.badge) { bEl.textContent = p.badge; bEl.style.display = 'inline-block'; } else bEl.style.display = 'none';
       document.getElementById('viewMeta').textContent = [p.category, p.unit].filter(Boolean).join(' • ');
       document.getElementById('viewTitle').textContent = p.name;
-      const tpVal = p.oldPrice ? Number(p.oldPrice) : 0, saleVal = Number(p.price), offPct = calcDiscountPercent(tpVal, saleVal);
+      const vp = getProductVariantPricing(p, currentViewerVariant);
+      const tpVal = vp.tp > 0 ? Number(vp.tp) : 0, saleVal = Number(vp.price || 0), offPct = calcDiscountPercent(tpVal, saleVal);
       document.getElementById('viewPriceCard').innerHTML = `${tpVal > 0 ? `<div class="viewer-tp"><span>T.P: <span class="${tpVal > saleVal ? 'card-tp-strike' : ''}">${cur} ${formatPrice(tpVal)}</span></span>${offPct > 0 ? `<span class="card-off-pill" style="font-size:0.85rem;padding:3px 8px;">${offPct}% OFF</span>` : ''}</div>` : ''}<div class="viewer-sale">Sale Price: ${cur} ${formatPrice(saleVal)}</div>`;
 
       const varStrip = document.getElementById('viewerVariantStrip');
       if (varStrip) {
         if (vars.length) {
+          const range = getProductVariantPriceRange(p);
           varStrip.style.display = 'flex';
           varStrip.innerHTML = `<span style="width:100%;font-size:0.68rem;font-weight:800;color:#6b21a8;">🎨 Shade / Variant Chunein:</span>` + vars.map((v, vIdx) => {
             const k = getCartItemKey(p.id, v);
             const vq = cartItems[k] ? (Number(cartItems[k].qty) || 0) : 0;
+            const vPricing = getProductVariantPricing(p, v);
+            const vTag = range.differs ? ` (${cur} ${formatPrice(vPricing.price)})` : '';
             const isAct = currentViewerVariant === v;
-            return `<button type="button" class="viewer-var-pill${isAct ? ' active' : ''}${vq > 0 ? ' has-qty' : ''}" onclick="selectViewerVariantIdx(${vIdx})">${escapeHtml(v)}${vq > 0 ? ` (${vq})` : ''}</button>`;
+            return `<button type="button" class="viewer-var-pill${isAct ? ' active' : ''}${vq > 0 ? ' has-qty' : ''}" onclick="selectViewerVariantIdx(${vIdx})">${escapeHtml(v)}${vTag}${vq > 0 ? ` [${vq}]` : ''}</button>`;
           }).join('');
         } else {
           varStrip.style.display = 'none';
@@ -11540,10 +11957,16 @@
     function shareSingleProductWhatsApp() {
       const p = currentFilteredList[currentViewIndex]; if (!p) return; const cur = settings.currency || 'Rs.';
       const vars = normalizeVariantsList(p.variants);
-      let msg = `*${settings.bizName}*\n📦 *${p.name}*\n`; if (p.unit) msg += `Pack: ${p.unit}\n`;
-      if (vars.length) msg += `🎨 Variants: ${vars.join(', ')}\n`;
-      if (p.oldPrice && Number(p.oldPrice) > Number(p.price)) msg += `T.P: ~${cur} ${formatPrice(p.oldPrice)}~\n`;
-      msg += `🔥 *Sale Price: ${cur} ${formatPrice(p.price)}*\n\n📞 Order WhatsApp: ${settings.phone}`;
+      const vp = getProductVariantPricing(p, currentViewerVariant);
+      let msg = `*${settings.bizName}*\n📦 *${p.name}*${currentViewerVariant ? ` (${currentViewerVariant})` : ''}\n`; if (p.unit) msg += `Pack: ${p.unit}\n`;
+      if (vars.length) {
+        const range = getProductVariantPriceRange(p);
+        msg += range.differs
+          ? `🎨 Variants:\n` + vars.map(v => `• ${v}: ${cur} ${formatPrice(getProductVariantPricing(p, v).price)}`).join('\n') + `\n`
+          : `🎨 Variants: ${vars.join(', ')}\n`;
+      }
+      if (vp.tp > 0 && Number(vp.tp) > Number(vp.price)) msg += `T.P: ~${cur} ${formatPrice(vp.tp)}~\n`;
+      msg += `🔥 *Sale Price: ${cur} ${formatPrice(vp.price)}*\n\n📞 Order WhatsApp: ${settings.phone}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -11589,29 +12012,29 @@
 
     function updateProdProfitHint() {
       const hint = document.getElementById('prodProfitHint');
-      if (!hint) return;
-      const sale = parseFloat(document.getElementById('prodSalePrice')?.value);
-      const pur = parseFloat(document.getElementById('prodPurchasePrice')?.value);
-      const cur = escapeHtml(settings.currency || 'Rs.');
-      if (isNaN(pur) || pur <= 0) {
-        hint.style.background = '#f1f5f9'; hint.style.borderColor = '#cbd5e1'; hint.style.color = '#475569';
-        hint.textContent = '💡 Purchase Rate daalein profit dekhne ke liye';
-        return;
+      if (hint) {
+        const sale = parseFloat(document.getElementById('prodSalePrice')?.value);
+        const pur = parseFloat(document.getElementById('prodPurchasePrice')?.value);
+        const cur = escapeHtml(settings.currency || 'Rs.');
+        if (isNaN(pur) || pur <= 0) {
+          hint.style.background = '#f1f5f9'; hint.style.borderColor = '#cbd5e1'; hint.style.color = '#475569';
+          hint.textContent = '💡 Purchase Rate daalein profit dekhne ke liye';
+        } else if (isNaN(sale) || sale <= 0) {
+          hint.style.background = '#fef9c3'; hint.style.borderColor = '#facc15'; hint.style.color = '#854d0e';
+          hint.textContent = 'Sale Price likhein margin nikalne ke liye';
+        } else {
+          const diff = Math.round((sale - pur) * 100) / 100;
+          const pct = Math.round((diff / sale) * 1000) / 10;
+          if (diff >= 0) {
+            hint.style.background = '#dcfce7'; hint.style.borderColor = '#86efac'; hint.style.color = '#15803d';
+            hint.textContent = `💰 Profit: ${cur} ${formatPrice(diff)} / unit (${pct}%)`;
+          } else {
+            hint.style.background = '#fee2e2'; hint.style.borderColor = '#fca5a5'; hint.style.color = '#dc2626';
+            hint.textContent = `⚠️ Loss: -${cur} ${formatPrice(Math.abs(diff))} / unit`;
+          }
+        }
       }
-      if (isNaN(sale) || sale <= 0) {
-        hint.style.background = '#fef9c3'; hint.style.borderColor = '#facc15'; hint.style.color = '#854d0e';
-        hint.textContent = 'Sale Price likhein margin nikalne ke liye';
-        return;
-      }
-      const diff = Math.round((sale - pur) * 100) / 100;
-      const pct = Math.round((diff / sale) * 1000) / 10;
-      if (diff >= 0) {
-        hint.style.background = '#dcfce7'; hint.style.borderColor = '#86efac'; hint.style.color = '#15803d';
-        hint.textContent = `💰 Profit: ${cur} ${formatPrice(diff)} / unit (${pct}%)`;
-      } else {
-        hint.style.background = '#fee2e2'; hint.style.borderColor = '#fca5a5'; hint.style.color = '#dc2626';
-        hint.textContent = `⚠️ Loss: -${cur} ${formatPrice(Math.abs(diff))} / unit`;
-      }
+      syncProdVariantPlaceholdersAndMargins();
     }
 
     function onTpOrDiscountInput() {
@@ -11635,6 +12058,75 @@
     }
 
     let tempProductVariants = [];
+    let tempProductVariantPrices = {};
+
+    function getMainModalRates() {
+      const tpRaw = document.getElementById('prodTpPrice')?.value ?? '';
+      const saleRaw = document.getElementById('prodSalePrice')?.value ?? '';
+      const purRaw = document.getElementById('prodPurchasePrice')?.value ?? '';
+      return { tpRaw, saleRaw, purRaw };
+    }
+
+    function computeVariantMarginMeta(vName) {
+      const { saleRaw, purRaw } = getMainModalRates();
+      const vp = tempProductVariantPrices[vName] || {};
+      const hasCustom = vp.oldPrice !== undefined || vp.price !== undefined || vp.purchasePrice !== undefined;
+      const effSale = (vp.price !== undefined && vp.price !== '') ? Number(vp.price) : (saleRaw !== '' ? Number(saleRaw) : NaN);
+      const effPur = (vp.purchasePrice !== undefined && vp.purchasePrice !== '') ? Number(vp.purchasePrice) : (purRaw !== '' ? Number(purRaw) : NaN);
+      if (!hasCustom) return { text: 'Same Rate', isLoss: false, isNeutral: true };
+      if (!isNaN(effSale) && !isNaN(effPur) && effPur > 0) {
+        const diff = Math.round((effSale - effPur) * 100) / 100;
+        const cur = settings.currency || 'Rs.';
+        return diff < 0
+          ? { text: `Loss -${cur} ${formatPrice(Math.abs(diff))}`, isLoss: true, isNeutral: false }
+          : { text: `Profit ${cur} ${formatPrice(diff)}`, isLoss: false, isNeutral: false };
+      }
+      return { text: 'Custom Rate', isLoss: false, isNeutral: false };
+    }
+
+    function syncProdVariantPlaceholdersAndMargins() {
+      const { tpRaw, saleRaw, purRaw } = getMainModalRates();
+      tempProductVariants.forEach((v, i) => {
+        const card = document.getElementById(`prodVarCard_${i}`);
+        if (!card) return;
+        const tpInp = card.querySelector('[data-vfield="oldPrice"]');
+        const saleInp = card.querySelector('[data-vfield="price"]');
+        const purInp = card.querySelector('[data-vfield="purchasePrice"]');
+        if (tpInp) tpInp.placeholder = tpRaw || 'Same';
+        if (saleInp) saleInp.placeholder = saleRaw || 'Same';
+        if (purInp) purInp.placeholder = purRaw || 'Same';
+        const badge = document.getElementById(`prodVarMargin_${i}`);
+        if (badge) {
+          const m = computeVariantMarginMeta(v);
+          badge.textContent = m.text;
+          badge.className = 'prod-var-margin' + (m.isLoss ? ' loss' : '');
+          badge.style.background = m.isNeutral ? '#f1f5f9' : (m.isLoss ? '#fee2e2' : '#dcfce7');
+          badge.style.color = m.isNeutral ? '#475569' : (m.isLoss ? '#dc2626' : '#15803d');
+        }
+      });
+    }
+
+    function updateTempVariantPrice(idx, field, rawVal) {
+      const vName = tempProductVariants[idx];
+      if (!vName) return;
+      if (!tempProductVariantPrices[vName]) tempProductVariantPrices[vName] = {};
+      const clean = String(rawVal ?? '').trim();
+      if (clean === '' || isNaN(Number(clean)) || Number(clean) < 0) {
+        delete tempProductVariantPrices[vName][field];
+        if (!Object.keys(tempProductVariantPrices[vName]).length) delete tempProductVariantPrices[vName];
+      } else {
+        tempProductVariantPrices[vName][field] = Number(clean);
+      }
+      const badge = document.getElementById(`prodVarMargin_${idx}`);
+      if (badge) {
+        const m = computeVariantMarginMeta(vName);
+        badge.textContent = m.text;
+        badge.className = 'prod-var-margin' + (m.isLoss ? ' loss' : '');
+        badge.style.background = m.isNeutral ? '#f1f5f9' : (m.isLoss ? '#fee2e2' : '#dcfce7');
+        badge.style.color = m.isNeutral ? '#475569' : (m.isLoss ? '#dc2626' : '#15803d');
+      }
+    }
+
     function renderProdFormVariants() {
       const box = document.getElementById('prodVariantsChips');
       if (!box) return;
@@ -11642,9 +12134,30 @@
         box.innerHTML = '<span style="font-size:0.72rem; color:#64748b;">Abhi koi variant nahi — single product ke liye khali chhor dein.</span>';
         return;
       }
-      box.innerHTML = tempProductVariants.map((v, i) => `
-        <span class="prod-var-chip">${escapeHtml(v)}<button type="button" onclick="removeProdFormVariant(${i})" title="Remove">&times;</button></span>
-      `).join('');
+      const { tpRaw, saleRaw, purRaw } = getMainModalRates();
+      box.innerHTML = tempProductVariants.map((v, i) => {
+        const vp = tempProductVariantPrices[v] || {};
+        const tpV = vp.oldPrice !== undefined ? vp.oldPrice : '';
+        const saleV = vp.price !== undefined ? vp.price : '';
+        const purV = vp.purchasePrice !== undefined ? vp.purchasePrice : '';
+        const m = computeVariantMarginMeta(v);
+        const mBg = m.isNeutral ? '#f1f5f9' : (m.isLoss ? '#fee2e2' : '#dcfce7');
+        const mCol = m.isNeutral ? '#475569' : (m.isLoss ? '#dc2626' : '#15803d');
+        return `<div class="prod-var-card" id="prodVarCard_${i}">
+          <div class="prod-var-card-head">
+            <span class="prod-var-name" title="${escapeHtml(v)}">🎨 ${escapeHtml(v)}</span>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+              <span id="prodVarMargin_${i}" class="prod-var-margin${m.isLoss ? ' loss' : ''}" style="background:${mBg};color:${mCol};">${escapeHtml(m.text)}</span>
+              <button type="button" class="prod-var-del" onclick="removeProdFormVariant(${i})" title="Remove">&times;</button>
+            </div>
+          </div>
+          <div class="prod-var-rate-grid">
+            <div class="prod-var-rate-field"><label>T.P.</label><input type="number" step="any" min="0" data-vfield="oldPrice" value="${escapeHtml(String(tpV))}" placeholder="${escapeHtml(tpRaw || 'Same')}" oninput="updateTempVariantPrice(${i},'oldPrice',this.value)" /></div>
+            <div class="prod-var-rate-field"><label>Sale</label><input type="number" step="any" min="0" data-vfield="price" value="${escapeHtml(String(saleV))}" placeholder="${escapeHtml(saleRaw || 'Same')}" oninput="updateTempVariantPrice(${i},'price',this.value)" /></div>
+            <div class="prod-var-rate-field"><label>Purchase</label><input type="number" step="any" min="0" data-vfield="purchasePrice" value="${escapeHtml(String(purV))}" placeholder="${escapeHtml(purRaw || 'Same')}" oninput="updateTempVariantPrice(${i},'purchasePrice',this.value)" /></div>
+          </div>
+        </div>`;
+      }).join('');
     }
     function addProdFormVariant() {
       const inp = document.getElementById('prodVariantInput');
@@ -11652,12 +12165,15 @@
       const incoming = normalizeVariantsList(inp.value);
       if (incoming.length) {
         tempProductVariants = normalizeVariantsList([...tempProductVariants, ...incoming]);
+        tempProductVariantPrices = normalizeVariantPricesMap(tempProductVariantPrices, tempProductVariants);
       }
       inp.value = '';
       renderProdFormVariants();
     }
     function removeProdFormVariant(idx) {
+      const removed = tempProductVariants[idx];
       tempProductVariants.splice(idx, 1);
+      if (removed && tempProductVariantPrices[removed]) delete tempProductVariantPrices[removed];
       renderProdFormVariants();
     }
 
@@ -11705,11 +12221,13 @@
         document.getElementById('prodDiscountPct').value = (p.oldPrice && Number(p.oldPrice) > Number(p.price)) ? Number((((Number(p.oldPrice) - Number(p.price)) / Number(p.oldPrice)) * 100).toFixed(1)) : '';
         document.getElementById('prodUnit').value = p.unit || ''; document.getElementById('prodCategory').value = p.category || ''; document.getElementById('prodBadge').value = p.badge || '';
         tempProductVariants = normalizeVariantsList(p.variants);
+        tempProductVariantPrices = normalizeVariantPricesMap(p.variantPrices, tempProductVariants);
         if (p.image) { tempProductImage = p.image; document.getElementById('prodImgPreviewBox').innerHTML = `<img src="${p.image}" />`; }
       } else {
         document.getElementById('productModalTitle').textContent = 'Add New Product';
         document.getElementById('prodPurchasePrice').value = '';
         tempProductVariants = [];
+        tempProductVariantPrices = {};
       }
       renderProdFormVariants();
       updateProdProfitHint();
@@ -11723,6 +12241,7 @@
       if (pendingVarText.trim()) {
         tempProductVariants = normalizeVariantsList([...tempProductVariants, ...normalizeVariantsList(pendingVarText)]);
       }
+      const cleanVariantPrices = normalizeVariantPricesMap(tempProductVariantPrices, tempProductVariants);
       const id = document.getElementById('prodId').value || makeUniqueRecordId('p');
       const existing = products.find(x => x.id === id), tpVal = document.getElementById('prodTpPrice').value ? parseFloat(document.getElementById('prodTpPrice').value) : '', saleVal = parseFloat(document.getElementById('prodSalePrice').value);
       const purRaw = document.getElementById('prodPurchasePrice').value;
@@ -11732,7 +12251,7 @@
       const existingTabs = tabInputs.length
         ? [...new Set(tabInputs.filter(el => el.checked).map(el => el.value).filter(Boolean))]
         : ((existing && Array.isArray(existing.tabIds)) ? [...new Set(existing.tabIds.filter(Boolean))] : []);
-      const item = applyAuditMetadata({ id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, tabIds: existingTabs, variants: [...tempProductVariants], sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), pendingSync: Boolean(getCloudUrl()) }, existing);
+      const item = applyAuditMetadata({ id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, tabIds: existingTabs, variants: [...tempProductVariants], variantPrices: cleanVariantPrices, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), pendingSync: Boolean(getCloudUrl()) }, existing);
       clearDeletedProductTombstone(id);
       await dbPut('products', item); const idx = products.findIndex(x => x.id === id);
       if (idx >= 0) products[idx] = item; else products.push(item);
@@ -11742,11 +12261,12 @@
         let cartTouched = false;
         Object.values(cartItems).forEach(ci => {
           if (ci && ci.productId === item.id) {
+            const vp = getProductVariantPricing(item, ci.variant || '');
             ci.baseName = item.name;
             ci.name = ci.variant ? `${item.name} (${ci.variant})` : item.name;
             ci.unit = item.unit || '';
-            ci.basePrice = Number(item.price);
-            if (purchasePrice !== '') ci.purchasePrice = purchasePrice;
+            ci.basePrice = Number(vp.price);
+            if (vp.purchasePrice !== '') ci.purchasePrice = vp.purchasePrice;
             cartTouched = true;
           }
         });
@@ -11756,9 +12276,10 @@
         let csUpdated = false;
         csBillLines.forEach(line => {
           if (line.productId === item.id) {
+            const vp = getProductVariantPricing(item, line.variant || '');
             line.name = line.variant ? `${item.name} (${line.variant})` : item.name;
             line.unit = item.unit || '';
-            if (purchasePrice !== '') line.purchaseRate = purchasePrice;
+            if (vp.purchasePrice !== '') line.purchaseRate = vp.purchasePrice;
             csUpdated = true;
           }
         });
@@ -12026,10 +12547,12 @@
             for (const rawP of data.products) {
               if (!rawP || !rawP.id || !String(rawP.name || '').trim()) continue;
               if (delProdIds.has(rawP.id)) continue;
+              const normVars = normalizeVariantsList(rawP.variants);
               const incProd = {
                 ...rawP,
                 tabIds: Array.isArray(rawP.tabIds) ? [...new Set(rawP.tabIds.filter(Boolean))] : [],
-                variants: normalizeVariantsList(rawP.variants),
+                variants: normVars,
+                variantPrices: normalizeVariantPricesMap(rawP.variantPrices, normVars),
                 pendingSync: hasCloud
               };
               const inTs = Math.max(Number(incProd.cloudUpdatedAt || 0), getRecordMergeTs(incProd));
@@ -12232,17 +12755,19 @@
         doc.setFillColor(softR, softG, softB); doc.setDrawColor(r, g, b); doc.setLineWidth(0.55); doc.roundedRect(x + boxPad, boxY, boxW, cfg.priceBoxH, 2.2, 2.2, 'FD');
 
         const tpVal = p.oldPrice ? Number(p.oldPrice) : 0, saleVal = Number(p.price), offPct = calcDiscountPercent(tpVal, saleVal);
-        if (tpVal > 0) {
+        const vRange = getProductVariantPriceRange(p);
+        const saleStr = vRange.differs ? `Sale: ${cur} ${formatPrice(vRange.minSale)} - ${formatPrice(vRange.maxSale)}` : `Sale: ${cur} ${formatPrice(saleVal)}`;
+        if (tpVal > 0 && !vRange.differs) {
           const tpY = boxY + (compactP1 ? 6.8 : (perPage <= 4 ? 8 : 5.8)); doc.setFont('helvetica', 'bold'); doc.setFontSize(cfg.tpSize); doc.setTextColor(51, 65, 85);
           const tpL = 'T.P: ', tpP = `${cur} ${formatPrice(tpVal)}`; doc.text(tpL, x + boxPad + 3, tpY); const lblW = doc.getTextWidth(tpL); doc.text(tpP, x + boxPad + 3 + lblW, tpY);
           if (tpVal > saleVal) {
             const numW = doc.getTextWidth(tpP); doc.setDrawColor(220, 38, 38); doc.setLineWidth(0.5); doc.line(x + boxPad + 3 + lblW, tpY - 1.3, x + boxPad + 3 + lblW + numW, tpY - 1.3);
             if (offPct > 0) { const ot = `${offPct}% OFF`; doc.setFontSize(perPage <= 4 ? 9 : 7); const ow = doc.getTextWidth(ot) + 4.5, oh = perPage <= 4 ? 5.5 : 4.5; doc.setFillColor(220, 38, 38); doc.roundedRect(x + boxPad + boxW - ow - 2.5, boxY + 2, ow, oh, 1.3, 1.3, 'F'); doc.setTextColor(255, 255, 255); doc.text(ot, x + boxPad + boxW - ow / 2 - 2.5, boxY + (perPage <= 4 ? 5.8 : 5.2), { align: 'center' }); }
           }
-          const saleY = boxY + (compactP1 ? 16.5 : (perPage <= 4 ? 19.2 : perPage === 6 ? 14 : 11.4)); let sf = cfg.saleSize; const saleStr = `Sale: ${cur} ${formatPrice(saleVal)}`; doc.setFont('helvetica', 'bold'); doc.setFontSize(sf);
+          const saleY = boxY + (compactP1 ? 16.5 : (perPage <= 4 ? 19.2 : perPage === 6 ? 14 : 11.4)); let sf = cfg.saleSize; doc.setFont('helvetica', 'bold'); doc.setFontSize(sf);
           while (doc.getTextWidth(saleStr) > boxW - 5 && sf > 10) { sf -= 0.8; doc.setFontSize(sf); } doc.setTextColor(r, g, b); doc.text(saleStr, x + boxPad + 3, saleY);
         } else {
-          let sf = cfg.saleSize + 1.5; const saleStr = `Sale: ${cur} ${formatPrice(saleVal)}`; doc.setFont('helvetica', 'bold'); doc.setFontSize(sf);
+          let sf = cfg.saleSize + 1.5; doc.setFont('helvetica', 'bold'); doc.setFontSize(sf);
           while (doc.getTextWidth(saleStr) > boxW - 5 && sf > 10) { sf -= 0.8; doc.setFontSize(sf); } doc.setTextColor(r, g, b); doc.text(saleStr, x + boxPad + 3, boxY + cfg.priceBoxH / 2 + 2.5);
         }
       }
