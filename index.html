@@ -324,9 +324,9 @@
     .ops-list-box { max-height:290px; overflow-y:auto; display:flex; flex-direction:column; gap:7px; }
     .ops-card { border:1px solid #cbd5e1; border-radius:10px; padding:9px 10px; background:#fff; }
     .ops-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px; }
-    .ops-actions-row { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:4px; }
-    .cs-subtabs { display:grid; grid-template-columns:repeat(2,1fr); gap:5px; background:#e2e8f0; padding:4px; border-radius:10px; }
-    .cs-subtab { border:none; background:transparent; padding:8px 4px; border-radius:7px; font-size:0.78rem; font-weight:800; cursor:pointer; color:#334155; }
+    .ops-actions-row { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:4px; }
+    .cs-subtabs { display:grid; grid-template-columns:0.88fr 1.25fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:10px; }
+    .cs-subtab { display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border:none; background:transparent; padding:7px 5px; border-radius:7px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; min-height:34px; }
     .cs-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,0.12); }
     .cs-kpi-compact { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
     .cs-kpi-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:4px 6px; text-align:center; min-width:0; }
@@ -337,6 +337,15 @@
     .cs-cash-compact-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:5px; }
     .cs-cash-compact-row2 { display:grid; grid-template-columns:0.85fr 1.25fr auto; gap:5px; align-items:center; }
     .cs-cash-compact input, .cs-cash-compact select { padding:5px 7px; font-size:0.76rem; border-radius:6px; min-height:30px; }
+    .cs-action-menu-wrap { position:relative; }
+    .cs-menu-bar { display:flex; align-items:center; justify-content:space-between; gap:6px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:5px 8px; }
+    .cs-menu-sel-lbl { display:flex; align-items:center; gap:5px; font-size:0.74rem; font-weight:800; color:#04153d; cursor:pointer; user-select:none; margin:0; }
+    .cs-menu-sel-lbl input { width:15px; height:15px; accent-color:#04153d; cursor:pointer; }
+    .cs-menu-dropdown { position:absolute; right:0; top:calc(100% + 4px); min-width:225px; background:#fff; border:1.5px solid #cbd5e1; border-radius:10px; box-shadow:0 10px 25px rgba(15,23,42,0.18); padding:4px; z-index:40; display:none; flex-direction:column; gap:2px; }
+    .cs-menu-dropdown.open { display:flex; }
+    .cs-menu-item { width:100%; border:none; background:#fff; color:#0f172a; padding:8px 10px; border-radius:7px; font-size:0.78rem; font-weight:700; text-align:left; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .cs-menu-item:hover, .cs-menu-item:active { background:#f1f5f9; color:var(--primary); }
+    .cs-menu-divider { height:1px; background:#e2e8f0; margin:2px 4px; }
     .cs-view-pills { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:8px; }
     .cs-view-pill { border:none; background:transparent; padding:5px 4px; border-radius:6px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; }
     .cs-view-pill.active { background:#fff; color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
@@ -878,18 +887,17 @@
     </div>
   </div>
 
-  <!-- PDF Share Modal (Guaranteed 1-Tap Native PDF Share / WhatsApp / Email) -->
+  <!-- PDF Share Modal (Native Share / Email / Download) -->
   <div class="modal-backdrop" id="pdfShareModal">
     <div class="modal" style="max-width:400px;">
-      <div class="modal-header"><h2 id="pdfShareTitle">📤 Share Invoice PDF</h2><button class="close-btn" onclick="closeModal('pdfShareModal')">&times;</button></div>
+      <div class="modal-header"><h2 id="pdfShareTitle">📄 Invoice PDF Ready</h2><button class="close-btn" onclick="closeModal('pdfShareModal')">&times;</button></div>
       <div class="modal-body">
-        <p style="font-size:0.84rem; color:#334155; font-weight:600;" id="pdfShareSub">PDF tayyar hai! WhatsApp ya Email par bhejne ke liye neeche button dabayein:</p>
-        <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" id="btnNativePdfShareNow" onclick="triggerPendingPdfNativeShare()">📤 Share PDF (WhatsApp / Email / Apps)</button>
+        <p style="font-size:0.84rem; color:#334155; font-weight:600;" id="pdfShareSub">PDF tayyar hai! Share ya Download karne ke liye neeche button dabayein:</p>
+        <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" id="btnNativePdfShareNow" onclick="triggerPendingPdfNativeShare()">📤 Share PDF File</button>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-whatsapp" style="flex:1;" onclick="triggerPendingPdfDownloadAndWA()">📲 WhatsApp</button>
           <button type="button" class="btn btn-secondary" style="flex:1;" onclick="triggerPendingPdfDownloadAndEmail()">📧 Email</button>
+          <button type="button" class="btn btn-gold" style="flex:1;" onclick="triggerPendingPdfDownloadOnly()">⬇️ Download PDF</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="triggerPendingPdfDownloadOnly()">⬇️ Download PDF File</button>
       </div>
     </div>
   </div>
@@ -924,7 +932,6 @@
         </div>
         <div class="viewer-nav">
           <button class="btn btn-secondary" onclick="stepViewer(-1)">◀ Prev</button>
-          <button class="btn btn-whatsapp" onclick="shareSingleProductWhatsApp()">📲 Share</button>
           <button class="btn btn-secondary" onclick="stepViewer(1)">Next ▶</button>
         </div>
       </div>
@@ -1038,7 +1045,6 @@
             <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('shop-txt')">📄 .TXT</button>
             <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('shop-pdf')">📕 PDF</button>
             <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openExportPrompt('shop-print')">🖨️ Print List</button>
-            <button class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="openExportPrompt('shop-wa')">📲 WhatsApp</button>
           </div>
           <div id="orderSelectBar" class="order-select-bar">
             <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
@@ -1061,7 +1067,6 @@
             <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openExportPrompt('sku-txt')">📄 .TXT</button>
             <button class="btn btn-danger btn-sm" style="flex:1; background:#dc2626; color:#fff;" onclick="openExportPrompt('sku-pdf')">📕 PDF</button>
             <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openExportPrompt('sku-print')">🖨️ Print SKU</button>
-            <button class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="openExportPrompt('sku-wa')">📲 WhatsApp</button>
           </div>
           <div id="skuSummaryTableWrap" style="max-height:260px; overflow-y:auto;"></div>
         </div>
@@ -1278,7 +1283,6 @@
           <div class="ops-actions-row">
             <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportHisabPDF()">📕 Save PDF</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="printHisabReport()">🖨️ Print</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareHisabWhatsApp()">📲 WhatsApp</button>
           </div>
         </div>
 
@@ -1298,7 +1302,6 @@
           <div class="ops-actions-row">
             <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportPendingPDF()">📕 Save PDF</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="printPendingReport()">🖨️ Print</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="sharePendingWhatsApp()">📲 WhatsApp</button>
           </div>
         </div>
       </div>
@@ -1415,7 +1418,6 @@
         <div class="ops-actions-row">
           <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportExpensesPDF()">📕 Save PDF</button>
           <button type="button" class="btn btn-gold btn-sm" onclick="printExpensesSummary()">🖨️ Print</button>
-          <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareExpensesWhatsApp()">📲 WhatsApp</button>
         </div>
         <div id="expensesListWrap" class="ops-list-box"></div>
       </div>
@@ -1615,7 +1617,7 @@
         </div>
         <div class="cs-subtabs">
           <button type="button" class="cs-subtab active" id="csTabBtnBill" onclick="switchCounterSaleTab('bill')">🧾 New Bill</button>
-          <button type="button" class="cs-subtab" id="csTabBtnCustomers" onclick="switchCounterSaleTab('customers')">👥 Customers &amp; Invoices (<span id="csCustCountTabLbl">0</span> / <span id="csInvCountTabLbl">0</span>)</button>
+          <button type="button" class="cs-subtab" id="csTabBtnCustomers" onclick="switchCounterSaleTab('customers')">👥 Customers &amp; Bills (<span id="csCustCountTabLbl">0</span>/<span id="csInvCountTabLbl">0</span>)</button>
         </div>
 
         <!-- Sub-Tab 1: New / Edit Counter Bill -->
@@ -1675,11 +1677,10 @@
             <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Due / Baqi</span><strong id="csSumDue" style="color:#b45309;">Rs. 0</strong></div>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
-            <button type="button" class="btn btn-primary" onclick="saveCounterInvoice('save')">💾 Save Counter Bill</button>
+          <div style="display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:6px;">
+            <button type="button" class="btn btn-primary" onclick="saveCounterInvoice('save')">💾 Save Bill</button>
             <button type="button" class="btn btn-danger" style="background:#dc2626; color:#fff;" onclick="saveCounterInvoice('pdf')">📕 Save &amp; PDF</button>
             <button type="button" class="btn btn-gold" onclick="saveCounterInvoice('print')">🖨️ Save &amp; Print</button>
-            <button type="button" class="btn btn-whatsapp" onclick="saveCounterInvoice('wa')">📲 Save &amp; WhatsApp</button>
           </div>
         </div>
 
@@ -1711,11 +1712,25 @@
               <button type="button" class="cs-view-pill" id="csOverviewBtnInv" onclick="switchCounterOverviewMode('invoices')">🧾 Invoices (<span id="csOverviewInvCnt">0</span>)</button>
             </div>
 
-            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:5px;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="printAllCounterInvoices('list')">🖨️ Print All Invoices</button>
-              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportAllCounterInvoicesPDF('list')">📕 All Invoices PDF</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="printCounterInvoicesList()">📋 Print Summary List</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="exportCounterInvoicesListPDF()">📑 Summary PDF</button>
+            <div class="cs-action-menu-wrap" id="csListMenuWrap">
+              <div class="cs-menu-bar">
+                <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                  <label class="cs-menu-sel-lbl" id="csListSelectAllWrap" style="display:none;">
+                    <input type="checkbox" id="csListSelectAllChk" onchange="toggleSelectAllCounterInvoices('list', this.checked)" />
+                    <span>Select All (<span id="csListSelectCntLbl">0/0</span>)</span>
+                  </label>
+                  <button type="button" class="btn btn-secondary btn-sm" id="csListClearSelBtn" style="display:none; padding:2px 6px; font-size:0.66rem;" onclick="clearCounterInvoiceSelection()">Clear</button>
+                  <span id="csListModeHint" style="font-size:0.72rem; font-weight:700; color:#475569;">📋 Print / PDF Options</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:0.73rem; white-space:nowrap;" onclick="toggleCounterActionMenu('list', event)">📄 Print / PDF Menu ▾</button>
+              </div>
+              <div class="cs-menu-dropdown" id="csListMenuDropdown">
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); printAllCounterInvoices('list')"><span id="csListMenuPrintLbl">🖨️ Print All Invoices</span></button>
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); exportAllCounterInvoicesPDF('list')"><span id="csListMenuPdfLbl">📕 All Invoices PDF</span></button>
+                <div class="cs-menu-divider"></div>
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); printCounterInvoicesList()"><span>📋 Print Summary List</span></button>
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); exportCounterInvoicesListPDF()"><span>📑 Summary PDF</span></button>
+              </div>
             </div>
 
             <div id="csCustomersListBox" class="ops-list-box" style="max-height:380px;"></div>
@@ -1766,14 +1781,24 @@
               </div>
             </form>
 
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px;">
-              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff; padding:5px 4px; font-size:0.71rem;" onclick="exportCustomerKhataPDF()">📕 Stmt PDF</button>
-              <button type="button" class="btn btn-gold btn-sm" style="padding:5px 4px; font-size:0.71rem;" onclick="printCustomerKhata()">🖨️ Stmt Print</button>
-              <button type="button" class="btn btn-whatsapp btn-sm" style="padding:5px 4px; font-size:0.71rem;" onclick="shareCustomerKhataWA()">📲 WhatsApp</button>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
-              <button type="button" class="btn btn-gold btn-sm" style="padding:5px 6px; font-size:0.73rem;" onclick="printAllCounterInvoices('customer')">🖨️ Print All Invoices (<span id="csKhataPrintAllCnt">0</span>)</button>
-              <button type="button" class="btn btn-danger btn-sm" style="background:#b91c1c; color:#fff; padding:5px 6px; font-size:0.73rem;" onclick="exportAllCounterInvoicesPDF('customer')">📕 All Invoices PDF</button>
+            <div class="cs-action-menu-wrap" id="csKhataMenuWrap">
+              <div class="cs-menu-bar">
+                <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                  <label class="cs-menu-sel-lbl">
+                    <input type="checkbox" id="csKhataSelectAllChk" onchange="toggleSelectAllCounterInvoices('customer', this.checked)" />
+                    <span>Select All (<span id="csKhataSelectCntLbl">0/0</span>)</span>
+                  </label>
+                  <button type="button" class="btn btn-secondary btn-sm" id="csKhataClearSelBtn" style="display:none; padding:2px 6px; font-size:0.66rem;" onclick="clearCounterInvoiceSelection()">Clear</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:0.73rem; white-space:nowrap;" onclick="toggleCounterActionMenu('customer', event)">📄 Print / PDF Menu ▾</button>
+              </div>
+              <div class="cs-menu-dropdown" id="csKhataMenuDropdown">
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); printAllCounterInvoices('customer')"><span id="csKhataMenuPrintLbl">🖨️ Print All Invoices</span></button>
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); exportAllCounterInvoicesPDF('customer')"><span id="csKhataMenuPdfLbl">📕 All Invoices PDF</span></button>
+                <div class="cs-menu-divider"></div>
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); printCustomerKhata()"><span>📋 Statement Print</span></button>
+                <button type="button" class="cs-menu-item" onclick="closeCounterActionMenus(); exportCustomerKhataPDF()"><span>📑 Statement PDF</span></button>
+              </div>
             </div>
 
             <div class="cs-khata-subtabs">
@@ -1919,7 +1944,6 @@
           <div class="ops-actions-row">
             <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportAllReportPDF()">📕 Save PDF</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="printAllReport()">🖨️ Print</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareAllReportWA()">📲 WhatsApp</button>
           </div>
         </div>
 
@@ -1966,7 +1990,6 @@
           <div class="ops-actions-row">
             <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportAllStockPDF()">📕 Save PDF</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="printAllStock()">🖨️ Print</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareAllStockWA()">📲 WhatsApp</button>
           </div>
         </div>
       </div>
@@ -2006,7 +2029,6 @@
           <div class="ops-actions-row">
             <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportPurchaseReportPDF()">📕 Save PDF</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="printPurchaseReport()">🖨️ Print</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="sharePurchaseReportWA()">📲 WhatsApp</button>
           </div>
           <div id="purReportList" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
@@ -2107,6 +2129,7 @@
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
     let expensesList = [];
     let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csOverviewMode = 'customers', csCashFormCollapsed = false, csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
+    let csSelectedInvoiceIds = new Set();
     let purchaseHistoryList = [], purActiveSubTab = 'entry';
     let arSummaryData = null;
     let appPassConfirmCallback = null, pendingPdfTabAction = 'download', todayOrdersCount = 0;
@@ -7646,7 +7669,110 @@
       await loadCounterSaleData(false);
     }
 
+    function closeCounterActionMenus() {
+      document.getElementById('csListMenuDropdown')?.classList.remove('open');
+      document.getElementById('csKhataMenuDropdown')?.classList.remove('open');
+    }
+
+    function toggleCounterActionMenu(scope = 'customer', ev = null) {
+      if (ev) ev.stopPropagation();
+      const targetId = scope === 'list' ? 'csListMenuDropdown' : 'csKhataMenuDropdown';
+      const otherId = scope === 'list' ? 'csKhataMenuDropdown' : 'csListMenuDropdown';
+      document.getElementById(otherId)?.classList.remove('open');
+      const el = document.getElementById(targetId);
+      if (el) el.classList.toggle('open');
+    }
+
+    if (!window._csMenuOutsideBound) {
+      window._csMenuOutsideBound = true;
+      document.addEventListener('click', (e) => {
+        if (!e.target?.closest?.('.cs-action-menu-wrap')) closeCounterActionMenus();
+      });
+    }
+
+    function getCounterScopeBaseInvoices(scope = 'customer') {
+      if (scope === 'customer' && csKhataCustId) {
+        return computeCounterCustomerSummary(csKhataCustId).invs.slice();
+      }
+      return getFilteredCounterInvoices();
+    }
+
+    function toggleCounterInvSelect(invId, checked) {
+      if (!invId) return;
+      if (checked) csSelectedInvoiceIds.add(invId);
+      else csSelectedInvoiceIds.delete(invId);
+      document.querySelectorAll(`.order-card[data-cs-inv-id="${CSS.escape(invId)}"]`).forEach(card => {
+        card.classList.toggle('order-selected', Boolean(checked));
+        const chk = card.querySelector('.cs-inv-chk');
+        if (chk) chk.checked = Boolean(checked);
+      });
+      updateCounterSelectionUI();
+    }
+
+    function toggleSelectAllCounterInvoices(scope = 'customer', checked = true) {
+      const list = getCounterScopeBaseInvoices(scope);
+      list.forEach(inv => {
+        if (!inv || !inv.id) return;
+        if (checked) csSelectedInvoiceIds.add(inv.id);
+        else csSelectedInvoiceIds.delete(inv.id);
+      });
+      const containerId = scope === 'list' ? 'csInvoicesListBox' : 'csKhataInvoicesList';
+      document.querySelectorAll(`#${containerId} .order-card[data-cs-inv-id]`).forEach(card => {
+        const id = card.getAttribute('data-cs-inv-id');
+        const isSel = id ? csSelectedInvoiceIds.has(id) : false;
+        card.classList.toggle('order-selected', isSel);
+        const chk = card.querySelector('.cs-inv-chk');
+        if (chk) chk.checked = isSel;
+      });
+      updateCounterSelectionUI();
+    }
+
+    function clearCounterInvoiceSelection() {
+      csSelectedInvoiceIds.clear();
+      document.querySelectorAll('.order-card[data-cs-inv-id]').forEach(card => {
+        card.classList.remove('order-selected');
+        const chk = card.querySelector('.cs-inv-chk');
+        if (chk) chk.checked = false;
+      });
+      updateCounterSelectionUI();
+    }
+
+    function updateCounterSelectionUI() {
+      const listBase = getCounterScopeBaseInvoices('list');
+      const listSelCount = listBase.filter(x => csSelectedInvoiceIds.has(x.id)).length;
+      const listAllChk = document.getElementById('csListSelectAllChk');
+      const listCntLbl = document.getElementById('csListSelectCntLbl');
+      const listClearBtn = document.getElementById('csListClearSelBtn');
+      const listPrintLbl = document.getElementById('csListMenuPrintLbl');
+      const listPdfLbl = document.getElementById('csListMenuPdfLbl');
+      if (listAllChk) {
+        listAllChk.checked = listBase.length > 0 && listSelCount === listBase.length;
+        listAllChk.indeterminate = listSelCount > 0 && listSelCount < listBase.length;
+      }
+      if (listCntLbl) listCntLbl.textContent = `${listSelCount}/${listBase.length}`;
+      if (listClearBtn) listClearBtn.style.display = listSelCount > 0 ? 'inline-flex' : 'none';
+      if (listPrintLbl) listPrintLbl.textContent = listSelCount > 0 ? `🖨️ Print Selected (${listSelCount})` : `🖨️ Print All Invoices (${listBase.length})`;
+      if (listPdfLbl) listPdfLbl.textContent = listSelCount > 0 ? `📕 Selected Invoices PDF (${listSelCount})` : `📕 All Invoices PDF (${listBase.length})`;
+
+      const khataBase = csKhataCustId ? getCounterScopeBaseInvoices('customer') : [];
+      const khataSelCount = khataBase.filter(x => csSelectedInvoiceIds.has(x.id)).length;
+      const khataAllChk = document.getElementById('csKhataSelectAllChk');
+      const khataCntLbl = document.getElementById('csKhataSelectCntLbl');
+      const khataClearBtn = document.getElementById('csKhataClearSelBtn');
+      const khataPrintLbl = document.getElementById('csKhataMenuPrintLbl');
+      const khataPdfLbl = document.getElementById('csKhataMenuPdfLbl');
+      if (khataAllChk) {
+        khataAllChk.checked = khataBase.length > 0 && khataSelCount === khataBase.length;
+        khataAllChk.indeterminate = khataSelCount > 0 && khataSelCount < khataBase.length;
+      }
+      if (khataCntLbl) khataCntLbl.textContent = `${khataSelCount}/${khataBase.length}`;
+      if (khataClearBtn) khataClearBtn.style.display = khataSelCount > 0 ? 'inline-flex' : 'none';
+      if (khataPrintLbl) khataPrintLbl.textContent = khataSelCount > 0 ? `🖨️ Print Selected (${khataSelCount})` : `🖨️ Print All Invoices (${khataBase.length})`;
+      if (khataPdfLbl) khataPdfLbl.textContent = khataSelCount > 0 ? `📕 Selected Invoices PDF (${khataSelCount})` : `📕 All Invoices PDF (${khataBase.length})`;
+    }
+
     function switchCounterSaleTab(tab) {
+      closeCounterActionMenus();
       if (tab === 'invoices') {
         csActiveSubTab = 'customers';
         csOverviewMode = 'invoices';
@@ -7666,6 +7792,7 @@
     }
 
     function switchCounterOverviewMode(mode = 'customers') {
+      closeCounterActionMenus();
       csOverviewMode = mode === 'invoices' ? 'invoices' : 'customers';
       document.getElementById('csOverviewBtnCust')?.classList.toggle('active', csOverviewMode === 'customers');
       document.getElementById('csOverviewBtnInv')?.classList.toggle('active', csOverviewMode === 'invoices');
@@ -7673,6 +7800,11 @@
       const ib = document.getElementById('csInvoicesListBox');
       if (cb) cb.style.display = csOverviewMode === 'customers' ? 'flex' : 'none';
       if (ib) ib.style.display = csOverviewMode === 'invoices' ? 'flex' : 'none';
+      const selWrap = document.getElementById('csListSelectAllWrap');
+      const hintEl = document.getElementById('csListModeHint');
+      if (selWrap) selWrap.style.display = csOverviewMode === 'invoices' ? 'flex' : 'none';
+      if (hintEl) hintEl.style.display = csOverviewMode === 'invoices' ? 'none' : 'inline';
+      updateCounterSelectionUI();
     }
 
     function toggleCounterCashForm(forceExpand = null) {
@@ -8549,10 +8681,8 @@
       }
       const invCntEl = document.getElementById('csKhataInvCnt');
       const tlCntEl = document.getElementById('csKhataTimelineCnt');
-      const printAllCntEl = document.getElementById('csKhataPrintAllCnt');
       if (invCntEl) invCntEl.textContent = s.invs.length;
       if (tlCntEl) tlCntEl.textContent = rows.length;
-      if (printAllCntEl) printAllCntEl.textContent = s.invs.length;
 
       const invBox = document.getElementById('csKhataInvoicesList');
       if (invBox) {
@@ -8569,16 +8699,20 @@
             const paidAmt = st.effectivePaid;
             const dueAmt = st.effectiveDue;
             const retTot = Math.max(0, Number(inv.returnTotal || 0));
+            const isSel = csSelectedInvoiceIds.has(inv.id);
             const statusBadge = dueAmt === 0
               ? `<span class="cs-bal-badge ok">${st.khataAllocated > 0 ? '✅ Cleared (Khata)' : '✅ Paid'}</span>`
               : `<span class="cs-bal-badge due">Due: ${cur} ${formatPrice(dueAmt)}</span>`;
-            return `<div class="order-card" style="padding:8px 9px;">
+            return `<div class="order-card ${isSel ? 'order-selected' : ''}" data-cs-inv-id="${escapeHtml(inv.id)}" style="padding:7px 9px;">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">
-                <div style="min-width:0;">
-                  <span class="inv-code-badge">${escapeHtml(invNo)}</span>
-                  <strong style="font-size:0.78rem; color:#334155;">${escapeHtml(inv.date || '')}</strong>
-                  ${statusBadge}
-                  ${retTot > 0 ? `<span class="cs-bal-badge" style="background:#fee2e2;color:#b91c1c;margin-left:3px;">↩️ -${cur} ${formatPrice(retTot)}</span>` : ''}
+                <div style="display:flex; align-items:flex-start; gap:6px; min-width:0; flex:1;">
+                  <input type="checkbox" class="order-chk cs-inv-chk" ${isSel ? 'checked' : ''} onchange="toggleCounterInvSelect('${escapeHtml(inv.id)}', this.checked)" aria-label="Select invoice" style="margin-top:2px;" />
+                  <div style="min-width:0;">
+                    <span class="inv-code-badge">${escapeHtml(invNo)}</span>
+                    <strong style="font-size:0.78rem; color:#334155;">${escapeHtml(inv.date || '')}</strong>
+                    ${statusBadge}
+                    ${retTot > 0 ? `<span class="cs-bal-badge" style="background:#fee2e2;color:#b91c1c;margin-left:3px;">↩️ -${cur} ${formatPrice(retTot)}</span>` : ''}
+                  </div>
                 </div>
                 <div style="text-align:right; flex-shrink:0;">
                   <strong style="color:var(--primary); font-size:0.86rem;">${cur} ${formatPrice(netTot)}</strong>
@@ -8591,13 +8725,10 @@
                 ${inv.returnNote ? `<br><span style="color:#b91c1c;font-size:0.69rem;">Return Note: ${escapeHtml(inv.returnNote)}</span>` : ''}
                 <div style="margin-top:2px; font-size:0.69rem; color:#475569;">Cost: ${cur} ${formatPrice(inv.totalCost)} • Paid: <strong style="color:#15803d;">${cur} ${formatPrice(paidAmt)}</strong>${st.khataAllocated > 0 ? ` <span style="color:#1d4ed8;">(Khata +${formatPrice(st.khataAllocated)})</span>` : ''}</div>
               </div>
-              <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;padding:4px 7px;font-size:0.71rem;" onclick="shareCounterInvoiceById('${inv.id}')">📕 PDF</button>
-                <button type="button" class="btn btn-gold btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="printCounterInvoiceById('${inv.id}')">🖨️ Print</button>
-                <button type="button" class="btn btn-whatsapp btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="sendCounterInvoiceWaById('${inv.id}')">📲 WA</button>
-                <button type="button" class="btn btn-primary btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Ret</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="editCounterInvoice('${inv.id}')">✏️</button>
-                <button type="button" class="btn btn-danger btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="deleteCounterInvoice('${inv.id}')">🗑️</button>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:0.71rem;" onclick="editCounterInvoice('${inv.id}')">✏️ Edit</button>
+                <button type="button" class="btn btn-primary btn-sm" style="padding:3px 8px;font-size:0.71rem;" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Return</button>
+                <button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px;font-size:0.71rem;" onclick="deleteCounterInvoice('${inv.id}')">🗑️</button>
               </div>
             </div>`;
           }).join('');
@@ -8611,22 +8742,23 @@
         } else {
           const displayRows = [...rows].reverse();
           listEl.innerHTML = displayRows.map(ev => `
-            <div class="ops-card">
-              <div class="ops-card-head">
-                <div>
-                  <strong style="font-size:0.84rem;">${escapeHtml(ev.title)}</strong>
-                  <div style="font-size:0.71rem; color:#64748b;">${escapeHtml(ev.date)}${ev.sub ? ' • ' + escapeHtml(ev.sub) : ''}</div>
+            <div class="ops-card" style="padding:7px 9px;">
+              <div class="ops-card-head" style="margin-bottom:2px;">
+                <div style="min-width:0; flex:1;">
+                  <strong style="font-size:0.82rem;">${escapeHtml(ev.title)}</strong>
+                  <div style="font-size:0.7rem; color:#64748b;">${escapeHtml(ev.date)}${ev.sub ? ' • ' + escapeHtml(ev.sub) : ''}</div>
                 </div>
-                <div style="text-align:right;">
-                  ${ev.debit > 0 ? `<div style="font-size:0.78rem;font-weight:800;color:#b45309;">+${cur} ${formatPrice(ev.debit)} (Out/Bill)</div>` : ''}
-                  ${ev.credit > 0 ? `<div style="font-size:0.78rem;font-weight:800;color:#15803d;">-${cur} ${formatPrice(ev.credit)} (In)</div>` : ''}
-                  <div style="font-size:0.71rem;font-weight:700;color:#334155;">Bal: ${cur} ${formatPrice(ev.balanceAfter)}</div>
+                <div style="text-align:right; flex-shrink:0;">
+                  ${ev.debit > 0 ? `<div style="font-size:0.77rem;font-weight:800;color:#b45309;">+${cur} ${formatPrice(ev.debit)} (Out/Bill)</div>` : ''}
+                  ${ev.credit > 0 ? `<div style="font-size:0.77rem;font-weight:800;color:#15803d;">-${cur} ${formatPrice(ev.credit)} (In)</div>` : ''}
+                  <div style="font-size:0.7rem;font-weight:700;color:#334155;">Bal: ${cur} ${formatPrice(ev.balanceAfter)}</div>
                 </div>
               </div>
-              ${ev.kind === 'ledger' ? `<div style="display:flex;gap:5px;margin-top:4px;"><button type="button" class="btn btn-secondary btn-sm" onclick="editCounterLedgerEntry('${ev.id}')">✏️ Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteCounterLedgerEntry('${ev.id}')">🗑️</button></div>` : `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;"><button type="button" class="btn btn-secondary btn-sm" onclick="editCounterInvoice('${ev.id}')">✏️ Edit</button><button type="button" class="btn btn-primary btn-sm" onclick="openCounterInvoiceReturnModal('${ev.id}')">↩️ Return</button><button type="button" class="btn btn-gold btn-sm" onclick="printCounterInvoiceById('${ev.id}')">🖨️ Print</button><button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="shareCounterInvoiceById('${ev.id}')">📕 PDF</button></div>`}
+              ${ev.kind === 'ledger' ? `<div style="display:flex;gap:5px;margin-top:4px;"><button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:0.7rem;" onclick="editCounterLedgerEntry('${ev.id}')">✏️ Edit</button><button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px;font-size:0.7rem;" onclick="deleteCounterLedgerEntry('${ev.id}')">🗑️</button></div>` : ''}
             </div>`).join('');
         }
       }
+      updateCounterSelectionUI();
       switchCustomerKhataSubTab(csKhataSubTab);
     }
 
@@ -8814,6 +8946,7 @@
       if (!box) return;
       if (!visible.length) {
         box.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Is date range mein koi Counter Invoice nahi hai.</p>';
+        updateCounterSelectionUI();
         return;
       }
       box.innerHTML = visible.map((inv, idx) => {
@@ -8824,15 +8957,19 @@
         const st = getCounterInvoiceSettlement(inv, settleMap);
         const paidAmt = st.effectivePaid;
         const dueAmt = st.effectiveDue;
+        const isSel = csSelectedInvoiceIds.has(inv.id);
         const statusBadge = dueAmt === 0
           ? `<span class="cs-bal-badge ok" style="margin-left:4px;">${st.khataAllocated > 0 ? '✅ Cleared (Khata)' : '✅ Paid'}</span>`
           : `<span class="cs-bal-badge due" style="margin-left:4px;">Due: ${cur} ${formatPrice(dueAmt)}</span>`;
-        return `<div class="order-card">
+        return `<div class="order-card ${isSel ? 'order-selected' : ''}" data-cs-inv-id="${escapeHtml(inv.id)}" style="padding:7px 9px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">
-            <div style="min-width:0;">
-              <span class="inv-code-badge">${escapeHtml(invNo)}</span>
-              <strong>${escapeHtml(inv.customerName || 'Walk-in')}</strong>${statusBadge}
-              <div style="font-size:0.71rem; color:#64748b;">${[inv.date, inv.customerPhone, inv.customerArea].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+            <div style="display:flex; align-items:flex-start; gap:6px; min-width:0; flex:1;">
+              <input type="checkbox" class="order-chk cs-inv-chk" ${isSel ? 'checked' : ''} onchange="toggleCounterInvSelect('${escapeHtml(inv.id)}', this.checked)" aria-label="Select invoice" style="margin-top:2px;" />
+              <div style="min-width:0;">
+                <span class="inv-code-badge">${escapeHtml(invNo)}</span>
+                <strong>${escapeHtml(inv.customerName || 'Walk-in')}</strong>${statusBadge}
+                <div style="font-size:0.71rem; color:#64748b;">${[inv.date, inv.customerPhone, inv.customerArea].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+              </div>
             </div>
             <div style="text-align:right; flex-shrink:0;">
               <strong style="color:var(--primary);">${cur} ${formatPrice(netTot)}</strong>
@@ -8851,15 +8988,13 @@
             <div style="margin-top:3px; font-size:0.72rem; color:#475569;">Cost: ${cur} ${formatPrice(inv.totalCost)} • Paid: <strong style="color:#15803d;">${cur} ${formatPrice(paidAmt)}</strong>${st.khataAllocated > 0 ? ` <span style="color:#1d4ed8;">(Khata +${formatPrice(st.khataAllocated)})</span>` : ''}${dueAmt > 0 ? ` • <strong style="color:#b45309;">Due: ${cur} ${formatPrice(dueAmt)}</strong>` : ''}</div>
           </div>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="shareCounterInvoiceById('${inv.id}')">📕 PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printCounterInvoiceById('${inv.id}')">🖨️ Print</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendCounterInvoiceWaById('${inv.id}')">📲 WA</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Return</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="editCounterInvoice('${inv.id}')">✏️ Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCounterInvoice('${inv.id}')">🗑️</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:0.71rem;" onclick="editCounterInvoice('${inv.id}')">✏️ Edit</button>
+            <button type="button" class="btn btn-primary btn-sm" style="padding:3px 8px;font-size:0.71rem;" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Return</button>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px;font-size:0.71rem;" onclick="deleteCounterInvoice('${inv.id}')">🗑️</button>
           </div>
         </div>`;
       }).join('');
+      updateCounterSelectionUI();
     }
 
     function editCounterInvoice(id) {
@@ -9047,21 +9182,31 @@
     }
 
     function getBatchCounterInvoicesTarget(scope = 'customer') {
+      let baseList = [];
+      let label = 'Counter';
       if (scope === 'customer' && csKhataCustId) {
         const s = computeCounterCustomerSummary(csKhataCustId);
-        return { list: s.invs.slice(), label: s.cust ? s.cust.name : 'Customer' };
+        baseList = s.invs.slice();
+        label = s.cust ? s.cust.name : 'Customer';
+      } else {
+        baseList = getFilteredCounterInvoices();
+        const cf = document.getElementById('csInvCustFilter')?.value || 'ALL';
+        const cust = cf === 'walkin' ? { name: 'Walk-in' } : (cf !== 'ALL' ? csCustomers.find(c => c.id === cf) : null);
+        label = cust ? cust.name : 'All-Customers';
       }
-      const list = getFilteredCounterInvoices();
-      const cf = document.getElementById('csInvCustFilter')?.value || 'ALL';
-      const cust = cf === 'walkin' ? { name: 'Walk-in' } : (cf !== 'ALL' ? csCustomers.find(c => c.id === cf) : null);
-      return { list, label: cust ? cust.name : 'All-Customers' };
+      const selectedOnly = baseList.filter(inv => inv && csSelectedInvoiceIds.has(inv.id));
+      return {
+        list: selectedOnly.length ? selectedOnly : baseList,
+        label,
+        isPartial: selectedOnly.length > 0 && selectedOnly.length < baseList.length
+      };
     }
 
     function printAllCounterInvoices(scope = 'customer') {
       const { list, label } = getBatchCounterInvoicesTarget(scope);
       if (!list.length) { showToast('Print karne ke liye koi Counter Invoice nahi hai.'); return; }
       const pagesHtml = list.map(inv => `<div class="print-a4-page">${buildCounterInvoiceHtml(inv)}</div>`).join('');
-      printHtmlDocument(pagesHtml, `All-Invoices-${label}-${list.length}`);
+      printHtmlDocument(pagesHtml, `Counter-Invoices-${label}-${list.length}`);
     }
 
     async function exportAllCounterInvoicesPDF(scope = 'customer') {
@@ -9075,8 +9220,11 @@
         renderCounterInvoiceOnPdfDoc(doc, inv, settleMap);
       });
       const safeLbl = String(label || 'Counter').replace(/[^a-z0-9]+/gi, '-').slice(0, 28);
-      const fname = `All-Counter-Invoices-${safeLbl}-${list.length}.pdf`;
-      await presentOrSharePdfFile(doc.output('blob'), fname, `All Counter Invoices (${list.length})`, `${settings.bizName || 'GREEN TRADERS'} - ${list.length} Counter Invoices (${label})`);
+      const fname = list.length === 1
+        ? `Counter-${getCounterInvoiceNo(list[0]).replace(/[^a-z0-9]+/gi, '-')}-${safeLbl}.pdf`
+        : `Counter-Invoices-${safeLbl}-${list.length}.pdf`;
+      triggerBlobDownload(doc.output('blob'), fname);
+      showToast(`📕 ${list.length} Invoice${list.length > 1 ? 's' : ''} PDF downloaded!`);
     }
 
     function printCounterInvoice(inv) {
@@ -10874,7 +11022,6 @@
 
       if (titleEl) {
         if (actionMode === 'print') titleEl.textContent = '🖨️ Select Tabs to Print Catalogue';
-        else if (actionMode === 'share') titleEl.textContent = '📲 Select Tabs to Share PDF';
         else if (actionMode === 'download') titleEl.textContent = '📄 Select Tabs for PDF Download';
         else titleEl.textContent = '📑 Select Tabs for Catalogue PDF';
       }
@@ -10884,12 +11031,9 @@
           footerEl.innerHTML = `
             <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('pdfTabSelectModal')">Cancel</button>
             <button type="button" class="btn btn-primary btn-sm" onclick="executePdfTabSelection('download')">📄 Save PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="executePdfTabSelection('print')">🖨️ Print</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="executePdfTabSelection('share')">📲 Share</button>`;
+            <button type="button" class="btn btn-gold btn-sm" onclick="executePdfTabSelection('print')">🖨️ Print</button>`;
         } else if (actionMode === 'print') {
           footerEl.innerHTML = `<button type="button" class="btn btn-secondary" onclick="closeModal('pdfTabSelectModal')">Cancel</button><button type="button" class="btn btn-gold" onclick="executePdfTabSelection('print')">🖨️ Print Selected Tabs</button>`;
-        } else if (actionMode === 'share') {
-          footerEl.innerHTML = `<button type="button" class="btn btn-secondary" onclick="closeModal('pdfTabSelectModal')">Cancel</button><button type="button" class="btn btn-whatsapp" onclick="executePdfTabSelection('share')">📲 Share PDF WhatsApp</button>`;
         } else {
           footerEl.innerHTML = `<button type="button" class="btn btn-secondary" onclick="closeModal('pdfTabSelectModal')">Cancel</button><button type="button" class="btn btn-primary" onclick="executePdfTabSelection('download')">📄 Save Selected PDF</button>`;
         }
@@ -12234,8 +12378,8 @@
       pendingSharePdf = { blob, file, fileName, title, text };
       const titleEl = document.getElementById('pdfShareTitle');
       const subEl = document.getElementById('pdfShareSub');
-      if (titleEl) titleEl.textContent = `📤 ${fileName}`;
-      if (subEl) subEl.textContent = `${title} — WhatsApp ya Email par PDF bhejne ke liye neeche button dabayein:`;
+      if (titleEl) titleEl.textContent = `📄 ${fileName}`;
+      if (subEl) subEl.textContent = `${title} — PDF download ya share karne ke liye neeche button dabayein:`;
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title, text });
