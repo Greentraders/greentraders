@@ -325,9 +325,21 @@
     .ops-card { border:1px solid #cbd5e1; border-radius:10px; padding:9px 10px; background:#fff; }
     .ops-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px; }
     .ops-actions-row { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:4px; }
-    .cs-subtabs { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; background:#e2e8f0; padding:4px; border-radius:10px; }
+    .cs-subtabs { display:grid; grid-template-columns:repeat(2,1fr); gap:5px; background:#e2e8f0; padding:4px; border-radius:10px; }
     .cs-subtab { border:none; background:transparent; padding:8px 4px; border-radius:7px; font-size:0.78rem; font-weight:800; cursor:pointer; color:#334155; }
     .cs-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,0.12); }
+    .cs-kpi-compact { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+    .cs-kpi-tile { background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:4px 6px; text-align:center; min-width:0; }
+    .cs-kpi-tile span { display:block; font-size:0.6rem; font-weight:700; color:#475569; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cs-kpi-tile strong { display:block; font-size:0.79rem; font-weight:800; color:#0f172a; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cs-cash-compact { background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:6px 8px; display:flex; flex-direction:column; gap:5px; }
+    .cs-cash-compact-head { display:flex; justify-content:space-between; align-items:center; gap:6px; cursor:pointer; }
+    .cs-cash-compact-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:5px; }
+    .cs-cash-compact-row2 { display:grid; grid-template-columns:0.85fr 1.25fr auto; gap:5px; align-items:center; }
+    .cs-cash-compact input, .cs-cash-compact select { padding:5px 7px; font-size:0.76rem; border-radius:6px; min-height:30px; }
+    .cs-view-pills { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:8px; }
+    .cs-view-pill { border:none; background:transparent; padding:5px 4px; border-radius:6px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; }
+    .cs-view-pill.active { background:#fff; color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
     .cs-sku-dropdown { max-height:210px; overflow-y:auto; border:1.5px solid #86efac; border-radius:10px; background:#fff; }
     .cs-sku-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 9px; border-bottom:1px solid #e2e8f0; font-size:0.8rem; }
     .cs-sku-row:last-child { border-bottom:none; }
@@ -350,10 +362,10 @@
       .cs-line-tot { font-size:0.7rem; }
       .cs-line-del { width:20px; height:22px; font-size:0.68rem; }
     }
-    .cs-cust-card { cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+    .cs-cust-card { cursor:pointer; transition:border-color .15s, box-shadow .15s; padding:7px 9px !important; }
     .cs-cust-card:hover { border-color:var(--primary); box-shadow:0 2px 8px rgba(15,23,42,0.08); }
     .cs-khata-subtabs { display:grid; grid-template-columns:1fr 1fr; gap:5px; background:#e2e8f0; padding:3px; border-radius:9px; }
-    .cs-khata-subtab { border:none; background:transparent; padding:6px 4px; border-radius:7px; font-size:0.76rem; font-weight:800; cursor:pointer; color:#334155; }
+    .cs-khata-subtab { border:none; background:transparent; padding:5px 4px; border-radius:7px; font-size:0.75rem; font-weight:800; cursor:pointer; color:#334155; }
     .cs-khata-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
     .cs-ret-row { display:grid; grid-template-columns:minmax(90px,1.6fr) 46px 58px 66px; gap:6px; align-items:center; padding:6px 8px; border-bottom:1px solid #e2e8f0; font-size:0.78rem; }
     .cs-ret-row:last-child { border-bottom:none; }
@@ -372,6 +384,22 @@
     .pur-prod-thumb { width:44px; height:44px; border-radius:8px; border:1px solid #e2e8f0; background:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
     .pur-prod-thumb img { width:100%; height:100%; object-fit:contain; }
     .pur-hist-chip { display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:3px 7px; font-size:0.71rem; font-weight:700; color:#334155; margin:2px 4px 2px 0; }
+    .prod-var-box { background:#fdf4ff; border:1.5px solid #e9d5ff; border-radius:10px; padding:9px 10px; }
+    .prod-var-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+    .prod-var-chip { display:inline-flex; align-items:center; gap:5px; background:#fff; border:1.5px solid #a855f7; color:#6b21a8; border-radius:999px; padding:3px 8px 3px 10px; font-size:0.75rem; font-weight:800; }
+    .prod-var-chip button { border:none; background:#f3e8ff; color:#7e22ce; border-radius:50%; width:18px; height:18px; font-size:0.78rem; font-weight:900; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+    .card-var-row { display:flex; flex-wrap:wrap; gap:3px; margin:3px 0 5px; }
+    .card-var-pill { font-size:0.64rem; font-weight:700; padding:1px 6px; border-radius:999px; background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+    .card-var-pill.ordered { background:#dcfce7; color:#15803d; border-color:#4ade80; font-weight:800; }
+    .viewer-var-strip { display:flex; flex-wrap:wrap; gap:5px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:7px 8px; }
+    .viewer-var-pill { border:1.5px solid #cbd5e1; background:#fff; color:#0f172a; border-radius:999px; padding:4px 10px; font-size:0.76rem; font-weight:800; cursor:pointer; transition:all .12s; }
+    .viewer-var-pill.active { background:#04153d; color:#fff; border-color:#04153d; box-shadow:0 2px 6px rgba(4,21,61,0.25); }
+    .viewer-var-pill.has-qty:not(.active) { background:#dcfce7; border-color:#22c55e; color:#15803d; }
+    .var-picker-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 9px; border:1.5px solid #cbd5e1; border-radius:9px; background:#fff; }
+    .var-picker-row.has-qty { border-color:#22c55e; background:#f0fdf4; }
+    .inline-var-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+    .inline-var-btn { border:1px solid #a855f7; background:#faf5ff; color:#6b21a8; border-radius:6px; padding:2px 7px; font-size:0.68rem; font-weight:800; cursor:pointer; }
+    .inline-var-btn.has-qty { background:#dcfce7; border-color:#16a34a; color:#15803d; }
 
     .auth-gate { display:none; position:fixed; inset:0; z-index:300; background:radial-gradient(ellipse at 50% 108%, #0ea5e9 0%, #1d4ed8 20%, #071948 48%, #02081c 78%, #01030b 100%); align-items:center; justify-content:center; padding:18px; overflow-y:auto; overflow-x:hidden; }
     body.auth-locked .auth-gate { display:flex; }
@@ -484,12 +512,14 @@
     .print-inv-tag .tag-pill { display:inline-block; background:#04153d; color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px; letter-spacing:0.5px; }
     .print-inv-tag div { font-size:11px; color:#334155; margin-top:3px; white-space:nowrap; }
     .print-inv-meta { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px; font-size:12px; margin-bottom:10px; }
-    .print-inv-meta-shop { grid-column:1 / -1; font-size:17px; font-weight:900; color:#04153d; border-bottom:1px solid #cbd5e1; padding-bottom:4px; line-height:1.25; }
+    .print-inv-meta-shop { grid-column:1 / -1; font-size:14px; font-weight:600; color:#0f172a; border-bottom:1px solid #cbd5e1; padding-bottom:4px; line-height:1.25; }
     .print-inv-meta-shop span { font-size:11px; font-weight:700; color:#475569; text-transform:uppercase; margin-right:5px; }
-    .print-a4-page.two-up .print-inv-meta-shop { font-size:15px; padding-bottom:3px; }
-    .print-table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px; }
-    .print-table th, .print-table td { border:1px solid #cbd5e1; padding:6px 7px; text-align:left; vertical-align:top; }
-    .print-table th { background:#e2e8f0; color:#0f172a; font-weight:800; font-size:11px; }
+    .print-a4-page.two-up .print-inv-meta-shop { font-size:12.5px; font-weight:600; padding-bottom:3px; }
+    .print-table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px; }
+    .print-table th, .print-table td { border:1px solid #cbd5e1; padding:7px 8px; text-align:left; vertical-align:top; }
+    .print-table td.print-prod-cell { font-size:14.2px; font-weight:700; color:#0f172a; line-height:1.3; }
+    .print-a4-page.two-up .print-table td.print-prod-cell { font-size:12.5px; font-weight:700; }
+    .print-table th { background:#e2e8f0; color:#0f172a; font-weight:800; font-size:11.5px; }
     .print-table td.num, .print-table th.num { text-align:right; white-space:nowrap; }
     .print-table td.ctr, .print-table th.ctr { text-align:center; }
     .print-totals-wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:6px; }
@@ -873,10 +903,11 @@
         <div class="swipe-hint">👈 Swipe: Next/Prev • 🤏 Pinch ya Hold: Zoom</div>
         <div><div class="viewer-meta" id="viewMeta"></div><div class="viewer-title" id="viewTitle"></div></div>
         <div class="viewer-price-card" id="viewPriceCard"></div>
+        <div id="viewerVariantStrip" class="viewer-var-strip" style="display:none;"></div>
         <!-- Live Order Strip inside Zoom (Shows Item Qty + ALL Items Total Bill) -->
         <div class="viewer-order-strip order-only" id="viewerOrderStrip">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span style="font-size:0.82rem; font-weight:700;">Is Item Ki Qty:</span>
+            <span style="font-size:0.82rem; font-weight:700;" id="viewerQtyLabel">Is Item Ki Qty:</span>
             <div class="qty-box" style="width:140px; border-color:#22c55e;">
               <button type="button" class="qty-btn" onclick="addFromViewer(-1)">−</button>
               <span style="color:#0f172a; font-weight:900; font-size:1rem;" id="viewerItemQty">0</span>
@@ -896,6 +927,31 @@
           <button class="btn btn-whatsapp" onclick="shareSingleProductWhatsApp()">📲 Share</button>
           <button class="btn btn-secondary" onclick="stepViewer(1)">Next ▶</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variant / Shade Quick Order Picker Modal -->
+  <div class="modal-backdrop" id="variantOrderModal">
+    <div class="modal" style="max-width:430px;">
+      <div class="modal-header"><h2 id="varOrderTitle">🎨 Select Variant / Shade</h2><button class="close-btn" onclick="closeModal('variantOrderModal')">&times;</button></div>
+      <div class="modal-body" style="gap:9px;">
+        <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px;">
+          <div id="varOrderThumb" style="width:52px; height:52px; border-radius:8px; border:1px solid #e2e8f0; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;"></div>
+          <div style="min-width:0; flex:1;">
+            <strong id="varOrderProdName" style="display:block; font-size:0.94rem; color:#04153d;">Product</strong>
+            <div id="varOrderProdMeta" style="font-size:0.75rem; color:#475569; margin-top:2px;">Sale: Rs. 0</div>
+          </div>
+        </div>
+        <div id="varOrderList" style="display:flex; flex-direction:column; gap:6px; max-height:300px; overflow-y:auto;"></div>
+        <div style="background:#f0fdf4; border:1.5px solid #4ade80; border-radius:9px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+          <span style="font-weight:700; color:#14532d;">Selected Total:</span>
+          <strong id="varOrderSummaryLbl" style="color:#15803d;">0 Pcs • Rs. 0</strong>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('variantOrderModal')">Done</button>
+        <button type="button" class="btn btn-primary" onclick="closeModal('variantOrderModal'); openOrderCartModal();">📋 View Bill</button>
       </div>
     </div>
   </div>
@@ -1074,6 +1130,15 @@
           <div class="form-group">
             <label>📁 Select Category Tabs (Main Catalogue mein bhi save rahegi)</label>
             <div id="prodTabCheckGroup" style="display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px;"></div>
+          </div>
+          <div class="form-group prod-var-box">
+            <label>🎨 Variants / Shades / Flavours (Optional — 1 Photo Par Multiple Options)</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="text" id="prodVariantInput" placeholder="e.g. Dark Brown, Natural Black, Burgundy..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();addProdFormVariant();}" />
+              <button type="button" class="btn btn-primary btn-sm" onclick="addProdFormVariant()" style="white-space:nowrap;">+ Add</button>
+            </div>
+            <div id="prodVariantsChips" class="prod-var-chips"></div>
+            <div style="font-size:0.7rem; color:#475569; margin-top:4px;">💡 Comma (,) se ek saath multiple shades/variants likhein. Order par customer/booker shade select karega aur invoice par wahi naam aayega!</div>
           </div>
           <div class="form-group"><label>Badge / Tag</label><select id="prodBadge"><option value="">None</option><option value="HOT OFFER">HOT OFFER</option><option value="NEW">NEW ARRIVAL</option><option value="WHOLESALE">WHOLESALE RATE</option><option value="OUT OF STOCK">OUT OF STOCK</option></select></div>
         </div>
@@ -1550,8 +1615,7 @@
         </div>
         <div class="cs-subtabs">
           <button type="button" class="cs-subtab active" id="csTabBtnBill" onclick="switchCounterSaleTab('bill')">🧾 New Bill</button>
-          <button type="button" class="cs-subtab" id="csTabBtnCustomers" onclick="switchCounterSaleTab('customers')">👥 Customers (<span id="csCustCountTabLbl">0</span>)</button>
-          <button type="button" class="cs-subtab" id="csTabBtnInvoices" onclick="switchCounterSaleTab('invoices')">📋 Invoices (<span id="csInvCountTabLbl">0</span>)</button>
+          <button type="button" class="cs-subtab" id="csTabBtnCustomers" onclick="switchCounterSaleTab('customers')">👥 Customers &amp; Invoices (<span id="csCustCountTabLbl">0</span> / <span id="csInvCountTabLbl">0</span>)</button>
         </div>
 
         <!-- Sub-Tab 1: New / Edit Counter Bill -->
@@ -1619,98 +1683,107 @@
           </div>
         </div>
 
-        <!-- Sub-Tab 2: Customers & Cash In/Out Khata -->
-        <div id="csPanelCustomers" style="display:none; flex-direction:column; gap:9px;">
-          <div id="csCustomersListView" style="display:flex; flex-direction:column; gap:9px;">
-            <div style="display:flex; gap:6px; align-items:center;">
-              <input type="text" id="csCustSearch" placeholder="🔍 Customer name, phone ya area..." oninput="renderCounterCustomersList()" style="flex:1;" />
-              <button type="button" class="btn btn-primary btn-sm" onclick="openCounterCustomerModal('')" style="white-space:nowrap;">+ Add Customer</button>
+        <!-- Sub-Tab 2: Unified Customers, Cash In/Out Khata & Counter Invoices -->
+        <div id="csPanelCustomers" style="display:none; flex-direction:column; gap:7px;">
+          <div id="csCustomersListView" style="display:flex; flex-direction:column; gap:7px;">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <select id="csInvCustFilter" onchange="onCounterCustomerFilterChange()" style="flex:1; padding:6px 8px; font-size:0.8rem;"><option value="ALL">All Customers</option></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="csBtnOpenFilterKhata" style="display:none; white-space:nowrap;" onclick="openFilteredCustomerKhata()">📒 Open Khata</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCounterCustomerModal('')" style="white-space:nowrap;">+ Customer</button>
             </div>
-            <div class="summary-grid">
-              <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Total Cash In</span><strong id="csTotCashIn" style="color:#15803d;">Rs. 0</strong></div>
-              <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Total Cash Out</span><strong id="csTotCashOut" style="color:#dc2626;">Rs. 0</strong></div>
-              <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Net Receivable (Baqi)</span><strong id="csTotReceivable" style="color:#b45309;">Rs. 0</strong></div>
-              <div class="summary-tile"><span>Total Customers</span><strong id="csTotCustLbl">0</strong></div>
+            <input type="text" id="csCustSearch" placeholder="🔍 Customer, CS Invoice # (CS01/041226) ya SKU search..." oninput="onCounterUnifiedSearchInput()" style="padding:7px 9px; font-size:0.8rem;" />
+
+            <div class="cs-kpi-compact">
+              <div class="cs-kpi-tile"><span>Bills (<span id="csTotCustLbl">0</span> Cust)</span><strong id="csRepBillsCount">0</strong></div>
+              <div class="cs-kpi-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Sale</span><strong id="csRepNetSale" style="color:#1d4ed8;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Profit</span><strong id="csRepProfit" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Cost</span><strong id="csRepCost" style="color:#b91c1c;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#f0fdf4; border-color:#86efac;"><span>Cash In</span><strong id="csTotCashIn" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Net Baqi</span><strong id="csTotReceivable" style="color:#b45309;">Rs. 0</strong></div>
             </div>
+            <div style="display:flex; justify-content:space-between; gap:6px; font-size:0.68rem; color:#475569; padding:0 2px; flex-wrap:wrap;">
+              <span>Cash Out: <strong id="csTotCashOut" style="color:#dc2626;">Rs. 0</strong></span>
+              <span>Bills Paid: <strong id="csRepPaid" style="color:#15803d;">Rs. 0</strong> • Bills Due: <strong id="csRepDue" style="color:#b45309;">Rs. 0</strong></span>
+            </div>
+
+            <div class="cs-view-pills">
+              <button type="button" class="cs-view-pill active" id="csOverviewBtnCust" onclick="switchCounterOverviewMode('customers')">👥 Customers (<span id="csOverviewCustCnt">0</span>)</button>
+              <button type="button" class="cs-view-pill" id="csOverviewBtnInv" onclick="switchCounterOverviewMode('invoices')">🧾 Invoices (<span id="csOverviewInvCnt">0</span>)</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:5px;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="printAllCounterInvoices('list')">🖨️ Print All Invoices</button>
+              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportAllCounterInvoicesPDF('list')">📕 All Invoices PDF</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="printCounterInvoicesList()">📋 Print Summary List</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportCounterInvoicesListPDF()">📑 Summary PDF</button>
+            </div>
+
             <div id="csCustomersListBox" class="ops-list-box" style="max-height:380px;"></div>
+            <div id="csInvoicesListBox" class="ops-list-box" style="max-height:380px; display:none;"></div>
           </div>
 
-          <div id="csCustomerKhataView" style="display:none; flex-direction:column; gap:9px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:8px 10px;">
+          <div id="csCustomerKhataView" style="display:none; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:6px 8px;">
               <div style="min-width:0; flex:1;">
-                <strong id="csKhataCustName" style="font-size:0.95rem; color:#04153d;">Customer</strong>
-                <div id="csKhataCustMeta" style="font-size:0.74rem; color:#475569;"></div>
+                <strong id="csKhataCustName" style="font-size:0.88rem; color:#04153d; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Customer</strong>
+                <div id="csKhataCustMeta" style="font-size:0.69rem; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="closeCustomerKhataView()">← All Customers</button>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button type="button" class="btn btn-whatsapp btn-sm" style="padding:4px 7px; font-size:0.72rem;" onclick="startBillForCounterCustomer(csKhataCustId)">➕ Bill</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 7px; font-size:0.72rem;" onclick="closeCustomerKhataView()">← All</button>
+              </div>
             </div>
 
-            <div class="summary-grid">
-              <div class="summary-tile"><span>Total Counter Bills</span><strong id="csKhataBilled">Rs. 0</strong></div>
-              <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Total Cash In</span><strong id="csKhataIn" style="color:#15803d;">Rs. 0</strong></div>
-              <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Total Cash Out</span><strong id="csKhataOut" style="color:#dc2626;">Rs. 0</strong></div>
-              <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Net Balance</span><strong id="csKhataBal" style="color:#b45309;">Rs. 0</strong></div>
+            <div class="cs-kpi-compact">
+              <div class="cs-kpi-tile"><span>Total Bills</span><strong id="csKhataBilled">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Cash In</span><strong id="csKhataIn" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Net Balance</span><strong id="csKhataBal" style="color:#b45309;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Total Cost</span><strong id="csKhataCost" style="color:#b91c1c;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total Profit</span><strong id="csKhataProfit" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="cs-kpi-tile" style="background:#fff1f2; border-color:#fecdd3;"><span>Cash Out</span><strong id="csKhataOut" style="color:#dc2626;">Rs. 0</strong></div>
             </div>
 
-            <form onsubmit="saveCounterLedgerEntry(event)" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:9px; display:flex; flex-direction:column; gap:7px;">
+            <form onsubmit="saveCounterLedgerEntry(event)" class="cs-cash-compact">
               <input type="hidden" id="csLedgerEditId" />
-              <strong style="font-size:0.82rem; color:#04153d;" id="csLedgerFormTitle">+ Cash In / Cash Out Entry</strong>
-              <div class="form-row">
-                <div class="form-group"><label>Date *</label><input type="date" id="csLedgerDate" required /></div>
-                <div class="form-group"><label>Entry Type *</label>
-                  <select id="csLedgerType">
-                    <option value="in">💵 Cash In (Vasooli / Jama)</option>
-                    <option value="out">💸 Cash Out (Diya / Wapsi)</option>
+              <div class="cs-cash-compact-head" onclick="toggleCounterCashForm()">
+                <strong style="font-size:0.75rem; color:#04153d;" id="csLedgerFormTitle">+ Cash In / Out Entry</strong>
+                <span id="csCashToggleHint" style="font-size:0.68rem; font-weight:800; color:#475569;">▲ Hide</span>
+              </div>
+              <div id="csCashFormFields" style="display:flex; flex-direction:column; gap:5px;">
+                <div class="cs-cash-compact-grid">
+                  <input type="date" id="csLedgerDate" required aria-label="Date" />
+                  <select id="csLedgerType" aria-label="Entry Type">
+                    <option value="in">💵 Cash In (Vasooli)</option>
+                    <option value="out">💸 Cash Out (Wapsi)</option>
                   </select>
                 </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group"><label>Amount (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" min="1" id="csLedgerAmount" placeholder="1000" required /></div>
-                <div class="form-group"><label>Note / Tafseel</label><input type="text" id="csLedgerNote" placeholder="e.g. Cash received / Udhar" /></div>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">✅ Save Entry</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btnCsLedgerCancelEdit" style="display:none;" onclick="resetCounterLedgerForm()">Cancel Edit</button>
+                <div class="cs-cash-compact-row2">
+                  <input type="number" step="any" min="1" id="csLedgerAmount" placeholder="Amount Rs.*" required />
+                  <input type="text" id="csLedgerNote" placeholder="Note / Tafseel..." />
+                  <button type="submit" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:0.74rem; white-space:nowrap;">✅ Save</button>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCsLedgerCancelEdit" style="display:none; padding:3px 8px; font-size:0.7rem;" onclick="resetCounterLedgerForm()">Cancel Edit</button>
               </div>
             </form>
 
-            <div class="ops-actions-row">
-              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportCustomerKhataPDF()">📕 Statement PDF</button>
-              <button type="button" class="btn btn-gold btn-sm" onclick="printCustomerKhata()">🖨️ Print</button>
-              <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareCustomerKhataWA()">📲 WhatsApp</button>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px;">
+              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff; padding:5px 4px; font-size:0.71rem;" onclick="exportCustomerKhataPDF()">📕 Stmt PDF</button>
+              <button type="button" class="btn btn-gold btn-sm" style="padding:5px 4px; font-size:0.71rem;" onclick="printCustomerKhata()">🖨️ Stmt Print</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" style="padding:5px 4px; font-size:0.71rem;" onclick="shareCustomerKhataWA()">📲 WhatsApp</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+              <button type="button" class="btn btn-gold btn-sm" style="padding:5px 6px; font-size:0.73rem;" onclick="printAllCounterInvoices('customer')">🖨️ Print All Invoices (<span id="csKhataPrintAllCnt">0</span>)</button>
+              <button type="button" class="btn btn-danger btn-sm" style="background:#b91c1c; color:#fff; padding:5px 6px; font-size:0.73rem;" onclick="exportAllCounterInvoicesPDF('customer')">📕 All Invoices PDF</button>
             </div>
 
             <div class="cs-khata-subtabs">
-              <button type="button" class="cs-khata-subtab active" id="csKhataTabInvoices" onclick="switchCustomerKhataSubTab('invoices')">🧾 All Invoices (<span id="csKhataInvCnt">0</span>)</button>
-              <button type="button" class="cs-khata-subtab" id="csKhataTabLedger" onclick="switchCustomerKhataSubTab('khata')">📒 Khata History (<span id="csKhataTimelineCnt">0</span>)</button>
+              <button type="button" class="cs-khata-subtab active" id="csKhataTabInvoices" onclick="switchCustomerKhataSubTab('invoices')">🧾 Invoices (<span id="csKhataInvCnt">0</span>)</button>
+              <button type="button" class="cs-khata-subtab" id="csKhataTabLedger" onclick="switchCustomerKhataSubTab('khata')">📒 Khata (<span id="csKhataTimelineCnt">0</span>)</button>
             </div>
 
-            <div id="csKhataInvoicesList" class="ops-list-box" style="max-height:320px;"></div>
-            <div id="csKhataLedgerList" class="ops-list-box" style="max-height:320px; display:none;"></div>
+            <div id="csKhataInvoicesList" class="ops-list-box" style="max-height:330px;"></div>
+            <div id="csKhataLedgerList" class="ops-list-box" style="max-height:330px; display:none;"></div>
           </div>
-        </div>
-
-        <!-- Sub-Tab 3: Counter Invoices List (Strictly Separate from Catalogue Invoices) -->
-        <div id="csPanelInvoices" style="display:none; flex-direction:column; gap:9px;">
-          <div style="display:flex; gap:6px; align-items:center;">
-            <select id="csInvCustFilter" onchange="renderCounterInvoicesList()" style="flex:1;"><option value="ALL">All Customers</option></select>
-          </div>
-          <input type="text" id="csInvSearch" placeholder="🔍 CS Invoice # (CS01/041226), Customer ya SKU..." oninput="onCounterInvoiceSearchInput()" />
-
-          <div class="summary-grid hisab-kpi-grid">
-            <div class="summary-tile hisab-kpi-tile"><span>Bills</span><strong id="csRepBillsCount">0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Sale</span><strong id="csRepNetSale" style="color:#1d4ed8;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Cost</span><strong id="csRepCost" style="color:#b91c1c;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Profit</span><strong id="csRepProfit" style="color:#15803d;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile"><span>Cash Paid</span><strong id="csRepPaid">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Due / Baqi</span><strong id="csRepDue" style="color:#b45309;">Rs. 0</strong></div>
-          </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportCounterInvoicesListPDF()">📕 Save List PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printCounterInvoicesList()">🖨️ Print List</button>
-          </div>
-
-          <div id="csInvoicesListBox" class="ops-list-box" style="max-height:360px;"></div>
         </div>
       </div>
     </div>
@@ -2033,7 +2106,7 @@
     let appInitializedAfterLogin = false;
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
     let expensesList = [];
-    let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
+    let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csOverviewMode = 'customers', csCashFormCollapsed = false, csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
     let purchaseHistoryList = [], purActiveSubTab = 'entry';
     let arSummaryData = null;
     let appPassConfirmCallback = null, pendingPdfTabAction = 'download', todayOrdersCount = 0;
@@ -2560,10 +2633,53 @@
       return false;
     }
 
+    function normalizeVariantsList(raw) {
+      const src = Array.isArray(raw)
+        ? raw
+        : (typeof raw === 'string' ? raw.split(/[,\n]+/) : []);
+      const seen = new Set();
+      const out = [];
+      for (const entry of src) {
+        const clean = String(entry || '').trim().replace(/\s+/g, ' ');
+        if (!clean) continue;
+        const low = clean.toLowerCase();
+        if (seen.has(low)) continue;
+        seen.add(low);
+        out.push(clean);
+      }
+      return out;
+    }
+
+    function getCartItemKey(productId, variant = '') {
+      const pid = String(productId || '').trim();
+      const v = String(variant || '').trim();
+      return v ? `${pid}::${v}` : pid;
+    }
+
+    function getProductCartTotalQty(productId) {
+      let tot = 0;
+      for (const it of Object.values(cartItems)) {
+        if (it && it.productId === productId) tot += (Number(it.qty) || 0);
+      }
+      return tot;
+    }
+
+    function getProductOrderedVariantSummary(productId) {
+      const list = [];
+      for (const [k, it] of Object.entries(cartItems)) {
+        if (it && it.productId === productId && (Number(it.qty) || 0) > 0) {
+          list.push({ key: k, variant: it.variant || '', qty: Number(it.qty) || 0 });
+        }
+      }
+      return list;
+    }
+
     function productsDiffer(a, b) {
       if (!a || !b) return true;
       const tabsA = Array.isArray(a.tabIds) ? [...new Set(a.tabIds.filter(Boolean))].sort().join(',') : '';
       const tabsB = Array.isArray(b.tabIds) ? [...new Set(b.tabIds.filter(Boolean))].sort().join(',') : '';
+      const varsA = normalizeVariantsList(a.variants).join('|');
+      const varsB = normalizeVariantsList(b.variants).join('|');
       return String(a.name || '').trim() !== String(b.name || '').trim()
         || Number(a.price || 0) !== Number(b.price || 0)
         || String(a.oldPrice ?? '') !== String(b.oldPrice ?? '')
@@ -2574,7 +2690,8 @@
         || String(a.image || '') !== String(b.image || '')
         || (a.included !== false) !== (b.included !== false)
         || Number(a.sortOrder || 0) !== Number(b.sortOrder || 0)
-        || tabsA !== tabsB;
+        || tabsA !== tabsB
+        || varsA !== varsB;
     }
 
     function mergeDeletedCatalogTabsMap(cloudDelMap, localDelMap) {
@@ -2826,7 +2943,7 @@
         if (needProducts && cloudProducts && typeof cloudProducts === 'object') {
           const validCloudList = Object.values(cloudProducts)
             .filter(p => p && p.id && String(p.name || '').trim())
-            .map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], pendingSync: false }));
+            .map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], variants: normalizeVariantsList(p.variants), pendingSync: false }));
           const prevScrollY = window.scrollY;
           if (isAdminUnlocked && products.length > 0 && !forceCatalog) {
             prodDownloaded = await mergeCloudProductsIntoLocal(validCloudList, cloudDeletedProds, Number(meta?.productsClearedAt || 0));
@@ -3644,7 +3761,7 @@
               if (cloudProds && typeof cloudProds === 'object') {
                 const validCloudList = Object.values(cloudProds)
                   .filter(p => p && p.id && String(p.name || '').trim())
-                  .map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], pendingSync: false }));
+                  .map(p => ({ ...p, tabIds: Array.isArray(p.tabIds) ? [...new Set(p.tabIds.filter(Boolean))] : [], variants: normalizeVariantsList(p.variants), pendingSync: false }));
                 mergedFromOthers = await mergeCloudProductsIntoLocal(validCloudList, cloudDelProds, Number(metaBeforeUpload?.productsClearedAt || 0));
               }
             } catch (_) {}
@@ -5277,7 +5394,8 @@
       currentFilteredList = baseList.filter(p => {
         if (!isAdminUnlocked && p.included === false) return false;
         if (activeCatalogTab === '__none__') return false;
-        if (q && !(p.name + ' ' + p.unit + ' ' + p.category).toLowerCase().includes(q)) return false;
+        const varsTxt = normalizeVariantsList(p.variants).join(' ');
+        if (q && !(p.name + ' ' + p.unit + ' ' + p.category + ' ' + varsTxt).toLowerCase().includes(q)) return false;
         if (cat !== 'ALL' && (p.category || '') !== cat) return false;
         return true;
       });
@@ -5306,13 +5424,32 @@
       }
       const cur = escapeHtml(settings.currency || 'Rs.');
       grid.innerHTML = currentFilteredList.map((p, idx) => {
-        const isInc = p.included !== false, pos = products.findIndex(x => x.id === p.id) + 1, isMoveSel = selectedForMove.has(p.id), qty = cartItems[p.id] ? cartItems[p.id].qty : 0;
+        const isInc = p.included !== false, pos = products.findIndex(x => x.id === p.id) + 1, isMoveSel = selectedForMove.has(p.id);
+        const vars = normalizeVariantsList(p.variants), hasVars = vars.length > 0;
+        const qty = hasVars ? getProductCartTotalQty(p.id) : (cartItems[p.id] ? cartItems[p.id].qty : 0);
+        const ordVars = hasVars ? getProductOrderedVariantSummary(p.id) : [];
         let bCls = ''; if (p.badge === 'NEW') bCls = 'new'; if (p.badge === 'OUT OF STOCK') bCls = 'oos';
         const tpVal = p.oldPrice ? Number(p.oldPrice) : 0, saleVal = Number(p.price), offPct = calcDiscountPercent(tpVal, saleVal);
         const assignedNames = Array.isArray(p.tabIds) ? p.tabIds.map(tid => tabNameMap[tid]).filter(Boolean) : [];
         const tabChipsHtml = isAdminUnlocked && activeCatalogTab === '__master__'
           ? `<div style="margin-bottom:4px;">${assignedNames.length ? assignedNames.map(tn => `<span class="tab-chip-badge">📁 ${escapeHtml(tn)}</span>`).join('') : `<span class="tab-chip-badge unassigned">Master Only</span>`}</div>`
           : '';
+        let varRowHtml = '';
+        if (hasVars) {
+          const shown = vars.slice(0, 4).map(v => {
+            const ov = ordVars.find(x => x.variant === v);
+            return `<span class="card-var-pill${ov ? ' ordered' : ''}">${escapeHtml(v)}${ov ? ' ×' + ov.qty : ''}</span>`;
+          }).join('');
+          const extra = vars.length > 4 ? `<span class="card-var-pill">+${vars.length - 4} more</span>` : '';
+          varRowHtml = `<div class="card-var-row">${shown}${extra}</div>`;
+        }
+        const orderBarInner = hasVars
+          ? (qty === 0
+            ? `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="openVariantOrderModal('${p.id}')">🎨 Select Variant (${vars.length})</button>`
+            : `<button class="btn btn-whatsapp btn-sm" style="width:100%; font-weight:800;" onclick="openVariantOrderModal('${p.id}')">✓ ${ordVars.length} Variant • ${qty} Pcs (Edit)</button>`)
+          : (qty === 0
+            ? `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="addToCart('${p.id}', 1)">🛒 + Order</button>`
+            : `<div class="qty-box"><button class="qty-btn" onclick="addToCart('${p.id}', -1)">−</button><input type="number" class="qty-input" value="${qty}" min="0" onchange="setCartQty('${p.id}', this.value)" /><button class="qty-btn" onclick="addToCart('${p.id}', 1)">+</button></div>`);
         return `
           <div class="product-card ${isInc ? '' : 'excluded'} ${isMoveSel ? 'move-selected' : ''}" data-id="${p.id}" data-pos="${pos}">
             <div class="card-top-controls">
@@ -5329,15 +5466,14 @@
                 ${p.category ? `<div class="card-cat">${escapeHtml(p.category)}</div>` : ''}
                 <div class="card-title">${escapeHtml(p.name)}</div>
                 ${p.unit ? `<div class="card-unit">${escapeHtml(p.unit)}</div>` : ''}
+                ${varRowHtml}
                 <div class="card-price-box">
                   ${tpVal > 0 ? `<div class="card-tp-row"><span>T.P: <span class="${tpVal > saleVal ? 'card-tp-strike' : ''}">${cur} ${formatPrice(tpVal)}</span></span>${offPct > 0 ? `<span class="card-off-pill">${offPct}% OFF</span>` : ''}</div>` : ''}
                   <div class="card-sale-row">Sale: ${cur} ${formatPrice(saleVal)}</div>
                 </div>
               </div>
             </div>
-            <div class="order-card-bar order-only">
-              ${qty === 0 ? `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="addToCart('${p.id}', 1)">🛒 + Order</button>` : `<div class="qty-box"><button class="qty-btn" onclick="addToCart('${p.id}', -1)">−</button><input type="number" class="qty-input" value="${qty}" min="0" onchange="setCartQty('${p.id}', this.value)" /><button class="qty-btn" onclick="addToCart('${p.id}', 1)">+</button></div>`}
-            </div>
+            <div class="order-card-bar order-only">${orderBarInner}</div>
             <div class="card-order-bar admin-only card-tools-only">
               <div class="drag-handle" data-id="${p.id}"><span>⠿ Drag</span></div>
               <button class="num-jump-btn" onclick="jumpProductOrder('${p.id}')">#${pos}</button>
@@ -5352,14 +5488,126 @@
       renderCatalogEndTabBar();
     }
 
-    function addToCart(id, delta) {
+    let currentVariantModalProdId = '';
+    function openVariantOrderModal(prodId) {
+      const p = products.find(x => x.id === prodId);
+      if (!p) return;
+      const vars = normalizeVariantsList(p.variants);
+      if (!vars.length) { addToCart(prodId, 1); return; }
+      currentVariantModalProdId = prodId;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const thumb = document.getElementById('varOrderThumb');
+      if (thumb) thumb.innerHTML = p.image ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:contain;" />` : '📦';
+      document.getElementById('varOrderTitle').textContent = `🎨 Select Variants (${vars.length})`;
+      document.getElementById('varOrderProdName').textContent = p.name;
+      document.getElementById('varOrderProdMeta').textContent = `Sale: ${settings.currency || 'Rs.'} ${formatPrice(p.price)}${p.unit ? ' • ' + p.unit : ''}`;
+      renderVariantOrderModalRows();
+      openModal('variantOrderModal');
+    }
+    function renderVariantOrderModalRows() {
+      const p = products.find(x => x.id === currentVariantModalProdId);
+      const listEl = document.getElementById('varOrderList');
+      const sumEl = document.getElementById('varOrderSummaryLbl');
+      if (!p || !listEl) return;
+      const vars = normalizeVariantsList(p.variants);
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      let totQty = 0;
+      listEl.innerHTML = vars.map((v, vIdx) => {
+        const key = getCartItemKey(p.id, v);
+        const q = cartItems[key] ? (Number(cartItems[key].qty) || 0) : 0;
+        totQty += q;
+        return `<div class="var-picker-row${q > 0 ? ' has-qty' : ''}">
+          <div style="min-width:0; flex:1;">
+            <strong style="font-size:0.86rem; color:#0f172a;">${escapeHtml(v)}</strong>
+            ${q > 0 ? `<div style="font-size:0.7rem; color:#15803d; font-weight:800;">${q} × ${cur} ${formatPrice(p.price)} = ${cur} ${formatPrice(q * Number(p.price))}</div>` : `<div style="font-size:0.69rem; color:#64748b;">Tap + ya number likhein</div>`}
+          </div>
+          <div class="qty-box" style="width:128px; flex-shrink:0;">
+            <button type="button" class="qty-btn" onclick="stepVariantModalQty(${vIdx}, -1)">−</button>
+            <input type="number" class="qty-input" value="${q}" min="0" onchange="setVariantModalQty(${vIdx}, this.value)" />
+            <button type="button" class="qty-btn" onclick="stepVariantModalQty(${vIdx}, 1)">+</button>
+          </div>
+        </div>`;
+      }).join('');
+      if (sumEl) {
+        sumEl.textContent = `${totQty} Pcs • ${settings.currency || 'Rs.'} ${formatPrice(totQty * Number(p.price || 0))}`;
+      }
+    }
+    function stepVariantModalQty(vIdx, delta) {
+      const p = products.find(x => x.id === currentVariantModalProdId);
+      if (!p) return;
+      const vars = normalizeVariantsList(p.variants);
+      const v = vars[vIdx];
+      if (!v) return;
+      addToCart(p.id, delta, v);
+      renderVariantOrderModalRows();
+    }
+    function setVariantModalQty(vIdx, rawVal) {
+      const p = products.find(x => x.id === currentVariantModalProdId);
+      if (!p) return;
+      const vars = normalizeVariantsList(p.variants);
+      const v = vars[vIdx];
+      if (!v) return;
+      const key = getCartItemKey(p.id, v);
+      const q = Math.max(0, parseInt(rawVal, 10) || 0);
+      if (q === 0) {
+        delete cartItems[key];
+      } else {
+        if (!cartItems[key]) {
+          cartItems[key] = {
+            productId: p.id,
+            variant: v,
+            baseName: p.name,
+            name: `${p.name} (${v})`,
+            unit: p.unit || '',
+            basePrice: Number(p.price),
+            purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '',
+            lessPerUnit: 0,
+            qty: q,
+            freeQty: 0
+          };
+        } else {
+          cartItems[key].qty = q;
+        }
+      }
+      updateCartBottomBar();
+      renderProducts();
+      renderVariantOrderModalRows();
+    }
+
+    function addToCart(id, delta, variant = '') {
       const p = products.find(x => x.id === id); if (!p) return;
-      if (!cartItems[id]) cartItems[id] = { productId: id, name: p.name, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: 0, freeQty: 0 };
-      cartItems[id].qty = Math.max(0, (Number(cartItems[id].qty) || 0) + delta);
-      if (cartItems[id].qty === 0) delete cartItems[id];
+      const v = String(variant || '').trim();
+      const key = getCartItemKey(id, v);
+      if (!cartItems[key]) {
+        cartItems[key] = {
+          productId: id,
+          variant: v,
+          baseName: p.name,
+          name: v ? `${p.name} (${v})` : p.name,
+          unit: p.unit || '',
+          basePrice: Number(p.price),
+          purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '',
+          lessPerUnit: 0,
+          qty: 0,
+          freeQty: 0
+        };
+      }
+      cartItems[key].qty = Math.max(0, (Number(cartItems[key].qty) || 0) + delta);
+      if (cartItems[key].qty === 0) delete cartItems[key];
       updateCartBottomBar(); renderProducts();
     }
-    function setCartQty(id, val) { const q = Math.max(0, parseInt(val, 10) || 0); if (q === 0) delete cartItems[id]; else if (cartItems[id]) cartItems[id].qty = q; updateCartBottomBar(); renderProducts(); }
+    function setCartQty(keyOrId, val) {
+      const q = Math.max(0, parseInt(val, 10) || 0);
+      if (q === 0) { delete cartItems[keyOrId]; }
+      else if (cartItems[keyOrId]) { cartItems[keyOrId].qty = q; }
+      else {
+        const p = products.find(x => x.id === keyOrId);
+        if (p) {
+          cartItems[keyOrId] = { productId: p.id, variant: '', baseName: p.name, name: p.name, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: q, freeQty: 0 };
+        }
+      }
+      updateCartBottomBar(); renderProducts();
+    }
     function clearCart() {
       cartItems = {};
       currentEditingOrderId = '';
@@ -5433,12 +5681,31 @@
       const q = (document.getElementById('cartAddSearch')?.value || '').trim().toLowerCase();
       const cur = escapeHtml(settings.currency || 'Rs.');
       sortProductsList();
-      const list = products.filter(p => p.included !== false && (!q || (p.name + ' ' + (p.unit || '') + ' ' + (p.category || '')).toLowerCase().includes(q)));
+      const list = products.filter(p => p.included !== false && (!q || (p.name + ' ' + (p.unit || '') + ' ' + (p.category || '') + ' ' + normalizeVariantsList(p.variants).join(' ')).toLowerCase().includes(q)));
       if (!list.length) {
         box.innerHTML = '<p style="font-size:0.78rem; color:#64748b; text-align:center; padding:10px;">Koi product nahi mili.</p>';
         return;
       }
       box.innerHTML = list.slice(0, 40).map(p => {
+        const vars = normalizeVariantsList(p.variants);
+        if (vars.length) {
+          const varBtns = vars.map((v, vIdx) => {
+            const k = getCartItemKey(p.id, v);
+            const vq = cartItems[k] ? cartItems[k].qty : 0;
+            return `<button type="button" class="inline-var-btn${vq > 0 ? ' has-qty' : ''}" onclick="addCartVariantIdx('${p.id}', ${vIdx})">+ ${escapeHtml(v)}${vq > 0 ? ` (${vq})` : ''}</button>`;
+          }).join('');
+          return `
+            <div class="cart-add-item" style="flex-direction:column; align-items:stretch; gap:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
+                  <div style="font-size:0.69rem; color:#475569;">Rate: <strong>${cur} ${formatPrice(p.price)}</strong>${p.unit ? ' • ' + escapeHtml(p.unit) : ''}</div>
+                </div>
+                <span style="font-size:0.66rem; font-weight:800; color:#6b21a8;">${vars.length} Variants</span>
+              </div>
+              <div class="inline-var-chips">${varBtns}</div>
+            </div>`;
+        }
         const inQty = cartItems[p.id] ? cartItems[p.id].qty : 0;
         return `
           <div class="cart-add-item">
@@ -5451,47 +5718,58 @@
       }).join('');
     }
 
-    function addProductInsideOrderModal(productId) {
+    function addCartVariantIdx(productId, vIdx) {
       const p = products.find(x => x.id === productId);
       if (!p) return;
-      if (!cartItems[productId]) {
-        cartItems[productId] = { productId, name: p.name, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: 1, freeQty: 0 };
+      const vars = normalizeVariantsList(p.variants);
+      const v = vars[vIdx] || '';
+      addProductInsideOrderModal(productId, v);
+    }
+
+    function addProductInsideOrderModal(productId, variant = '') {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const v = String(variant || '').trim();
+      const key = getCartItemKey(productId, v);
+      const dispName = v ? `${p.name} (${v})` : p.name;
+      if (!cartItems[key]) {
+        cartItems[key] = { productId, variant: v, baseName: p.name, name: dispName, unit: p.unit || '', basePrice: Number(p.price), purchasePrice: (p.purchasePrice !== undefined && p.purchasePrice !== '') ? Number(p.purchasePrice) : '', lessPerUnit: 0, qty: 1, freeQty: 0 };
       } else {
-        cartItems[productId].qty = (Number(cartItems[productId].qty) || 0) + 1;
+        cartItems[key].qty = (Number(cartItems[key].qty) || 0) + 1;
       }
       renderCartLines();
       renderCartAddResults();
       updateCartBottomBar();
       renderProducts();
-      showToast(`+ ${p.name} (Qty: ${cartItems[productId].qty})`, 1200);
+      showToast(`+ ${dispName} (Qty: ${cartItems[key].qty})`, 1200);
     }
 
     function renderCartLines() {
       const cur = escapeHtml(settings.currency || 'Rs.');
-      const list = Object.values(cartItems);
+      const entries = Object.entries(cartItems);
       const cntEl = document.getElementById('cartSkuCountLbl');
       const box = document.getElementById('cartLinesContainer');
-      if (cntEl) cntEl.textContent = list.length;
+      if (cntEl) cntEl.textContent = entries.length;
       if (!box) return;
-      if (!list.length) {
+      if (!entries.length) {
         box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:0.82rem; font-weight:700; padding:14px; background:#fee2e2; border-radius:8px;">Order mein koi product nahi bachi — upar "+ Add / Update Product" par tap kar ke naya item add karein.</p>';
         recalcCartModalTotals();
         return;
       }
-      const rowsHtml = list.map(it => {
-        const pid = escapeHtml(it.productId);
+      const rowsHtml = entries.map(([cartKey, it]) => {
+        const cKeyEsc = escapeHtml(cartKey);
         const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0));
         const lineTot = Math.round(nr * (Number(it.qty) || 0));
-        return `<div class="cart-line-row" data-prod-id="${pid}">
+        return `<div class="cart-line-row" data-cart-key="${cKeyEsc}">
           <div class="cart-line-name">
             <div class="cart-line-title" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</div>
             <div class="cart-line-meta-rate">${cur} ${formatPrice(it.basePrice)} → Net: <strong>${cur} ${formatPrice(nr)}</strong></div>
           </div>
-          <input type="number" min="1" data-field="qty" value="${it.qty}" oninput="updateCartLineField('${pid}','qty',this.value)" />
-          <input type="number" step="any" min="0" data-field="lessPerUnit" value="${it.lessPerUnit || 0}" oninput="updateCartLineField('${pid}','lessPerUnit',this.value)" />
-          <input type="number" min="0" data-field="freeQty" value="${it.freeQty || 0}" oninput="updateCartLineField('${pid}','freeQty',this.value)" />
+          <input type="number" min="1" data-field="qty" value="${it.qty}" oninput="updateCartLineByRow(this,'qty',this.value)" />
+          <input type="number" step="any" min="0" data-field="lessPerUnit" value="${it.lessPerUnit || 0}" oninput="updateCartLineByRow(this,'lessPerUnit',this.value)" />
+          <input type="number" min="0" data-field="freeQty" value="${it.freeQty || 0}" oninput="updateCartLineByRow(this,'freeQty',this.value)" />
           <div class="cart-line-tot">${cur} ${formatPrice(lineTot)}</div>
-          <button type="button" class="cs-line-del" onclick="removeCartLine('${pid}')" title="Remove">&times;</button>
+          <button type="button" class="cs-line-del" onclick="removeCartLineByRow(this)" title="Remove">&times;</button>
         </div>`;
       }).join('');
       box.innerHTML = `<div class="cart-bill-table">
@@ -5508,14 +5786,26 @@
       recalcCartModalTotals();
     }
 
-    function updateCartLineField(id, field, val) {
+    function updateCartLineByRow(inputEl, field, val) {
+      const row = inputEl?.closest('.cart-line-row');
+      const key = row?.dataset?.cartKey;
+      if (key) updateCartLineField(key, field, val, row);
+    }
+
+    function removeCartLineByRow(btnEl) {
+      const row = btnEl?.closest('.cart-line-row');
+      const key = row?.dataset?.cartKey;
+      if (key) removeCartLine(key);
+    }
+
+    function updateCartLineField(id, field, val, rowEl = null) {
       if (!cartItems[id]) return;
       const num = Math.max(0, parseFloat(val) || 0);
       cartItems[id][field] = field === 'lessPerUnit' ? num : Math.round(num);
       if (field === 'qty' && cartItems[id].qty === 0) cartItems[id].qty = 1;
       recalcCartModalTotals();
       const it = cartItems[id];
-      const row = document.querySelector(`#cartLinesContainer .cart-line-row[data-prod-id="${id}"]`);
+      const row = rowEl || [...document.querySelectorAll('#cartLinesContainer .cart-line-row')].find(r => r.dataset.cartKey === id);
       if (row) {
         const cur = settings.currency || 'Rs.';
         const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0));
@@ -5743,12 +6033,16 @@
       }
       const retQtyMap = {};
       for (const r of (hisabEntry?.returnItems || [])) {
-        if (r && r.productId) retQtyMap[r.productId] = (retQtyMap[r.productId] || 0) + (Number(r.qty) || 0);
+        if (!r || !r.productId) continue;
+        const rk = getCartItemKey(r.productId, r.variant);
+        retQtyMap[rk] = (retQtyMap[rk] || 0) + (Number(r.qty) || 0);
       }
       let cost = 0, origQtySum = 0, keptQtySum = 0;
       for (const it of (order?.items || [])) {
         const origQ = Math.max(0, Number(it.qty) || 0);
-        const retQ = Math.min(origQ, Math.max(0, Number(retQtyMap[it.productId] || 0)));
+        const ik = getCartItemKey(it.productId, it.variant);
+        const rawRet = retQtyMap[ik] !== undefined ? retQtyMap[ik] : (it.variant ? 0 : (retQtyMap[it.productId] || 0));
+        const retQ = Math.min(origQ, Math.max(0, Number(rawRet || 0)));
         const keptQ = Math.max(0, origQ - retQ);
         origQtySum += origQ;
         keptQtySum += keptQ;
@@ -5910,7 +6204,7 @@
     function buildSkuSummaryList(list) {
       const map = {};
       for (const ord of list) for (const it of (ord.items || [])) {
-        const key = it.productId || it.name;
+        const key = getCartItemKey(it.productId || it.name, it.variant);
         if (!map[key]) map[key] = { name: it.name, unit: it.unit || '', qty: 0, freeQty: 0, discount: 0, net: 0 };
         const q = Number(it.qty) || 0, f = Number(it.freeQty) || 0, bp = Number(it.basePrice) || 0, less = Number(it.lessPerUnit) || 0;
         map[key].qty += q; map[key].freeQty += f; map[key].discount += q * less; map[key].net += q * Math.max(0, bp - less);
@@ -6009,7 +6303,7 @@
       const o = findAccessibleOrderById(id); if (!o) return;
       currentEditingOrderId = o.id;
       currentOrderDate = o.date || getTodayDateStr();
-      cartItems = {}; for (const it of (o.items || [])) cartItems[it.productId] = { ...it };
+      cartItems = {}; for (const it of (o.items || [])) { const k = getCartItemKey(it.productId, it.variant); cartItems[k] = { ...it }; }
       document.getElementById('cartShopName').value = o.shopName;
       document.getElementById('cartBillDiscount').value = o.billDiscount || 0; document.getElementById('cartPaymentType').value = o.paymentType || 'Cash';
       closeModal('dayEndModal'); switchTab('customer'); openOrderCartModal();
@@ -6701,21 +6995,26 @@
       const retQtyMap = {};
       if (h && !shopClosed) {
         for (const r of (h.returnItems || [])) {
-          if (r && r.productId) retQtyMap[r.productId] = (retQtyMap[r.productId] || 0) + (Number(r.qty) || 0);
+          if (r && r.productId) {
+            const rk = getCartItemKey(r.productId, r.variant);
+            retQtyMap[rk] = (retQtyMap[rk] || 0) + (Number(r.qty) || 0);
+          }
         }
       }
       let retTotal = 0, keptSum = 0, cost = 0;
       const nextReturnItems = [];
       for (const it of items) {
         const origQ = Math.max(0, Number(it.qty) || 0);
-        const rQ = shopClosed ? origQ : Math.min(origQ, Math.max(0, Number(retQtyMap[it.productId] || 0)));
+        const ik = getCartItemKey(it.productId, it.variant);
+        const rawRet = retQtyMap[ik] !== undefined ? retQtyMap[ik] : (it.variant ? 0 : (retQtyMap[it.productId] || 0));
+        const rQ = shopClosed ? origQ : Math.min(origQ, Math.max(0, Number(rawRet || 0)));
         const kQ = Math.max(0, origQ - rQ);
         keptSum += kQ;
         const unitRate = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
         if (rQ > 0) {
           const rAmt = Math.round(unitRate * rQ);
           retTotal += rAmt;
-          nextReturnItems.push({ productId: it.productId, name: it.name, qty: rQ, rate: unitRate, amount: rAmt });
+          nextReturnItems.push({ productId: it.productId, variant: it.variant || '', name: it.name, qty: rQ, rate: unitRate, amount: rAmt });
         }
         cost += kQ * getProductUnitCost(it);
       }
@@ -6860,11 +7159,13 @@
       document.getElementById('hrReasonSelect').value = row.returnReason || (row.shopClosed ? 'Shop Closed' : 'Stock Return');
       document.getElementById('hrNoteInput').value = row.note || '';
       const retMap = {};
-      row.returnItems.forEach(it => { retMap[it.productId] = it.qty; });
+      row.returnItems.forEach(it => { retMap[getCartItemKey(it.productId, it.variant)] = it.qty; });
       const skuWrap = document.getElementById('hrSkuSection');
       skuWrap.innerHTML = (order.items || []).map(it => {
         const origQ = Math.max(0, Math.round(Number(it.qty || 0)));
-        const rQ = Math.min(origQ, Math.max(0, Math.round(Number(retMap[it.productId] || 0))));
+        const ik = getCartItemKey(it.productId, it.variant);
+        const rawRet = retMap[ik] !== undefined ? retMap[ik] : (it.variant ? 0 : (retMap[it.productId] || 0));
+        const rQ = Math.min(origQ, Math.max(0, Math.round(Number(rawRet || 0))));
         const rate = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid #e2e8f0; border-radius:8px; padding:6px 8px; background:#fff;">
@@ -6872,7 +7173,7 @@
               <strong style="font-size:0.8rem;">${escapeHtml(it.name)}</strong>
               <div style="font-size:0.7rem; color:#64748b;">Billed Qty: ${origQ} × ${cur} ${formatPrice(rate)}</div>
             </div>
-            <input type="number" class="hr-sku-qty" data-pid="${escapeHtml(it.productId)}" min="0" max="${origQ}" value="${rQ}" oninput="recalcHisabReturnPreview()" style="width:72px; text-align:center;" />
+            <input type="number" class="hr-sku-qty" data-pid="${escapeHtml(ik)}" min="0" max="${origQ}" value="${rQ}" oninput="recalcHisabReturnPreview()" style="width:72px; text-align:center;" />
           </div>`;
       }).join('');
       toggleHrShopClosed();
@@ -6902,7 +7203,8 @@
         inputs.forEach(inp => { map[inp.dataset.pid] = Math.max(0, Math.round(Number(inp.value) || 0)); });
         for (const it of (order.items || [])) {
           const origQ = Math.max(0, Math.round(Number(it.qty || 0)));
-          const rQ = Math.min(origQ, map[it.productId] || 0);
+          const ik = getCartItemKey(it.productId, it.variant);
+          const rQ = Math.min(origQ, map[ik] || 0);
           kept += (origQ - rQ);
           const rate = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
           retAmt += rQ * rate;
@@ -6928,7 +7230,7 @@
         returnItems = (order.items || []).map(it => {
           const rate = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
           const q = Math.max(0, Math.round(Number(it.qty || 0)));
-          return { productId: it.productId, name: it.name, qty: q, rate, amount: Math.round(rate * q) };
+          return { productId: it.productId, variant: it.variant || '', name: it.name, qty: q, rate, amount: Math.round(rate * q) };
         });
       } else {
         const map = {};
@@ -6936,13 +7238,14 @@
         let kept = 0;
         for (const it of (order.items || [])) {
           const origQ = Math.max(0, Math.round(Number(it.qty || 0)));
-          const rQ = Math.min(origQ, map[it.productId] || 0);
+          const ik = getCartItemKey(it.productId, it.variant);
+          const rQ = Math.min(origQ, map[ik] || 0);
           kept += (origQ - rQ);
           if (rQ > 0) {
             const rate = Math.max(0, Number(it.basePrice || 0) - Number(it.lessPerUnit || 0));
             const amt = Math.round(rate * rQ);
             returnTotal += amt;
-            returnItems.push({ productId: it.productId, name: it.name, qty: rQ, rate, amount: amt });
+            returnItems.push({ productId: it.productId, variant: it.variant || '', name: it.name, qty: rQ, rate, amount: amt });
           }
         }
         returnTotal = (kept === 0 && (order.items || []).length > 0) ? booked : Math.min(booked, Math.round(returnTotal));
@@ -7344,17 +7647,70 @@
     }
 
     function switchCounterSaleTab(tab) {
-      csActiveSubTab = (tab === 'customers' || tab === 'invoices') ? tab : 'bill';
+      if (tab === 'invoices') {
+        csActiveSubTab = 'customers';
+        csOverviewMode = 'invoices';
+      } else {
+        csActiveSubTab = (tab === 'customers') ? 'customers' : 'bill';
+      }
       document.getElementById('csTabBtnBill')?.classList.toggle('active', csActiveSubTab === 'bill');
       document.getElementById('csTabBtnCustomers')?.classList.toggle('active', csActiveSubTab === 'customers');
-      document.getElementById('csTabBtnInvoices')?.classList.toggle('active', csActiveSubTab === 'invoices');
       const pb = document.getElementById('csPanelBill');
       const pc = document.getElementById('csPanelCustomers');
-      const pi = document.getElementById('csPanelInvoices');
       if (pb) pb.style.display = csActiveSubTab === 'bill' ? 'flex' : 'none';
       if (pc) pc.style.display = csActiveSubTab === 'customers' ? 'flex' : 'none';
-      if (pi) pi.style.display = csActiveSubTab === 'invoices' ? 'flex' : 'none';
-      if (csActiveSubTab === 'customers' && csKhataCustId) renderCustomerKhataView();
+      if (csActiveSubTab === 'customers') {
+        if (csKhataCustId) renderCustomerKhataView();
+        else switchCounterOverviewMode(csOverviewMode);
+      }
+    }
+
+    function switchCounterOverviewMode(mode = 'customers') {
+      csOverviewMode = mode === 'invoices' ? 'invoices' : 'customers';
+      document.getElementById('csOverviewBtnCust')?.classList.toggle('active', csOverviewMode === 'customers');
+      document.getElementById('csOverviewBtnInv')?.classList.toggle('active', csOverviewMode === 'invoices');
+      const cb = document.getElementById('csCustomersListBox');
+      const ib = document.getElementById('csInvoicesListBox');
+      if (cb) cb.style.display = csOverviewMode === 'customers' ? 'flex' : 'none';
+      if (ib) ib.style.display = csOverviewMode === 'invoices' ? 'flex' : 'none';
+    }
+
+    function toggleCounterCashForm(forceExpand = null) {
+      csCashFormCollapsed = forceExpand !== null ? !forceExpand : !csCashFormCollapsed;
+      const fields = document.getElementById('csCashFormFields');
+      const hint = document.getElementById('csCashToggleHint');
+      if (fields) fields.style.display = csCashFormCollapsed ? 'none' : 'flex';
+      if (hint) hint.textContent = csCashFormCollapsed ? '▼ Show' : '▲ Hide';
+    }
+
+    function onCounterCustomerFilterChange() {
+      const cf = document.getElementById('csInvCustFilter')?.value || 'ALL';
+      const openBtn = document.getElementById('csBtnOpenFilterKhata');
+      if (openBtn) openBtn.style.display = (cf !== 'ALL') ? 'inline-flex' : 'none';
+      renderCounterCustomersList();
+      renderCounterInvoicesList();
+    }
+
+    function openFilteredCustomerKhata() {
+      const cf = document.getElementById('csInvCustFilter')?.value || 'ALL';
+      if (cf && cf !== 'ALL') openCustomerKhataView(cf);
+    }
+
+    function onCounterUnifiedSearchInput() {
+      const q = (document.getElementById('csCustSearch')?.value || '').trim();
+      const targetDate = parseDateFromInvoiceQuery(q);
+      const fInp = document.getElementById('csInvFromDate'), tInp = document.getElementById('csInvToDate');
+      if (targetDate && q.includes('/') && fInp && tInp && (fInp.value !== targetDate || tInp.value !== targetDate)) {
+        fInp.value = targetDate; tInp.value = targetDate;
+        csOverviewMode = 'invoices';
+        loadCounterSaleData(false);
+        return;
+      }
+      renderCounterCustomersList();
+      renderCounterInvoicesList();
+      if (/^cs\d+/i.test(q) && csOverviewMode !== 'invoices') {
+        switchCounterOverviewMode('invoices');
+      }
     }
 
     async function loadCounterSaleData(fetchCloud = false) {
@@ -7423,6 +7779,8 @@
         opts += csCustomers.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
         filtSel.innerHTML = opts;
         if (curF === 'ALL' || curF === 'walkin' || csCustomers.some(c => c.id === curF)) filtSel.value = curF;
+        const openBtn = document.getElementById('csBtnOpenFilterKhata');
+        if (openBtn) openBtn.style.display = (filtSel.value !== 'ALL') ? 'inline-flex' : 'none';
       }
     }
 
@@ -7433,9 +7791,10 @@
       const opening = cust ? (Number(cust.openingBalance) || 0) : 0;
       const invs = csAllInvoices.filter(i => (i.customerId || 'walkin') === custId);
       const ledg = csAllLedger.filter(l => l.customerId === custId);
-      let totalBilled = 0, paidAtBill = 0, totalProfit = 0;
+      let totalBilled = 0, totalCost = 0, paidAtBill = 0, totalProfit = 0;
       for (const inv of invs) {
         totalBilled += Number(inv.netTotal || 0);
+        totalCost += Number(inv.totalCost || 0);
         paidAtBill += Number(inv.paidAmount || 0);
         totalProfit += Number(inv.profit || 0);
       }
@@ -7448,7 +7807,7 @@
       const totalCashIn = paidAtBill + ledgerIn;
       const totalCashOut = ledgerOut;
       const netBalance = Math.round(opening + totalBilled + totalCashOut - totalCashIn);
-      return { cust, invs, ledg, opening, totalBilled, paidAtBill, ledgerIn, ledgerOut, totalCashIn, totalCashOut, totalProfit, netBalance };
+      return { cust, invs, ledg, opening, totalBilled, totalCost, paidAtBill, ledgerIn, ledgerOut, totalCashIn, totalCashOut, totalProfit, netBalance };
     }
 
     function computeCounterInvoiceSettlementMap(custList = csCustomers, invList = csAllInvoices, ledgList = csAllLedger) {
@@ -7605,7 +7964,7 @@
       if (!box) return;
       const q = (document.getElementById('csSkuSearch')?.value || '').trim().toLowerCase();
       sortProductsList();
-      const matches = products.filter(p => !q || (`${p.name || ''} ${p.unit || ''} ${p.category || ''}`).toLowerCase().includes(q));
+      const matches = products.filter(p => !q || (`${p.name || ''} ${p.unit || ''} ${p.category || ''} ${normalizeVariantsList(p.variants).join(' ')}`).toLowerCase().includes(q));
       if (!q && matches.length === 0) { box.style.display = 'none'; return; }
       box.style.display = 'block';
       if (!matches.length) {
@@ -7617,8 +7976,25 @@
       const editId = document.getElementById('csEditingInvId')?.value?.trim() || '';
       box.innerHTML = matches.slice(0, 30).map(p => {
         const pur = getDefaultProductPurchaseRate(p);
-        const existing = csBillLines.find(x => x.productId === p.id);
+        const vars = normalizeVariantsList(p.variants);
         const prev = getCustomerPreviousCounterRate(cid, p.id, p.name, editId);
+        if (vars.length) {
+          const varBtns = vars.map((v, vIdx) => {
+            const ex = csBillLines.find(x => x.productId === p.id && (x.variant || '') === v);
+            return `<button type="button" class="inline-var-btn${ex ? ' has-qty' : ''}" onclick="addCounterSkuVariantIdx('${p.id}', ${vIdx})">+ ${escapeHtml(v)}${ex ? ` (${ex.qty})` : ''}</button>`;
+          }).join('');
+          return `<div class="cs-sku-row" style="flex-direction:column; align-items:stretch; gap:4px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
+                <div style="font-size:0.7rem; color:#475569;">Sale: <strong>${cur} ${formatPrice(p.price)}</strong> • Cost: <strong>${cur} ${formatPrice(pur)}</strong>${prev ? ` • <span style="color:#1d4ed8;font-weight:800;">Last: ${cur} ${formatPrice(prev.rate)}</span>` : ''}${p.unit ? ' • ' + escapeHtml(p.unit) : ''}</div>
+              </div>
+              <span style="font-size:0.66rem; font-weight:800; color:#6b21a8;">${vars.length} Variants</span>
+            </div>
+            <div class="inline-var-chips">${varBtns}</div>
+          </div>`;
+        }
+        const existing = csBillLines.find(x => x.productId === p.id && !(x.variant || ''));
         return `<div class="cs-sku-row">
           <div style="min-width:0; flex:1;">
             <div style="font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
@@ -7629,17 +8005,28 @@
       }).join('');
     }
 
-    function addCounterSkuLine(productId) {
+    function addCounterSkuVariantIdx(productId, vIdx) {
       const p = products.find(x => x.id === productId);
       if (!p) return;
-      const existing = csBillLines.find(x => x.productId === productId);
+      const vars = normalizeVariantsList(p.variants);
+      const v = vars[vIdx] || '';
+      addCounterSkuLine(productId, v);
+    }
+
+    function addCounterSkuLine(productId, variant = '') {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const v = String(variant || '').trim();
+      const dispName = v ? `${p.name} (${v})` : p.name;
+      const existing = csBillLines.find(x => x.productId === productId && (x.variant || '') === v);
       if (existing) {
         existing.qty = Math.round(((Number(existing.qty) || 0) + 1) * 100) / 100;
       } else {
         csBillLines.push({
           lineId: 'cl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
           productId: p.id,
-          name: p.name,
+          variant: v,
+          name: dispName,
           unit: p.unit || '',
           qty: 1,
           saleRate: Math.max(0, Number(p.price) || 0),
@@ -7648,7 +8035,7 @@
       }
       renderCounterBillLines();
       renderCounterSkuSearchResults();
-      showToast(`+ ${p.name}`, 1000);
+      showToast(`+ ${dispName}`, 1000);
     }
 
     function addCustomCounterLine() {
@@ -7823,7 +8210,7 @@
         origGross += origQ * sr;
         const lineSale = Math.round(q * sr), lineCost = Math.round(q * pr);
         return {
-          productId: it.productId, name: it.name, unit: it.unit || '',
+          productId: it.productId, variant: it.variant || '', name: it.name, unit: it.unit || '',
           qty: q, originalQty: origQ, returnQty: retQ,
           saleRate: sr, purchaseRate: pr,
           lineTotal: lineSale, lineCost, lineProfit: lineSale - lineCost
@@ -7931,6 +8318,7 @@
     function renderCounterCustomersList() {
       const box = document.getElementById('csCustomersListBox');
       if (!box) return;
+      const cf = document.getElementById('csInvCustFilter')?.value || 'ALL';
       const q = (document.getElementById('csCustSearch')?.value || '').trim().toLowerCase();
       const cur = escapeHtml(settings.currency || 'Rs.');
       let totIn = 0, totOut = 0, totRec = 0;
@@ -7944,42 +8332,54 @@
       totIn += walkinS.totalCashIn; totOut += walkinS.totalCashOut;
       if (walkinS.netBalance > 0) totRec += walkinS.netBalance;
 
-      document.getElementById('csTotCashIn').textContent = `${cur} ${formatPrice(totIn)}`;
-      document.getElementById('csTotCashOut').textContent = `${cur} ${formatPrice(totOut)}`;
-      document.getElementById('csTotReceivable').textContent = `${cur} ${formatPrice(totRec)}`;
-      document.getElementById('csTotCustLbl').textContent = csCustomers.length;
+      const cInEl = document.getElementById('csTotCashIn');
+      const cOutEl = document.getElementById('csTotCashOut');
+      const cRecEl = document.getElementById('csTotReceivable');
+      const cCntEl = document.getElementById('csTotCustLbl');
+      if (cInEl) cInEl.textContent = `${cur} ${formatPrice(totIn)}`;
+      if (cOutEl) cOutEl.textContent = `${cur} ${formatPrice(totOut)}`;
+      if (cRecEl) cRecEl.textContent = `${cur} ${formatPrice(totRec)}`;
+      if (cCntEl) cCntEl.textContent = csCustomers.length;
 
       const listWithWalkin = [...rows];
       if (walkinS.invs.length > 0 || walkinS.ledg.length > 0) {
         listWithWalkin.push({ c: walkinS.cust, s: walkinS, isWalkin: true });
       }
-      const filtered = listWithWalkin.filter(({ c }) => !q || (`${c.name || ''} ${c.phone || ''} ${c.area || ''}`).toLowerCase().includes(q));
+      const filtered = listWithWalkin.filter(({ c }) => {
+        if (cf !== 'ALL' && c.id !== cf) return false;
+        return !q || (`${c.name || ''} ${c.phone || ''} ${c.area || ''}`).toLowerCase().includes(q);
+      });
+      const ovCustEl = document.getElementById('csOverviewCustCnt');
+      if (ovCustEl) ovCustEl.textContent = filtered.length;
       if (!filtered.length) {
-        box.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Koi Counter Customer nahi mila. Upar "+ Add Customer" se customer add karein.</p>';
+        box.innerHTML = '<p style="text-align:center;color:#64748b;padding:16px;">Koi Counter Customer nahi mila. Upar "+ Customer" se add karein ya "🧾 Invoices" dekhein.</p>';
         return;
       }
       box.innerHTML = filtered.map(({ c, s, isWalkin }) => {
         const balCls = s.netBalance > 0 ? 'due' : (s.netBalance < 0 ? 'adv' : 'ok');
-        const balTxt = s.netBalance > 0 ? `Baqi: ${cur} ${formatPrice(s.netBalance)}` : (s.netBalance < 0 ? `Advance: ${cur} ${formatPrice(Math.abs(s.netBalance))}` : `Settled (${cur} 0)`);
+        const balTxt = s.netBalance > 0 ? `Baqi: ${cur} ${formatPrice(s.netBalance)}` : (s.netBalance < 0 ? `Adv: ${cur} ${formatPrice(Math.abs(s.netBalance))}` : `Settled`);
         const cidEsc = escapeHtml(c.id);
         return `<div class="ops-card cs-cust-card" onclick="openCustomerKhataView('${cidEsc}')">
-          <div class="ops-card-head">
-            <div style="min-width:0;">
-              <strong>${escapeHtml(c.name)}</strong>
-              <span class="cs-bal-badge ${balCls}" style="margin-left:5px;">${balTxt}</span>
-              <div style="font-size:0.72rem; color:#64748b;">${[c.phone, c.area, `${s.invs.length} Bills`].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+          <div class="ops-card-head" style="margin-bottom:3px;">
+            <div style="min-width:0; flex:1;">
+              <strong style="font-size:0.86rem;">${escapeHtml(c.name)}</strong>
+              <span class="cs-bal-badge ${balCls}" style="margin-left:4px;">${balTxt}</span>
+              <div style="font-size:0.69rem; color:#64748b;">${[c.phone, c.area, `${s.invs.length} Bills`].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <span class="profit-pill ${s.totalProfit < 0 ? 'loss' : ''}" style="font-size:0.65rem;">P: ${cur} ${formatPrice(s.totalProfit)}</span>
             </div>
           </div>
-          <div class="hisab-mini-grid">
-            <div class="hisab-mini-box"><span>Bills</span><strong>${cur} ${formatPrice(s.totalBilled)}</strong></div>
-            <div class="hisab-mini-box"><span>Cash In</span><strong style="color:#15803d;">${cur} ${formatPrice(s.totalCashIn)}</strong></div>
-            <div class="hisab-mini-box"><span>Cash Out</span><strong style="color:#dc2626;">${cur} ${formatPrice(s.totalCashOut)}</strong></div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-bottom:4px;">
+            <div class="hisab-mini-box" style="padding:3px 4px;"><span>Sale</span><strong>${cur} ${formatPrice(s.totalBilled)}</strong></div>
+            <div class="hisab-mini-box" style="padding:3px 4px;"><span>Cash In</span><strong style="color:#15803d;">${cur} ${formatPrice(s.totalCashIn)}</strong></div>
+            <div class="hisab-mini-box" style="padding:3px 4px;"><span>Cash Out</span><strong style="color:#dc2626;">${cur} ${formatPrice(s.totalCashOut)}</strong></div>
           </div>
-          <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation();openCustomerKhataView('${cidEsc}')">🧾 Bills &amp; Khata</button>
-            <button type="button" class="btn btn-whatsapp btn-sm" onclick="event.stopPropagation();startBillForCounterCustomer('${cidEsc}')">➕ New Bill</button>
-            ${!isWalkin ? `<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openCounterCustomerModal('${cidEsc}')">✏️</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteCounterCustomer('${cidEsc}')">🗑️</button>` : ''}
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="padding:4px 8px; font-size:0.72rem;" onclick="event.stopPropagation();openCustomerKhataView('${cidEsc}')">🧾 Khata &amp; Bills</button>
+            <button type="button" class="btn btn-whatsapp btn-sm" style="padding:4px 8px; font-size:0.72rem;" onclick="event.stopPropagation();startBillForCounterCustomer('${cidEsc}')">➕ Bill</button>
+            ${!isWalkin ? `<button type="button" class="btn btn-secondary btn-sm" style="padding:4px 7px; font-size:0.72rem;" onclick="event.stopPropagation();openCounterCustomerModal('${cidEsc}')">✏️</button>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:4px 7px; font-size:0.72rem;" onclick="event.stopPropagation();deleteCounterCustomer('${cidEsc}')">🗑️</button>` : ''}
           </div>
         </div>`;
       }).join('');
@@ -8015,10 +8415,11 @@
       document.getElementById('csCustomerKhataView').style.display = 'none';
       document.getElementById('csCustomersListView').style.display = 'flex';
       renderCounterCustomersList();
+      renderCounterInvoicesList();
     }
     function resetCounterLedgerForm() {
       document.getElementById('csLedgerEditId').value = '';
-      document.getElementById('csLedgerFormTitle').textContent = '+ Cash In / Cash Out Entry';
+      document.getElementById('csLedgerFormTitle').textContent = '+ Cash In / Out Entry';
       document.getElementById('csLedgerDate').value = document.getElementById('csInvFromDate')?.value || getTodayDateStr();
       document.getElementById('csLedgerType').value = 'in';
       document.getElementById('csLedgerAmount').value = '';
@@ -8061,6 +8462,7 @@
     function editCounterLedgerEntry(id) {
       const l = csAllLedger.find(x => x.id === id);
       if (!l) return;
+      toggleCounterCashForm(true);
       document.getElementById('csLedgerEditId').value = l.id;
       document.getElementById('csLedgerFormTitle').textContent = '✏️ Edit Cash Entry';
       document.getElementById('csLedgerDate').value = l.date;
@@ -8129,10 +8531,17 @@
       if (!s.cust) { closeCustomerKhataView(); return; }
       const cur = escapeHtml(settings.currency || 'Rs.');
       document.getElementById('csKhataCustName').textContent = s.cust.name;
-      document.getElementById('csKhataCustMeta').textContent = [s.cust.phone, s.cust.area, `${s.invs.length} Invoices`, s.opening !== 0 ? `Opening: ${cur} ${formatPrice(s.opening)}` : ''].filter(Boolean).join(' • ');
+      document.getElementById('csKhataCustMeta').textContent = [s.cust.phone, s.cust.area, `${s.invs.length} Bills`, s.opening !== 0 ? `Open: ${cur} ${formatPrice(s.opening)}` : ''].filter(Boolean).join(' • ');
       document.getElementById('csKhataBilled').textContent = `${cur} ${formatPrice(s.totalBilled)}`;
       document.getElementById('csKhataIn').textContent = `${cur} ${formatPrice(s.totalCashIn)}`;
       document.getElementById('csKhataOut').textContent = `${cur} ${formatPrice(s.totalCashOut)}`;
+      const costEl = document.getElementById('csKhataCost');
+      const profEl = document.getElementById('csKhataProfit');
+      if (costEl) costEl.textContent = `${cur} ${formatPrice(s.totalCost)}`;
+      if (profEl) {
+        profEl.textContent = `${cur} ${formatPrice(s.totalProfit)}`;
+        profEl.style.color = s.totalProfit < 0 ? '#dc2626' : '#15803d';
+      }
       const balEl = document.getElementById('csKhataBal');
       if (balEl) {
         balEl.textContent = s.netBalance < 0 ? `Adv ${cur} ${formatPrice(Math.abs(s.netBalance))}` : `${cur} ${formatPrice(s.netBalance)}`;
@@ -8140,8 +8549,10 @@
       }
       const invCntEl = document.getElementById('csKhataInvCnt');
       const tlCntEl = document.getElementById('csKhataTimelineCnt');
+      const printAllCntEl = document.getElementById('csKhataPrintAllCnt');
       if (invCntEl) invCntEl.textContent = s.invs.length;
       if (tlCntEl) tlCntEl.textContent = rows.length;
+      if (printAllCntEl) printAllCntEl.textContent = s.invs.length;
 
       const invBox = document.getElementById('csKhataInvoicesList');
       if (invBox) {
@@ -8153,6 +8564,7 @@
           invBox.innerHTML = allCustInvs.map(inv => {
             const invNo = getCounterInvoiceNo(inv);
             const netTot = Number(inv.netTotal || 0);
+            const pf = Number(inv.profit || 0);
             const st = getCounterInvoiceSettlement(inv, settleMap);
             const paidAmt = st.effectivePaid;
             const dueAmt = st.effectiveDue;
@@ -8160,30 +8572,32 @@
             const statusBadge = dueAmt === 0
               ? `<span class="cs-bal-badge ok">${st.khataAllocated > 0 ? '✅ Cleared (Khata)' : '✅ Paid'}</span>`
               : `<span class="cs-bal-badge due">Due: ${cur} ${formatPrice(dueAmt)}</span>`;
-            return `<div class="order-card">
+            return `<div class="order-card" style="padding:8px 9px;">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">
                 <div style="min-width:0;">
                   <span class="inv-code-badge">${escapeHtml(invNo)}</span>
-                  <strong style="font-size:0.8rem; color:#334155;">${escapeHtml(inv.date || '')}</strong>
+                  <strong style="font-size:0.78rem; color:#334155;">${escapeHtml(inv.date || '')}</strong>
                   ${statusBadge}
-                  ${retTot > 0 ? `<span class="cs-bal-badge" style="background:#fee2e2;color:#b91c1c;margin-left:3px;">↩️ Ret: -${cur} ${formatPrice(retTot)}</span>` : ''}
+                  ${retTot > 0 ? `<span class="cs-bal-badge" style="background:#fee2e2;color:#b91c1c;margin-left:3px;">↩️ -${cur} ${formatPrice(retTot)}</span>` : ''}
                 </div>
                 <div style="text-align:right; flex-shrink:0;">
-                  <strong style="color:var(--primary);">${cur} ${formatPrice(netTot)}</strong>
-                  <div style="font-size:0.69rem;color:#15803d;font-weight:700;">Paid: ${cur} ${formatPrice(paidAmt)}${st.khataAllocated > 0 ? ` <span style="color:#1d4ed8;">(Khata +${formatPrice(st.khataAllocated)})</span>` : ''}</div>
+                  <strong style="color:var(--primary); font-size:0.86rem;">${cur} ${formatPrice(netTot)}</strong>
+                  <div><span class="profit-pill ${pf < 0 ? 'loss' : ''}" style="font-size:0.65rem;">Profit: ${cur} ${formatPrice(pf)}</span></div>
                 </div>
               </div>
-              <div style="font-size:0.74rem; color:#334155; margin-bottom:5px; line-height:1.38;">
+              <div style="font-size:0.73rem; color:#334155; margin-bottom:5px; line-height:1.35;">
                 ${renderCounterInvoiceItemsSummaryHtml(inv, cur)}
                 ${Number(inv.billDiscount) > 0 ? `<br><span style="color:#dc2626;">Discount: -${cur} ${formatPrice(inv.billDiscount)}</span>` : ''}
-                ${inv.returnNote ? `<br><span style="color:#b91c1c;font-size:0.7rem;">Return Note: ${escapeHtml(inv.returnNote)}</span>` : ''}
+                ${inv.returnNote ? `<br><span style="color:#b91c1c;font-size:0.69rem;">Return Note: ${escapeHtml(inv.returnNote)}</span>` : ''}
+                <div style="margin-top:2px; font-size:0.69rem; color:#475569;">Cost: ${cur} ${formatPrice(inv.totalCost)} • Paid: <strong style="color:#15803d;">${cur} ${formatPrice(paidAmt)}</strong>${st.khataAllocated > 0 ? ` <span style="color:#1d4ed8;">(Khata +${formatPrice(st.khataAllocated)})</span>` : ''}</div>
               </div>
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="editCounterInvoice('${inv.id}')">✏️ View/Edit</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Return</button>
-                <button type="button" class="btn btn-gold btn-sm" onclick="printCounterInvoiceById('${inv.id}')">🖨️ Print</button>
-                <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="shareCounterInvoiceById('${inv.id}')">📕 PDF</button>
-                <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendCounterInvoiceWaById('${inv.id}')">📲 WA</button>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;padding:4px 7px;font-size:0.71rem;" onclick="shareCounterInvoiceById('${inv.id}')">📕 PDF</button>
+                <button type="button" class="btn btn-gold btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="printCounterInvoiceById('${inv.id}')">🖨️ Print</button>
+                <button type="button" class="btn btn-whatsapp btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="sendCounterInvoiceWaById('${inv.id}')">📲 WA</button>
+                <button type="button" class="btn btn-primary btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="openCounterInvoiceReturnModal('${inv.id}')">↩️ Ret</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="editCounterInvoice('${inv.id}')">✏️</button>
+                <button type="button" class="btn btn-danger btn-sm" style="padding:4px 7px;font-size:0.71rem;" onclick="deleteCounterInvoice('${inv.id}')">🗑️</button>
               </div>
             </div>`;
           }).join('');
@@ -8359,26 +8773,18 @@
 
     function getFilteredCounterInvoices() {
       const cf = document.getElementById('csInvCustFilter')?.value || 'ALL';
-      const q = (document.getElementById('csInvSearch')?.value || '').trim().toLowerCase();
+      const q = (document.getElementById('csCustSearch')?.value || '').trim().toLowerCase();
       return csRangeInvoices.filter((inv, idx) => {
         if (cf !== 'ALL' && (inv.customerId || 'walkin') !== cf) return false;
         if (!q) return true;
         const code = getCounterInvoiceNo(inv, idx + 1).toLowerCase();
         const itemTxt = (inv.items || []).map(x => x.name || '').join(' ').toLowerCase();
-        return code.includes(q) || (inv.customerName || '').toLowerCase().includes(q) || (inv.customerArea || '').toLowerCase().includes(q) || itemTxt.includes(q);
+        return code.includes(q) || (inv.customerName || '').toLowerCase().includes(q) || (inv.customerPhone || '').toLowerCase().includes(q) || (inv.customerArea || '').toLowerCase().includes(q) || itemTxt.includes(q);
       });
     }
 
     function onCounterInvoiceSearchInput() {
-      const q = (document.getElementById('csInvSearch')?.value || '').trim();
-      const targetDate = parseDateFromInvoiceQuery(q);
-      const fInp = document.getElementById('csInvFromDate'), tInp = document.getElementById('csInvToDate');
-      if (targetDate && q.includes('/') && fInp && tInp && (fInp.value !== targetDate || tInp.value !== targetDate)) {
-        fInp.value = targetDate; tInp.value = targetDate;
-        loadCounterSaleData(false);
-        return;
-      }
-      renderCounterInvoicesList();
+      onCounterUnifiedSearchInput();
     }
 
     function renderCounterInvoicesList() {
@@ -8393,7 +8799,10 @@
         paid += st.effectivePaid;
         due += st.effectiveDue;
       });
-      document.getElementById('csRepBillsCount').textContent = visible.length;
+      const bCntEl = document.getElementById('csRepBillsCount');
+      const ovInvEl = document.getElementById('csOverviewInvCnt');
+      if (bCntEl) bCntEl.textContent = visible.length;
+      if (ovInvEl) ovInvEl.textContent = visible.length;
       document.getElementById('csRepNetSale').textContent = `${cur} ${formatPrice(sale)}`;
       document.getElementById('csRepCost').textContent = `${cur} ${formatPrice(cost)}`;
       const prEl = document.getElementById('csRepProfit');
@@ -8465,7 +8874,7 @@
       document.getElementById('csBillNote').value = inv.note || '';
       csBillLines = (inv.items || []).map(it => ({
         lineId: 'cl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        productId: it.productId, name: it.name, unit: it.unit || '',
+        productId: it.productId, variant: it.variant || '', name: it.name, unit: it.unit || '',
         qty: Number(it.qty) || 0,
         returnQty: Number(it.returnQty || 0),
         saleRate: Number(it.saleRate) || 0,
@@ -8507,7 +8916,7 @@
         const qtyCell = rq > 0 ? `<strong>${it.qty}</strong><br><span style="font-size:9px;color:#b91c1c;">Orig ${oq} / Ret -${rq}</span>` : `<strong>${it.qty}</strong>`;
         return `<tr>
           <td class="ctr">${i + 1}</td>
-          <td><strong>${escapeHtml(it.name)}</strong>${it.unit ? `<br><span style="font-size:10px;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
+          <td class="print-prod-cell">${escapeHtml(it.name)}${it.unit ? `<br><span style="font-size:10.5px;font-weight:500;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
           <td class="ctr">${qtyCell}</td>
           <td class="num">${cur} ${formatPrice(it.saleRate)}</td>
           <td class="num"><strong>${cur} ${formatPrice(it.lineTotal)}</strong></td>
@@ -8552,10 +8961,7 @@
         </div>`;
     }
 
-    async function buildCounterInvoicePDF(inv) {
-      if (!inv) return null;
-      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return null; }
-      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    function renderCounterInvoiceOnPdfDoc(doc, inv, settleMap = null) {
       const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       const invCode = getCounterInvoiceNo(inv);
@@ -8583,7 +8989,7 @@
 
       doc.setFillColor(248, 250, 252); doc.setDrawColor(203, 213, 225); doc.roundedRect(10, 35, 190, 20, 1.8, 1.8, 'FD');
       doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(71, 85, 105); doc.text('Customer:', 13, 42);
-      doc.setFontSize(13.5); doc.setTextColor(4, 21, 61); doc.text(String(inv.customerName || 'Walk-in').slice(0, 48), 34, 42.3);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(15, 23, 42); doc.text(String(inv.customerName || 'Walk-in').slice(0, 52), 34, 42.1);
       doc.setDrawColor(226, 232, 240); doc.line(12, 44.8, 198, 44.8);
       doc.setFontSize(9); doc.setTextColor(15, 23, 42);
       doc.setFont('helvetica', 'bold'); doc.text('Phone:', 13, 51); doc.setFont('helvetica', 'normal'); doc.text(String(inv.customerPhone || '-').slice(0, 22), 27, 51);
@@ -8591,20 +8997,26 @@
       doc.setFont('helvetica', 'bold'); doc.text('Items:', 166, 51); doc.setFont('helvetica', 'normal'); doc.text(`${(inv.items || []).length} SKUs`, 179, 51);
 
       let y = 59;
-      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F');
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
-      doc.text('#', 13, y + 5.2); doc.text('Product', 22, y + 5.2); doc.text('Qty', 124, y + 5.2, { align: 'center' }); doc.text('Rate', 160, y + 5.2, { align: 'right' }); doc.text('Amount', 197, y + 5.2, { align: 'right' });
-      y += 11.5; doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8);
+      const drawTblHead = (topY) => {
+        doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.8, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(15, 23, 42);
+        doc.text('#', 13, topY + 5.3); doc.text('Product', 21, topY + 5.3); doc.text('Qty', 127, topY + 5.3, { align: 'center' }); doc.text('Rate', 162, topY + 5.3, { align: 'right' }); doc.text('Amount', 197, topY + 5.3, { align: 'right' });
+      };
+      drawTblHead(y);
+      y += 12;
       (inv.items || []).forEach((it, idx) => {
-        if (y > 260) { doc.addPage(); y = 16; }
+        if (y > 258) { doc.addPage(); y = 14; drawTblHead(y); y += 12; }
         const rq = Math.max(0, Number(it.returnQty || 0));
         const qtyTxt = rq > 0 ? `${it.qty} (-${rq})` : String(it.qty);
+        doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
         doc.text(String(idx + 1), 13, y);
-        doc.text(String(it.name || '').slice(0, 52), 22, y);
-        doc.setFont('helvetica', 'bold'); doc.text(qtyTxt, 124, y, { align: 'center' });
-        doc.setFont('helvetica', 'normal'); doc.text(`${cur} ${formatPrice(it.saleRate)}`, 160, y, { align: 'right' });
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
+        doc.text(String(it.name || '').slice(0, 48), 21, y);
+        doc.setFontSize(9.5); doc.text(qtyTxt, 127, y, { align: 'center' });
+        doc.setFont('helvetica', 'normal'); doc.text(`${cur} ${formatPrice(it.saleRate)}`, 162, y, { align: 'right' });
         doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(it.lineTotal)}`, 197, y, { align: 'right' });
-        doc.setFont('helvetica', 'normal'); doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
+        doc.setFont('helvetica', 'normal'); doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.2, 200, y + 2.2); y += 7.5;
       });
       if (y > 246) { doc.addPage(); y = 18; }
       y += 4;
@@ -8612,18 +9024,59 @@
       const boxH = 23 + (Number(inv.billDiscount) > 0 ? 5 : 0) + (retTot > 0 ? 5 : 0);
       doc.setFillColor(240, 253, 244); doc.setDrawColor(r, g, b); doc.roundedRect(116, y, 84, boxH, 2, 2, 'FD');
       let ty = y + 5.5;
-      doc.setFontSize(9); doc.text('Gross Total:', 120, ty); doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(inv.grossTotal)}`, 197, ty, { align: 'right' });
+      doc.setFontSize(9); doc.setTextColor(15, 23, 42); doc.text('Gross Total:', 120, ty); doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(inv.grossTotal)}`, 197, ty, { align: 'right' });
       if (retTot > 0) { ty += 5; doc.setFont('helvetica', 'normal'); doc.setTextColor(220, 38, 38); doc.text('Return Adj:', 120, ty); doc.text(`- ${cur} ${formatPrice(retTot)}`, 197, ty, { align: 'right' }); }
       if (Number(inv.billDiscount) > 0) { ty += 5; doc.setFont('helvetica', 'normal'); doc.setTextColor(220, 38, 38); doc.text('Discount:', 120, ty); doc.text(`- ${cur} ${formatPrice(inv.billDiscount)}`, 197, ty, { align: 'right' }); }
       ty += 6; doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(21, 128, 61);
       doc.text('NET BILL:', 120, ty); doc.text(`${cur} ${formatPrice(inv.netTotal)}`, 197, ty, { align: 'right' });
       ty += 5.5; doc.setFontSize(8.8); doc.setTextColor(15, 23, 42);
-      const st = getCounterInvoiceSettlement(inv);
+      const st = getCounterInvoiceSettlement(inv, settleMap);
       const paidAmt = st.effectivePaid, dueAmt = st.effectiveDue;
       const dueTxt = dueAmt > 0 ? `Due: ${cur} ${formatPrice(dueAmt)}` : 'CLEARED';
       doc.text(`Paid: ${cur} ${formatPrice(paidAmt)}   |   ${dueTxt}`, 197, ty, { align: 'right' });
+    }
+
+    async function buildCounterInvoicePDF(inv) {
+      if (!inv) return null;
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return null; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      renderCounterInvoiceOnPdfDoc(doc, inv);
+      const invCode = getCounterInvoiceNo(inv);
       const safeInv = invCode.replace(/[^a-z0-9]+/gi, '-');
       return { blob: doc.output('blob'), fileName: `Counter-${safeInv}-${(inv.customerName || 'Customer').replace(/[^a-z0-9]+/gi, '-').slice(0, 20)}.pdf` };
+    }
+
+    function getBatchCounterInvoicesTarget(scope = 'customer') {
+      if (scope === 'customer' && csKhataCustId) {
+        const s = computeCounterCustomerSummary(csKhataCustId);
+        return { list: s.invs.slice(), label: s.cust ? s.cust.name : 'Customer' };
+      }
+      const list = getFilteredCounterInvoices();
+      const cf = document.getElementById('csInvCustFilter')?.value || 'ALL';
+      const cust = cf === 'walkin' ? { name: 'Walk-in' } : (cf !== 'ALL' ? csCustomers.find(c => c.id === cf) : null);
+      return { list, label: cust ? cust.name : 'All-Customers' };
+    }
+
+    function printAllCounterInvoices(scope = 'customer') {
+      const { list, label } = getBatchCounterInvoicesTarget(scope);
+      if (!list.length) { showToast('Print karne ke liye koi Counter Invoice nahi hai.'); return; }
+      const pagesHtml = list.map(inv => `<div class="print-a4-page">${buildCounterInvoiceHtml(inv)}</div>`).join('');
+      printHtmlDocument(pagesHtml, `All-Invoices-${label}-${list.length}`);
+    }
+
+    async function exportAllCounterInvoicesPDF(scope = 'customer') {
+      const { list, label } = getBatchCounterInvoicesTarget(scope);
+      if (!list.length) { showToast('PDF ke liye koi Counter Invoice nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const settleMap = computeCounterInvoiceSettlementMap();
+      list.forEach((inv, idx) => {
+        if (idx > 0) doc.addPage();
+        renderCounterInvoiceOnPdfDoc(doc, inv, settleMap);
+      });
+      const safeLbl = String(label || 'Counter').replace(/[^a-z0-9]+/gi, '-').slice(0, 28);
+      const fname = `All-Counter-Invoices-${safeLbl}-${list.length}.pdf`;
+      await presentOrSharePdfFile(doc.output('blob'), fname, `All Counter Invoices (${list.length})`, `${settings.bizName || 'GREEN TRADERS'} - ${list.length} Counter Invoices (${label})`);
     }
 
     function printCounterInvoice(inv) {
@@ -8975,8 +9428,8 @@
       queuePendingProductPatch(p.id, 'purchasePrice', ratePerUnit);
 
       // Update unfinalized draft carts ONLY (not saved invoices being edited)
-      if (!currentEditingOrderId && cartItems[p.id]) {
-        cartItems[p.id].purchasePrice = ratePerUnit;
+      if (!currentEditingOrderId) {
+        Object.values(cartItems).forEach(ci => { if (ci && ci.productId === p.id) ci.purchasePrice = ratePerUnit; });
       }
       if (!(document.getElementById('csEditingInvId')?.value || '').trim() && csBillLines.length) {
         let touchedCs = false;
@@ -9224,11 +9677,12 @@
 
       const skuMap = {};
       const skuNameIndex = {};
-      const getSkuRow = (prodId, name, unit) => {
+      const getSkuRow = (prodId, name, unit, variant = '') => {
         const cleanName = String(name || 'Unknown').trim();
         const normName = cleanName.toLowerCase().replace(/\s+/g, ' ');
         const cleanId = (prodId && !String(prodId).startsWith('custom-')) ? String(prodId) : '';
-        let key = cleanId || ('name:' + normName);
+        const cleanVar = String(variant || '').trim();
+        let key = cleanId ? (cleanVar ? `${cleanId}::${cleanVar.toLowerCase()}` : cleanId) : ('name:' + normName);
         if (!skuMap[key] && normName && skuNameIndex[normName]) {
           key = skuNameIndex[normName];
         }
@@ -9271,7 +9725,10 @@
         const retQtyMap = {};
         if (h && !h.shopClosed) {
           for (const r of (h.returnItems || [])) {
-            if (r && r.productId) retQtyMap[r.productId] = (retQtyMap[r.productId] || 0) + (Number(r.qty) || 0);
+            if (r && r.productId) {
+              const rk = getCartItemKey(r.productId, r.variant);
+              retQtyMap[rk] = (retQtyMap[rk] || 0) + (Number(r.qty) || 0);
+            }
           }
         }
         const items = o.items || [];
@@ -9280,7 +9737,9 @@
         if (!allClosed) {
           items.forEach(it => {
             const oq = Math.max(0, Number(it.qty) || 0);
-            const rq = Math.min(oq, Math.max(0, Number(retQtyMap[it.productId] || 0)));
+            const ik = getCartItemKey(it.productId, it.variant);
+            const rawRet = retQtyMap[ik] !== undefined ? retQtyMap[ik] : (it.variant ? 0 : (retQtyMap[it.productId] || 0));
+            const rq = Math.min(oq, Math.max(0, Number(rawRet || 0)));
             origSum += oq;
             keptSum += Math.max(0, oq - rq);
           });
@@ -9289,12 +9748,14 @@
         items.forEach(it => {
           const origQ = Math.max(0, Number(it.qty) || 0);
           const freeQ = Math.max(0, Number(it.freeQty) || 0);
-          const retQ = fullReturned ? origQ : Math.min(origQ, Math.max(0, Number(retQtyMap[it.productId] || 0)));
+          const ik = getCartItemKey(it.productId, it.variant);
+          const rawRet = retQtyMap[ik] !== undefined ? retQtyMap[ik] : (it.variant ? 0 : (retQtyMap[it.productId] || 0));
+          const retQ = fullReturned ? origQ : Math.min(origQ, Math.max(0, Number(rawRet || 0)));
           const keptQ = fullReturned ? 0 : Math.max(0, origQ - retQ);
           const keptFree = fullReturned ? 0 : freeQ;
           const unitRate = Math.max(0, (Number(it.basePrice) || 0) - (Number(it.lessPerUnit) || 0));
           const itemCost = keptQ * getProductUnitCost(it);
-          const row = getSkuRow(it.productId, it.name, it.unit);
+          const row = getSkuRow(it.productId, it.name, it.unit, it.variant);
           row.catQty += keptQ;
           row.catFree += keptFree;
           row.catRetQty += retQ;
@@ -9322,7 +9783,7 @@
           const pr = Math.max(0, Number(it.purchaseRate !== undefined && it.purchaseRate !== '' ? it.purchaseRate : getProductUnitCost(it)) || 0);
           const lineSale = Number(it.lineTotal ?? (q * sr)) || 0;
           const lineCost = q * pr;
-          const row = getSkuRow(it.productId, it.name, it.unit);
+          const row = getSkuRow(it.productId, it.name, it.unit, it.variant);
           row.csQty += q;
           row.csSale += lineSale;
           row.csCost += lineCost;
@@ -10171,7 +10632,7 @@
         totalQty += q; totalFree += f;
         return `<tr>
           <td class="ctr">${i + 1}</td>
-          <td><strong>${escapeHtml(it.name)}</strong>${it.unit ? `<br><span style="font-size:10px;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
+          <td class="print-prod-cell">${escapeHtml(it.name)}${it.unit ? `<br><span style="font-size:10.5px;font-weight:500;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
           <td class="ctr"><strong>${q}</strong></td>
           <td class="ctr">${f > 0 ? f : '-'}</td>
           <td class="num">${cur} ${formatPrice(bp)}</td>
@@ -10840,11 +11301,26 @@
       }, { passive: true });
     }
 
+    let currentViewerVariant = '';
+    function selectViewerVariantIdx(vIdx) {
+      const p = currentFilteredList[currentViewIndex];
+      if (!p) return;
+      const vars = normalizeVariantsList(p.variants);
+      currentViewerVariant = vars[vIdx] || '';
+      renderViewerContent();
+    }
+
     function renderViewerContent() {
       if (typeof resetViewerZoomFn === 'function') resetViewerZoomFn(false);
       if (!currentFilteredList.length) return;
       currentViewIndex = (currentViewIndex + currentFilteredList.length) % currentFilteredList.length;
       const p = currentFilteredList[currentViewIndex], cur = escapeHtml(settings.currency || 'Rs.');
+      const vars = normalizeVariantsList(p.variants);
+      if (vars.length) {
+        if (!currentViewerVariant || !vars.includes(currentViewerVariant)) currentViewerVariant = vars[0];
+      } else {
+        currentViewerVariant = '';
+      }
       document.getElementById('viewHeaderBiz').textContent = `${settings.bizName} (${currentViewIndex + 1}/${currentFilteredList.length})`;
       const imgEl = document.getElementById('viewImg'); imgEl.style.opacity = '0.35'; imgEl.src = p.image || ''; imgEl.style.display = p.image ? 'block' : 'none'; setTimeout(() => { imgEl.style.opacity = '1'; }, 40);
       const bEl = document.getElementById('viewBadge'); if (p.badge) { bEl.textContent = p.badge; bEl.style.display = 'inline-block'; } else bEl.style.display = 'none';
@@ -10853,8 +11329,27 @@
       const tpVal = p.oldPrice ? Number(p.oldPrice) : 0, saleVal = Number(p.price), offPct = calcDiscountPercent(tpVal, saleVal);
       document.getElementById('viewPriceCard').innerHTML = `${tpVal > 0 ? `<div class="viewer-tp"><span>T.P: <span class="${tpVal > saleVal ? 'card-tp-strike' : ''}">${cur} ${formatPrice(tpVal)}</span></span>${offPct > 0 ? `<span class="card-off-pill" style="font-size:0.85rem;padding:3px 8px;">${offPct}% OFF</span>` : ''}</div>` : ''}<div class="viewer-sale">Sale Price: ${cur} ${formatPrice(saleVal)}</div>`;
 
-      // Update Zoom Viewer Order Strip (Current Item Qty + ALL Selected Items Grand Total!)
-      const itemQty = cartItems[p.id] ? cartItems[p.id].qty : 0;
+      const varStrip = document.getElementById('viewerVariantStrip');
+      if (varStrip) {
+        if (vars.length) {
+          varStrip.style.display = 'flex';
+          varStrip.innerHTML = `<span style="width:100%;font-size:0.68rem;font-weight:800;color:#6b21a8;">🎨 Shade / Variant Chunein:</span>` + vars.map((v, vIdx) => {
+            const k = getCartItemKey(p.id, v);
+            const vq = cartItems[k] ? (Number(cartItems[k].qty) || 0) : 0;
+            const isAct = currentViewerVariant === v;
+            return `<button type="button" class="viewer-var-pill${isAct ? ' active' : ''}${vq > 0 ? ' has-qty' : ''}" onclick="selectViewerVariantIdx(${vIdx})">${escapeHtml(v)}${vq > 0 ? ` (${vq})` : ''}</button>`;
+          }).join('');
+        } else {
+          varStrip.style.display = 'none';
+          varStrip.innerHTML = '';
+        }
+      }
+
+      // Update Zoom Viewer Order Strip (Current Item/Variant Qty + ALL Selected Items Grand Total!)
+      const activeKey = getCartItemKey(p.id, currentViewerVariant);
+      const itemQty = cartItems[activeKey] ? cartItems[activeKey].qty : 0;
+      const qtyLblEl = document.getElementById('viewerQtyLabel');
+      if (qtyLblEl) qtyLblEl.textContent = currentViewerVariant ? `${currentViewerVariant} Qty:` : 'Is Item Ki Qty:';
       const arr = Object.values(cartItems), t = calcCartTotals(arr, 0);
       document.getElementById('viewerItemQty').textContent = itemQty;
       document.getElementById('viewerGrandMeta').textContent = itemQty > 0
@@ -10863,9 +11358,10 @@
       document.getElementById('viewerGrandTotal').textContent = `${t.totalQty} Pcs • ${cur} ${formatPrice(t.net)}`;
     }
 
-    function openProductViewer(idx) { if (!currentFilteredList.length) return; currentViewIndex = idx; renderViewerContent(); openModal('productViewModal'); }
+    function openProductViewer(idx) { if (!currentFilteredList.length) return; currentViewIndex = idx; currentViewerVariant = ''; renderViewerContent(); openModal('productViewModal'); }
     function stepViewer(dir) {
       if (!currentFilteredList.length) return;
+      currentViewerVariant = '';
       const nextIdx = currentViewIndex + dir;
       if (nextIdx >= currentFilteredList.length || nextIdx < 0) {
         const q = (document.getElementById('searchInput')?.value || '').trim();
@@ -10888,13 +11384,19 @@
     }
     function addFromViewer(delta = 1) {
       const p = currentFilteredList[currentViewIndex]; if (!p) return;
-      addToCart(p.id, delta); renderViewerContent();
-      const q = cartItems[p.id] ? cartItems[p.id].qty : 0;
-      showToast(q > 0 ? `${p.name}: ${q} pcs` : `${p.name} removed`, 1200);
+      const vars = normalizeVariantsList(p.variants);
+      const chosenVar = vars.length ? (currentViewerVariant && vars.includes(currentViewerVariant) ? currentViewerVariant : vars[0]) : '';
+      addToCart(p.id, delta, chosenVar); renderViewerContent();
+      const k = getCartItemKey(p.id, chosenVar);
+      const q = cartItems[k] ? cartItems[k].qty : 0;
+      const label = chosenVar ? `${p.name} (${chosenVar})` : p.name;
+      showToast(q > 0 ? `${label}: ${q} pcs` : `${label} removed`, 1200);
     }
     function shareSingleProductWhatsApp() {
       const p = currentFilteredList[currentViewIndex]; if (!p) return; const cur = settings.currency || 'Rs.';
+      const vars = normalizeVariantsList(p.variants);
       let msg = `*${settings.bizName}*\n📦 *${p.name}*\n`; if (p.unit) msg += `Pack: ${p.unit}\n`;
+      if (vars.length) msg += `🎨 Variants: ${vars.join(', ')}\n`;
       if (p.oldPrice && Number(p.oldPrice) > Number(p.price)) msg += `T.P: ~${cur} ${formatPrice(p.oldPrice)}~\n`;
       msg += `🔥 *Sale Price: ${cur} ${formatPrice(p.price)}*\n\n📞 Order WhatsApp: ${settings.phone}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
@@ -10987,6 +11489,33 @@
       updateProdProfitHint();
     }
 
+    let tempProductVariants = [];
+    function renderProdFormVariants() {
+      const box = document.getElementById('prodVariantsChips');
+      if (!box) return;
+      if (!tempProductVariants.length) {
+        box.innerHTML = '<span style="font-size:0.72rem; color:#64748b;">Abhi koi variant nahi — single product ke liye khali chhor dein.</span>';
+        return;
+      }
+      box.innerHTML = tempProductVariants.map((v, i) => `
+        <span class="prod-var-chip">${escapeHtml(v)}<button type="button" onclick="removeProdFormVariant(${i})" title="Remove">&times;</button></span>
+      `).join('');
+    }
+    function addProdFormVariant() {
+      const inp = document.getElementById('prodVariantInput');
+      if (!inp) return;
+      const incoming = normalizeVariantsList(inp.value);
+      if (incoming.length) {
+        tempProductVariants = normalizeVariantsList([...tempProductVariants, ...incoming]);
+      }
+      inp.value = '';
+      renderProdFormVariants();
+    }
+    function removeProdFormVariant(idx) {
+      tempProductVariants.splice(idx, 1);
+      renderProdFormVariants();
+    }
+
     function openProductModal(id = null) {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       document.getElementById('productForm').reset(); document.getElementById('prodId').value = '';
@@ -11030,11 +11559,14 @@
         document.getElementById('prodPurchasePrice').value = (p.purchasePrice !== undefined && p.purchasePrice !== '') ? p.purchasePrice : '';
         document.getElementById('prodDiscountPct').value = (p.oldPrice && Number(p.oldPrice) > Number(p.price)) ? Number((((Number(p.oldPrice) - Number(p.price)) / Number(p.oldPrice)) * 100).toFixed(1)) : '';
         document.getElementById('prodUnit').value = p.unit || ''; document.getElementById('prodCategory').value = p.category || ''; document.getElementById('prodBadge').value = p.badge || '';
+        tempProductVariants = normalizeVariantsList(p.variants);
         if (p.image) { tempProductImage = p.image; document.getElementById('prodImgPreviewBox').innerHTML = `<img src="${p.image}" />`; }
       } else {
         document.getElementById('productModalTitle').textContent = 'Add New Product';
         document.getElementById('prodPurchasePrice').value = '';
+        tempProductVariants = [];
       }
+      renderProdFormVariants();
       updateProdProfitHint();
       openModal('productModal');
     }
@@ -11042,6 +11574,10 @@
     async function saveProduct(e) {
       e.preventDefault();
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const pendingVarText = document.getElementById('prodVariantInput')?.value || '';
+      if (pendingVarText.trim()) {
+        tempProductVariants = normalizeVariantsList([...tempProductVariants, ...normalizeVariantsList(pendingVarText)]);
+      }
       const id = document.getElementById('prodId').value || makeUniqueRecordId('p');
       const existing = products.find(x => x.id === id), tpVal = document.getElementById('prodTpPrice').value ? parseFloat(document.getElementById('prodTpPrice').value) : '', saleVal = parseFloat(document.getElementById('prodSalePrice').value);
       const purRaw = document.getElementById('prodPurchasePrice').value;
@@ -11051,23 +11587,32 @@
       const existingTabs = tabInputs.length
         ? [...new Set(tabInputs.filter(el => el.checked).map(el => el.value).filter(Boolean))]
         : ((existing && Array.isArray(existing.tabIds)) ? [...new Set(existing.tabIds.filter(Boolean))] : []);
-      const item = applyAuditMetadata({ id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, tabIds: existingTabs, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), pendingSync: Boolean(getCloudUrl()) }, existing);
+      const item = applyAuditMetadata({ id, name: document.getElementById('prodName').value.trim(), price: saleVal, oldPrice: tpVal, purchasePrice, unit: document.getElementById('prodUnit').value.trim(), category: document.getElementById('prodCategory').value.trim(), badge: document.getElementById('prodBadge').value, image: tempProductImage, included: existing ? existing.included !== false : true, tabIds: existingTabs, variants: [...tempProductVariants], sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (maxOrder + 1), pendingSync: Boolean(getCloudUrl()) }, existing);
+      clearDeletedProductTombstone(id);
       await dbPut('products', item); const idx = products.findIndex(x => x.id === id);
       if (idx >= 0) products[idx] = item; else products.push(item);
 
       // Update unfinalized draft carts/bills & purchase history metadata without altering saved locked invoices
-      if (!currentEditingOrderId && cartItems[item.id]) {
-        cartItems[item.id].name = item.name;
-        cartItems[item.id].unit = item.unit || '';
-        cartItems[item.id].basePrice = Number(item.price);
-        if (purchasePrice !== '') cartItems[item.id].purchasePrice = purchasePrice;
-        updateCartBottomBar();
+      if (!currentEditingOrderId) {
+        let cartTouched = false;
+        Object.values(cartItems).forEach(ci => {
+          if (ci && ci.productId === item.id) {
+            ci.baseName = item.name;
+            ci.name = ci.variant ? `${item.name} (${ci.variant})` : item.name;
+            ci.unit = item.unit || '';
+            ci.basePrice = Number(item.price);
+            if (purchasePrice !== '') ci.purchasePrice = purchasePrice;
+            cartTouched = true;
+          }
+        });
+        if (cartTouched) updateCartBottomBar();
       }
       if (!(document.getElementById('csEditingInvId')?.value || '').trim() && csBillLines.length) {
         let csUpdated = false;
         csBillLines.forEach(line => {
           if (line.productId === item.id) {
-            line.name = item.name; line.unit = item.unit || '';
+            line.name = line.variant ? `${item.name} (${line.variant})` : item.name;
+            line.unit = item.unit || '';
             if (purchasePrice !== '') line.purchaseRate = purchasePrice;
             csUpdated = true;
           }
@@ -11091,9 +11636,26 @@
     }
 
 
+    const DELETED_PRODS_TOMBSTONE_KEY = 'gt_deleted_prods_v1';
+    function getDeletedProductsMap() {
+      try { const o = JSON.parse(localStorage.getItem(DELETED_PRODS_TOMBSTONE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (_) { return {}; }
+    }
+    function recordDeletedProductTombstone(id, ts = Date.now()) {
+      if (!id) return;
+      const m = getDeletedProductsMap();
+      m[id] = Math.max(Number(m[id] || 0), Number(ts || Date.now()));
+      localStorage.setItem(DELETED_PRODS_TOMBSTONE_KEY, JSON.stringify(m));
+    }
+    function clearDeletedProductTombstone(id) {
+      if (!id) return;
+      const m = getDeletedProductsMap();
+      if (m[id]) { delete m[id]; localStorage.setItem(DELETED_PRODS_TOMBSTONE_KEY, JSON.stringify(m)); }
+    }
+
     async function deleteProduct(id) {
       if (!isAdminUnlocked) return;
       if (!confirm('Delete this product?')) return;
+      recordDeletedProductTombstone(id, Date.now());
       await dbDelete('products', id); products = products.filter(p => p.id !== id); selectedForMove.delete(id); updateMultiMoveBar();
       await cloudDeleteProduct(id); sortProductsList(); await saveNewOrder(); populateCategoryFilter(); showToast('Deleted.');
     }
@@ -11153,6 +11715,7 @@
       settings.bizName = document.getElementById('setBizName').value.trim(); settings.city = document.getElementById('setCity').value.trim(); settings.phone = document.getElementById('setPhone').value.trim();
       settings.currency = document.getElementById('setCurrency').value.trim() || 'Rs.'; settings.themeColor = document.getElementById('setThemeColor').value;
       settings.offerTitle = document.getElementById('setOfferTitle').value.trim() || 'WHOLESALE CATALOGUE'; settings.footerNote = document.getElementById('setFooter').value.trim(); settings.logo = tempLogoImage;
+      settings.updatedAt = Date.now();
       await dbPut('settings', settings); applySettingsUI(); renderProducts(); closeModal('settingsModal'); await cloudSaveSettings(); showToast('Settings saved locally!');
     }
 
@@ -11160,6 +11723,8 @@
     async function clearAllProducts() {
       if (!isAdminUnlocked) return;
       if (!confirm('Delete ALL products?')) return;
+      const now = Date.now();
+      for (const p of products) { if (p && p.id) recordDeletedProductTombstone(p.id, now); }
       await dbClear('products'); products = []; selectedForMove.clear(); updateMultiMoveBar(); localStorage.setItem('gt_seeded', '1');
       setPendingIdList(PENDING_PROD_IDS_KEY, []);
       localStorage.removeItem(PENDING_PROD_PATCHES_KEY);
@@ -11173,7 +11738,26 @@
         dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses'),
         dbGetAll('counterCustomers'), dbGetAll('counterInvoices'), dbGetAll('counterLedger'), dbGetAll('purchaseHistory')
       ]);
-      triggerBlobDownload(new Blob([JSON.stringify({ settings, products, bookers: getBookersMap(), shops: getSavedShopsMap(), orders, hisab, expenses, counterCustomers, counterInvoices, counterLedger, purchaseHistory, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }), `Green-Traders-backup-${getTodayDateStr()}.json`);
+      const srcMeta = getSyncSourceMeta();
+      const payload = {
+        backupVersion: 2,
+        exportedBy: srcMeta,
+        exportedByRole: isMainAdminAccount() ? 'main_admin' : (isAdminUnlocked ? 'admin_user' : 'booker'),
+        exportedAt: new Date().toISOString(),
+        settings,
+        products,
+        deletedProducts: getDeletedProductsMap(),
+        bookers: getBookersMap(),
+        shops: getSavedShopsMap(),
+        orders,
+        hisab,
+        expenses,
+        counterCustomers,
+        counterInvoices,
+        counterLedger,
+        purchaseHistory
+      };
+      triggerBlobDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `Green-Traders-backup-${getTodayDateStr()}.json`);
       showToast('Full Backup downloaded!');
     }
     function importBackup(event) {
@@ -11181,52 +11765,222 @@
       reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
+          if (!data || typeof data !== 'object') throw new Error('Invalid');
           const hasCloud = Boolean(getCloudUrl());
-          if (data.settings) {
-            if (data.settings.city) settings.city = data.settings.city;
-            if (data.settings.phone) settings.phone = data.settings.phone;
-            if (data.settings.currency) settings.currency = data.settings.currency;
-            if (data.settings.offerTitle) settings.offerTitle = data.settings.offerTitle;
-            if (data.settings.pdfPerPage) settings.pdfPerPage = data.settings.pdfPerPage;
-            if (Array.isArray(data.settings.catalogTabs)) settings.catalogTabs = data.settings.catalogTabs;
-            if (data.settings.appPassword) settings.appPassword = data.settings.appPassword;
+          const stats = { prod: 0, tabs: 0, team: 0, shops: 0, bills: 0, hisab: 0, exp: 0, cc: 0, csInv: 0, csLedg: 0, pur: 0 };
+          const incomingFromBooker = data.exportedByRole === 'booker';
+          const incomingFromMainAdmin = data.exportedByRole === 'main_admin';
+
+          // 1. Merge Settings & Catalog Tabs (never let booker/sub-admin overwrite Main Admin credentials)
+          if (data.settings && typeof data.settings === 'object') {
+            const mergedTabRes = mergeCatalogTabsSmart(
+              data.settings.catalogTabs,
+              settings.catalogTabs,
+              data.settings.deletedCatalogTabs,
+              settings.deletedCatalogTabs,
+              false
+            );
+            const prevTabJson = JSON.stringify(settings.catalogTabs || []);
+            settings.catalogTabs = mergedTabRes.tabs;
+            settings.deletedCatalogTabs = mergedTabRes.deletedCatalogTabs;
+            if (JSON.stringify(settings.catalogTabs || []) !== prevTabJson) stats.tabs = settings.catalogTabs.length;
+
+            if (!incomingFromBooker || !settings.bizName) {
+              const incSetTs = Number(data.settings.updatedAt || 0);
+              const locSetTs = Number(settings.updatedAt || 0);
+              const takeSetFields = !settings.bizName || incSetTs > locSetTs || (incSetTs === 0 && locSetTs === 0 && !isMainAdminAccount());
+              if (takeSetFields) {
+                if (data.settings.bizName) settings.bizName = data.settings.bizName;
+                if (data.settings.city) settings.city = data.settings.city;
+                if (data.settings.phone) settings.phone = data.settings.phone;
+                if (data.settings.currency) settings.currency = data.settings.currency;
+                if (data.settings.themeColor) settings.themeColor = data.settings.themeColor;
+                if (data.settings.offerTitle) settings.offerTitle = data.settings.offerTitle;
+                if (data.settings.footerNote !== undefined) settings.footerNote = data.settings.footerNote;
+                if (data.settings.pdfPerPage) settings.pdfPerPage = data.settings.pdfPerPage;
+                if (data.settings.logo && (!settings.logo || incSetTs > locSetTs)) settings.logo = data.settings.logo;
+                if (data.settings.appPassword && (!isMainAdminAccount() || incomingFromMainAdmin)) settings.appPassword = data.settings.appPassword;
+                if (incSetTs > locSetTs) settings.updatedAt = incSetTs;
+              }
+            }
+            if (!isMainAdminAccount() && !incomingFromBooker) {
+              if (data.settings.adminId) settings.adminId = data.settings.adminId;
+              if (data.settings.adminPin) settings.adminPin = data.settings.adminPin;
+            }
             await dbPut('settings', settings);
-            if (hasCloud) markPendingSyncFlag('settings', true);
+            if (hasCloud && (stats.tabs > 0 || !incomingFromBooker)) markPendingSyncFlag('settings', true);
           }
-          if (data.bookers) {
-            saveBookersMap(data.bookers);
-            if (hasCloud) Object.keys(data.bookers).forEach(bid => queuePendingBookerId(bid));
+
+          // 2. Merge Bookers / Admin Delegation Powers by ID + timestamp
+          if (data.bookers && typeof data.bookers === 'object' && !incomingFromBooker) {
+            const localBookers = getBookersMap();
+            const delBkIds = new Set(getPendingDeletes().bookers);
+            const mergedBookers = {};
+            for (const [k, v] of Object.entries(localBookers)) {
+              if (v && typeof v === 'object' && !delBkIds.has(k)) mergedBookers[k] = { ...v, isAdmin: Boolean(v.isAdmin) };
+            }
+            for (const [bkId, bkVal] of Object.entries(data.bookers)) {
+              if (!bkVal || typeof bkVal !== 'object' || delBkIds.has(bkId)) continue;
+              const incNorm = { ...bkVal, isAdmin: Boolean(bkVal.isAdmin) };
+              const locBk = mergedBookers[bkId];
+              if (!locBk) {
+                mergedBookers[bkId] = incNorm;
+                stats.team++;
+                if (hasCloud) queuePendingBookerId(bkId);
+              } else {
+                const inTs = getRecordMergeTs(incNorm);
+                const locTs = getRecordMergeTs(locBk);
+                if (inTs > locTs || (inTs === locTs && bkVal.isAdmin !== undefined && locBk.isAdmin === undefined)) {
+                  mergedBookers[bkId] = incNorm;
+                  stats.team++;
+                  if (hasCloud) queuePendingBookerId(bkId);
+                }
+              }
+            }
+            saveBookersMap(mergedBookers);
+            validateActiveBookerSession(mergedBookers);
           }
-          if (data.shops) {
-            localStorage.setItem('gt_saved_shops_v1', JSON.stringify(data.shops));
+
+          // 3. Merge Saved Shops without overwriting existing
+          if (data.shops && typeof data.shops === 'object') {
+            const localShops = getSavedShopsMap();
+            const mergedShops = { ...localShops };
+            for (const [sk, sv] of Object.entries(data.shops)) {
+              if (!sv || typeof sv !== 'object') continue;
+              const locS = mergedShops[sk];
+              if (!locS || getRecordMergeTs(sv) > getRecordMergeTs(locS)) {
+                mergedShops[sk] = sv;
+                stats.shops++;
+                if (hasCloud) queuePendingShopKey(sk);
+              }
+            }
+            localStorage.setItem('gt_saved_shops_v1', JSON.stringify(mergedShops));
             renderShopsDatalist();
-            if (hasCloud) Object.keys(data.shops).forEach(sk => queuePendingShopKey(sk));
           }
-          if (Array.isArray(data.products)) {
-            await dbClear('products');
-            const restoredProds = [];
-            for (const p of data.products) {
-              if (!p || !p.id) continue;
-              const rp = { ...p, pendingSync: hasCloud };
-              await dbPut('products', rp);
-              restoredProds.push(rp);
-              if (hasCloud) queuePendingProductId(rp.id);
-            }
-            products = restoredProds;
-          }
-          if (Array.isArray(data.orders)) { for (const x of data.orders) if (x && x.id) await dbPut('orders', { ...x, pendingSync: hasCloud }); }
-          if (Array.isArray(data.hisab)) { for (const x of data.hisab) if (x && x.id) await dbPut('hisab', { ...x, pendingSync: hasCloud }); }
-          if (Array.isArray(data.expenses)) { for (const x of data.expenses) if (x && x.id) await dbPut('expenses', { ...x, pendingSync: hasCloud }); }
-          if (Array.isArray(data.counterCustomers)) {
-            for (const x of data.counterCustomers) {
-              if (x && x.id) { await dbPut('counterCustomers', { ...x, pendingSync: hasCloud }); if (hasCloud) queuePendingCounterCustomerId(x.id); }
+
+          // 4. Merge Product Tombstones + Merge Products by ID + timestamp (NEVER dbClear!)
+          const localDelProdsMap = getDeletedProductsMap();
+          if (data.deletedProducts && typeof data.deletedProducts === 'object') {
+            for (const [pid, dTs] of Object.entries(data.deletedProducts)) {
+              if (pid && Number(dTs || 0) > Number(localDelProdsMap[pid] || 0)) {
+                localDelProdsMap[pid] = Number(dTs);
+                recordDeletedProductTombstone(pid, Number(dTs));
+              }
             }
           }
-          if (Array.isArray(data.counterInvoices)) { for (const x of data.counterInvoices) if (x && x.id) await dbPut('counterInvoices', { ...x, pendingSync: hasCloud }); }
-          if (Array.isArray(data.counterLedger)) { for (const x of data.counterLedger) if (x && x.id) await dbPut('counterLedger', { ...x, pendingSync: hasCloud }); }
-          if (Array.isArray(data.purchaseHistory)) { for (const x of data.purchaseHistory) if (x && x.id) await dbPut('purchaseHistory', { ...x, pendingSync: hasCloud }); }
-          applySettingsUI(); populateCategoryFilter(); renderProducts(); closeModal('settingsModal'); showToast(`✅ Restored ${products.length} products & records!`);
-        } catch (_) { alert('Invalid backup file.'); }
+          if (Array.isArray(data.products) && !incomingFromBooker) {
+            const delProdIds = new Set(getPendingDeletes().products);
+            const localProdById = {};
+            for (const lp of products) {
+              if (lp && lp.id) localProdById[lp.id] = lp;
+            }
+            for (const rawP of data.products) {
+              if (!rawP || !rawP.id || !String(rawP.name || '').trim()) continue;
+              if (delProdIds.has(rawP.id)) continue;
+              const incProd = {
+                ...rawP,
+                tabIds: Array.isArray(rawP.tabIds) ? [...new Set(rawP.tabIds.filter(Boolean))] : [],
+                variants: normalizeVariantsList(rawP.variants),
+                pendingSync: hasCloud
+              };
+              const inTs = Math.max(Number(incProd.cloudUpdatedAt || 0), getRecordMergeTs(incProd));
+              const tombTs = Number(localDelProdsMap[incProd.id] || 0);
+              if (tombTs > 0 && tombTs >= inTs) continue;
+              const loc = localProdById[incProd.id];
+              if (!loc) {
+                clearDeletedProductTombstone(incProd.id);
+                await dbPut('products', incProd);
+                localProdById[incProd.id] = incProd;
+                if (hasCloud) queuePendingProductId(incProd.id);
+                stats.prod++;
+              } else {
+                const locTs = Math.max(Number(loc.cloudUpdatedAt || 0), getRecordMergeTs(loc));
+                if (inTs > locTs) {
+                  clearDeletedProductTombstone(incProd.id);
+                  await dbPut('products', incProd);
+                  localProdById[incProd.id] = incProd;
+                  if (hasCloud) queuePendingProductId(incProd.id);
+                  stats.prod++;
+                }
+              }
+            }
+            // Remove locally untouched products if incoming backup explicitly deleted them more recently
+            for (const [pid, locP] of Object.entries(localProdById)) {
+              const tombTs = Number(localDelProdsMap[pid] || 0);
+              const locTs = Math.max(Number(locP.cloudUpdatedAt || 0), getRecordMergeTs(locP));
+              if (tombTs > locTs && !locP.pendingSync) {
+                await dbDelete('products', pid);
+                delete localProdById[pid];
+                if (hasCloud) queuePendingDelete('products', pid);
+              }
+            }
+            products = Object.values(localProdById);
+          }
+
+          // 5. Generic ID + Timestamp Safe Store Merger (Orders, Hisab, Expenses, Counter, Purchases)
+          const mergeArrayStore = async (storeName, incomingArr, pendingDelArr = [], onMerged = null) => {
+            if (!Array.isArray(incomingArr) || !incomingArr.length) return 0;
+            const existingAll = await dbGetAll(storeName);
+            const localById = {};
+            for (const item of (existingAll || [])) { if (item && item.id) localById[item.id] = item; }
+            const delIdSet = new Set((pendingDelArr || []).map(x => (typeof x === 'string' ? x : x?.id)).filter(Boolean));
+            let merged = 0;
+            for (const rawRec of incomingArr) {
+              if (!rawRec || !rawRec.id || delIdSet.has(rawRec.id)) continue;
+              const loc = localById[rawRec.id];
+              const inTs = getRecordMergeTs(rawRec);
+              const locTs = loc ? getRecordMergeTs(loc) : -1;
+              if (!loc || inTs > locTs) {
+                const toSave = { ...rawRec, pendingSync: hasCloud };
+                await dbPut(storeName, toSave);
+                localById[rawRec.id] = toSave;
+                if (onMerged) onMerged(toSave);
+                merged++;
+              }
+            }
+            return merged;
+          };
+
+          const pendDels = getPendingDeletes();
+          stats.bills = await mergeArrayStore('orders', data.orders, pendDels.orders);
+          stats.hisab = await mergeArrayStore('hisab', data.hisab, []);
+          stats.exp = await mergeArrayStore('expenses', data.expenses, pendDels.expenses);
+          stats.cc = await mergeArrayStore('counterCustomers', data.counterCustomers, pendDels.counterCustomers, (rec) => {
+            if (hasCloud) queuePendingCounterCustomerId(rec.id);
+          });
+          stats.csInv = await mergeArrayStore('counterInvoices', data.counterInvoices, pendDels.counterInvoices);
+          stats.csLedg = await mergeArrayStore('counterLedger', data.counterLedger, pendDels.counterLedger);
+          stats.pur = await mergeArrayStore('purchaseHistory', data.purchaseHistory, pendDels.purchases);
+
+          // 6. Recalculate invoice sequences, hisab net totals & profit, and counter balances
+          await recalculateAllMergedTotals();
+
+          sortProductsList();
+          applySettingsUI();
+          populateCategoryFilter();
+          normalizeTabSelection();
+          renderWorkspaceTabs();
+          renderProducts();
+          renderSideNavMenu();
+          if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
+          if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
+          if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
+          if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
+          if (document.getElementById('counterSaleModal')?.classList.contains('open')) await loadCounterSaleData(false);
+          if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
+          if (document.getElementById('purchaseModal')?.classList.contains('open')) await loadPurchaseData(false);
+
+          closeModal('settingsModal');
+          const sumParts = [];
+          if (stats.prod) sumParts.push(`+${stats.prod} products`);
+          if (stats.bills) sumParts.push(`+${stats.bills} bills`);
+          if (stats.csInv || stats.csLedg || stats.cc) sumParts.push(`+${stats.csInv + stats.csLedg + stats.cc} counter`);
+          if (stats.hisab) sumParts.push(`+${stats.hisab} hisab`);
+          if (stats.team) sumParts.push(`+${stats.team} team`);
+          showToast(sumParts.length
+            ? `✅ Backup Merged (${sumParts.join(', ')}) — Upload dabayein to sync Cloud!`
+            : '✅ Backup check complete — sab data pehle se up-to-date hai!');
+        } catch (err) { alert('Invalid backup file: ' + (err?.message || 'error')); }
       };
       reader.readAsText(file);
     }
@@ -11308,9 +12062,11 @@
             : perPage === 6 ? { nameSize: 13.5, lineStep: 5.2, unitSize: 8.5, tpSize: 10, saleSize: 15, priceBoxH: 17, imgPad: 1.5 } : { nameSize: 11, lineStep: 4.3, unitSize: 7.5, tpSize: 8.5, saleSize: 12, priceBoxH: 13.5, imgPad: 1.5 };
 
         const col = idxOnPage % cols, row = Math.floor(idxOnPage / cols), x = margin + col * (cardW + gap), y = currentStartY + row * (cardH + gap), p = selected[i];
+        const varsList = normalizeVariantsList(p.variants);
+        const subDesc = [p.unit ? p.unit.trim() : '', varsList.length ? `Variants: ${varsList.join(', ')}` : ''].filter(Boolean).join(' • ');
         doc.setFillColor(255, 255, 255); doc.setDrawColor(148, 163, 184); doc.setLineWidth(0.45); doc.roundedRect(x, y, cardW, cardH, 3, 3, 'FD');
         doc.setFont('helvetica', 'bold'); doc.setFontSize(cfg.nameSize);
-        const nameLines = doc.splitTextToSize(p.name || '', cardW - 6).slice(0, 2), hasUnit = Boolean(p.unit && p.unit.trim());
+        const nameLines = doc.splitTextToSize(p.name || '', cardW - 6).slice(0, 2), hasUnit = Boolean(subDesc);
         const nameBlockH = nameLines.length * cfg.lineStep + 3, unitBlockH = hasUnit ? (cfg.unitSize * 0.45 + 2) : 0, textBlockH = nameBlockH + unitBlockH + cfg.priceBoxH + 4.5, imgAreaH = Math.max(24, cardH - textBlockH);
 
         if (p.image) { try { const pFmt = p.image.startsWith('data:image/png') ? 'PNG' : 'JPEG', pr = doc.getImageProperties(p.image), maxW = cardW - cfg.imgPad * 2, maxH = imgAreaH - cfg.imgPad * 2, ratio = Math.min(maxW / pr.width, maxH / pr.height), iw = pr.width * ratio, ih = pr.height * ratio; doc.addImage(p.image, pFmt, x + (cardW - iw) / 2, y + cfg.imgPad + (maxH - ih) / 2, iw, ih); } catch (_) {} }
@@ -11321,7 +12077,7 @@
         }
         const divY = y + imgAreaH; doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.35); doc.line(x + 2, divY, x + cardW - 2, divY);
         doc.setTextColor(15, 23, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(cfg.nameSize); const nameTopY = divY + (perPage <= 4 ? 6.5 : 5); doc.text(nameLines, x + 3, nameTopY);
-        if (hasUnit) { doc.setTextColor(71, 85, 105); doc.setFont('helvetica', 'normal'); doc.setFontSize(cfg.unitSize); doc.text(p.unit.slice(0, 42), x + 3, nameTopY + (nameLines.length - 1) * cfg.lineStep + (perPage <= 4 ? 5.2 : 4)); }
+        if (hasUnit) { doc.setTextColor(71, 85, 105); doc.setFont('helvetica', 'normal'); doc.setFontSize(cfg.unitSize); doc.text(subDesc.slice(0, 48), x + 3, nameTopY + (nameLines.length - 1) * cfg.lineStep + (perPage <= 4 ? 5.2 : 4)); }
         const boxPad = 2.5, boxW = cardW - boxPad * 2, boxY = y + cardH - cfg.priceBoxH - boxPad;
         const softR = Math.min(255, r + Math.round((255 - r) * 0.9)), softG = Math.min(255, g + Math.round((255 - g) * 0.9)), softB = Math.min(255, b + Math.round((255 - b) * 0.9));
         doc.setFillColor(softR, softG, softB); doc.setDrawColor(r, g, b); doc.setLineWidth(0.55); doc.roundedRect(x + boxPad, boxY, boxW, cfg.priceBoxH, 2.2, 2.2, 'FD');
@@ -11397,7 +12153,7 @@
       doc.setFillColor(248, 250, 252); doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.35);
       doc.roundedRect(10, 37.5, 190, 27.5, 1.8, 1.8, 'FD');
       doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(71, 85, 105); doc.text('Shop Name:', 13, 44.5);
-      doc.setFontSize(13.5); doc.setTextColor(4, 21, 61); doc.text(String(order.shopName || '').slice(0, 56), 36, 44.8);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(11.5); doc.setTextColor(15, 23, 42); doc.text(String(order.shopName || '').slice(0, 56), 36, 44.6);
       doc.setDrawColor(226, 232, 240); doc.line(12, 47.2, 198, 47.2);
       doc.setFontSize(9); doc.setTextColor(15, 23, 42);
       doc.setFont('helvetica', 'bold'); doc.text('Area:', 13, 52.2); doc.setFont('helvetica', 'normal'); doc.text(String(order.shopArea || '-').slice(0, 36), 33, 52.2);
@@ -11409,40 +12165,40 @@
 
       let y = 68.5;
       const drawTableHeader = (topY) => {
-        doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.5, 'F');
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(15, 23, 42);
-        doc.text('#', 13, topY + 5.2);
-        doc.text('Product Description', 21, topY + 5.2);
-        doc.text('Qty', 114, topY + 5.2, { align: 'center' });
-        doc.text('Free', 129, topY + 5.2, { align: 'center' });
-        doc.text('Rate', 151, topY + 5.2, { align: 'right' });
-        doc.text('Less', 171, topY + 5.2, { align: 'right' });
-        doc.text('Net Total', 198, topY + 5.2, { align: 'right' });
+        doc.setFillColor(226, 232, 240); doc.rect(10, topY, 190, 7.8, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.8); doc.setTextColor(15, 23, 42);
+        doc.text('#', 13, topY + 5.3);
+        doc.text('Product Description', 21, topY + 5.3);
+        doc.text('Qty', 114, topY + 5.3, { align: 'center' });
+        doc.text('Free', 129, topY + 5.3, { align: 'center' });
+        doc.text('Rate', 151, topY + 5.3, { align: 'right' });
+        doc.text('Less', 171, topY + 5.3, { align: 'right' });
+        doc.text('Net Total', 198, topY + 5.3, { align: 'right' });
       };
       drawTableHeader(y);
-      y += 11.5;
+      y += 12;
 
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8);
       items.forEach((it, idx) => {
-        if (y > 260) {
+        if (y > 258) {
           doc.addPage(); y = 14;
           drawTableHeader(y);
-          y += 11.5;
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8);
+          y += 12;
         }
         const q = Number(it.qty || 0), f = Number(it.freeQty || 0), bp = Number(it.basePrice || 0), less = Number(it.lessPerUnit || 0);
         const nr = Math.max(0, bp - less), amt = nr * q;
         doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.2);
         doc.text(String(idx + 1), 13, y);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
         doc.text(String(it.name || '').slice(0, 44), 21, y);
-        doc.setFont('helvetica', 'bold'); doc.text(String(q), 114, y, { align: 'center' });
+        doc.setFontSize(9.2); doc.text(String(q), 114, y, { align: 'center' });
         doc.setFont('helvetica', 'normal'); doc.text(f > 0 ? String(f) : '-', 129, y, { align: 'center' });
         doc.text(`${cur} ${formatPrice(bp)}`, 151, y, { align: 'right' });
         doc.text(less > 0 ? `${cur} ${formatPrice(less)}` : '-', 171, y, { align: 'right' });
         doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(amt)}`, 198, y, { align: 'right' });
         doc.setFont('helvetica', 'normal');
-        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2);
-        y += 6.8;
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.2, 200, y + 2.2);
+        y += 7.3;
       });
 
       if (y > 255) { doc.addPage(); y = 18; }
