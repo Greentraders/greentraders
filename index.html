@@ -521,13 +521,13 @@
     .print-inv-tag .tag-pill { display:inline-block; background:#04153d; color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:4px; letter-spacing:0.5px; }
     .print-inv-tag div { font-size:11px; color:#334155; margin-top:3px; white-space:nowrap; }
     .print-inv-meta { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px; font-size:12px; margin-bottom:10px; }
-    .print-inv-meta-shop { grid-column:1 / -1; font-size:14px; font-weight:600; color:#0f172a; border-bottom:1px solid #cbd5e1; padding-bottom:4px; line-height:1.25; }
+    .print-inv-meta-shop { grid-column:1 / -1; font-size:14.5px; font-weight:700; color:#0f172a; border-bottom:1px solid #cbd5e1; padding-bottom:4px; line-height:1.25; }
     .print-inv-meta-shop span { font-size:11px; font-weight:700; color:#475569; text-transform:uppercase; margin-right:5px; }
-    .print-a4-page.two-up .print-inv-meta-shop { font-size:12.5px; font-weight:600; padding-bottom:3px; }
-    .print-table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px; }
-    .print-table th, .print-table td { border:1px solid #cbd5e1; padding:7px 8px; text-align:left; vertical-align:top; }
-    .print-table td.print-prod-cell { font-size:14.2px; font-weight:700; color:#0f172a; line-height:1.3; }
-    .print-a4-page.two-up .print-table td.print-prod-cell { font-size:12.5px; font-weight:700; }
+    .print-a4-page.two-up .print-inv-meta-shop { font-size:13px; font-weight:700; padding-bottom:3px; }
+    .print-table { width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:10px; }
+    .print-table th, .print-table td { border:1px solid #cbd5e1; padding:6.5px 8px; text-align:left; vertical-align:top; font-weight:400; }
+    .print-table td.print-prod-cell { font-size:13.2px; font-weight:400; color:#0f172a; line-height:1.3; }
+    .print-a4-page.two-up .print-table td.print-prod-cell { font-size:12px; font-weight:400; }
     .print-table th { background:#e2e8f0; color:#0f172a; font-weight:800; font-size:11.5px; }
     .print-table td.num, .print-table th.num { text-align:right; white-space:nowrap; }
     .print-table td.ctr, .print-table th.ctr { text-align:center; }
@@ -2013,7 +2013,7 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="openProductFromPurchase()">➕ Add Product</button>
           </div>
           <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:9px; padding:7px 9px; font-size:0.74rem; color:#14532d; font-weight:700;">
-            🔒 Yahin se <strong>+ Add Product</strong>, <strong>✏️ Edit</strong> (Name, Purchase &amp; Sale Rate), aur <strong>+ Purchase</strong> karein. Rate sirf nayi/future entries par apply hoga; purani saved invoices lock rahengi.
+            🔒 Yahin se <strong>+ Add Product</strong>, <strong>✏️ Edit</strong>, <strong>🗑️ Delete</strong>, aur <strong>+ Purchase</strong> karein. Rate sirf nayi/future entries par apply hoga; purani saved invoices lock rahengi.
           </div>
           <div id="purProductsList" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
@@ -9048,13 +9048,13 @@
       const rows = items.map((it, i) => {
         const rq = Math.max(0, Number(it.returnQty || 0));
         const oq = Number(it.originalQty ?? (Number(it.qty || 0) + rq));
-        const qtyCell = rq > 0 ? `<strong>${it.qty}</strong><br><span style="font-size:9px;color:#b91c1c;">Orig ${oq} / Ret -${rq}</span>` : `<strong>${it.qty}</strong>`;
+        const qtyCell = rq > 0 ? `${it.qty}<br><span style="font-size:9px;color:#b91c1c;">Orig ${oq} / Ret -${rq}</span>` : `${it.qty}`;
         return `<tr>
           <td class="ctr">${i + 1}</td>
-          <td class="print-prod-cell">${escapeHtml(it.name)}${it.unit ? `<br><span style="font-size:10.5px;font-weight:500;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
+          <td class="print-prod-cell">${escapeHtml(it.name)}${it.unit ? `<br><span style="font-size:10.5px;font-weight:400;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
           <td class="ctr">${qtyCell}</td>
           <td class="num">${cur} ${formatPrice(it.saleRate)}</td>
-          <td class="num"><strong>${cur} ${formatPrice(it.lineTotal)}</strong></td>
+          <td class="num">${cur} ${formatPrice(it.lineTotal)}</td>
         </tr>`;
       }).join('');
       return `
@@ -9124,7 +9124,7 @@
 
       doc.setFillColor(248, 250, 252); doc.setDrawColor(203, 213, 225); doc.roundedRect(10, 35, 190, 20, 1.8, 1.8, 'FD');
       doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(71, 85, 105); doc.text('Customer:', 13, 42);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(15, 23, 42); doc.text(String(inv.customerName || 'Walk-in').slice(0, 52), 34, 42.1);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(15, 23, 42); doc.text(String(inv.customerName || 'Walk-in').slice(0, 52), 34, 42.1);
       doc.setDrawColor(226, 232, 240); doc.line(12, 44.8, 198, 44.8);
       doc.setFontSize(9); doc.setTextColor(15, 23, 42);
       doc.setFont('helvetica', 'bold'); doc.text('Phone:', 13, 51); doc.setFont('helvetica', 'normal'); doc.text(String(inv.customerPhone || '-').slice(0, 22), 27, 51);
@@ -9146,12 +9146,12 @@
         doc.setTextColor(15, 23, 42);
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
         doc.text(String(idx + 1), 13, y);
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
+        doc.setFontSize(10.2);
         doc.text(String(it.name || '').slice(0, 48), 21, y);
-        doc.setFontSize(9.5); doc.text(qtyTxt, 127, y, { align: 'center' });
-        doc.setFont('helvetica', 'normal'); doc.text(`${cur} ${formatPrice(it.saleRate)}`, 162, y, { align: 'right' });
-        doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(it.lineTotal)}`, 197, y, { align: 'right' });
-        doc.setFont('helvetica', 'normal'); doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.2, 200, y + 2.2); y += 7.5;
+        doc.setFontSize(9.8); doc.text(qtyTxt, 127, y, { align: 'center' });
+        doc.text(`${cur} ${formatPrice(it.saleRate)}`, 162, y, { align: 'right' });
+        doc.text(`${cur} ${formatPrice(it.lineTotal)}`, 197, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.2, 200, y + 2.2); y += 7.5;
       });
       if (y > 246) { doc.addPage(); y = 18; }
       y += 4;
@@ -9463,9 +9463,10 @@
             </div>
           </div>
           <div style="display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openProductFromPurchase('${p.id}')">✏️ Edit</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openProductPurchaseHistory('${p.id}')">📜 History (${hist.length})</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openPurchaseEntryModal('${p.id}')">+ Purchase</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${escapeHtml(p.id)}')" title="Delete Product">🗑️ Delete</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openProductFromPurchase('${escapeHtml(p.id)}')">✏️ Edit</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openProductPurchaseHistory('${escapeHtml(p.id)}')">📜 History (${hist.length})</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPurchaseEntryModal('${escapeHtml(p.id)}')">+ Purchase</button>
           </div>
         </div>`;
       }).join('');
@@ -10780,12 +10781,12 @@
         totalQty += q; totalFree += f;
         return `<tr>
           <td class="ctr">${i + 1}</td>
-          <td class="print-prod-cell">${escapeHtml(it.name)}${it.unit ? `<br><span style="font-size:10.5px;font-weight:500;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
-          <td class="ctr"><strong>${q}</strong></td>
+          <td class="print-prod-cell">${escapeHtml(it.name)}${it.unit ? `<br><span style="font-size:10.5px;font-weight:400;color:#475569;">${escapeHtml(it.unit)}</span>` : ''}</td>
+          <td class="ctr">${q}</td>
           <td class="ctr">${f > 0 ? f : '-'}</td>
           <td class="num">${cur} ${formatPrice(bp)}</td>
           <td class="num">${less > 0 ? cur + ' ' + formatPrice(less) : '-'}</td>
-          <td class="num"><strong>${cur} ${formatPrice(amt)}</strong></td>
+          <td class="num">${cur} ${formatPrice(amt)}</td>
         </tr>`;
       }).join('');
       const invCode = escapeHtml(getOrderInvoiceNo(order));
@@ -11798,10 +11799,14 @@
 
     async function deleteProduct(id) {
       if (!isAdminUnlocked) return;
-      if (!confirm('Delete this product?')) return;
+      const target = products.find(p => p.id === id);
+      if (!confirm(`Delete "${target?.name || 'this product'}"?`)) return;
       recordDeletedProductTombstone(id, Date.now());
       await dbDelete('products', id); products = products.filter(p => p.id !== id); selectedForMove.delete(id); updateMultiMoveBar();
-      await cloudDeleteProduct(id); sortProductsList(); await saveNewOrder(); populateCategoryFilter(); showToast('Deleted.');
+      await cloudDeleteProduct(id); sortProductsList(); await saveNewOrder(); populateCategoryFilter(); renderWorkspaceTabs(); renderProducts();
+      if (document.getElementById('purchaseModal')?.classList.contains('open')) await loadPurchaseData(false);
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
+      showToast('Product deleted.');
     }
 
     async function toggleInclude(id) {
@@ -12297,7 +12302,7 @@
       doc.setFillColor(248, 250, 252); doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.35);
       doc.roundedRect(10, 37.5, 190, 27.5, 1.8, 1.8, 'FD');
       doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(71, 85, 105); doc.text('Shop Name:', 13, 44.5);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(11.5); doc.setTextColor(15, 23, 42); doc.text(String(order.shopName || '').slice(0, 56), 36, 44.6);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(15, 23, 42); doc.text(String(order.shopName || '').slice(0, 56), 36, 44.6);
       doc.setDrawColor(226, 232, 240); doc.line(12, 47.2, 198, 47.2);
       doc.setFontSize(9); doc.setTextColor(15, 23, 42);
       doc.setFont('helvetica', 'bold'); doc.text('Area:', 13, 52.2); doc.setFont('helvetica', 'normal'); doc.text(String(order.shopArea || '-').slice(0, 36), 33, 52.2);
@@ -12333,14 +12338,14 @@
         doc.setTextColor(15, 23, 42);
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9.2);
         doc.text(String(idx + 1), 13, y);
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+        doc.setFontSize(10);
         doc.text(String(it.name || '').slice(0, 44), 21, y);
-        doc.setFontSize(9.2); doc.text(String(q), 114, y, { align: 'center' });
-        doc.setFont('helvetica', 'normal'); doc.text(f > 0 ? String(f) : '-', 129, y, { align: 'center' });
+        doc.setFontSize(9.5); doc.text(String(q), 114, y, { align: 'center' });
+        doc.setFontSize(9.2);
+        doc.text(f > 0 ? String(f) : '-', 129, y, { align: 'center' });
         doc.text(`${cur} ${formatPrice(bp)}`, 151, y, { align: 'right' });
         doc.text(less > 0 ? `${cur} ${formatPrice(less)}` : '-', 171, y, { align: 'right' });
-        doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(amt)}`, 198, y, { align: 'right' });
-        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5); doc.text(`${cur} ${formatPrice(amt)}`, 198, y, { align: 'right' });
         doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.2, 200, y + 2.2);
         y += 7.3;
       });
