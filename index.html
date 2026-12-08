@@ -309,6 +309,22 @@
     .hisab-badge.settled { background:#dcfce7; color:#15803d; }
     .hisab-badge.pending { background:#fef3c7; color:#b45309; }
     .hisab-badge.returned { background:#fee2e2; color:#dc2626; }
+    .hisab-badge.unsettled { background:#f1f5f9; color:#475569; }
+    .btn-pending-on { background:#d97706 !important; color:#fff !important; border:1.5px solid #92400e !important; box-shadow:0 1px 4px rgba(217,119,6,0.3); }
+    .hisab-modal-body { flex:1 !important; min-height:0 !important; display:flex !important; flex-direction:column !important; overflow:hidden !important; padding:7px 9px !important; gap:6px !important; }
+    .hisab-panel-flex { flex:1; min-height:0; display:flex; flex-direction:column; gap:6px; overflow:hidden; }
+    .hisab-top-bar { flex-shrink:0; display:flex; flex-direction:column; gap:5px; }
+    .hisab-scroll-list { flex:1; min-height:150px; overflow-y:auto; padding-right:1px; }
+    .hisab-bottom-bar { flex-shrink:0; background:#fff; border-top:1px solid #cbd5e1; padding:6px 0 2px; display:flex; flex-direction:column; gap:5px; }
+    .hisab-pend-subtabs { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:9px; }
+    .hisab-pend-subtab { border:none; background:transparent; padding:6px 6px; border-radius:7px; font-size:0.75rem; font-weight:800; cursor:pointer; color:#334155; white-space:nowrap; }
+    .hisab-pend-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+    .hisab-pend-subtab.active.cleared-tab { color:#15803d; }
+    @media (max-height: 520px) {
+      .hisab-modal-body { overflow-y:auto !important; }
+      .hisab-panel-flex { overflow:visible; flex:none; }
+      .hisab-scroll-list { max-height:260px; }
+    }
     .hisab-card { border:1.5px solid #cbd5e1; border-radius:9px; padding:8px 9px; background:#fff; margin-bottom:6px; }
     .hisab-card.is-pending { border-color:#f59e0b; background:#fffbeb; }
     .hisab-card.is-returned { border-color:#fca5a5; background:#fef2f2; }
@@ -1287,57 +1303,69 @@
   <div class="modal-backdrop modal-page-window" id="hisabModal">
     <div class="modal" style="max-width:640px;">
       <div class="modal-header"><h2>🧮 Hisab &amp; Pending Bills (Admin)</h2><button class="close-btn" onclick="closeModal('hisabModal')">&times;</button></div>
-      <div class="modal-body">
-        <div class="report-tabs">
+      <div class="modal-body hisab-modal-body">
+        <div class="report-tabs" style="flex-shrink:0;">
           <button type="button" class="report-tab active" id="htabHisab" onclick="switchHisabSubTab('hisab')">🧮 Hisab Report (<span id="htabHisabCount">0</span>)</button>
           <button type="button" class="report-tab" id="htabPending" onclick="switchHisabSubTab('pending')">⏳ Pending Bills (<span id="htabPendingCount">0</span>)</button>
         </div>
 
-        <div id="hisabMainPanel">
-          <div class="date-range-row">
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="hisabFromDate" onchange="loadHisabData(false)" /></div>
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="hisabToDate" onchange="loadHisabData(false)" /></div>
+        <div id="hisabMainPanel" class="hisab-panel-flex">
+          <div class="hisab-top-bar">
+            <div class="date-range-row">
+              <div><label>From Date</label><input type="date" id="hisabFromDate" onchange="loadHisabData(false)" /></div>
+              <div><label>To Date</label><input type="date" id="hisabToDate" onchange="loadHisabData(false)" /></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+              <select id="hisabBookerFilter" style="min-width:0;" onchange="renderHisabUI()"><option value="ALL">All Bookers</option></select>
+              <select id="hisabAreaFilter" style="min-width:0;" onchange="renderHisabUI()"><option value="ALL">All Areas</option></select>
+            </div>
+            <input type="text" id="hisabSearchInput" placeholder="🔍 Invoice # (GT01...) ya Shop Name search karein..." oninput="renderHisabUI()" />
+            <div class="summary-grid hisab-kpi-grid">
+              <div class="summary-tile hisab-kpi-tile"><span>Supply</span><strong id="hisabSumSupply">Rs. 0</strong></div>
+              <div class="summary-tile hisab-kpi-tile" style="background:#fef2f2;border-color:#fca5a5;"><span>Return</span><strong id="hisabSumReturn" style="color:#dc2626;">Rs. 0</strong></div>
+              <div class="summary-tile hisab-kpi-tile" style="background:#eff6ff;border-color:#93c5fd;"><span>Net Supply</span><strong id="hisabSumNet" style="color:#1d4ed8;">Rs. 0</strong></div>
+              <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7;border-color:#4ade80;"><span>Collected</span><strong id="hisabSumCollected" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7;border-color:#fcd34d;"><span>Due / Pending</span><strong id="hisabSumPending" style="color:#b45309;">Rs. 0</strong></div>
+              <div class="summary-tile hisab-kpi-tile" style="background:#f0fdf4;border-color:#86efac;"><span>Net Profit</span><strong id="hisabSumProfit" style="color:#15803d;">Rs. 0</strong></div>
+            </div>
           </div>
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <select id="hisabBookerFilter" style="flex:1; min-width:110px;" onchange="renderHisabUI()"><option value="ALL">All Bookers</option></select>
-            <select id="hisabAreaFilter" style="flex:1; min-width:110px;" onchange="renderHisabUI()"><option value="ALL">All Areas</option></select>
-          </div>
-          <input type="text" id="hisabSearchInput" placeholder="🔍 Invoice # (GT01...) ya Shop Name search karein..." oninput="renderHisabUI()" />
-          <div class="summary-grid hisab-kpi-grid">
-            <div class="summary-tile hisab-kpi-tile"><span>Supply</span><strong id="hisabSumSupply">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#fef2f2;border-color:#fca5a5;"><span>Return</span><strong id="hisabSumReturn" style="color:#dc2626;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#eff6ff;border-color:#93c5fd;"><span>Net Supply</span><strong id="hisabSumNet" style="color:#1d4ed8;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7;border-color:#4ade80;"><span>Collected</span><strong id="hisabSumCollected" style="color:#15803d;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7;border-color:#fcd34d;"><span>Pending</span><strong id="hisabSumPending" style="color:#b45309;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#f0fdf4;border-color:#86efac;"><span>Net Profit</span><strong id="hisabSumProfit" style="color:#15803d;">Rs. 0</strong></div>
-          </div>
-          <div id="hisabBillsList" style="max-height:270px; overflow-y:auto;"></div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-            <button type="button" class="btn btn-primary btn-sm" id="btnHisabSaveAll" onclick="saveAllHisab()">🔒 Save All &amp; Lock</button>
-            <button type="button" class="btn btn-gold btn-sm" id="btnHisabUnlockAll" onclick="openHisabUnlockModal()">✏️ Edit (Unlock)</button>
-          </div>
-          <div class="ops-actions-row">
-            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportHisabPDF()">📕 Save PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printHisabReport()">🖨️ Print</button>
+          <div id="hisabBillsList" class="hisab-scroll-list"></div>
+          <div class="hisab-bottom-bar">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnHisabSaveAll" onclick="saveAllHisab()">🔒 Save All &amp; Lock</button>
+              <button type="button" class="btn btn-gold btn-sm" id="btnHisabUnlockAll" onclick="openHisabUnlockModal()">✏️ Edit (Unlock)</button>
+            </div>
+            <div class="ops-actions-row">
+              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportHisabPDF()">📕 Save PDF</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="printHisabReport()">🖨️ Print</button>
+            </div>
           </div>
         </div>
 
-        <div id="hisabPendingPanel" style="display:none;">
-          <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:6px; align-items:end;">
-            <div><label style="font-size:0.7rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="pendFromDate" onchange="onPendingDateChange()" /></div>
-            <div><label style="font-size:0.7rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="pendToDate" onchange="onPendingDateChange()" /></div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnPendScopeAll" onclick="setHisabPendingScope('all')" style="height:36px;">All Dates</button>
+        <div id="hisabPendingPanel" class="hisab-panel-flex" style="display:none;">
+          <div class="hisab-top-bar">
+            <div class="hisab-pend-subtabs">
+              <button type="button" class="hisab-pend-subtab active" id="btnPendViewActive" onclick="switchPendingViewTab('active')">⏳ Active Pending (<span id="pendSubActiveCnt">0</span>)</button>
+              <button type="button" class="hisab-pend-subtab cleared-tab" id="btnPendViewCleared" onclick="switchPendingViewTab('cleared')">✅ Cleared History (<span id="pendSubClearedCnt">0</span>)</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:5px; align-items:end;">
+              <div><label style="font-size:0.66rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="pendFromDate" onchange="onPendingDateChange()" /></div>
+              <div><label style="font-size:0.66rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="pendToDate" onchange="onPendingDateChange()" /></div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnPendScopeAll" onclick="setHisabPendingScope('all')" style="height:32px;padding:4px 9px;">All Dates</button>
+            </div>
+            <input type="text" id="hisabPendingSearch" placeholder="🔍 Search shop / area / date..." oninput="renderHisabUI()" />
+            <div class="summary-grid hisab-kpi-grid" id="pendKpiGrid">
+              <div class="summary-tile hisab-kpi-tile"><span id="pendKpiLbl1">Pending Bills</span><strong id="pendCountLbl">0</strong></div>
+              <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7;border-color:#4ade80;"><span id="pendKpiLbl2">Collected So Far</span><strong id="pendCollectedLbl" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7;border-color:#f59e0b;"><span id="pendKpiLbl3">Total Pending</span><strong id="pendBalanceLbl" style="color:#b45309;">Rs. 0</strong></div>
+            </div>
           </div>
-          <input type="text" id="hisabPendingSearch" placeholder="🔍 Search pending shop / area / date..." oninput="renderHisabUI()" />
-          <div class="summary-grid hisab-kpi-grid">
-            <div class="summary-tile hisab-kpi-tile"><span>Pending Bills</span><strong id="pendCountLbl">0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#dcfce7;border-color:#4ade80;"><span>Collected So Far</span><strong id="pendCollectedLbl" style="color:#15803d;">Rs. 0</strong></div>
-            <div class="summary-tile hisab-kpi-tile" style="background:#fef3c7;border-color:#f59e0b;"><span>Total Pending</span><strong id="pendBalanceLbl" style="color:#b45309;">Rs. 0</strong></div>
-          </div>
-          <div id="hisabPendingList" style="max-height:290px; overflow-y:auto;"></div>
-          <div class="ops-actions-row">
-            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportPendingPDF()">📕 Save PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printPendingReport()">🖨️ Print</button>
+          <div id="hisabPendingList" class="hisab-scroll-list"></div>
+          <div class="hisab-bottom-bar">
+            <div class="ops-actions-row">
+              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportPendingPDF()">📕 Save PDF</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="printPendingReport()">🖨️ Print</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2163,7 +2191,7 @@
     let cartItems = {}, currentEditingOrderId = '', currentOrderDate = '', dayEndOrders = [], submitMode = 'save';
     let selectedOrderIds = new Set(), selectedSkuKeys = new Set(), returnToAfterOrderSave = '', gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
-    let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
+    let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabPendingViewTab = 'active', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
     let expensesList = [];
     let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csOverviewMode = 'customers', csCashFormCollapsed = false, csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
     let csSelectedInvoiceIds = new Set();
@@ -4184,7 +4212,9 @@
     let deferredPwaPrompt = null;
     function initPwaSupport() {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       }
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const btn = document.getElementById('btnPwaInstall');
@@ -6668,6 +6698,7 @@
       if (pt && !pt.value) pt.value = t.value;
       await loadHisabData(false);
       switchHisabSubTab(hisabActiveSubTab);
+      switchPendingViewTab(hisabPendingViewTab || 'active', true);
       setHisabPendingScope(hisabPendingScope);
       openModal('hisabModal');
     }
@@ -6677,9 +6708,16 @@
       document.getElementById('htabHisab')?.classList.toggle('active', hisabActiveSubTab === 'hisab');
       document.getElementById('htabPending')?.classList.toggle('active', hisabActiveSubTab === 'pending');
       const mp = document.getElementById('hisabMainPanel'), pp = document.getElementById('hisabPendingPanel');
-      if (mp) mp.style.display = hisabActiveSubTab === 'hisab' ? 'block' : 'none';
-      if (pp) pp.style.display = hisabActiveSubTab === 'pending' ? 'block' : 'none';
+      if (mp) mp.style.display = hisabActiveSubTab === 'hisab' ? 'flex' : 'none';
+      if (pp) pp.style.display = hisabActiveSubTab === 'pending' ? 'flex' : 'none';
       renderHisabUI();
+    }
+
+    function switchPendingViewTab(tab, skipRender = false) {
+      hisabPendingViewTab = tab === 'cleared' ? 'cleared' : 'active';
+      document.getElementById('btnPendViewActive')?.classList.toggle('active', hisabPendingViewTab === 'active');
+      document.getElementById('btnPendViewCleared')?.classList.toggle('active', hisabPendingViewTab === 'cleared');
+      if (!skipRender) renderHisabUI();
     }
 
     function setHisabPendingScope(scope) {
@@ -6802,7 +6840,16 @@
           : 0;
       const pendingAmount = Math.max(0, netSupply - cashCollected);
       const pm = calcOrderProfitMetrics(order, hEntry);
-      const status = netSupply === 0 ? 'Returned' : (pendingAmount > 0 ? 'Pending' : 'Settled');
+      let isPendingMarked = false;
+      if (hEntry && netSupply > 0 && pendingAmount > 0) {
+        isPendingMarked = typeof hEntry.pendingMarked === 'boolean' ? hEntry.pendingMarked : true;
+      }
+      const isActivePending = Boolean(hEntry && netSupply > 0 && pendingAmount > 0 && isPendingMarked);
+      const paymentHistory = Array.isArray(hEntry?.paymentHistory) ? hEntry.paymentHistory : [];
+      const isClearedHistory = Boolean(hEntry && netSupply > 0 && pendingAmount === 0 && paymentHistory.length > 0);
+      const status = netSupply === 0
+        ? 'Returned'
+        : (!hEntry ? 'Not Recorded' : (pendingAmount === 0 ? 'Settled' : (isActivePending ? 'Pending' : 'Due (Saved)')));
       return {
         order,
         entry: hEntry,
@@ -6814,10 +6861,13 @@
         netSupply,
         cashCollected,
         pendingAmount,
+        isPendingMarked,
+        isActivePending,
+        isClearedHistory,
         netProfit: pm.profit,
         status,
         note: hEntry?.note || '',
-        paymentHistory: Array.isArray(hEntry?.paymentHistory) ? hEntry.paymentHistory : [],
+        paymentHistory,
         locked: Boolean(hEntry?.locked),
         unlockReason: hEntry?.unlockReason || '',
         isSaved: Boolean(hEntry)
@@ -6852,7 +6902,11 @@
     }
 
     function getPendingRowsList() {
-      return getPendingBaseList().filter(r => r.pendingAmount > 0);
+      return getPendingBaseList().filter(r => r.isActivePending);
+    }
+
+    function getClearedRowsList() {
+      return getPendingBaseList().filter(r => r.isClearedHistory);
     }
 
     function renderHisabHistoryHtml(history, cur) {
@@ -6872,11 +6926,14 @@
       const cur = escapeHtml(settings.currency || 'Rs.');
       const rows = getFilteredHisabRows();
       const basePend = getPendingBaseList();
-      const pendRows = basePend.filter(r => r.pendingAmount > 0);
-      const clearedRows = basePend.filter(r => r.pendingAmount === 0 && r.paymentHistory.length > 0);
+      const pendRows = basePend.filter(r => r.isActivePending);
+      const clearedRows = basePend.filter(r => r.isClearedHistory);
       const hc = document.getElementById('htabHisabCount'), pc = document.getElementById('htabPendingCount');
+      const sac = document.getElementById('pendSubActiveCnt'), scc = document.getElementById('pendSubClearedCnt');
       if (hc) hc.textContent = rows.length;
       if (pc) pc.textContent = pendRows.length;
+      if (sac) sac.textContent = pendRows.length;
+      if (scc) scc.textContent = clearedRows.length;
 
       const btnSaveAll = document.getElementById('btnHisabSaveAll');
       const btnUnlock = document.getElementById('btnHisabUnlockAll');
@@ -6915,13 +6972,19 @@
               : String(r.cashCollected);
             const numCash = Math.min(r.netSupply, Math.max(0, Math.round(Number(curCash) || 0)));
             const livePend = Math.max(0, r.netSupply - numCash);
-            const cardCls = r.netSupply === 0 ? 'is-returned' : (livePend > 0 ? 'is-pending' : '');
-            const badgeCls = r.netSupply === 0 ? 'returned' : (livePend > 0 ? 'pending' : 'settled');
-            const badgeLbl = r.netSupply === 0 ? 'Returned' : (livePend > 0 ? 'Pending' : 'Settled');
+            const cardCls = r.netSupply === 0 ? 'is-returned' : (livePend > 0 && r.isActivePending ? 'is-pending' : '');
+            const badgeCls = r.netSupply === 0
+              ? 'returned'
+              : (livePend === 0 ? 'settled' : (r.isActivePending ? 'pending' : 'unsettled'));
+            const badgeLbl = r.netSupply === 0
+              ? 'Returned'
+              : (livePend === 0 ? 'Settled' : (r.isActivePending ? '⏳ In Pending' : (r.isSaved ? 'Due (Not Pending)' : 'Not Recorded')));
             const retTxt = r.shopClosed
               ? `Shop Closed (${escapeHtml(r.returnReason || 'Shop Closed')})`
               : r.returnItems.map(it => `${escapeHtml(it.name)} ×${it.qty}`).join(', ');
             const disAttr = r.locked ? 'disabled' : '';
+            const pendBtnCls = r.isActivePending ? 'btn btn-pending-on btn-sm' : 'btn btn-gold btn-sm';
+            const pendBtnTxt = r.isActivePending ? '⏳ Pending ✓' : '⏳ Pending';
             return `
               <div class="hisab-card ${cardCls}" data-hisab-id="${escapeHtml(o.id)}">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
@@ -6945,79 +7008,95 @@
                 ${retTxt ? `<div style="font-size:0.73rem; color:#b91c1c; background:#fee2e2; border-radius:6px; padding:4px 7px; margin-bottom:5px;">↩️ Return: ${retTxt}${r.returnReason && !r.shopClosed ? ` (${escapeHtml(r.returnReason)})` : ''}</div>` : ''}
                 <div class="hisab-pay-row">
                   <div class="form-group"><label>💵 Collected Cash (${cur})</label><input type="number" min="0" max="${r.netSupply}" value="${escapeHtml(curCash)}" onfocus="if(this.value==='0')this.select()" oninput="onHisabCashInput('${o.id}', this.value, ${r.netSupply})" ${(r.netSupply === 0 || r.locked) ? 'disabled' : ''} /></div>
-                  <div class="form-group"><label>⏳ Pending Balance</label><input type="text" id="hPendInp_${escapeHtml(o.id)}" readonly value="${cur} ${formatPrice(livePend)}" style="background:#f8fafc; font-weight:800; color:${livePend > 0 ? '#b45309' : '#15803d'};" /></div>
+                  <div class="form-group"><label>⏳ Due Balance</label><input type="text" id="hPendInp_${escapeHtml(o.id)}" readonly value="${cur} ${formatPrice(livePend)}" style="background:#f8fafc; font-weight:800; color:${livePend > 0 ? '#b45309' : '#15803d'};" /></div>
                 </div>
                 <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
                   <button type="button" class="btn btn-secondary btn-sm" ${disAttr} onclick="openHisabReturnModal('${o.id}')">↩️ Return</button>
                   <button type="button" class="btn btn-primary btn-sm" ${disAttr} onclick="saveHisabRow('${o.id}')">💾 Save</button>
                   <button type="button" class="btn btn-whatsapp btn-sm" ${disAttr} onclick="markHisabFullCash('${o.id}')">✅ Full Cash</button>
-                  <button type="button" class="btn btn-gold btn-sm" ${disAttr} onclick="markHisabPending('${o.id}')">⏳ Pending</button>
+                  <button type="button" class="${pendBtnCls}" ${disAttr} onclick="markHisabPending('${o.id}')" title="${r.isActivePending ? 'Pending list mein shamil hai' : 'Pending Bills tab mein bhejein'}">${pendBtnTxt}</button>
                 </div>
                 ${renderHisabHistoryHtml(r.paymentHistory, cur)}
               </div>`;
           }).join('');
       }
 
-      let pNet = 0, pColl = 0, pBal = 0;
-      pendRows.forEach(r => { pNet += r.netSupply; pColl += r.cashCollected; pBal += r.pendingAmount; });
+      const isClearedView = hisabPendingViewTab === 'cleared';
+      const kLbl1 = document.getElementById('pendKpiLbl1'), kLbl2 = document.getElementById('pendKpiLbl2'), kLbl3 = document.getElementById('pendKpiLbl3');
       const pCntEl = document.getElementById('pendCountLbl'), pColEl = document.getElementById('pendCollectedLbl'), pBalEl = document.getElementById('pendBalanceLbl');
-      if (pCntEl) pCntEl.textContent = pendRows.length;
-      if (pColEl) pColEl.textContent = `${cur} ${formatPrice(pColl)}`;
-      if (pBalEl) pBalEl.textContent = `${cur} ${formatPrice(pBal)}`;
+      if (isClearedView) {
+        let cNet = 0, cColl = 0;
+        clearedRows.forEach(r => { cNet += r.netSupply; cColl += r.cashCollected; });
+        if (kLbl1) kLbl1.textContent = 'Cleared Bills';
+        if (kLbl2) kLbl2.textContent = 'Total Settled';
+        if (kLbl3) kLbl3.textContent = 'Pending Left';
+        if (pCntEl) pCntEl.textContent = clearedRows.length;
+        if (pColEl) pColEl.textContent = `${cur} ${formatPrice(cColl)}`;
+        if (pBalEl) pBalEl.textContent = `${cur} 0`;
+      } else {
+        let pColl = 0, pBal = 0;
+        pendRows.forEach(r => { pColl += r.cashCollected; pBal += r.pendingAmount; });
+        if (kLbl1) kLbl1.textContent = 'Pending Bills';
+        if (kLbl2) kLbl2.textContent = 'Collected So Far';
+        if (kLbl3) kLbl3.textContent = 'Total Pending';
+        if (pCntEl) pCntEl.textContent = pendRows.length;
+        if (pColEl) pColEl.textContent = `${cur} ${formatPrice(pColl)}`;
+        if (pBalEl) pBalEl.textContent = `${cur} ${formatPrice(pBal)}`;
+      }
 
       const pBox = document.getElementById('hisabPendingList');
       if (pBox) {
-        let html = !pendRows.length
-          ? '<p style="text-align:center;color:#15803d;padding:18px;font-weight:700;">✅ Koi active pending bill baqi nahi hai!</p>'
-          : pendRows.map(r => {
-            const o = r.order;
-            const addVal = hisabPendingDraftAdd[o.id] !== undefined ? hisabPendingDraftAdd[o.id] : '';
-            return `
-              <div class="hisab-card is-pending">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-                  <div>
-                    <span class="inv-code-badge">${escapeHtml(r.refNo)}</span>
-                    <strong>${escapeHtml(o.shopName)}</strong>
-                    <div style="font-size:0.72rem; color:#64748b;">${[o.date, o.shopArea, o.shopPhone, o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div>
-                  </div>
-                  <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="openHisabViewModal('${o.id}')" style="padding:3px 7px;">👁️ View</button>
-                    <strong style="color:#b45309; font-size:0.86rem;">Pending: ${cur} ${formatPrice(r.pendingAmount)}</strong>
-                  </div>
-                </div>
-                <div class="hisab-mini-grid">
-                  <div class="hisab-mini-box"><span>Net Supply</span><strong>${cur} ${formatPrice(r.netSupply)}</strong></div>
-                  <div class="hisab-mini-box"><span>Collected</span><strong style="color:#15803d;">${cur} ${formatPrice(r.cashCollected)}</strong></div>
-                  <div class="hisab-mini-box"><span>Remaining</span><strong style="color:#b45309;">${cur} ${formatPrice(r.pendingAmount)}</strong></div>
-                </div>
-                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
-                  <input type="number" min="1" max="${r.pendingAmount}" placeholder="+ Receive Cash" value="${escapeHtml(addVal)}" oninput="hisabPendingDraftAdd['${o.id}']=this.value" style="flex:1; min-width:110px;" />
-                  <button type="button" class="btn btn-primary btn-sm" onclick="collectPendingPayment('${o.id}', false)">💵 + Receive</button>
-                  <button type="button" class="btn btn-whatsapp btn-sm" onclick="collectPendingPayment('${o.id}', true)">✅ Full Paid</button>
-                </div>
-                ${r.paymentHistory.length ? renderHisabHistoryHtml(r.paymentHistory, cur) : '<div class="hisab-history-box" style="color:#64748b;">📜 Abhi tak koi payment receive nahi hui.</div>'}
-              </div>`;
-          }).join('');
-
-        if (clearedRows.length) {
-          html += `<div style="margin-top:10px;padding-top:8px;border-top:2px solid #bbf7d0;">
-            <div style="font-size:0.78rem;font-weight:800;color:#15803d;margin-bottom:6px;">✅ Cleared / Full Paid History (${clearedRows.length})</div>
-            ${clearedRows.map(r => `
+        if (isClearedView) {
+          pBox.innerHTML = !clearedRows.length
+            ? '<p style="text-align:center;color:#64748b;padding:24px;font-weight:700;">📜 Abhi tak koi Cleared / Full Paid bill history maujood nahi.</p>'
+            : clearedRows.map(r => `
               <div class="hisab-card" style="border-color:#86efac;background:#f0fdf4;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <div>
+                  <div style="min-width:0;">
                     <span class="inv-code-badge">${escapeHtml(r.refNo)}</span>
                     <strong>${escapeHtml(r.order.shopName)}</strong>
                     <span class="hisab-badge settled">Full Paid • Cleared</span>
-                    <div style="font-size:0.71rem;color:#475569;">${escapeHtml(r.order.date)} • Bill: ${cur} ${formatPrice(r.netSupply)} • Collected: ${cur} ${formatPrice(r.cashCollected)}</div>
+                    <div style="font-size:0.71rem;color:#475569;margin-top:2px;">${[r.order.date, r.order.shopArea, r.order.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+                    <div style="font-size:0.72rem;color:#15803d;font-weight:800;margin-top:2px;">Net Bill: ${cur} ${formatPrice(r.netSupply)} • Collected: ${cur} ${formatPrice(r.cashCollected)}</div>
                   </div>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="openHisabViewModal('${r.order.id}')" style="padding:3px 7px;">👁️ View</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openHisabViewModal('${r.order.id}')" style="padding:4px 8px;flex-shrink:0;">👁️ View</button>
                 </div>
                 ${renderHisabHistoryHtml(r.paymentHistory, cur)}
-              </div>`).join('')}
-          </div>`;
+              </div>`).join('');
+        } else {
+          pBox.innerHTML = !pendRows.length
+            ? '<p style="text-align:center;color:#15803d;padding:24px;font-weight:700;">✅ Koi active pending bill baqi nahi hai!<br><span style="font-size:0.74rem;color:#475569;font-weight:600;">Hisab Report mein jis bill par ⏳ Pending dabayenge, sirf wahi yahan show hoga.</span></p>'
+            : pendRows.map(r => {
+              const o = r.order;
+              const addVal = hisabPendingDraftAdd[o.id] !== undefined ? hisabPendingDraftAdd[o.id] : '';
+              return `
+                <div class="hisab-card is-pending">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                    <div style="min-width:0;">
+                      <span class="inv-code-badge">${escapeHtml(r.refNo)}</span>
+                      <strong>${escapeHtml(o.shopName)}</strong>
+                      <div style="font-size:0.72rem; color:#64748b;">${[o.date, o.shopArea, o.shopPhone, o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="openHisabViewModal('${o.id}')" style="padding:3px 7px;">👁️ View</button>
+                      ${r.cashCollected === 0 ? `<button type="button" class="btn btn-secondary btn-sm" onclick="unmarkHisabPending('${o.id}')" title="Pending list se hatayein" style="padding:3px 6px;color:#dc2626;border-color:#fca5a5;">✕</button>` : ''}
+                      <strong style="color:#b45309; font-size:0.84rem;">Pending: ${cur} ${formatPrice(r.pendingAmount)}</strong>
+                    </div>
+                  </div>
+                  <div class="hisab-mini-grid">
+                    <div class="hisab-mini-box"><span>Net Supply</span><strong>${cur} ${formatPrice(r.netSupply)}</strong></div>
+                    <div class="hisab-mini-box"><span>Collected</span><strong style="color:#15803d;">${cur} ${formatPrice(r.cashCollected)}</strong></div>
+                    <div class="hisab-mini-box"><span>Remaining</span><strong style="color:#b45309;">${cur} ${formatPrice(r.pendingAmount)}</strong></div>
+                  </div>
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+                    <input type="number" min="1" max="${r.pendingAmount}" placeholder="+ Receive Cash" value="${escapeHtml(addVal)}" oninput="hisabPendingDraftAdd['${o.id}']=this.value" style="flex:1; min-width:110px;" />
+                    <button type="button" class="btn btn-primary btn-sm" onclick="collectPendingPayment('${o.id}', false)">💵 + Receive</button>
+                    <button type="button" class="btn btn-whatsapp btn-sm" onclick="collectPendingPayment('${o.id}', true)">✅ Full Paid</button>
+                  </div>
+                  ${r.paymentHistory.length ? renderHisabHistoryHtml(r.paymentHistory, cur) : '<div class="hisab-history-box" style="color:#64748b;">📜 Abhi tak koi payment receive nahi hui.</div>'}
+                </div>`;
+            }).join('');
         }
-        pBox.innerHTML = html;
       }
     }
 
@@ -7033,8 +7112,17 @@
       }
       const badge = document.getElementById(`hBadge_${orderId}`);
       if (badge && netSupply > 0) {
-        badge.className = `hisab-badge ${pend > 0 ? 'pending' : 'settled'}`;
-        badge.textContent = pend > 0 ? 'Pending' : 'Settled';
+        const curRow = computeHisabRow({ id: orderId, netTotal: netSupply }, hisabMapById[orderId]);
+        if (pend === 0) {
+          badge.className = 'hisab-badge settled';
+          badge.textContent = 'Settled';
+        } else if (numCash > 0 || curRow.isPendingMarked) {
+          badge.className = 'hisab-badge pending';
+          badge.textContent = '⏳ In Pending';
+        } else {
+          badge.className = 'hisab-badge unsettled';
+          badge.textContent = curRow.isSaved ? 'Due (Not Pending)' : 'Not Recorded';
+        }
       }
     }
 
@@ -7049,7 +7137,17 @@
       const netSupply = Math.max(0, bookedTotal - returnTotal);
       const cashCollected = Math.min(netSupply, Math.max(0, Math.round(Number(opts.cashCollected || 0))));
       const pendingAmount = Math.max(0, netSupply - cashCollected);
-      const status = netSupply === 0 ? 'Returned' : (pendingAmount > 0 ? 'Pending' : 'Settled');
+      let pendingMarked = false;
+      if (netSupply > 0 && pendingAmount > 0) {
+        if (typeof opts.pendingMarked === 'boolean') {
+          pendingMarked = opts.pendingMarked;
+        } else if (cashCollected > 0 && cashCollected < netSupply) {
+          pendingMarked = true;
+        } else {
+          pendingMarked = Boolean(curRow.isPendingMarked);
+        }
+      }
+      const status = netSupply === 0 ? 'Returned' : (pendingAmount === 0 ? 'Settled' : (pendingMarked ? 'Pending' : 'Due'));
 
       const prevHistory = Array.isArray(existing?.paymentHistory) ? [...existing.paymentHistory] : [];
       const prevCash = curRow.cashCollected;
@@ -7066,7 +7164,7 @@
           let noteTxt = 'Cash Updated';
           if (pendingAmount === 0 && cashCollected > 0) noteTxt = prevCash < netSupply ? 'Full Paid • Cleared' : 'Full Cash • Cleared';
           else if (diff > 0) noteTxt = 'Partial Received';
-          else if (cashCollected === 0) noteTxt = 'Marked Pending';
+          else if (cashCollected === 0) noteTxt = pendingMarked ? 'Marked Pending' : 'Cash Reset';
           else noteTxt = 'Cash Adjusted';
           prevHistory.push({
             at: formatHisabTimestamp(),
@@ -7100,6 +7198,7 @@
         netSupply,
         cashCollected,
         pendingAmount,
+        pendingMarked,
         status,
         note: String(opts.note !== undefined ? opts.note : (existing?.note || '')).slice(0, 120),
         paymentHistory: nextHistory,
@@ -7122,7 +7221,8 @@
         const cashVal = hisabDraftCash[r.order.id] !== undefined
           ? Math.min(r.netSupply, Math.max(0, Math.round(Number(hisabDraftCash[r.order.id]) || 0)))
           : r.cashCollected;
-        await persistHisabRecord(r.order, { cashCollected: cashVal, locked: true }, true);
+        const keepPending = (cashVal > 0 && cashVal < r.netSupply) || Boolean(r.isPendingMarked);
+        await persistHisabRecord(r.order, { cashCollected: cashVal, pendingMarked: keepPending, locked: true }, true);
       }
       renderHisabUI();
       showToast(`🔒 ${rows.length} Hisab bills Save & Lock ho gaye!`);
@@ -7451,8 +7551,10 @@
       if (!order) return;
       const row = computeHisabRow(order, hisabMapById[orderId]);
       if (row.locked) { showToast('🔒 Pehle Edit (Unlock) dabayein!'); return; }
-      const cash = hisabDraftCash[orderId] !== undefined ? Number(hisabDraftCash[orderId]) : row.cashCollected;
-      await persistHisabRecord(order, { cashCollected: isNaN(cash) ? 0 : cash });
+      const rawCash = hisabDraftCash[orderId] !== undefined ? Number(hisabDraftCash[orderId]) : row.cashCollected;
+      const cash = isNaN(rawCash) ? 0 : Math.min(row.netSupply, Math.max(0, Math.round(rawCash)));
+      const keepPending = (cash > 0 && cash < row.netSupply) || Boolean(row.isPendingMarked);
+      await persistHisabRecord(order, { cashCollected: cash, pendingMarked: keepPending });
       showToast(`✅ Hisab saved (${order.shopName})`);
     }
     async function markHisabFullCash(orderId) {
@@ -7460,7 +7562,7 @@
       if (!order) return;
       const row = computeHisabRow(order, hisabMapById[orderId]);
       if (row.locked) { showToast('🔒 Pehle Edit (Unlock) dabayein!'); return; }
-      await persistHisabRecord(order, { cashCollected: row.netSupply });
+      await persistHisabRecord(order, { cashCollected: row.netSupply, pendingMarked: false });
       showToast(`✅ Full Cash settled (${order.shopName})`);
     }
     async function markHisabPending(orderId) {
@@ -7468,8 +7570,27 @@
       if (!order) return;
       const row = computeHisabRow(order, hisabMapById[orderId]);
       if (row.locked) { showToast('🔒 Pehle Edit (Unlock) dabayein!'); return; }
-      await persistHisabRecord(order, { cashCollected: 0 });
-      showToast(`⏳ Marked Pending (${order.shopName})`);
+      if (row.netSupply === 0) { showToast('Returned bill pending nahi ho sakta.'); return; }
+      const typedCash = hisabDraftCash[orderId] !== undefined ? Math.min(row.netSupply, Math.max(0, Math.round(Number(hisabDraftCash[orderId]) || 0))) : row.cashCollected;
+      if (row.isActivePending && typedCash === 0) {
+        await persistHisabRecord(order, { cashCollected: 0, pendingMarked: false });
+        showToast(`✅ Pending list se hata diya (${order.shopName})`);
+        return;
+      }
+      const nextCash = typedCash >= row.netSupply ? 0 : typedCash;
+      await persistHisabRecord(order, { cashCollected: nextCash, pendingMarked: true });
+      showToast(`⏳ Pending Bills mein add ho gaya (${order.shopName})`);
+    }
+    async function unmarkHisabPending(orderId) {
+      const order = hisabAllOrders.find(o => o.id === orderId) || hisabRangeOrders.find(o => o.id === orderId);
+      if (!order) return;
+      const row = computeHisabRow(order, hisabMapById[orderId]);
+      if (row.cashCollected > 0) {
+        showToast('Is bill par partial payment aa chuki hai — Full Paid ya View se check karein.');
+        return;
+      }
+      await persistHisabRecord(order, { cashCollected: 0, pendingMarked: false });
+      showToast(`✅ ${order.shopName} Pending list se hata diya gaya`);
     }
     async function collectPendingPayment(orderId, fullPay = false) {
       const order = hisabAllOrders.find(o => o.id === orderId) || hisabRangeOrders.find(o => o.id === orderId);
@@ -7481,7 +7602,7 @@
         if (addAmt <= 0) { showToast('Receive amount likhein ya Full Paid dabayein!'); return; }
         nextCash = Math.min(row.netSupply, row.cashCollected + addAmt);
       }
-      await persistHisabRecord(order, { cashCollected: nextCash });
+      await persistHisabRecord(order, { cashCollected: nextCash, pendingMarked: nextCash < row.netSupply });
       showToast(nextCash >= row.netSupply ? `✅ ${order.shopName} Full Paid!` : `💵 Payment received (${order.shopName})`);
     }
 
@@ -7700,17 +7821,18 @@
     }
 
     async function exportPendingPDF() {
-      const rows = getPendingRowsList();
-      if (!rows.length) { showToast('Koi pending bill nahi hai.'); return; }
+      const isCleared = hisabPendingViewTab === 'cleared';
+      const rows = isCleared ? getClearedRowsList() : getPendingRowsList();
+      if (!rows.length) { showToast(isCleared ? 'Koi cleared bill nahi hai.' : 'Koi pending bill nahi hai.'); return; }
       const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
       doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 25, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
-      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - PENDING BILLS`, 10, 10);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - ${isCleared ? 'CLEARED BILLS HISTORY' : 'PENDING BILLS'}`, 10, 10);
       doc.setFontSize(9); doc.text(`Bills: ${rows.length}  |  Generated: ${getTodayDateStr()}`, 10, 18);
       let y = 32, tPend = 0, tColl = 0;
-      doc.setFillColor(254, 243, 199); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.5);
-      doc.text('Date / Ref', 12, y + 5); doc.text('Shop Name', 52, y + 5); doc.text('Net Bill', 135, y + 5, { align: 'right' }); doc.text('Collected', 165, y + 5, { align: 'right' }); doc.text('Pending', 197, y + 5, { align: 'right' });
+      doc.setFillColor(isCleared ? 220 : 254, isCleared ? 252 : 243, isCleared ? 231 : 199); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.5);
+      doc.text('Date / Ref', 12, y + 5); doc.text('Shop Name', 52, y + 5); doc.text('Net Bill', 135, y + 5, { align: 'right' }); doc.text('Collected', 165, y + 5, { align: 'right' }); doc.text(isCleared ? 'Status' : 'Pending', 197, y + 5, { align: 'right' });
       y += 11; doc.setFont('helvetica', 'normal');
       rows.forEach(row => {
         if (y > 274) { doc.addPage(); y = 16; }
@@ -7719,31 +7841,32 @@
         doc.text(`${row.order.shopName}`.slice(0, 34), 52, y);
         doc.text(formatPrice(row.netSupply), 135, y, { align: 'right' });
         doc.text(formatPrice(row.cashCollected), 165, y, { align: 'right' });
-        doc.setFont('helvetica', 'bold'); doc.setTextColor(180, 83, 9); doc.text(`${cur} ${formatPrice(row.pendingAmount)}`, 197, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
+        doc.setFont('helvetica', 'bold'); doc.setTextColor(isCleared ? 21 : 180, isCleared ? 128 : 83, isCleared ? 61 : 9); doc.text(isCleared ? 'Cleared' : `${cur} ${formatPrice(row.pendingAmount)}`, 197, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
         doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
       });
       if (y > 268) { doc.addPage(); y = 20; }
       doc.setFillColor(r, g, b); doc.roundedRect(10, y + 2, 190, 11, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
       doc.text(`Collected: ${cur} ${formatPrice(tColl)}`, 14, y + 9);
-      doc.text(`TOTAL PENDING: ${cur} ${formatPrice(tPend)}`, 196, y + 9, { align: 'right' });
-      triggerBlobDownload(doc.output('blob'), `Green-Traders-Pending-Bills-${getTodayDateStr()}.pdf`);
-      showToast('📕 Pending Bills PDF saved!');
+      doc.text(isCleared ? `TOTAL CLEARED: ${rows.length} Bills` : `TOTAL PENDING: ${cur} ${formatPrice(tPend)}`, 196, y + 9, { align: 'right' });
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-${isCleared ? 'Cleared' : 'Pending'}-Bills-${getTodayDateStr()}.pdf`);
+      showToast(`📕 ${isCleared ? 'Cleared History' : 'Pending Bills'} PDF saved!`);
     }
 
     function printPendingReport() {
-      const rows = getPendingRowsList();
-      if (!rows.length) { showToast('Koi pending bill nahi hai.'); return; }
+      const isCleared = hisabPendingViewTab === 'cleared';
+      const rows = isCleared ? getClearedRowsList() : getPendingRowsList();
+      if (!rows.length) { showToast(isCleared ? 'Koi cleared bill nahi hai.' : 'Koi pending bill nahi hai.'); return; }
       const cur = escapeHtml(settings.currency || 'Rs.');
       let tPend = 0, tColl = 0, tNet = 0;
       const body = rows.map((r, i) => {
         tNet += r.netSupply; tColl += r.cashCollected; tPend += r.pendingAmount;
-        return `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(r.order.date)} • ${escapeHtml(r.refNo)}</td><td><strong>${escapeHtml(r.order.shopName)}</strong><div style="font-size:10px;color:#475569;">${escapeHtml(r.order.shopArea || '')}</div></td><td class="num">${cur} ${formatPrice(r.netSupply)}</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(r.cashCollected)}</td><td class="num" style="color:#b45309;"><strong>${cur} ${formatPrice(r.pendingAmount)}</strong></td></tr>`;
+        return `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(r.order.date)} • ${escapeHtml(r.refNo)}</td><td><strong>${escapeHtml(r.order.shopName)}</strong><div style="font-size:10px;color:#475569;">${escapeHtml(r.order.shopArea || '')}</div></td><td class="num">${cur} ${formatPrice(r.netSupply)}</td><td class="num" style="color:#15803d;">${cur} ${formatPrice(r.cashCollected)}</td><td class="num" style="color:${isCleared ? '#15803d' : '#b45309'};"><strong>${isCleared ? 'Cleared' : `${cur} ${formatPrice(r.pendingAmount)}`}</strong></td></tr>`;
       }).join('');
-      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — PENDING BILLS</h1><p>Pending Bills: <strong>${rows.length}</strong> | Date: <strong>${escapeHtml(getTodayDateStr())}</strong></p></div>
-        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Date / Ref</th><th>Shop</th><th class="num">Net Bill</th><th class="num">Collected</th><th class="num">Pending</th></tr></thead>
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — ${isCleared ? 'CLEARED BILLS HISTORY' : 'PENDING BILLS'}</h1><p>Bills: <strong>${rows.length}</strong> | Date: <strong>${escapeHtml(getTodayDateStr())}</strong></p></div>
+        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Date / Ref</th><th>Shop</th><th class="num">Net Bill</th><th class="num">Collected</th><th class="num">${isCleared ? 'Status' : 'Pending'}</th></tr></thead>
         <tbody>${body}</tbody>
-        <tfoot><tr style="background:#fef3c7;font-weight:900;"><td colspan="3">TOTAL (${rows.length} Bills)</td><td class="num">${cur} ${formatPrice(tNet)}</td><td class="num">${cur} ${formatPrice(tColl)}</td><td class="num">${cur} ${formatPrice(tPend)}</td></tr></tfoot></table>`;
-      printHtmlDocument(html, `Green-Traders-Pending-Bills-${getTodayDateStr()}`);
+        <tfoot><tr style="background:${isCleared ? '#dcfce7' : '#fef3c7'};font-weight:900;"><td colspan="3">TOTAL (${rows.length} Bills)</td><td class="num">${cur} ${formatPrice(tNet)}</td><td class="num">${cur} ${formatPrice(tColl)}</td><td class="num">${isCleared ? 'Cleared' : `${cur} ${formatPrice(tPend)}`}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Green-Traders-${isCleared ? 'Cleared' : 'Pending'}-Bills-${getTodayDateStr()}`);
     }
 
     function sharePendingWhatsApp() {
