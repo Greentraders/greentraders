@@ -347,6 +347,26 @@
     .ops-card { border:1px solid #cbd5e1; border-radius:9px; padding:7px 9px; background:#fff; }
     .ops-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px; }
     .ops-actions-row { display:grid; grid-template-columns:repeat(2,1fr); gap:5px; margin-top:2px; }
+    .ops-actions-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:2px; }
+    .exp-subtabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:#e2e8f0; padding:3px; border-radius:10px; flex-shrink:0; }
+    .exp-subtab { border:none; background:transparent; padding:6px 4px; border-radius:7px; font-size:0.73rem; font-weight:800; cursor:pointer; color:#334155; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center; }
+    .exp-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,0.12); }
+    .pur-form-box { background:#f8fafc; border:1.5px solid #93c5fd; border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; }
+    .stk-form-box { background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; }
+    .stk-maliat-banner { background:#04153d; border:2px solid #22c55e; border-radius:11px; padding:9px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .stk-badge { display:inline-block; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:6px; font-variant-numeric:tabular-nums; }
+    .stk-badge.ok { background:#dcfce7; color:#15803d; }
+    .stk-badge.low { background:#fef3c7; color:#b45309; }
+    .stk-badge.out { background:#fee2e2; color:#dc2626; }
+    .stk-type-toggle { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:8px; }
+    .stk-type-btn { border:none; background:transparent; padding:6px 4px; border-radius:6px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; }
+    .stk-type-btn.active.in { background:#16a34a; color:#fff; }
+    .stk-type-btn.active.out { background:#dc2626; color:#fff; }
+    .stk-bottom-menu { background:#fff; border-top:1.5px solid #cbd5e1; padding:7px 0 2px; display:flex; flex-direction:column; gap:5px; }
+    .stk-row-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:4px; }
+    .stk-mini-cell { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:3px 5px; text-align:center; min-width:0; }
+    .stk-mini-cell span { display:block; font-size:0.58rem; color:#64748b; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .stk-mini-cell strong { display:block; font-size:0.73rem; color:#0f172a; font-weight:800; font-variant-numeric:tabular-nums; }
     .cs-subtabs { display:grid; grid-template-columns:0.88fr 1.25fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:10px; }
     .cs-subtab { display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border:none; background:transparent; padding:7px 5px; border-radius:7px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; min-height:34px; }
     .cs-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,0.12); }
@@ -534,6 +554,10 @@
     .print-a4-page.two-up .print-table { font-size:11px; margin-bottom:6px; }
     .print-a4-page.two-up .print-table th, .print-a4-page.two-up .print-table td { padding:4px 6px; }
     .print-a4-page.two-up .print-totals-wrap { margin-top:auto; padding-top:6px; }
+    .print-a4-page.two-up .print-sign-line { padding-top:12px; font-size:10.5px; }
+    .print-a4-page.two-up .print-shop-gps-qr { padding:2px 3px; }
+    .print-a4-page.two-up .print-shop-gps-qr img { width:44px; height:44px; }
+    .print-a4-page.two-up .print-shop-gps-qr span { font-size:6.8px; }
     .print-cut-gap { height:14mm; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .print-cut-line { width:100%; border-top:1.5px dashed #94a3b8; position:relative; text-align:center; }
     .print-cut-line span { position:relative; top:-8px; background:#fff; padding:0 10px; font-size:9.5px; font-weight:700; color:#64748b; letter-spacing:0.4px; }
@@ -563,8 +587,16 @@
     .print-table th { background:#e2e8f0; color:#0f172a; font-weight:800; font-size:11.5px; }
     .print-table td.num, .print-table th.num { text-align:right; white-space:nowrap; }
     .print-table td.ctr, .print-table th.ctr { text-align:center; }
-    .print-totals-wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:6px; }
-    .print-sign-note { font-size:11px; color:#475569; }
+    .print-totals-wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:6px; break-inside:avoid; page-break-inside:avoid; }
+    .print-sign-note { font-size:11px; color:#475569; flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; gap:4px; }
+    .print-sign-gps-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:nowrap; break-inside:avoid; page-break-inside:avoid; }
+    .print-sign-line { font-size:11px; color:#334155; font-weight:600; padding-top:18px; white-space:nowrap; }
+    .print-shop-gps-qr { display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid #cbd5e1; border-radius:6px; padding:3px 5px; background:#fff; flex-shrink:0; break-inside:avoid; page-break-inside:avoid; }
+    .print-shop-gps-qr img { width:54px; height:54px; display:block; image-rendering:pixelated; }
+    .print-shop-gps-qr span { font-size:7.5px; font-weight:800; color:#04153d; margin-top:2px; white-space:nowrap; text-align:center; letter-spacing:0.1px; }
+    .gps-capture-box { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:7px 9px; }
+    .gps-capture-box.has-gps { background:#f0fdf4; border-color:#86efac; }
+    .gps-capture-box.has-err { background:#fef2f2; border-color:#fca5a5; }
     .print-totals-box { min-width:230px; border:1.5px solid #04153d; border-radius:6px; padding:7px 10px; background:#f0fdf4; font-size:12px; }
     .print-totals-row { display:flex; justify-content:space-between; gap:12px; margin-bottom:3px; }
     .print-totals-row.net { border-top:1.5px solid #15803d; padding-top:4px; margin-top:4px; margin-bottom:0; font-size:14px; font-weight:900; color:#15803d; }
@@ -1014,6 +1046,18 @@
             <div class="form-group"><label>Area / Bazaar</label><input type="text" id="cartShopArea" placeholder="e.g. Shaheenabad" /></div>
             <div class="form-group"><label>Contact Number</label><input type="tel" id="cartShopPhone" placeholder="e.g. 0300-1234567" /></div>
           </div>
+          <div class="gps-capture-box" id="cartShopGpsBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:0.75rem; font-weight:800; color:#0f172a;">📍 Shop GPS Location <span style="font-weight:600; color:#64748b;">(For Invoice QR)</span></div>
+                <div id="cartShopGpsStatus" style="font-size:0.71rem; color:#475569; margin-top:2px; word-break:break-word;">No GPS location captured (Optional)</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnCaptureShopGps" onclick="captureOrderShopLocation()" style="padding:6px 9px; font-size:0.74rem; white-space:nowrap;">📍 Capture GPS</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnClearShopGps" onclick="clearOrderShopLocation()" style="display:none; padding:6px 8px; font-size:0.74rem; color:#dc2626;" title="Remove GPS location">✕</button>
+              </div>
+            </div>
+          </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <strong style="font-size:0.82rem; color:#334155;">Order Items (<span id="cartSkuCountLbl">0</span> SKUs)</strong>
             <button type="button" class="btn btn-primary btn-sm" id="btnToggleCartAdd" onclick="toggleCartAddPicker()">+ Add / Update Product</button>
@@ -1441,49 +1485,272 @@
     </div>
   </div>
 
-  <!-- Admin Expenses Modal -->
+  <!-- Admin Expenses & Purchase + Stock Modal -->
   <div class="modal-backdrop modal-page-window" id="expensesModal">
-    <div class="modal" style="max-width:560px;">
-      <div class="modal-header"><h2>💸 Daily Expenses (Admin Only)</h2><button class="close-btn" onclick="closeModal('expensesModal')">&times;</button></div>
-      <div class="modal-body">
-        <div class="date-range-row">
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="expFromDate" onchange="loadExpensesRange(false)" /></div>
-          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="expToDate" onchange="loadExpensesRange(false)" /></div>
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header"><h2 id="expModalMainTitle">💸 Expenses &amp; Purchase (Admin)</h2><button class="close-btn" onclick="closeModal('expensesModal')">&times;</button></div>
+      <div class="modal-body" style="gap:7px;">
+        <div class="exp-subtabs">
+          <button type="button" class="exp-subtab active" id="expSubTabBtnExpenses" onclick="switchExpensesModalTab('expenses')">💸 Expenses</button>
+          <button type="button" class="exp-subtab" id="expSubTabBtnPurchase" onclick="switchExpensesModalTab('purchase')">🛒 Purchasing</button>
+          <button type="button" class="exp-subtab" id="expSubTabBtnStock" onclick="switchExpensesModalTab('stock')">📦 Stock In/Out</button>
         </div>
-        <form onsubmit="saveExpenseEntry(event)" style="background:#fefce8; border:1px solid #fde047; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px;">
-          <input type="hidden" id="expEditId" />
-          <strong style="font-size:0.84rem; color:#854d0e;" id="expFormTitle">+ Add Expense</strong>
-          <div class="form-row">
-            <div class="form-group"><label>Date *</label><input type="date" id="expDate" required /></div>
-            <div class="form-group"><label>Category *</label>
-              <select id="expCategory">
-                <option value="Fuel / Petrol">⛽ Fuel / Petrol</option>
-                <option value="Loader / Freight">🚚 Loader / Freight</option>
-                <option value="Tea / Food">☕ Tea / Food</option>
-                <option value="Shop Rent / Bills">🏪 Shop Rent / Bills</option>
-                <option value="Salary / Commission">👷 Salary / Commission</option>
-                <option value="Misc / Other">📝 Misc / Other</option>
-              </select>
+
+        <!-- TAB 1: DAILY EXPENSES -->
+        <div id="expPanelExpenses" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="date-range-row">
+            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="expFromDate" onchange="loadExpensesRange(false)" /></div>
+            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="expToDate" onchange="loadExpensesRange(false)" /></div>
+          </div>
+          <form onsubmit="saveExpenseEntry(event)" style="background:#fefce8; border:1px solid #fde047; border-radius:10px; padding:9px; display:flex; flex-direction:column; gap:7px;">
+            <input type="hidden" id="expEditId" />
+            <strong style="font-size:0.82rem; color:#854d0e;" id="expFormTitle">+ Add Daily Expense</strong>
+            <div class="form-row">
+              <div class="form-group"><label>Date *</label><input type="date" id="expDate" required /></div>
+              <div class="form-group"><label>Category *</label>
+                <select id="expCategory">
+                  <option value="Fuel / Petrol">⛽ Fuel / Petrol</option>
+                  <option value="Loader / Freight">🚚 Loader / Freight</option>
+                  <option value="Tea / Food">☕ Tea / Food</option>
+                  <option value="Shop Rent / Bills">🏪 Shop Rent / Bills</option>
+                  <option value="Salary / Commission">👷 Salary / Commission</option>
+                  <option value="Misc / Other">📝 Misc / Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Description / Note *</label><input type="text" id="expDesc" placeholder="e.g. Van petrol / Mazdoori" required /></div>
+              <div class="form-group"><label>Amount (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" min="1" id="expAmount" placeholder="1500" required /></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">✅ Save Expense</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnExpCancelEdit" style="display:none;" onclick="resetExpenseForm()">Cancel Edit</button>
+            </div>
+          </form>
+          <div class="summary-grid">
+            <div class="summary-tile" style="background:#fef9c3; border-color:#facc15;"><span>Total Expenses</span><strong id="expTotalAmt" style="color:#a16207;">Rs. 0</strong></div>
+            <div class="summary-tile"><span>Entries Count</span><strong id="expCountLbl">0</strong></div>
+          </div>
+          <div class="ops-actions-row">
+            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportExpensesPDF()">📕 Save PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="printExpensesSummary()">🖨️ Print</button>
+          </div>
+          <div id="expensesListWrap" class="ops-list-box"></div>
+        </div>
+
+        <!-- TAB 2: SUPPLIER PURCHASE BILLS (STOCK IN) -->
+        <div id="expPanelPurchase" style="display:none; flex-direction:column; gap:7px;">
+          <datalist id="savedSuppliersList"></datalist>
+          <div class="pur-form-box">
+            <input type="hidden" id="purBillEditId" />
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-size:0.82rem; color:#04153d;" id="purBillFormTitle">🛒 New Purchase Bill (Stock IN)</strong>
+              <span class="inv-code-badge" id="purBillNoPreview" style="font-size:0.74rem; padding:2px 7px;">PUR1</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Purchase Date *</label><input type="date" id="purBillDate" onchange="refreshPurchaseBillNoPreview()" required /></div>
+              <div class="form-group"><label>Bill # (Auto/Edit)</label><input type="text" id="purBillNoInput" placeholder="e.g. PUR1" /></div>
+            </div>
+            <div class="form-group">
+              <label>Supplier / Shop Name * (Kis shop se khareeda)</label>
+              <input type="text" id="purBillSupplier" list="savedSuppliersList" placeholder="e.g. Al-Noor Wholesale / Metro Cash" />
+            </div>
+
+            <div class="cart-add-panel" style="padding:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                <strong style="font-size:0.76rem; color:#15803d;">🔍 Add Product SKU to Purchase</strong>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="addCustomPurchaseBillLine()">+ Custom Item</button>
+              </div>
+              <input type="text" id="purBillSkuSearch" placeholder="Product name / unit search karein..." oninput="renderPurchaseSkuSearchResults()" onfocus="renderPurchaseSkuSearchResults()" />
+              <div id="purBillSkuResultsBox" class="cs-sku-dropdown" style="display:none; margin-top:5px;"></div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong style="font-size:0.78rem; color:#04153d;">Purchased Items (<span id="purBillLineCountLbl">0</span> SKUs)</strong>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="resetPurchaseBillForm()">🔄 Clear / Reset</button>
+              </div>
+              <div id="purBillLinesWrap"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group"><label>Discount (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="purBillDiscount" value="0" oninput="recalcPurchaseBillTotals()" /></div>
+              <div class="form-group"><label>Payment Mode</label>
+                <select id="purBillPaymentType" onchange="onPurBillPayModeChange()">
+                  <option value="Cash">💵 Cash</option>
+                  <option value="Credit">⏳ Credit (Udhaar)</option>
+                  <option value="Bank">🏦 Bank / EasyPaisa</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Paid Now (<span class="currencyLabel">Rs.</span>)</label>
+                <div style="display:flex; gap:4px;">
+                  <input type="number" step="any" min="0" id="purBillPaid" value="0" oninput="this.dataset.autoSynced='0'; recalcPurchaseBillTotals()" style="flex:1;" />
+                  <button type="button" class="btn btn-whatsapp btn-sm" onclick="setPurBillPaidFull()" style="padding:5px 8px;">Full</button>
+                </div>
+              </div>
+              <div class="form-group"><label>Note (Optional)</label><input type="text" id="purBillNote" placeholder="e.g. Gatta bill / Invoice ref" /></div>
+            </div>
+
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:700; color:#15803d; cursor:pointer; margin:0;">
+              <input type="checkbox" id="purBillUpdateRateChk" checked style="width:15px; height:15px; accent-color:#16a34a;" />
+              <span>Catalogue Purchase Rate bhi update karein (naye bills ke liye)</span>
+            </label>
+
+            <div class="summary-grid summary-grid-3">
+              <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Bill Total</span><strong id="purBillNetLbl" style="color:#1d4ed8;">Rs. 0</strong></div>
+              <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purBillPaidLbl" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Balance Due</span><strong id="purBillBalanceLbl" style="color:#b45309;">Rs. 0</strong></div>
+            </div>
+
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="savePurchaseBill()">✅ Save Purchase Bill</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnPurBillCancelEdit" style="display:none;" onclick="resetPurchaseBillForm()">Cancel Edit</button>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group"><label>Description / Note *</label><input type="text" id="expDesc" placeholder="e.g. Van petrol / Mazdoori" required /></div>
-            <div class="form-group"><label>Amount (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" min="1" id="expAmount" placeholder="1500" required /></div>
+
+          <!-- Purchase Bills History & Supplier Filter -->
+          <div style="display:flex; gap:5px; align-items:flex-end;">
+            <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From</label><input type="date" id="purFromDate" onchange="loadPurchaseBillsRange(false)" /></div>
+            <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To</label><input type="date" id="purToDate" onchange="loadPurchaseBillsRange(false)" /></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="purAllDatesBtn" onclick="togglePurchaseBillsAllDates()" style="white-space:nowrap;">All</button>
           </div>
-          <div style="display:flex; gap:6px;">
-            <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">✅ Save Expense</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btnExpCancelEdit" style="display:none;" onclick="resetExpenseForm()">Cancel Edit</button>
+          <div style="display:flex; gap:5px;">
+            <select id="purSupplierFilter" onchange="renderPurchaseBillsList()" style="flex:1;"><option value="ALL">🏪 All Suppliers / Shops</option></select>
+            <input type="text" id="purBillSearch" placeholder="🔍 Bill # / Item search..." oninput="renderPurchaseBillsList()" style="flex:1;" />
           </div>
-        </form>
-        <div class="summary-grid">
-          <div class="summary-tile" style="background:#fef9c3; border-color:#facc15;"><span>Total Expenses</span><strong id="expTotalAmt" style="color:#a16207;">Rs. 0</strong></div>
-          <div class="summary-tile"><span>Entries Count</span><strong id="expCountLbl">0</strong></div>
+          <div class="summary-grid summary-grid-3">
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total Purchased</span><strong id="purListTotAmt" style="color:#1d4ed8;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purListPaidAmt" style="color:#15803d;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Udhaar Bal (<span id="purListCountLbl">0</span>)</span><strong id="purListBalAmt" style="color:#b45309;">Rs. 0</strong></div>
+          </div>
+          <div class="ops-actions-row">
+            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportPurchaseBillsSummaryPDF()">📕 Save PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="printPurchaseBillsSummary()">🖨️ Print</button>
+          </div>
+          <div id="purBillsListWrap" class="ops-list-box" style="max-height:300px;"></div>
         </div>
+
+        <!-- TAB 3: STOCK IN / OUT & WAREHOUSE MALIAT ANALYSIS -->
+        <div id="expPanelStock" style="display:none; flex-direction:column; gap:7px;">
+          <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:6px 8px; font-size:0.71rem; font-weight:700; color:#1e40af;">
+            ℹ️ <strong>Manual Stock</strong> Expenses se alehda hai — sirf Warehouse Stock aur Maliat hisab rakhne ke liye (Purchase Bills + Manual Stock IN - Invoices &amp; Manual Stock OUT).
+          </div>
+
+          <!-- Manual Stock Entry Card -->
+          <form onsubmit="saveManualStockMovement(event)" class="stk-form-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-size:0.8rem; color:#15803d;">✋ Manual Stock Entry (Without Expense)</strong>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.68rem;" onclick="toggleManualStockFormBody()" id="stkManualToggleBtn">Hide</button>
+            </div>
+            <div id="stkManualFormBody" style="display:flex; flex-direction:column; gap:6px;">
+              <input type="hidden" id="stkManualDirection" value="IN" />
+              <div class="stk-type-toggle">
+                <button type="button" class="stk-type-btn active in" id="stkTypeBtnIn" onclick="setManualStockDirection('IN')">📥 Manual Stock IN (+ Add)</button>
+                <button type="button" class="stk-type-btn" id="stkTypeBtnOut" onclick="setManualStockDirection('OUT')">📤 Manual Stock OUT (- Less)</button>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Date *</label><input type="date" id="stkManualDate" required /></div>
+                <div class="form-group"><label>Quick Filter SKU</label><input type="text" id="stkManualSkuSearch" placeholder="🔍 Filter product list..." oninput="populateStockProductSelect()" /></div>
+              </div>
+              <div class="form-group">
+                <label>Product / SKU &amp; Variant *</label>
+                <select id="stkManualProdSelect" onchange="onManualStockProductSelect()" required></select>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Qty (Pcs) *</label><input type="number" step="any" min="0.01" id="stkManualQty" placeholder="e.g. 50" required oninput="updateManualStockPreview()" /></div>
+                <div class="form-group"><label>Unit Cost Rate (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="stkManualRate" placeholder="Cost / pc" oninput="updateManualStockPreview()" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Note / Reason (Optional)</label><input type="text" id="stkManualNote" placeholder="e.g. Opening Stock / Warehouse Count" /></div>
+                <div class="form-group" style="justify-content:flex-end;">
+                  <div id="stkManualPreviewLbl" style="font-size:0.72rem; font-weight:800; color:#15803d; padding:6px 4px;">Value: Rs. 0</div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" id="stkManualSubmitBtn">✅ Save Manual Stock IN</button>
+            </div>
+          </form>
+
+          <!-- Warehouse Maliat Banner -->
+          <div class="stk-maliat-banner">
+            <div style="min-width:0;">
+              <span style="color:#86efac; font-size:0.7rem; font-weight:800; display:block;">🏭 WAREHOUSE MALIAT (AVAILABLE STOCK VALUE)</span>
+              <div style="font-size:0.68rem; color:#cbd5e1;" id="stkValuationMetaLbl">0 SKUs • 0 Pcs in warehouse</div>
+            </div>
+            <strong id="stkWarehouseMaliatLbl" style="color:#fff; font-size:1.15rem; font-weight:900; white-space:nowrap;">Rs. 0</strong>
+          </div>
+
+          <div class="summary-grid summary-grid-3">
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total IN (Pur+Man)</span><strong id="stkTotInLbl" style="color:#1d4ed8;">0</strong></div>
+            <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Total OUT (Sold+Man)</span><strong id="stkTotOutLbl" style="color:#dc2626;">0</strong></div>
+            <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Net In Hand</span><strong id="stkNetQtyLbl" style="color:#15803d;">0</strong></div>
+          </div>
+
+          <!-- Bottom Stock Analysis Section -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+            <strong style="font-size:0.84rem; color:#04153d;">📊 Stock Analysis (SKU-Wise)</strong>
+            <span id="stkAnalysisCountLbl" class="inv-code-badge">0 SKUs</span>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <input type="text" id="stkAnalysisSearch" placeholder="🔍 Search SKU..." oninput="renderStockAnalysisTab()" style="flex:1; min-width:110px;" />
+            <select id="stkStatusFilter" onchange="renderStockAnalysisTab()" style="width:auto;">
+              <option value="ALL">All Stock</option>
+              <option value="IN_STOCK">✅ In Stock (&gt;0)</option>
+              <option value="LOW">⚠️ Low / Short (&le;5)</option>
+              <option value="OUT">🔴 Zero / Minus (&le;0)</option>
+            </select>
+            <select id="stkCatFilter" onchange="renderStockAnalysisTab()" style="width:auto; max-width:125px;"><option value="ALL">All Categories</option></select>
+          </div>
+          <div id="stkAnalysisList" class="ops-list-box" style="max-height:280px;"></div>
+
+          <!-- Stock Analysis Menu Bar -->
+          <div class="stk-bottom-menu">
+            <div style="font-size:0.68rem; font-weight:800; color:#475569;">📋 Stock Analysis Menu:</div>
+            <div class="ops-actions-3">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openStockLedgerModal('')">👁️ Stock In/Out</button>
+              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportStockAnalysisPDF()">📕 Save PDF</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="printStockAnalysis()">🖨️ Print</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stock In / Out Chronological Ledger Sub-Modal -->
+  <div class="modal-backdrop modal-page-window" id="stockLedgerModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header"><h2 id="stkLedgerModalTitle">📦 Stock In / Out Ledger</h2><button class="close-btn" onclick="closeModal('stockLedgerModal')">&times;</button></div>
+      <div class="modal-body" style="gap:7px;">
+        <div class="date-range-row">
+          <div><label>From Date</label><input type="date" id="stkLedgerFrom" onchange="renderStockLedgerModal()" /></div>
+          <div><label>To Date</label><input type="date" id="stkLedgerTo" onchange="renderStockLedgerModal()" /></div>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <select id="stkLedgerSkuFilter" onchange="renderStockLedgerModal()" style="flex:1; min-width:130px;"><option value="ALL">All Products / SKUs</option></select>
+          <select id="stkLedgerTypeFilter" onchange="renderStockLedgerModal()" style="width:auto;">
+            <option value="ALL">All (In &amp; Out)</option>
+            <option value="IN">📥 Stock IN Only</option>
+            <option value="OUT">📤 Stock OUT Only</option>
+            <option value="MANUAL">✋ Manual Entries Only</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearStockLedgerDateFilter()">All Dates</button>
+        </div>
+        <div class="summary-grid summary-grid-3">
+          <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Total IN</span><strong id="stkLedgInLbl" style="color:#15803d;">0</strong></div>
+          <div class="summary-tile" style="background:#fee2e2; border-color:#fca5a5;"><span>Total OUT</span><strong id="stkLedgOutLbl" style="color:#dc2626;">0</strong></div>
+          <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Movement</span><strong id="stkLedgNetLbl" style="color:#1d4ed8;">0</strong></div>
+        </div>
+        <div id="stkLedgerListWrap" class="ops-list-box" style="max-height:360px;"></div>
         <div class="ops-actions-row">
-          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportExpensesPDF()">📕 Save PDF</button>
-          <button type="button" class="btn btn-gold btn-sm" onclick="printExpensesSummary()">🖨️ Print</button>
+          <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportStockLedgerPDF()">📕 Save PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printStockLedger()">🖨️ Print</button>
         </div>
-        <div id="expensesListWrap" class="ops-list-box"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="closeModal('stockLedgerModal')">Close</button>
       </div>
     </div>
   </div>
@@ -2061,13 +2328,13 @@
     </div>
   </div>
 
-  <!-- Dedicated Purchase Tab Modal (Admin Only) -->
+  <!-- Dedicated Product Modification & Rate Manager Modal (Admin Only) -->
   <div class="modal-backdrop modal-page-window" id="purchaseModal">
     <div class="modal" style="max-width:600px;">
-      <div class="modal-header"><h2>🛒 Purchase &amp; Rate Manager</h2><button class="close-btn" onclick="closeModal('purchaseModal')">&times;</button></div>
+      <div class="modal-header"><h2>✏️ Product Modification &amp; Rate Manager</h2><button class="close-btn" onclick="closeModal('purchaseModal')">&times;</button></div>
       <div class="modal-body">
         <div class="report-tabs">
-          <button type="button" class="report-tab active" id="purTabBtnEntry" onclick="switchPurchaseTab('entry')">🛒 Purchase Entry (<span id="purSkuTotalLbl">0</span>)</button>
+          <button type="button" class="report-tab active" id="purTabBtnEntry" onclick="switchPurchaseTab('entry')">✏️ Edit Products (<span id="purSkuTotalLbl">0</span>)</button>
           <button type="button" class="report-tab" id="purTabBtnReport" onclick="switchPurchaseTab('report')">📊 Purchase Report</button>
         </div>
 
@@ -2152,7 +2419,7 @@
     const DEFAULT_CLOUD_URL = "https://green101-a9d1f-default-rtdb.firebaseio.com";
     const DEFAULT_ADMIN_ID = 'admin';
     const DEFAULT_ADMIN_PASS = '0099';
-    const DB_NAME = 'GreenTradersDB', DB_VERSION = 6;
+    const DB_NAME = 'GreenTradersDB', DB_VERSION = 7;
     const WHATSAPP_QR_DATA_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbUAAAG1AQAAAABW0VdwAAAFNklEQVR42u3czZKjNhAA4CYcuKSKNwiPwqNBVV6MW455hPiWq1I5LFUhdFD/CMmeGbu1s2RTaZ08iz8zZlrtViMvYNVYwZ27S1yANHqEDmeAcYNhP346DseHiDfgAzomd+7+PZcdPsa7buIYpzNQrNOIB46HbZoDsz4M7txd6Th81SEuzRHJHPDHfIBG4rrF5XxBd+6udzGnPjgarzgN++PJ8ez0ZHTn7ntxVHyEM5h7dOfu+3CxgqA6mR7O8EHe5fi/d1Q1Y5GvdaK4c3edS4PXcW2qJ6Y1LQVfWP+5c3eFA66MnzQgsBjS14gdifgTj4YP5MOdu4tc0MqDKgitjNNqUPP1GeJFnnfn7ps7rXfZlT/du8c6Wdq/sYlMZwp6ds36cnZ37i51Zfhy8cGRX9zv4NnR7/za7txd5YoxrWdmLlLw3BZOy41BJkGaHTTm0ulw5+4yh3yvbZd4bqXvxgcaOaDruF7rkCeudfdfdovRjeKC0U0aiO+6kPdu2S20dKOhL5ZG6VDLDZSHaYCs//gDIJsPT9xc6ZZKd6t0wey4IlvNLl7zBjerW9ntFtfyhYwOrQ4qXMcBRm42uJ5LAnLLh07ba+l+XDj+VRwcLzgFmSgAd/XLnVvoQRMDRrtwLzn+NGjiiU0uTrR4bYxuj9eA3GpylCkq3NqguM3kYh6rcp263eRufZ1bBpS/H9rc+IKjMZwp9jgwT8nNcNftVTfpNp6bpHNyQeIzZRuQFJzmw1vuOMdodj3uDb/DCjcPNa5FqHFbSxPJ6AbcOky7U25G11W4tdvrXC9utjr8Vg6lI0H1hNzkwNDL9TziO9zdCEnruLfcwH93XOxurHM8A69zS+XvuVRel1ut6+tc6Orc2la65mMXzo4E6OaxGJ8b4M8an1DUxKXjDwRO53E+7DABzQfEVKBw3w3fc79Fh/DTceIKN/94vC+r6+hCHdnJ5o58Fq9ci43d0Qej1bVU2XW7yf0aPx/ic/q9NTquHfutxi0wWB1d/wDj2lncL4ebYvkyhf4DB7qDXWN2lLj8PcY3r/smlC5cj88dUrIghzYXkxNYnK5fR6OTD57jfe0Vbq90R66QDueLTuIyNGa3jfHP0Oo27pcdpeu5s7ofoJWd48HiNgqtINvJXnDAeXejl6CwvME5Burv6j6ItLBLZXRqL1OsyfqPXpCL/Hed9JRbu2tmOBeiBjfE9zWYXUu/KlpdoPnTmd2fqP0Jm8vH/9lBtj+ylHKjbgoSscd8+JLV14XL9krs4jBz+IJbK12odIvF9aeb69wOdW6tdDeTG/K3V+N2sLk/srf3vpMnn26cJbfoAcjis7wfJ6EseV7KjaVLjWY+Cc+HJy7ozRF37r7eIUp/4rytweVGoH3pzZGauKaYdCZn68YHN2T74Bt37j7JFf1dTtIhfW9Cat421bPTehbOgyboVj5k8X4XsO6DcOfuOlem5S9UyWn4okSyFhoAd/uCsnTO88idu2/oeKhLDzPHL/iwn12fPKC2iPnGeHYv2p27C104w5XCd/wr7W6XhvEuqZu/yvnGvsp0f7p06M7dpzse6qDYH1m6iedC1nXO9lWehTfPB3Tn7mKX9d14H8Tf8Un0grx/t6xD3uoL6/fjkmvduft8d4688Xs/Hhwv8xZy2Ub3m+4Xvt8/4c7d1S5FvrpsP/tTN2T/r9+5oHzc7+bO3dc4HVnLQaP2dFkdQv8GTdr9MGb3mbnv5s7dtS6LWdDFWxrFF4VwK74P9KbjX2I+N1PO7txd76qGO3eXuH8A+MUu5Ub0uAgAAAAASUVORK5CYII=';
     let db = null;
 
@@ -2170,6 +2437,7 @@
           if (!d.objectStoreNames.contains('counterInvoices')) d.createObjectStore('counterInvoices', { keyPath: 'id' });
           if (!d.objectStoreNames.contains('counterLedger')) d.createObjectStore('counterLedger', { keyPath: 'id' });
           if (!d.objectStoreNames.contains('purchaseHistory')) d.createObjectStore('purchaseHistory', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('stockMovements')) d.createObjectStore('stockMovements', { keyPath: 'id' });
         };
         req.onsuccess = () => { db = req.result; resolve(db); };
         req.onerror = () => reject(req.error);
@@ -2188,11 +2456,13 @@
     let bookerSession = null;
     let isMultiMoveMode = false, selectedForMove = new Set();
     let tempProductImage = '', tempLogoImage = '';
-    let cartItems = {}, currentEditingOrderId = '', currentOrderDate = '', dayEndOrders = [], submitMode = 'save';
+    let cartItems = {}, currentEditingOrderId = '', currentOrderDate = '', currentOrderShopLocation = null, cartGpsManualAction = false, dayEndOrders = [], submitMode = 'save';
     let selectedOrderIds = new Set(), selectedSkuKeys = new Set(), returnToAfterOrderSave = '', gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabPendingViewTab = 'active', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
-    let expensesList = [];
+    let expensesList = [], expActiveSubTab = 'expenses';
+    let purBillLines = [], purAllBills = [], purRangeBills = [], purBillsAllDates = false, purBillEditingOrigItems = [];
+    let stockMovementsList = [], stockAnalyticsData = null, stockLedgerMovements = [], stkManualDirection = 'IN';
     let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csOverviewMode = 'customers', csCashFormCollapsed = false, csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
     let csSelectedInvoiceIds = new Set();
     let purchaseHistoryList = [], purActiveSubTab = 'entry';
@@ -2418,18 +2688,19 @@
           counterLedger: Array.isArray(d.counterLedger) ? d.counterLedger : [],
           counterCustomers: Array.isArray(d.counterCustomers) ? d.counterCustomers : [],
           purchases: Array.isArray(d.purchases) ? d.purchases : [],
+          stockMovements: Array.isArray(d.stockMovements) ? d.stockMovements : [],
           products: Array.isArray(d.products) ? d.products : [],
           bookers: Array.isArray(d.bookers) ? d.bookers : [],
           clearAllProducts: Boolean(d.clearAllProducts)
         };
-      } catch (_) { return { orders: [], expenses: [], counterInvoices: [], counterLedger: [], counterCustomers: [], purchases: [], products: [], bookers: [], clearAllProducts: false }; }
+      } catch (_) { return { orders: [], expenses: [], counterInvoices: [], counterLedger: [], counterCustomers: [], purchases: [], stockMovements: [], products: [], bookers: [], clearAllProducts: false }; }
     }
     function savePendingDeletes(d) { localStorage.setItem(PENDING_DELETES_KEY, JSON.stringify(d)); }
     function queuePendingDelete(kind, item) {
       const d = getPendingDeletes();
       if (kind === 'clearAllProducts') { d.clearAllProducts = true; d.products = []; }
       else if (kind === 'products' || kind === 'bookers' || kind === 'counterCustomers') { if (!d[kind].includes(item)) d[kind].push(item); }
-      else if (kind === 'orders' || kind === 'expenses' || kind === 'counterInvoices' || kind === 'counterLedger' || kind === 'purchases') {
+      else if (kind === 'orders' || kind === 'expenses' || kind === 'counterInvoices' || kind === 'counterLedger' || kind === 'purchases' || kind === 'stockMovements') {
         if (!d[kind].some(x => x.id === item.id && x.date === item.date)) d[kind].push(item);
       }
       savePendingDeletes(d);
@@ -2603,9 +2874,9 @@
       let adminEntriesCount = 0;
       let userOrdersCount = 0;
       try {
-        const [allOrders, allHisab, allExpenses, allCsInv, allCsLedg, allPur] = await Promise.all([
+        const [allOrders, allHisab, allExpenses, allCsInv, allCsLedg, allPur, allStk] = await Promise.all([
           dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses'),
-          dbGetAll('counterInvoices'), dbGetAll('counterLedger'), dbGetAll('purchaseHistory')
+          dbGetAll('counterInvoices'), dbGetAll('counterLedger'), dbGetAll('purchaseHistory'), dbGetAll('stockMovements')
         ]);
         for (const o of allOrders) {
           if (o && o.pendingSync) {
@@ -2619,13 +2890,14 @@
           for (const ci of allCsInv) { if (ci && ci.pendingSync) adminEntriesCount++; }
           for (const cl of allCsLedg) { if (cl && cl.pendingSync) adminEntriesCount++; }
           for (const ph of allPur) { if (ph && ph.pendingSync) adminEntriesCount++; }
+          for (const sm of allStk) { if (sm && sm.pendingSync) adminEntriesCount++; }
           adminEntriesCount += getPendingIdList(PENDING_CCUST_IDS_KEY).length + dels.counterCustomers.length;
         }
       } catch (_) {}
       adminEntriesCount += dels.orders.length;
       if (!isAdminUnlocked) userOrdersCount += dels.orders.length + (flags.myBookerPass ? 1 : 0);
       if (isAdminUnlocked) {
-        adminEntriesCount += dels.expenses.length + dels.counterInvoices.length + dels.counterLedger.length + dels.purchases.length;
+        adminEntriesCount += dels.expenses.length + dels.counterInvoices.length + dels.counterLedger.length + dels.purchases.length + dels.stockMovements.length;
       }
       const pEl = document.getElementById('syncPendProdCount');
       const tEl = document.getElementById('syncPendTodayCount');
@@ -3045,8 +3317,13 @@
           const mergedShops = { ...localShops };
           for (const [sKey, sVal] of Object.entries(cloudShops)) {
             if (!sVal || typeof sVal !== 'object') continue;
-            if (pendingShopSet.has(sKey) && mergedShops[sKey]) continue;
-            mergedShops[sKey] = sVal;
+            const locShop = mergedShops[sKey];
+            if (pendingShopSet.has(sKey) && locShop) continue;
+            const locCoord = normalizeShopLocation(locShop?.shopLocation);
+            const cloudCoord = normalizeShopLocation(sVal.shopLocation);
+            const mergedEntry = { ...sVal };
+            if (cloudCoord || locCoord) mergedEntry.shopLocation = cloudCoord || locCoord;
+            mergedShops[sKey] = mergedEntry;
           }
           localStorage.setItem('gt_saved_shops_v1', JSON.stringify(mergedShops));
           renderShopsDatalist();
@@ -3156,16 +3433,16 @@
       const stats = {
         prodUp: 0, prodPatch: 0, prodDel: 0, prodFailed: 0, prodPatchFailed: 0, settingsUp: 0, settingsFailed: 0,
         ordersUp: 0, hisabUp: 0, expUp: 0,
-        csInvUp: 0, csLedgUp: 0, ccustUp: 0, purUp: 0, dels: 0, shopsUp: 0, bookersUp: 0,
+        csInvUp: 0, csLedgUp: 0, ccustUp: 0, purUp: 0, stkUp: 0, dels: 0, shopsUp: 0, bookersUp: 0,
         touchedDates: new Set(),
-        touchedDateVers: { orders: new Set(), hisab: new Set(), expenses: new Set(), counterInvoices: new Set(), counterLedger: new Set() }
+        touchedDateVers: { orders: new Set(), hisab: new Set(), expenses: new Set(), counterInvoices: new Set(), counterLedger: new Set(), stockMovements: new Set() }
       };
       if (!activeSyncAuthorized || !getCloudUrl()) return stats;
       const today = getTodayDateStr();
       const dateAllowed = (d) => scope === 'all' ? true : ((d || today) >= today);
 
       const dels = getPendingDeletes();
-      const remainingOrderDels = [], remainingExpDels = [], remainingCsInvDels = [], remainingCsLedgDels = [], remainingPurDels = [];
+      const remainingOrderDels = [], remainingExpDels = [], remainingCsInvDels = [], remainingCsLedgDels = [], remainingPurDels = [], remainingStkDels = [];
       let prodChanged = false, settingsChanged = false, shopsChanged = false, bookersChanged = false, ccustChanged = false, purChanged = false;
       let clearAllTimestamped = false;
 
@@ -3238,6 +3515,13 @@
           } else remainingPurDels.push(purDel);
         }
         dels.purchases = remainingPurDels;
+        for (const stkDel of dels.stockMovements) {
+          if (dateAllowed(stkDel.date)) {
+            try { await cloudRequest(`stockMovements/${stkDel.date}/${stkDel.id}`, 'DELETE'); stats.dels++; stats.touchedDates.add(stkDel.date); stats.touchedDateVers.stockMovements.add(stkDel.date); }
+            catch (_) { remainingStkDels.push(stkDel); }
+          } else remainingStkDels.push(stkDel);
+        }
+        dels.stockMovements = remainingStkDels;
         const leftCcustDels = [];
         for (const cid of dels.counterCustomers) {
           try { await cloudRequest(`counterCustomers/${cid}`, 'DELETE'); stats.dels++; ccustChanged = true; }
@@ -3434,6 +3718,18 @@
               ph.pendingSync = false;
               await dbPut('purchaseHistory', ph);
               stats.purUp++; purChanged = true; stats.touchedDates.add(pd);
+            } catch (_) {}
+          }
+        }
+        const allStk = await dbGetAll('stockMovements');
+        for (const sm of allStk) {
+          const sd = sm?.date || today;
+          if (sm && sm.pendingSync && dateAllowed(sd)) {
+            try {
+              await cloudRequest(`stockMovements/${sd}/${sm.id}`, 'PUT', { ...sm, pendingSync: false });
+              sm.pendingSync = false;
+              await dbPut('stockMovements', sm);
+              stats.stkUp++; stats.touchedDates.add(sd); stats.touchedDateVers.stockMovements.add(sd);
             } catch (_) {}
           }
         }
@@ -3655,6 +3951,7 @@
         }
         if (document.getElementById('expensesModal')?.classList.contains('open')) {
           enumerateDateRange(document.getElementById('expFromDate')?.value, document.getElementById('expToDate')?.value).forEach(d => datesToPull.add(d));
+          enumerateDateRange(document.getElementById('purFromDate')?.value, document.getElementById('purToDate')?.value).forEach(d => datesToPull.add(d));
         }
         if (document.getElementById('counterSaleModal')?.classList.contains('open')) {
           enumerateDateRange(document.getElementById('csInvFromDate')?.value, document.getElementById('csInvToDate')?.value).forEach(d => datesToPull.add(d));
@@ -3811,26 +4108,29 @@
           recordDownloadedDates('orders', orderDates, metaBefore);
 
           if (isAdminUnlocked) {
-            const [hisabDates, expDates, csInvDates, csLedgDates] = await Promise.all([
+            const [hisabDates, expDates, csInvDates, csLedgDates, stkDates] = await Promise.all([
               resolveChangedDatesForKind('hisab', metaBefore, baseDates),
               resolveChangedDatesForKind('expenses', metaBefore, baseDates),
               resolveChangedDatesForKind('counterInvoices', metaBefore, baseDates),
-              resolveChangedDatesForKind('counterLedger', metaBefore, baseDates)
+              resolveChangedDatesForKind('counterLedger', metaBefore, baseDates),
+              resolveChangedDatesForKind('stockMovements', metaBefore, baseDates)
             ]);
             for (const dStr of hisabDates) await syncStoreForDateFromCloud('hisab', 'hisab', dStr);
             for (const dStr of expDates) await syncStoreForDateFromCloud('expenses', 'expenses', dStr);
             for (const dStr of csInvDates) await syncStoreForDateFromCloud('counterInvoices', 'counterInvoices', dStr);
             for (const dStr of csLedgDates) await syncStoreForDateFromCloud('counterLedger', 'counterLedger', dStr);
+            for (const dStr of stkDates) await syncStoreForDateFromCloud('stockMovements', 'stockMovements', dStr);
             recordDownloadedDates('hisab', hisabDates, metaBefore);
             recordDownloadedDates('expenses', expDates, metaBefore);
             recordDownloadedDates('counterInvoices', csInvDates, metaBefore);
             recordDownloadedDates('counterLedger', csLedgDates, metaBefore);
+            recordDownloadedDates('stockMovements', stkDates, metaBefore);
           }
 
           await recalculateAllMergedTotals();
           if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
           if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
-          if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
+          if (document.getElementById('expensesModal')?.classList.contains('open')) await reloadExpensesModalActiveTab(false);
           if (document.getElementById('counterSaleModal')?.classList.contains('open')) await loadCounterSaleData(false);
           if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
           if (document.getElementById('purchaseModal')?.classList.contains('open')) await loadPurchaseData(false);
@@ -3969,11 +4269,36 @@
       });
     }
 
+    function normalizeShopLocation(loc) {
+      if (!loc || typeof loc !== 'object') return null;
+      const lat = Number(loc.lat);
+      const lng = Number(loc.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      const rLat = Number(lat.toFixed(6));
+      const rLng = Number(lng.toFixed(6));
+      return {
+        lat: rLat,
+        lng: rLng,
+        mapsUrl: `https://www.google.com/maps?q=${rLat},${rLng}`
+      };
+    }
+
     function getSavedShopsMap() { try { return JSON.parse(localStorage.getItem('gt_saved_shops_v1') || '{}'); } catch (_) { return {}; } }
-    function saveShopDirectoryEntry(name, area, phone) {
+    function saveShopDirectoryEntry(name, area, phone, shopLocation = null) {
       if (!name) return;
       const map = getSavedShopsMap(), key = name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
-      map[key] = { name: name.trim(), area: (area || '').trim(), phone: (phone || '').trim() };
+      const prev = (map[key] && typeof map[key] === 'object') ? map[key] : {};
+      const existingLoc = normalizeShopLocation(prev.shopLocation);
+      const incomingLoc = normalizeShopLocation(shopLocation);
+      const nextLoc = existingLoc || incomingLoc;
+      const entry = {
+        name: name.trim(),
+        area: (area || prev.area || '').trim(),
+        phone: (phone || prev.phone || '').trim()
+      };
+      if (nextLoc) entry.shopLocation = nextLoc;
+      map[key] = entry;
       localStorage.setItem('gt_saved_shops_v1', JSON.stringify(map)); renderShopsDatalist();
       queuePendingShopKey(key);
     }
@@ -3983,15 +4308,33 @@
       const list = Object.values(getSavedShopsMap()).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       dl.innerHTML = list.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml([s.area, s.phone].filter(Boolean).join(' • '))}</option>`).join('');
     }
-    function findShopInfo(name) {
-      if (!name || !isAdminUnlocked) return null;
+    function findShopEntryRaw(name) {
+      if (!name) return null;
       const map = getSavedShopsMap(), key = name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
       return map[key] || Object.values(map).find(s => (s.name || '').toLowerCase() === name.trim().toLowerCase()) || null;
     }
+    function findShopInfo(name) {
+      if (!name || !isAdminUnlocked) return null;
+      return findShopEntryRaw(name);
+    }
     function autoFillShopInfo() {
-      if (!isAdminUnlocked) return;
-      const info = findShopInfo(document.getElementById('cartShopName').value);
-      if (info) { if (info.area) document.getElementById('cartShopArea').value = info.area; if (info.phone) document.getElementById('cartShopPhone').value = info.phone; }
+      const sName = document.getElementById('cartShopName')?.value || '';
+      const info = findShopInfo(sName);
+      if (info) {
+        if (info.area) document.getElementById('cartShopArea').value = info.area;
+        if (info.phone) document.getElementById('cartShopPhone').value = info.phone;
+      }
+      if (!currentEditingOrderId && !cartGpsManualAction) {
+        const rawShop = findShopEntryRaw(sName);
+        const savedLoc = normalizeShopLocation(rawShop?.shopLocation);
+        if (savedLoc) {
+          currentOrderShopLocation = savedLoc;
+          renderCartShopGpsUI(`Reused saved shop GPS: ${savedLoc.lat}, ${savedLoc.lng}`);
+        } else if (currentOrderShopLocation) {
+          currentOrderShopLocation = null;
+          renderCartShopGpsUI();
+        }
+      }
     }
 
     const UI_STATE_KEY = 'gt_ui_state_v1';
@@ -4036,7 +4379,8 @@
           reportInvoiceSearch: document.getElementById('reportInvoiceSearch')?.value || '',
           userReportDate: document.getElementById('userReportDate')?.value || '',
           userReportSubTab: getActiveUserReportSubTab(),
-          userReportSearch: document.getElementById('userReportSearch')?.value || ''
+          userReportSearch: document.getElementById('userReportSearch')?.value || '',
+          expActiveSubTab
         };
         localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
       } catch (_) {}
@@ -4110,6 +4454,8 @@
           openModal('dayEndModal');
         } else if (st.openModalId === 'hisabModal' && isAdminUnlocked) {
           await openHisabModal();
+        } else if (st.openModalId === 'expensesModal' && isAdminUnlocked) {
+          await openExpensesModal(st.expActiveSubTab || 'expenses');
         } else if (st.openModalId === 'purchaseModal' && isAdminUnlocked) {
           await openPurchaseModal();
         } else if (st.openModalId === 'orderCartModal') {
@@ -4451,9 +4797,9 @@
         } else if (action === 'purchase') {
           if (!isAdminUnlocked) return;
           requestAppPasswordConfirm({
-            title: '🔒 Purchase Lock',
-            message: 'Purchase kholne ke liye App Password likhein (default: green):',
-            btnText: '🔓 Unlock Purchase',
+            title: '🔒 Product Modification / Edit Lock',
+            message: 'Product Modification / Edit kholne ke liye App Password likhein (default: green):',
+            btnText: '🔓 Unlock Product Edit',
             onConfirm: async () => {
               await openPurchaseModal();
             }
@@ -4468,7 +4814,9 @@
         } else if (action === 'hisab') {
           await openHisabModal();
         } else if (action === 'expenses') {
-          await openExpensesModal();
+          await openExpensesModal('expenses');
+        } else if (action === 'stock') {
+          await openExpensesModal('stock');
         } else if (action === 'all_report') {
           await openAllReportModal();
         } else if (action === 'manage_pass') {
@@ -4532,7 +4880,11 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('expenses')">
             <span class="side-nav-ico">💸</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Expenses</div><div class="side-nav-item-sub">Daily &amp; date-wise expense entries</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Expenses &amp; Purchase</div><div class="side-nav-item-sub">Daily expenses, supplier bills &amp; stock</div></div>
+          </button>
+          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('stock')">
+            <span class="side-nav-ico">📦</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Stock In / Out</div><div class="side-nav-item-sub">Manual stock, warehouse maliat &amp; analysis</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('all_report')">
             <span class="side-nav-ico">📈</span>
@@ -4544,11 +4896,11 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('manage_pass')">
             <span class="side-nav-ico">🔐</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Manage Password</div><div class="side-nav-item-sub">Master, Purchase, Sync &amp; Hisab locks</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Manage Password</div><div class="side-nav-item-sub">Master, Product Edit, Sync &amp; Hisab locks</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('purchase')">
-            <span class="side-nav-ico">🛒</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Purchase 🔒</div><div class="side-nav-item-sub">Password lock • Entry, Add Product &amp; Report</div></div>
+            <span class="side-nav-ico">✏️</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Product Modification / Edit 🔒</div><div class="side-nav-item-sub">Password lock • Edit products, variants &amp; rates</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('settings')">
             <span class="side-nav-ico">⚙️</span>
@@ -5822,6 +6174,82 @@
       document.getElementById('cartBarTotal').textContent = `${arr.length} SKUs (${t.totalQty} pcs) • ${cur} ${formatPrice(t.net)}`;
     }
 
+    function renderCartShopGpsUI(customMsg = '', isError = false) {
+      const box = document.getElementById('cartShopGpsBox');
+      const statusEl = document.getElementById('cartShopGpsStatus');
+      const btnCap = document.getElementById('btnCaptureShopGps');
+      const btnClr = document.getElementById('btnClearShopGps');
+      const loc = normalizeShopLocation(currentOrderShopLocation);
+      if (box) {
+        box.classList.toggle('has-gps', Boolean(loc && !isError));
+        box.classList.toggle('has-err', Boolean(isError));
+      }
+      if (statusEl) {
+        if (isError) {
+          statusEl.style.color = '#dc2626';
+          statusEl.textContent = customMsg || 'GPS capture failed (invoice can still be saved).';
+        } else if (loc) {
+          statusEl.style.color = '#15803d';
+          statusEl.textContent = customMsg || `GPS Saved: ${loc.lat}, ${loc.lng} (Invoice QR ready)`;
+        } else {
+          statusEl.style.color = '#475569';
+          statusEl.textContent = customMsg || 'No GPS location captured (Optional)';
+        }
+      }
+      if (btnCap) btnCap.textContent = loc ? '📍 Update GPS' : '📍 Capture GPS';
+      if (btnClr) btnClr.style.display = loc ? 'inline-flex' : 'none';
+    }
+
+    function captureOrderShopLocation() {
+      const btnCap = document.getElementById('btnCaptureShopGps');
+      if (!navigator.geolocation) {
+        const msg = 'GPS geolocation is not supported on this browser/device. You can still save the invoice.';
+        renderCartShopGpsUI(msg, true);
+        showToast(msg, 3600);
+        return;
+      }
+      if (btnCap) { btnCap.disabled = true; btnCap.textContent = '📡 Getting GPS...'; }
+      renderCartShopGpsUI('📡 Reading accurate GPS coordinates...', false);
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (btnCap) btnCap.disabled = false;
+          const loc = normalizeShopLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+          if (!loc) {
+            const msg = 'Invalid GPS coordinates received. You can still save the invoice.';
+            renderCartShopGpsUI(msg, true);
+            showToast(msg, 3400);
+            return;
+          }
+          currentOrderShopLocation = loc;
+          cartGpsManualAction = true;
+          renderCartShopGpsUI(`📍 Captured: ${loc.lat}, ${loc.lng} (QR ready)`);
+          showToast(`📍 Shop GPS captured (${loc.lat}, ${loc.lng})!`);
+        },
+        (err) => {
+          if (btnCap) btnCap.disabled = false;
+          let msg = 'Unable to get GPS location. You can still save the invoice.';
+          if (err && err.code === 1) {
+            msg = !window.isSecureContext && location.hostname !== 'localhost'
+              ? 'GPS requires HTTPS permission. Allow location or save invoice without GPS.'
+              : 'Location permission denied. Allow GPS in browser settings or save invoice without GPS.';
+          } else if (err && err.code === 2) {
+            msg = 'GPS signal unavailable right now. Try near open sky or save invoice without GPS.';
+          } else if (err && err.code === 3) {
+            msg = 'GPS request timed out. Tap Capture GPS again or save invoice without GPS.';
+          }
+          renderCartShopGpsUI(msg, true);
+          showToast(msg, 3800);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    }
+
+    function clearOrderShopLocation() {
+      currentOrderShopLocation = null;
+      cartGpsManualAction = true;
+      renderCartShopGpsUI('GPS cleared for this invoice (Optional)');
+    }
+
     function openOrderCartModal() {
       if (Object.keys(cartItems).length === 0 && !currentEditingOrderId) { showToast('Pehle kam az kam 1 product + Order karein!'); return; }
       const bk = getActiveBookerInfo();
@@ -5834,15 +6262,26 @@
       const cShop = document.getElementById('cartShopName');
       const sName = (cShop?.value || '').trim();
       document.getElementById('cartBookerName').value = bk ? `${bk.name}${bk.designation ? ' (' + bk.designation + ')' : ''}` : 'Admin';
-      if (!currentEditingOrderId && sName) {
+      if (!currentEditingOrderId) {
+        cartGpsManualAction = false;
         const info = findShopInfo(sName);
         if (info) {
           if (!document.getElementById('cartShopArea').value) document.getElementById('cartShopArea').value = info.area || '';
           if (!document.getElementById('cartShopPhone').value) document.getElementById('cartShopPhone').value = info.phone || '';
+        } else if (!document.getElementById('cartShopArea').value && bookerSession?.area) {
+          document.getElementById('cartShopArea').value = bookerSession.area;
         }
-      } else if (!currentEditingOrderId && !document.getElementById('cartShopArea').value && bookerSession?.area) {
-        document.getElementById('cartShopArea').value = bookerSession.area;
+        const rawShop = findShopEntryRaw(sName);
+        const savedLoc = normalizeShopLocation(rawShop?.shopLocation);
+        if (savedLoc && !currentOrderShopLocation) {
+          currentOrderShopLocation = savedLoc;
+        }
       }
+      renderCartShopGpsUI(
+        !currentEditingOrderId && currentOrderShopLocation
+          ? `Reused saved shop GPS: ${currentOrderShopLocation.lat}, ${currentOrderShopLocation.lng}`
+          : ''
+      );
       const picker = document.getElementById('cartAddPicker');
       if (picker) picker.style.display = 'none';
       const sInp = document.getElementById('cartAddSearch');
@@ -6076,6 +6515,8 @@
       const targetDate = document.getElementById('reportFromDate')?.value || getTodayDateStr();
       cartItems = {};
       currentEditingOrderId = '';
+      currentOrderShopLocation = null;
+      cartGpsManualAction = false;
       returnToAfterOrderSave = 'dayEnd';
       currentOrderDate = targetDate;
       const cShop = document.getElementById('cartShopName');
@@ -6118,8 +6559,8 @@
         : (existingOrd ? existingOrd.date : getTodayDateStr());
       const dateChanged = Boolean(existingOrd && existingOrd.date && existingOrd.date !== dateStr);
       const invoiceNo = (existingOrd && existingOrd.invoiceNo && !dateChanged) ? existingOrd.invoiceNo : await allocateNextInvoiceNo(dateStr);
-      const srcMeta = getSyncSourceMeta();
-      const order = applyAuditMetadata({
+      const cleanLoc = normalizeShopLocation(currentOrderShopLocation);
+      const orderPayload = {
         id: currentEditingOrderId || makeUniqueRecordId('ord'),
         invoiceNo,
         date: dateStr,
@@ -6128,9 +6569,12 @@
         bookerName: existingOrd ? (existingOrd.bookerName || bk.name) : bk.name,
         bookerDesignation: existingOrd ? (existingOrd.bookerDesignation || bk.designation || '') : (bk.designation || ''),
         paymentType, billDiscount: bDisc, items, grossTotal: t.gross, itemDiscountTotal: t.itemDisc, totalDiscount: t.totalDisc, netTotal: t.net
-      }, existingOrd);
+      };
+      if (cleanLoc) orderPayload.shopLocation = cleanLoc;
+      const order = applyAuditMetadata(orderPayload, existingOrd);
+      if (!cleanLoc && order.shopLocation) delete order.shopLocation;
       order.pendingSync = Boolean(getCloudUrl());
-      await dbPut('orders', order); saveShopDirectoryEntry(shopName, shopArea, shopPhone);
+      await dbPut('orders', order); saveShopDirectoryEntry(shopName, shopArea, shopPhone, cleanLoc);
       if (dateChanged) {
         queuePendingDelete('orders', { date: existingOrd.date, id: order.id });
       }
@@ -6141,6 +6585,8 @@
       }
       closeModal('orderCartModal'); cartItems = {}; currentEditingOrderId = '';
       currentOrderDate = getTodayDateStr();
+      currentOrderShopLocation = null;
+      cartGpsManualAction = false;
       const cShop = document.getElementById('cartShopName');
       if (cShop) cShop.value = '';
       localStorage.removeItem('gt_draft_shop');
@@ -6662,6 +7108,8 @@
       returnToAfterOrderSave = fromDayEnd ? 'dayEnd' : (fromUserReports ? 'userReports' : '');
       currentEditingOrderId = o.id;
       currentOrderDate = o.date || getTodayDateStr();
+      currentOrderShopLocation = normalizeShopLocation(o.shopLocation);
+      cartGpsManualAction = Boolean(currentOrderShopLocation);
       cartItems = {}; for (const it of (o.items || [])) { const k = getCartItemKey(it.productId, it.variant); cartItems[k] = { ...it }; }
       document.getElementById('cartShopName').value = o.shopName;
       document.getElementById('cartBillDiscount').value = o.billDiscount || 0; document.getElementById('cartPaymentType').value = o.paymentType || 'Cash';
@@ -7883,18 +8331,62 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // ---- Admin Daily Expenses Module ----
-    async function openExpensesModal() {
+    // ---- Admin Expenses, Supplier Purchase Bills & Stock In/Out Module ----
+    async function openExpensesModal(initialTab = 'expenses') {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const today = getTodayDateStr();
       const f = document.getElementById('expFromDate'), t = document.getElementById('expToDate'), d = document.getElementById('expDate');
-      if (f && !f.value) f.value = getTodayDateStr();
+      if (f && !f.value) f.value = today;
       if (t && !t.value) t.value = f.value;
-      if (d && !d.value) d.value = getTodayDateStr();
+      if (d && !d.value) d.value = today;
+      const pf = document.getElementById('purFromDate'), pt = document.getElementById('purToDate'), pd = document.getElementById('purBillDate');
+      if (pf && !pf.value) pf.value = today;
+      if (pt && !pt.value) pt.value = pf.value;
+      if (pd && !pd.value) pd.value = today;
+      const sd = document.getElementById('stkManualDate');
+      if (sd && !sd.value) sd.value = today;
       resetExpenseForm();
-      await loadExpensesRange(false);
+      await switchExpensesModalTab(initialTab || 'expenses');
       openModal('expensesModal');
     }
 
+    async function switchExpensesModalTab(tab = 'expenses') {
+      expActiveSubTab = (tab === 'purchase' || tab === 'stock') ? tab : 'expenses';
+      document.getElementById('expSubTabBtnExpenses')?.classList.toggle('active', expActiveSubTab === 'expenses');
+      document.getElementById('expSubTabBtnPurchase')?.classList.toggle('active', expActiveSubTab === 'purchase');
+      document.getElementById('expSubTabBtnStock')?.classList.toggle('active', expActiveSubTab === 'stock');
+
+      const pe = document.getElementById('expPanelExpenses');
+      const pp = document.getElementById('expPanelPurchase');
+      const ps = document.getElementById('expPanelStock');
+      if (pe) pe.style.display = expActiveSubTab === 'expenses' ? 'flex' : 'none';
+      if (pp) pp.style.display = expActiveSubTab === 'purchase' ? 'flex' : 'none';
+      if (ps) ps.style.display = expActiveSubTab === 'stock' ? 'flex' : 'none';
+
+      const titleEl = document.getElementById('expModalMainTitle');
+      if (titleEl) {
+        titleEl.textContent = expActiveSubTab === 'stock'
+          ? '📦 Stock In / Out & Warehouse Maliat'
+          : (expActiveSubTab === 'purchase' ? '🛒 Purchasing & Supplier Bills' : '💸 Expenses & Purchase (Admin)');
+      }
+
+      if (expActiveSubTab === 'expenses') {
+        await loadExpensesRange(false);
+      } else if (expActiveSubTab === 'purchase') {
+        await loadPurchaseBillsRange(false);
+      } else {
+        await loadStockAnalysisData(false);
+      }
+      if (typeof saveUIState === 'function') saveUIState();
+    }
+
+    async function reloadExpensesModalActiveTab(fetchCloud = false) {
+      if (expActiveSubTab === 'purchase') await loadPurchaseBillsRange(fetchCloud);
+      else if (expActiveSubTab === 'stock') await loadStockAnalysisData(fetchCloud);
+      else await loadExpensesRange(fetchCloud);
+    }
+
+    // ---- Tab 1: Daily Expenses ----
     async function loadExpensesRange(fetchCloud = false) {
       if (!isAdminUnlocked) return;
       const f = document.getElementById('expFromDate'), t = document.getElementById('expToDate');
@@ -7909,7 +8401,7 @@
 
     function resetExpenseForm() {
       document.getElementById('expEditId').value = '';
-      document.getElementById('expFormTitle').textContent = '+ Add Expense';
+      document.getElementById('expFormTitle').textContent = '+ Add Daily Expense';
       document.getElementById('expDate').value = document.getElementById('expToDate')?.value || getTodayDateStr();
       document.getElementById('expDesc').value = '';
       document.getElementById('expAmount').value = '';
@@ -7937,6 +8429,7 @@
       await dbPut('expenses', entry);
       resetExpenseForm();
       await loadExpensesRange(false);
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
       showToast('✅ Expense saved locally!');
     }
 
@@ -7957,6 +8450,7 @@
       await dbDelete('expenses', id);
       if (getCloudUrl()) queuePendingDelete('expenses', { date: ex.date, id });
       await loadExpensesRange(false);
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
       showToast('Expense deleted locally.');
     }
 
@@ -8024,6 +8518,1231 @@
       expensesList.forEach((ex, i) => { txt += `${i + 1}. ${ex.description} (${ex.category}, ${ex.date}): *${cur} ${formatPrice(ex.amount)}*\n`; });
       txt += `====================\n💸 *TOTAL EXPENSES: ${cur} ${formatPrice(tot)}*`;
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    // ---- Tab 2: Supplier Purchase Bills (Multi-SKU + Khata + Auto Stock IN) ----
+    function buildPurchaseBillsFromHistory(rawList) {
+      const grouped = {};
+      (rawList || []).forEach(rec => {
+        if (!rec || !rec.id) return;
+        const bKey = rec.billId ? String(rec.billId) : ('single::' + rec.id);
+        if (!grouped[bKey]) {
+          grouped[bKey] = {
+            billId: rec.billId || ('single::' + rec.id),
+            isLegacySingle: !rec.billId,
+            billNo: rec.billNo || (rec.billId ? 'PUR' : 'PUR-1'),
+            date: rec.date || getTodayDateStr(),
+            supplierName: (rec.supplierName || rec.note || 'Direct Purchase').trim() || 'Direct Purchase',
+            paymentType: rec.paymentType || 'Cash',
+            billDiscount: Math.max(0, Number(rec.billDiscount) || 0),
+            paidRaw: rec.billPaid !== undefined && rec.billPaid !== '' ? Math.max(0, Number(rec.billPaid) || 0) : null,
+            note: rec.billNote !== undefined ? rec.billNote : (rec.billId ? (rec.note || '') : ''),
+            createdAt: Number(rec.createdAt || 0),
+            items: []
+          };
+        }
+        grouped[bKey].items.push(rec);
+        if (rec.createdAt && (!grouped[bKey].createdAt || Number(rec.createdAt) < grouped[bKey].createdAt)) {
+          grouped[bKey].createdAt = Number(rec.createdAt);
+        }
+      });
+      return Object.values(grouped).map(b => {
+        b.items.sort((a, c) => (Number(a.lineIndex) || 0) - (Number(c.lineIndex) || 0));
+        const subTotal = Math.round(b.items.reduce((s, it) => s + Math.max(0, Number(it.totalAmount !== undefined ? it.totalAmount : ((Number(it.qty) || 0) * (Number(it.ratePerUnit) || 0))) || 0), 0) * 100) / 100;
+        const netTotal = Math.max(0, Math.round((subTotal - b.billDiscount) * 100) / 100);
+        const paidAmount = b.paidRaw !== null ? Math.min(netTotal, b.paidRaw) : netTotal;
+        const balanceDue = Math.max(0, Math.round((netTotal - paidAmount) * 100) / 100);
+        const totalQty = Math.round(b.items.reduce((s, it) => s + Math.max(0, Number(it.qty) || 0), 0) * 100) / 100;
+        return { ...b, subTotal, netTotal, paidAmount, balanceDue, totalQty };
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function allocateNextPurchaseBillNo(dateStr) {
+      const targetDate = dateStr || getTodayDateStr();
+      const [, m, d] = targetDate.split('-');
+      const dTag = `${d || '01'}${m || '01'}`;
+      let maxSeq = 0;
+      (purAllBills || []).forEach(b => {
+        const match = /^PUR(\d+)/i.exec(String(b.billNo || '').trim());
+        if (match) {
+          const n = parseInt(match[1], 10);
+          if (n > maxSeq) maxSeq = n;
+        }
+      });
+      return `PUR${maxSeq + 1}/${dTag}`;
+    }
+
+    function refreshPurchaseBillNoPreview() {
+      const editId = (document.getElementById('purBillEditId')?.value || '').trim();
+      if (editId) return;
+      const dateStr = document.getElementById('purBillDate')?.value || getTodayDateStr();
+      const nextNo = allocateNextPurchaseBillNo(dateStr);
+      const badge = document.getElementById('purBillNoPreview');
+      const inp = document.getElementById('purBillNoInput');
+      if (badge) badge.textContent = nextNo;
+      if (inp && (!inp.value || /^PUR\d+\/\d{4}$/i.test(inp.value.trim()))) inp.value = nextNo;
+    }
+
+    async function loadPurchaseBillsRange(fetchCloud = false) {
+      if (!isAdminUnlocked) return;
+      if (fetchCloud) await syncAllPurchasesFromCloud(true);
+      const all = await dbGetAll('purchaseHistory');
+      purchaseHistoryList = (all || []).filter(x => x && x.id).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      purAllBills = buildPurchaseBillsFromHistory(purchaseHistoryList);
+
+      const pf = document.getElementById('purFromDate'), pt = document.getElementById('purToDate');
+      const today = getTodayDateStr();
+      if (pf && !pf.value) pf.value = today;
+      if (pt && !pt.value) pt.value = pf?.value || today;
+
+      populateSupplierDatalistAndFilter();
+      refreshPurchaseBillNoPreview();
+      renderPurchaseBillLines();
+      renderPurchaseBillsList();
+    }
+
+    function populateSupplierDatalistAndFilter() {
+      const suppliers = [...new Set(purAllBills.map(b => (b.supplierName || '').trim()).filter(Boolean))].sort((a, c) => a.localeCompare(c));
+      const dl = document.getElementById('savedSuppliersList');
+      if (dl) dl.innerHTML = suppliers.map(s => `<option value="${escapeHtml(s)}"></option>`).join('');
+      const sel = document.getElementById('purSupplierFilter');
+      if (sel) {
+        const cur = sel.value || 'ALL';
+        sel.innerHTML = '<option value="ALL">🏪 All Suppliers / Shops</option>' + suppliers.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+        if (suppliers.includes(cur)) sel.value = cur;
+      }
+    }
+
+    function renderPurchaseSkuSearchResults() {
+      const box = document.getElementById('purBillSkuResultsBox');
+      if (!box) return;
+      const q = (document.getElementById('purBillSkuSearch')?.value || '').trim().toLowerCase();
+      sortProductsList();
+      const matches = products.filter(p => !q || `${p.name || ''} ${p.unit || ''} ${p.category || ''}`.toLowerCase().includes(q)).slice(0, 28);
+      if (!matches.length) {
+        box.style.display = 'block';
+        box.innerHTML = '<div style="padding:10px;text-align:center;color:#64748b;font-size:0.78rem;">Koi product nahi mili. "+ Custom Item" use karein.</div>';
+        return;
+      }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      box.style.display = 'block';
+      box.innerHTML = matches.map(p => {
+        const vars = normalizeVariantsList(p.variants);
+        if (vars.length) {
+          return `<div class="cs-sku-row" style="flex-direction:column; align-items:stretch; gap:4px;">
+            <div style="font-weight:800; color:#0f172a; font-size:0.78rem;">${escapeHtml(p.name)}${p.unit ? ` <span style="color:#64748b;font-weight:600;">(${escapeHtml(p.unit)})</span>` : ''}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              ${vars.map(v => {
+                const pr = getDefaultProductPurchaseRate(p, v);
+                return `<button type="button" class="btn btn-primary btn-sm" style="padding:3px 7px;font-size:0.7rem;" onclick="addProductToPurchaseBill('${escapeHtml(p.id)}','${escapeHtml(v)}')">+ ${escapeHtml(v)} (${pr > 0 ? cur + ' ' + formatPrice(pr) : 'Set Rate'})</button>`;
+              }).join('')}
+            </div>
+          </div>`;
+        }
+        const purCost = getDefaultProductPurchaseRate(p);
+        return `<div class="cs-sku-row">
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:800;color:#0f172a;font-size:0.78rem;">${escapeHtml(p.name)}</div>
+            <div style="font-size:0.68rem;color:#64748b;">Sale: ${cur} ${formatPrice(p.price || 0)} • Cost: <strong>${purCost > 0 ? cur + ' ' + formatPrice(purCost) : 'Not Set'}</strong></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px;font-size:0.72rem;" onclick="addProductToPurchaseBill('${escapeHtml(p.id)}','')">+ Add</button>
+        </div>`;
+      }).join('');
+    }
+
+    function hidePurchaseSkuResultsSoon() {
+      const box = document.getElementById('purBillSkuResultsBox');
+      if (box) box.style.display = 'none';
+    }
+
+    function addProductToPurchaseBill(prodId, variant = '') {
+      const p = products.find(x => x.id === prodId);
+      if (!p) return;
+      const cleanVar = String(variant || '').trim();
+      const rate = getDefaultProductPurchaseRate(p, cleanVar);
+      const existing = purBillLines.find(l => l.productId === p.id && String(l.variant || '') === cleanVar);
+      if (existing) {
+        existing.qty = Math.round((Number(existing.qty || 0) + 1) * 100) / 100;
+        existing.lineTotal = Math.round(existing.qty * existing.ratePerUnit * 100) / 100;
+      } else {
+        purBillLines.push({
+          lineId: makeUniqueRecordId('pur'),
+          productId: p.id,
+          productName: p.name,
+          variant: cleanVar,
+          unit: p.unit || '',
+          category: p.category || '',
+          qty: 1,
+          ratePerUnit: rate,
+          lineTotal: rate
+        });
+      }
+      const srch = document.getElementById('purBillSkuSearch');
+      if (srch) srch.value = '';
+      hidePurchaseSkuResultsSoon();
+      renderPurchaseBillLines();
+    }
+
+    function addCustomPurchaseBillLine() {
+      const name = prompt('Custom item ka naam likhein (jo catalogue mein nahi hai):');
+      if (!name || !name.trim()) return;
+      const qtyRaw = parseFloat(prompt('Qty (Pcs) likhein:', '1') || '1');
+      const rateRaw = parseFloat(prompt('Purchase Rate per unit (Rs.) likhein:', '0') || '0');
+      const qty = Math.max(0.01, isNaN(qtyRaw) ? 1 : qtyRaw);
+      const rate = Math.max(0, isNaN(rateRaw) ? 0 : rateRaw);
+      purBillLines.push({
+        lineId: makeUniqueRecordId('pur'),
+        productId: '',
+        productName: name.trim(),
+        variant: '',
+        unit: '',
+        category: 'Custom Purchase',
+        qty,
+        ratePerUnit: rate,
+        lineTotal: Math.round(qty * rate * 100) / 100
+      });
+      hidePurchaseSkuResultsSoon();
+      renderPurchaseBillLines();
+    }
+
+    function onPurchaseLineQtyOrRateChange(idx, field, rawVal) {
+      const line = purBillLines[idx];
+      if (!line) return;
+      const num = parseFloat(rawVal);
+      if (field === 'qty') line.qty = Math.max(0, isNaN(num) ? 0 : num);
+      else if (field === 'rate') line.ratePerUnit = Math.max(0, isNaN(num) ? 0 : num);
+      line.lineTotal = Math.round((Number(line.qty) || 0) * (Number(line.ratePerUnit) || 0) * 100) / 100;
+      const totEl = document.getElementById(`purLineTot_${idx}`);
+      if (totEl) totEl.textContent = formatPrice(line.lineTotal);
+      recalcPurchaseBillTotals();
+    }
+
+    function removePurchaseBillLine(idx) {
+      purBillLines.splice(idx, 1);
+      renderPurchaseBillLines();
+    }
+
+    function renderPurchaseBillLines() {
+      const wrap = document.getElementById('purBillLinesWrap');
+      const cntEl = document.getElementById('purBillLineCountLbl');
+      if (cntEl) cntEl.textContent = purBillLines.length;
+      if (!wrap) return;
+      if (!purBillLines.length) {
+        wrap.innerHTML = '<div style="text-align:center;color:#64748b;font-size:0.75rem;padding:10px;border:1px dashed #cbd5e1;border-radius:8px;background:#fff;">Upar se product search karke purchase bill mein add karein.</div>';
+        recalcPurchaseBillTotals();
+        return;
+      }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      wrap.innerHTML = `<div class="cs-bill-table">
+        <div class="cs-line-hdr" style="grid-template-columns:minmax(88px,1.7fr) 52px 62px 62px 24px;">
+          <span>Item</span><span style="text-align:center;">Qty</span><span style="text-align:center;">Rate</span><span style="text-align:right;">Total</span><span></span>
+        </div>
+        ${purBillLines.map((l, idx) => `
+          <div class="cs-line-row" style="grid-template-columns:minmax(88px,1.7fr) 52px 62px 62px 24px;">
+            <div class="cs-line-name">
+              <div class="cs-line-title">${escapeHtml(l.productName)}${l.variant ? ` (${escapeHtml(l.variant)})` : ''}</div>
+              <div class="cs-line-meta"><span style="color:#64748b;">${l.unit ? escapeHtml(l.unit) : (l.productId ? 'Catalogue' : 'Custom')}</span></div>
+            </div>
+            <input type="number" step="any" min="0.01" value="${l.qty}" oninput="onPurchaseLineQtyOrRateChange(${idx},'qty',this.value)" />
+            <input type="number" step="any" min="0" value="${l.ratePerUnit}" oninput="onPurchaseLineQtyOrRateChange(${idx},'rate',this.value)" />
+            <div class="cs-line-tot" id="purLineTot_${idx}">${cur} ${formatPrice(l.lineTotal)}</div>
+            <button type="button" class="cs-line-del" onclick="removePurchaseBillLine(${idx})">✕</button>
+          </div>`).join('')}
+      </div>`;
+      recalcPurchaseBillTotals();
+    }
+
+    function onPurBillPayModeChange() {
+      const mode = document.getElementById('purBillPaymentType')?.value || 'Cash';
+      const subTotal = purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0);
+      const disc = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
+      const net = Math.max(0, Math.round((subTotal - disc) * 100) / 100);
+      const paidInp = document.getElementById('purBillPaid');
+      if (paidInp) {
+        if (mode === 'Credit') {
+          paidInp.value = '0';
+          paidInp.dataset.autoSynced = '0';
+        } else {
+          paidInp.value = String(net);
+          paidInp.dataset.autoSynced = '1';
+        }
+      }
+      recalcPurchaseBillTotals();
+    }
+
+    function setPurBillPaidFull() {
+      const subTotal = purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0);
+      const disc = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
+      const net = Math.max(0, Math.round((subTotal - disc) * 100) / 100);
+      const paidInp = document.getElementById('purBillPaid');
+      if (paidInp) {
+        paidInp.value = String(net);
+        paidInp.dataset.autoSynced = '1';
+      }
+      recalcPurchaseBillTotals();
+    }
+
+    function recalcPurchaseBillTotals() {
+      const subTotal = Math.round(purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0) * 100) / 100;
+      const disc = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
+      const net = Math.max(0, Math.round((subTotal - disc) * 100) / 100);
+      const mode = document.getElementById('purBillPaymentType')?.value || 'Cash';
+      const paidInp = document.getElementById('purBillPaid');
+      if (paidInp && !(document.getElementById('purBillEditId')?.value || '').trim() && mode !== 'Credit' && (!paidInp.value || paidInp.dataset.autoSynced === '1')) {
+        paidInp.value = String(net);
+        paidInp.dataset.autoSynced = '1';
+      }
+      const paid = Math.min(net, Math.max(0, parseFloat(paidInp?.value) || 0));
+      const bal = Math.max(0, Math.round((net - paid) * 100) / 100);
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      document.getElementById('purBillNetLbl').textContent = `${cur} ${formatPrice(net)}`;
+      document.getElementById('purBillPaidLbl').textContent = `${cur} ${formatPrice(paid)}`;
+      document.getElementById('purBillBalanceLbl').textContent = `${cur} ${formatPrice(bal)}`;
+    }
+
+    function resetPurchaseBillForm() {
+      purBillLines = [];
+      purBillEditingOrigItems = [];
+      document.getElementById('purBillEditId').value = '';
+      document.getElementById('purBillFormTitle').textContent = '🛒 New Purchase Bill (Stock IN)';
+      document.getElementById('purBillDate').value = getTodayDateStr();
+      document.getElementById('purBillNoInput').value = allocateNextPurchaseBillNo(getTodayDateStr());
+      document.getElementById('purBillSupplier').value = '';
+      document.getElementById('purBillDiscount').value = '0';
+      document.getElementById('purBillPaymentType').value = 'Cash';
+      const paidInp = document.getElementById('purBillPaid');
+      if (paidInp) { paidInp.value = '0'; paidInp.dataset.autoSynced = '1'; }
+      document.getElementById('purBillNote').value = '';
+      document.getElementById('purBillSkuSearch').value = '';
+      document.getElementById('btnPurBillCancelEdit').style.display = 'none';
+      hidePurchaseSkuResultsSoon();
+      refreshPurchaseBillNoPreview();
+      renderPurchaseBillLines();
+    }
+
+    async function savePurchaseBill() {
+      if (!isAdminUnlocked) return;
+      const supplierName = (document.getElementById('purBillSupplier')?.value || '').trim();
+      const dateStr = document.getElementById('purBillDate')?.value || getTodayDateStr();
+      const billNoRaw = (document.getElementById('purBillNoInput')?.value || '').trim();
+      const billNo = billNoRaw || allocateNextPurchaseBillNo(dateStr);
+      const editBillId = (document.getElementById('purBillEditId')?.value || '').trim();
+      if (!supplierName) { showToast('Supplier / Shop ka naam zaroor likhein!'); document.getElementById('purBillSupplier')?.focus(); return; }
+      const validLines = purBillLines.filter(l => Number(l.qty) > 0 && String(l.productName || '').trim());
+      if (!validLines.length) { showToast('Kam az kam 1 item bill mein add karein!'); return; }
+
+      const subTotal = validLines.reduce((s, l) => s + (Math.max(0, Number(l.qty) || 0) * Math.max(0, Number(l.ratePerUnit) || 0)), 0);
+      const billDiscount = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
+      const netTotal = Math.max(0, Math.round((subTotal - billDiscount) * 100) / 100);
+      const paymentType = document.getElementById('purBillPaymentType')?.value || 'Cash';
+      const billPaid = Math.min(netTotal, Math.max(0, parseFloat(document.getElementById('purBillPaid')?.value) || 0));
+      const billNote = (document.getElementById('purBillNote')?.value || '').trim();
+      const updateRates = Boolean(document.getElementById('purBillUpdateRateChk')?.checked);
+      const hasCloud = Boolean(getCloudUrl());
+
+      const billId = editBillId && !editBillId.startsWith('single::') ? editBillId : makeUniqueRecordId('pbill');
+      const newIds = new Set();
+
+      // Remove stale lines when editing or when date changed
+      for (const oldRec of purBillEditingOrigItems) {
+        const keepSameId = !editBillId.startsWith('single::') && validLines.some(l => l.lineId === oldRec.id);
+        if (!keepSameId || oldRec.date !== dateStr) {
+          await dbDelete('purchaseHistory', oldRec.id);
+          if (hasCloud) queuePendingDelete('purchases', { date: oldRec.date, id: oldRec.id });
+        }
+      }
+
+      const nowTs = Date.now();
+      for (let i = 0; i < validLines.length; i++) {
+        const l = validLines[i];
+        const qty = Math.round((Number(l.qty) || 0) * 100) / 100;
+        const ratePerUnit = Math.round((Number(l.ratePerUnit) || 0) * 100) / 100;
+        const totalAmount = Math.round(qty * ratePerUnit * 100) / 100;
+        const recId = (!editBillId.startsWith('single::') && l.lineId) ? l.lineId : makeUniqueRecordId('pur');
+        newIds.add(recId);
+        const oldMatch = purBillEditingOrigItems.find(x => x.id === recId) || null;
+        const entry = applyAuditMetadata({
+          id: recId,
+          billId,
+          billNo,
+          supplierName,
+          date: dateStr,
+          productId: l.productId || '',
+          productName: l.productName,
+          variant: l.variant || '',
+          unit: l.unit || '',
+          category: l.category || '',
+          qty,
+          ratePerUnit,
+          totalAmount,
+          billDiscount,
+          billPaid,
+          paymentType,
+          billNote,
+          note: `${supplierName}${billNote ? ' • ' + billNote : ''} (${billNo})`,
+          lineIndex: i,
+          pendingSync: hasCloud
+        }, oldMatch);
+        await dbPut('purchaseHistory', entry);
+
+        if (updateRates && l.productId && ratePerUnit >= 0) {
+          const p = products.find(x => x.id === l.productId);
+          if (p) {
+            let prodChanged = false;
+            if (l.variant && p.variants?.length) {
+              if (!p.variantPrices || typeof p.variantPrices !== 'object') p.variantPrices = {};
+              const curVp = p.variantPrices[l.variant] || { price: p.price, oldPrice: p.oldPrice || '' };
+              p.variantPrices[l.variant] = { ...curVp, purchasePrice: ratePerUnit };
+              p.updatedAt = nowTs;
+              prodChanged = true;
+            }
+            if (!l.variant || !p.variants?.length || !p.purchasePrice) {
+              p.purchasePrice = ratePerUnit;
+              p.updatedAt = nowTs;
+              prodChanged = true;
+            }
+            if (prodChanged) {
+              await dbPut('products', p);
+              queuePendingProductId(p.id);
+            }
+          }
+        }
+      }
+
+      resetPurchaseBillForm();
+      await loadPurchaseBillsRange(false);
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
+      showToast(`✅ Purchase Bill ${billNo} saved! Stock IN update ho gaya.`);
+    }
+
+    function editPurchaseBill(billKey) {
+      const b = purAllBills.find(x => x.billId === billKey);
+      if (!b) return;
+      purBillEditingOrigItems = b.items.slice();
+      document.getElementById('purBillEditId').value = b.billId;
+      document.getElementById('purBillFormTitle').textContent = `✏️ Edit Bill (${b.billNo})`;
+      document.getElementById('purBillNoPreview').textContent = b.billNo;
+      document.getElementById('purBillDate').value = b.date;
+      document.getElementById('purBillNoInput').value = b.billNo;
+      document.getElementById('purBillSupplier').value = b.supplierName;
+      document.getElementById('purBillDiscount').value = String(b.billDiscount || 0);
+      document.getElementById('purBillPaymentType').value = b.paymentType || 'Cash';
+      const paidInp = document.getElementById('purBillPaid');
+      if (paidInp) { paidInp.value = String(b.paidAmount || 0); paidInp.dataset.autoSynced = '0'; }
+      document.getElementById('purBillNote').value = b.note || '';
+      document.getElementById('btnPurBillCancelEdit').style.display = 'inline-flex';
+      purBillLines = b.items.map(it => ({
+        lineId: it.id,
+        productId: it.productId || '',
+        productName: it.productName || 'Item',
+        variant: it.variant || '',
+        unit: it.unit || '',
+        category: it.category || '',
+        qty: Number(it.qty) || 1,
+        ratePerUnit: Number(it.ratePerUnit) || 0,
+        lineTotal: Math.round((Number(it.qty) || 0) * (Number(it.ratePerUnit) || 0) * 100) / 100
+      }));
+      renderPurchaseBillLines();
+      document.getElementById('expPanelPurchase')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function payPurchaseBillBalance(billKey) {
+      const b = purAllBills.find(x => x.billId === billKey);
+      if (!b || b.balanceDue <= 0) return;
+      const cur = settings.currency || 'Rs.';
+      const ans = prompt(`${b.supplierName} (${b.billNo})\nRemaining Balance: ${cur} ${formatPrice(b.balanceDue)}\nKitna cash pay karna hai?`, String(b.balanceDue));
+      if (ans === null) return;
+      const addPay = Math.max(0, parseFloat(ans) || 0);
+      if (addPay <= 0) return;
+      const newPaid = Math.min(b.netTotal, Math.round((b.paidAmount + addPay) * 100) / 100);
+      const hasCloud = Boolean(getCloudUrl());
+      for (const it of b.items) {
+        const updated = applyAuditMetadata({ ...it, billId: it.billId || b.billId, billNo: it.billNo || b.billNo, supplierName: it.supplierName || b.supplierName, billPaid: newPaid, pendingSync: hasCloud }, it);
+        await dbPut('purchaseHistory', updated);
+      }
+      await loadPurchaseBillsRange(false);
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
+      showToast('✅ Payment updated!');
+    }
+
+    async function deletePurchaseBill(billKey) {
+      const b = purAllBills.find(x => x.billId === billKey);
+      if (!b) return;
+      if (!confirm(`Delete Purchase Bill ${b.billNo} (${b.supplierName})? Is se Stock IN bhi reverse ho jayega.`)) return;
+      const hasCloud = Boolean(getCloudUrl());
+      for (const it of b.items) {
+        await dbDelete('purchaseHistory', it.id);
+        if (hasCloud) queuePendingDelete('purchases', { date: it.date, id: it.id });
+      }
+      await loadPurchaseBillsRange(false);
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
+      showToast('Purchase Bill deleted locally.');
+    }
+
+    function togglePurchaseBillsAllDates() {
+      purBillsAllDates = !purBillsAllDates;
+      const btn = document.getElementById('purAllDatesBtn');
+      if (btn) {
+        btn.textContent = purBillsAllDates ? '✅ All' : 'All';
+        btn.className = purBillsAllDates ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      }
+      renderPurchaseBillsList();
+    }
+
+    function getFilteredPurchaseBills() {
+      const supFilter = document.getElementById('purSupplierFilter')?.value || 'ALL';
+      const q = (document.getElementById('purBillSearch')?.value || '').trim().toLowerCase();
+      const { from, to } = normalizeDateRangeBounds(document.getElementById('purFromDate')?.value || getTodayDateStr(), document.getElementById('purToDate')?.value || getTodayDateStr());
+      return purAllBills.filter(b => {
+        if (!purBillsAllDates && !isDateInRange(b.date, from, to)) return false;
+        if (supFilter !== 'ALL' && b.supplierName !== supFilter) return false;
+        if (q) {
+          const itemTxt = b.items.map(i => `${i.productName || ''} ${i.variant || ''}`).join(' ').toLowerCase();
+          if (!`${b.billNo} ${b.supplierName} ${b.note || ''} ${itemTxt}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderPurchaseBillsList() {
+      const bills = getFilteredPurchaseBills();
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      let totPur = 0, totPaid = 0, totBal = 0;
+      bills.forEach(b => { totPur += b.netTotal; totPaid += b.paidAmount; totBal += b.balanceDue; });
+      document.getElementById('purListTotAmt').textContent = `${cur} ${formatPrice(totPur)}`;
+      document.getElementById('purListPaidAmt').textContent = `${cur} ${formatPrice(totPaid)}`;
+      document.getElementById('purListBalAmt').textContent = `${cur} ${formatPrice(totBal)}`;
+      document.getElementById('purListCountLbl').textContent = bills.length;
+
+      const wrap = document.getElementById('purBillsListWrap');
+      if (!wrap) return;
+      if (!bills.length) {
+        wrap.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Is filter mein koi purchase bill nahi hai.</p>';
+        return;
+      }
+      wrap.innerHTML = bills.map(b => `
+        <div class="ops-card" style="${b.balanceDue > 0 ? 'border-color:#f59e0b; background:#fffbeb;' : ''}">
+          <div class="ops-card-head">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="inv-code-badge">${escapeHtml(b.billNo)}</span>
+                <strong style="font-size:0.84rem;color:#0f172a;">🏪 ${escapeHtml(b.supplierName)}</strong>
+              </div>
+              <div style="font-size:0.7rem;color:#64748b;">📅 ${escapeHtml(b.date)} • ${escapeHtml(b.paymentType)} • ${b.items.length} SKU (${b.totalQty} pcs)</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <strong style="font-size:0.86rem;color:#1d4ed8;">${cur} ${formatPrice(b.netTotal)}</strong>
+              <div style="font-size:0.68rem;font-weight:800;color:${b.balanceDue > 0 ? '#b45309' : '#15803d'};">${b.balanceDue > 0 ? `Bal: ${cur} ${formatPrice(b.balanceDue)}` : '✅ Paid'}</div>
+            </div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:5px 7px;font-size:0.71rem;margin:4px 0;">
+            ${b.items.map(it => `<div style="display:flex;justify-content:space-between;gap:6px;padding:1px 0;">
+              <span>• ${escapeHtml(it.productName)}${it.variant ? ` (${escapeHtml(it.variant)})` : ''}</span>
+              <span style="white-space:nowrap;font-weight:700;">${it.qty} × ${cur}${formatPrice(it.ratePerUnit)} = ${cur}${formatPrice(it.totalAmount)}</span>
+            </div>`).join('')}
+          </div>
+          ${b.note ? `<div style="font-size:0.69rem;color:#475569;margin-bottom:4px;">📝 ${escapeHtml(b.note)}</div>` : ''}
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+            ${b.balanceDue > 0 ? `<button type="button" class="btn btn-whatsapp btn-sm" onclick="payPurchaseBillBalance('${escapeHtml(b.billId)}')">💵 Pay Bal</button>` : ''}
+            <button type="button" class="btn btn-secondary btn-sm" onclick="editPurchaseBill('${escapeHtml(b.billId)}')">✏️ Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportSinglePurchaseBillPDF('${escapeHtml(b.billId)}')">📕 PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="printSinglePurchaseBill('${escapeHtml(b.billId)}')">🖨️ Print</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePurchaseBill('${escapeHtml(b.billId)}')">🗑️</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function exportSinglePurchaseBillPDF(billKey) {
+      const b = purAllBills.find(x => x.billId === billKey);
+      if (!b) return;
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, bClr] = hexToRgb(settings.themeColor);
+      doc.setFillColor(r, g, bClr); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - PURCHASE BILL`, 10, 10);
+      doc.setFontSize(9.5); doc.text(`Bill #: ${b.billNo}  |  Date: ${b.date}  |  Mode: ${b.paymentType}`, 10, 18.5);
+      doc.setTextColor(15, 23, 42); doc.setFontSize(10.5); doc.text(`Supplier / Shop: ${b.supplierName}`, 10, 34);
+      let y = 41;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setFontSize(8.5);
+      doc.text('#', 12, y + 5); doc.text('Item / Product SKU', 21, y + 5); doc.text('Qty', 135, y + 5, { align: 'right' }); doc.text('Rate', 165, y + 5, { align: 'right' }); doc.text('Amount', 197, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      b.items.forEach((it, i) => {
+        if (y > 268) { doc.addPage(); y = 16; }
+        const nm = `${it.productName || 'Item'}${it.variant ? ` (${it.variant})` : ''}`;
+        doc.text(String(i + 1), 12, y);
+        doc.text(nm.slice(0, 52), 21, y);
+        doc.text(String(it.qty), 135, y, { align: 'right' });
+        doc.text(`${cur} ${formatPrice(it.ratePerUnit)}`, 165, y, { align: 'right' });
+        doc.setFont('helvetica', 'bold'); doc.text(`${cur} ${formatPrice(it.totalAmount)}`, 197, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.2, 200, y + 2.2); y += 6.8;
+      });
+      y += 3;
+      doc.setFillColor(248, 250, 252); doc.roundedRect(10, y, 190, 20, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text(`Subtotal: ${cur} ${formatPrice(b.subTotal)}   |   Discount: ${cur} ${formatPrice(b.billDiscount)}`, 14, y + 7);
+      doc.text(`Net Bill: ${cur} ${formatPrice(b.netTotal)}   |   Paid: ${cur} ${formatPrice(b.paidAmount)}   |   Balance Due: ${cur} ${formatPrice(b.balanceDue)}`, 14, y + 15);
+      triggerBlobDownload(doc.output('blob'), `Purchase-${b.billNo.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`);
+      showToast('📕 Purchase Bill PDF saved!');
+    }
+
+    function printSinglePurchaseBill(billKey) {
+      const b = purAllBills.find(x => x.billId === billKey);
+      if (!b) return;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — PURCHASE BILL</h1>
+        <p>Bill #: <strong>${escapeHtml(b.billNo)}</strong> | Date: <strong>${escapeHtml(b.date)}</strong> | Supplier: <strong>${escapeHtml(b.supplierName)}</strong></p></div>
+        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Product / SKU</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Total</th></tr></thead><tbody>
+        ${b.items.map((it, i) => `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(it.productName)}${it.variant ? ` (${escapeHtml(it.variant)})` : ''}</td><td class="num">${it.qty}</td><td class="num">${cur} ${formatPrice(it.ratePerUnit)}</td><td class="num"><strong>${cur} ${formatPrice(it.totalAmount)}</strong></td></tr>`).join('')}
+        </tbody><tfoot>
+        <tr><td colspan="4">Discount</td><td class="num">${cur} ${formatPrice(b.billDiscount)}</td></tr>
+        <tr style="background:#eff6ff;font-weight:900;"><td colspan="4">NET BILL TOTAL (${escapeHtml(b.paymentType)})</td><td class="num">${cur} ${formatPrice(b.netTotal)}</td></tr>
+        <tr><td colspan="4">Paid Amount</td><td class="num">${cur} ${formatPrice(b.paidAmount)}</td></tr>
+        <tr style="background:#fef3c7;font-weight:900;"><td colspan="4">BALANCE DUE</td><td class="num">${cur} ${formatPrice(b.balanceDue)}</td></tr>
+        </tfoot></table>`;
+      printHtmlDocument(html, `Purchase-${b.billNo}`);
+    }
+
+    async function exportPurchaseBillsSummaryPDF() {
+      const bills = getFilteredPurchaseBills();
+      if (!bills.length) { showToast('Koi purchase bill nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, bClr] = hexToRgb(settings.themeColor);
+      const rangeLbl = purBillsAllDates ? 'All Dates' : getRangeLabel(document.getElementById('purFromDate')?.value, document.getElementById('purToDate')?.value);
+      doc.setFillColor(r, g, bClr); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - PURCHASE REGISTER`, 10, 10);
+      doc.setFontSize(9); doc.text(`Period: ${rangeLbl}  |  Bills: ${bills.length}`, 10, 18.5);
+      let y = 34, totNet = 0, totBal = 0;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.2);
+      doc.text('#', 12, y + 5); doc.text('Date / Bill #', 20, y + 5); doc.text('Supplier / Shop', 56, y + 5); doc.text('Items', 122, y + 5); doc.text('Net Total', 168, y + 5, { align: 'right' }); doc.text('Balance', 197, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      bills.forEach((b, i) => {
+        if (y > 274) { doc.addPage(); y = 16; }
+        totNet += b.netTotal; totBal += b.balanceDue;
+        doc.text(String(i + 1), 12, y);
+        doc.text(`${b.date} ${b.billNo}`.slice(0, 20), 20, y);
+        doc.text(String(b.supplierName || '').slice(0, 28), 56, y);
+        doc.text(`${b.items.length} SKU (${b.totalQty})`, 122, y);
+        doc.text(`${cur} ${formatPrice(b.netTotal)}`, 168, y, { align: 'right' });
+        doc.text(`${cur} ${formatPrice(b.balanceDue)}`, 197, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
+      });
+      doc.setFillColor(r, g, bClr); doc.roundedRect(10, Math.min(274, y + 3), 190, 10, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text(`TOTAL PURCHASED: ${cur} ${formatPrice(totNet)}   |   BALANCE DUE: ${cur} ${formatPrice(totBal)}`, 196, Math.min(274, y + 3) + 6.5, { align: 'right' });
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Purchases-${getTodayDateStr()}.pdf`);
+      showToast('📕 Purchase Summary PDF saved!');
+    }
+
+    function printPurchaseBillsSummary() {
+      const bills = getFilteredPurchaseBills();
+      if (!bills.length) { showToast('Koi purchase bill nahi hai.'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      let tNet = 0, tPaid = 0, tBal = 0;
+      const rowsHtml = bills.map((b, i) => {
+        tNet += b.netTotal; tPaid += b.paidAmount; tBal += b.balanceDue;
+        return `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(b.date)}<br><small>${escapeHtml(b.billNo)}</small></td><td><strong>${escapeHtml(b.supplierName)}</strong><br><small>${b.items.map(x => `${escapeHtml(x.productName)} (${x.qty}×${formatPrice(x.ratePerUnit)})`).join(', ')}</small></td><td class="num">${cur} ${formatPrice(b.netTotal)}</td><td class="num">${cur} ${formatPrice(b.paidAmount)}</td><td class="num">${cur} ${formatPrice(b.balanceDue)}</td></tr>`;
+      }).join('');
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — SUPPLIER PURCHASES</h1><p>Bills: <strong>${bills.length}</strong></p></div>
+        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Date / Bill</th><th>Supplier &amp; Items</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead>
+        <tbody>${rowsHtml}</tbody><tfoot><tr style="background:#eff6ff;font-weight:900;"><td colspan="3">TOTAL</td><td class="num">${cur} ${formatPrice(tNet)}</td><td class="num">${cur} ${formatPrice(tPaid)}</td><td class="num">${cur} ${formatPrice(tBal)}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Purchases-${getTodayDateStr()}`);
+    }
+
+    // ---- Tab 3: Stock In / Out, Manual Stock & Warehouse Valuation ----
+    function toggleManualStockFormBody() {
+      const body = document.getElementById('stkManualFormBody');
+      const btn = document.getElementById('stkManualToggleBtn');
+      if (!body || !btn) return;
+      const isHidden = body.style.display === 'none';
+      body.style.display = isHidden ? 'flex' : 'none';
+      btn.textContent = isHidden ? 'Hide' : 'Show';
+    }
+
+    function setManualStockDirection(dir = 'IN') {
+      stkManualDirection = dir === 'OUT' ? 'OUT' : 'IN';
+      document.getElementById('stkManualDirection').value = stkManualDirection;
+      document.getElementById('stkTypeBtnIn')?.classList.toggle('active', stkManualDirection === 'IN');
+      document.getElementById('stkTypeBtnOut')?.classList.toggle('active', stkManualDirection === 'OUT');
+      const subBtn = document.getElementById('stkManualSubmitBtn');
+      if (subBtn) {
+        subBtn.textContent = stkManualDirection === 'IN' ? '✅ Save Manual Stock IN' : '📤 Save Manual Stock OUT';
+        subBtn.className = stkManualDirection === 'IN' ? 'btn btn-primary btn-sm' : 'btn btn-danger btn-sm';
+      }
+      updateManualStockPreview();
+    }
+
+    function getAllCatalogSkuChoices() {
+      sortProductsList();
+      const out = [];
+      products.forEach(p => {
+        if (!p || !p.id) return;
+        const vars = normalizeVariantsList(p.variants);
+        if (vars.length) {
+          vars.forEach(v => {
+            out.push({
+              val: `${p.id}::${v}`,
+              productId: p.id,
+              variant: v,
+              label: `${p.name} (${v})`,
+              cost: getDefaultProductPurchaseRate(p, v),
+              category: p.category || '',
+              unit: p.unit || ''
+            });
+          });
+        } else {
+          out.push({
+            val: p.id,
+            productId: p.id,
+            variant: '',
+            label: p.name,
+            cost: getDefaultProductPurchaseRate(p, ''),
+            category: p.category || '',
+            unit: p.unit || ''
+          });
+        }
+      });
+      return out;
+    }
+
+    function populateStockProductSelect() {
+      const sel = document.getElementById('stkManualProdSelect');
+      if (!sel) return;
+      const q = (document.getElementById('stkManualSkuSearch')?.value || '').trim().toLowerCase();
+      const prev = sel.value;
+      const choices = getAllCatalogSkuChoices().filter(c => !q || `${c.label} ${c.category} ${c.unit}`.toLowerCase().includes(q));
+      if (!choices.length) {
+        sel.innerHTML = '<option value="">No matching product</option>';
+        return;
+      }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      sel.innerHTML = choices.map(c => `<option value="${escapeHtml(c.val)}" data-cost="${c.cost}">${escapeHtml(c.label)}${c.cost > 0 ? ` (${cur} ${formatPrice(c.cost)})` : ''}</option>`).join('');
+      if (choices.some(c => c.val === prev)) sel.value = prev;
+      onManualStockProductSelect();
+    }
+
+    function onManualStockProductSelect() {
+      const sel = document.getElementById('stkManualProdSelect');
+      const opt = sel?.selectedOptions?.[0];
+      const cost = parseFloat(opt?.dataset?.cost || '0') || 0;
+      const rateEl = document.getElementById('stkManualRate');
+      if (rateEl) rateEl.value = cost > 0 ? String(cost) : '0';
+      updateManualStockPreview();
+    }
+
+    function updateManualStockPreview() {
+      const lbl = document.getElementById('stkManualPreviewLbl');
+      if (!lbl) return;
+      const qty = Math.max(0, parseFloat(document.getElementById('stkManualQty')?.value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('stkManualRate')?.value) || 0);
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const val = Math.round(qty * rate * 100) / 100;
+      lbl.style.color = stkManualDirection === 'OUT' ? '#dc2626' : '#15803d';
+      lbl.textContent = `${stkManualDirection === 'OUT' ? 'Less' : 'Add'} Value: ${cur} ${formatPrice(val)}`;
+    }
+
+    async function saveManualStockMovement(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const rawVal = document.getElementById('stkManualProdSelect')?.value || '';
+      const [prodId, variantRaw] = rawVal.split('::');
+      const p = products.find(x => x.id === prodId);
+      if (!p) { showToast('Valid Product select karein!'); return; }
+      const variant = String(variantRaw || '').trim();
+      const qty = Math.max(0, parseFloat(document.getElementById('stkManualQty')?.value) || 0);
+      const ratePerUnit = Math.max(0, parseFloat(document.getElementById('stkManualRate')?.value) || 0);
+      const dateStr = document.getElementById('stkManualDate')?.value || getTodayDateStr();
+      const note = (document.getElementById('stkManualNote')?.value || '').trim();
+      if (qty <= 0) { showToast('Valid Qty darj karein!'); return; }
+
+      const hasCloud = Boolean(getCloudUrl());
+      const entry = applyAuditMetadata({
+        id: makeUniqueRecordId('stk'),
+        date: dateStr,
+        direction: stkManualDirection,
+        productId: p.id,
+        productName: p.name,
+        variant,
+        unit: p.unit || '',
+        category: p.category || '',
+        qty: Math.round(qty * 100) / 100,
+        ratePerUnit: Math.round(ratePerUnit * 100) / 100,
+        totalValue: Math.round(qty * ratePerUnit * 100) / 100,
+        note: note || (stkManualDirection === 'IN' ? 'Manual Warehouse Stock' : 'Manual Stock Out / Adjustment'),
+        pendingSync: hasCloud
+      }, null);
+      await dbPut('stockMovements', entry);
+      document.getElementById('stkManualQty').value = '';
+      document.getElementById('stkManualNote').value = '';
+      await loadStockAnalysisData(false);
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
+      showToast(`✅ Manual Stock ${stkManualDirection} saved (Expenses se alehda)!`);
+    }
+
+    async function deleteManualStockMovement(id) {
+      const target = stockMovementsList.find(x => x.id === id);
+      if (!target) return;
+      if (!confirm(`Delete manual stock ${target.direction} (${target.productName} • ${target.qty} pcs)?`)) return;
+      await dbDelete('stockMovements', id);
+      if (getCloudUrl()) queuePendingDelete('stockMovements', { date: target.date, id });
+      await loadStockAnalysisData(false);
+      if (document.getElementById('stockLedgerModal')?.classList.contains('open')) renderStockLedgerModal();
+      if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
+      showToast('Manual stock entry deleted.');
+    }
+
+    async function computeWarehouseStockAnalytics() {
+      const [allPur, allStk, allOrders, allHisab, allCsInv] = await Promise.all([
+        dbGetAll('purchaseHistory'), dbGetAll('stockMovements'),
+        dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('counterInvoices')
+      ]);
+      purchaseHistoryList = (allPur || []).filter(x => x && x.id).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      stockMovementsList = (allStk || []).filter(x => x && x.id).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+
+      const prodById = {};
+      const prodByName = {};
+      products.forEach(p => {
+        if (!p || !p.id) return;
+        prodById[p.id] = p;
+        const nn = String(p.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        if (nn) prodByName[nn] = p;
+      });
+
+      const skuMap = {};
+      const ensureRow = (prodId, variant, name, unit = '', category = '') => {
+        const cleanPid = (prodId && !String(prodId).startsWith('custom-')) ? String(prodId) : '';
+        const cleanName = String(name || 'Item').trim();
+        const normName = cleanName.toLowerCase().replace(/\s+/g, ' ');
+        const matchedP = (cleanPid && prodById[cleanPid]) ? prodById[cleanPid] : (normName && prodByName[normName] ? prodByName[normName] : null);
+        const effPid = matchedP ? matchedP.id : cleanPid;
+        const pVars = matchedP ? normalizeVariantsList(matchedP.variants) : [];
+        let effVar = String(variant || '').trim();
+        if (effVar && pVars.length) {
+          const hit = pVars.find(v => v.toLowerCase() === effVar.toLowerCase());
+          if (hit) effVar = hit;
+        }
+        if (!effVar && pVars.length === 1) effVar = pVars[0];
+
+        const key = effPid
+          ? (effVar ? `${effPid}::${effVar.toLowerCase()}` : effPid)
+          : (`name:${normName}${effVar ? '::' + effVar.toLowerCase() : ''}`);
+
+        if (!skuMap[key]) {
+          const catalogRate = matchedP ? getDefaultProductPurchaseRate(matchedP, effVar) : 0;
+          skuMap[key] = {
+            key,
+            productId: effPid,
+            product: matchedP || null,
+            name: matchedP ? matchedP.name : cleanName,
+            variant: effVar,
+            label: effVar ? `${matchedP ? matchedP.name : cleanName} (${effVar})` : (matchedP ? matchedP.name : cleanName),
+            unit: matchedP?.unit || unit || '',
+            category: matchedP?.category || category || '',
+            catalogCost: catalogRate,
+            latestPurRate: 0,
+            latestPurTs: 0,
+            latestManRate: 0,
+            latestManTs: 0,
+            purIn: 0,
+            manIn: 0,
+            invOut: 0,
+            csOut: 0,
+            manOut: 0
+          };
+        }
+        return skuMap[key];
+      };
+
+      // Seed all active catalog products/variants so zero/short items are visible even with 0 history
+      sortProductsList();
+      products.forEach(p => {
+        if (!p || !p.id) return;
+        const vars = normalizeVariantsList(p.variants);
+        if (vars.length) vars.forEach(v => ensureRow(p.id, v, p.name, p.unit, p.category));
+        else ensureRow(p.id, '', p.name, p.unit, p.category);
+      });
+
+      const movements = [];
+
+      // 1. Purchase Bills / History -> Stock IN
+      purchaseHistoryList.forEach(ph => {
+        const qty = Math.max(0, Number(ph.qty) || 0);
+        if (qty <= 0) return;
+        const rate = Math.max(0, Number(ph.ratePerUnit) || 0);
+        const row = ensureRow(ph.productId, ph.variant, ph.productName, ph.unit, ph.category);
+        row.purIn += qty;
+        const ts = Number(ph.updatedAt || ph.createdAt || 0);
+        if (rate > 0 && ts >= row.latestPurTs) { row.latestPurRate = rate; row.latestPurTs = ts; }
+        movements.push({
+          id: ph.id, date: ph.date || '', createdAt: ts, dir: 'IN', source: 'Purchase',
+          skuKey: row.key, skuLabel: row.label, qty, rate, value: Math.round(qty * rate * 100) / 100,
+          party: ph.supplierName || ph.billNo || 'Purchase', note: ph.note || ph.billNo || ''
+        });
+      });
+
+      // 2. Manual Stock In / Out (Non-Expense)
+      stockMovementsList.forEach(sm => {
+        const qty = Math.max(0, Number(sm.qty) || 0);
+        if (qty <= 0) return;
+        const dir = sm.direction === 'OUT' ? 'OUT' : 'IN';
+        const rate = Math.max(0, Number(sm.ratePerUnit) || 0);
+        const row = ensureRow(sm.productId, sm.variant, sm.productName, sm.unit, sm.category);
+        if (dir === 'IN') row.manIn += qty;
+        else row.manOut += qty;
+        const ts = Number(sm.updatedAt || sm.createdAt || 0);
+        if (rate > 0 && ts >= row.latestManTs) { row.latestManRate = rate; row.latestManTs = ts; }
+        movements.push({
+          id: sm.id, isManual: true, date: sm.date || '', createdAt: ts, dir, source: dir === 'IN' ? 'Manual IN' : 'Manual OUT',
+          skuKey: row.key, skuLabel: row.label, qty, rate, value: Math.round(qty * rate * 100) / 100,
+          party: 'Warehouse Adjustment', note: sm.note || ''
+        });
+      });
+
+      // 3. Catalogue Invoices (Orders net of Hisab Returns) -> Stock OUT
+      const hisabMap = {};
+      (allHisab || []).forEach(h => {
+        if (!h) return;
+        if (h.id) hisabMap[h.id] = h;
+        if (h.orderId) hisabMap[h.orderId] = h;
+      });
+      (allOrders || []).forEach((o, oIdx) => {
+        if (!o || !o.id) return;
+        const h = hisabMap[o.id] || null;
+        if (h && h.shopClosed) return;
+        const retQtyMap = {};
+        if (h && !h.shopClosed) {
+          for (const r of (h.returnItems || [])) {
+            if (r && r.productId) {
+              const rk = getCartItemKey(r.productId, r.variant);
+              retQtyMap[rk] = (retQtyMap[rk] || 0) + (Number(r.qty) || 0);
+            }
+          }
+        }
+        const items = o.items || [];
+        let origSum = 0, keptSum = 0;
+        items.forEach(it => {
+          const oq = Math.max(0, Number(it.qty) || 0);
+          const ik = getCartItemKey(it.productId, it.variant);
+          const rawRet = retQtyMap[ik] !== undefined ? retQtyMap[ik] : (it.variant ? 0 : (retQtyMap[it.productId] || 0));
+          const rq = Math.min(oq, Math.max(0, Number(rawRet || 0)));
+          origSum += oq;
+          keptSum += Math.max(0, oq - rq);
+        });
+        if (origSum > 0 && keptSum === 0) return;
+        const invRef = getOrderInvoiceNo(o, oIdx + 1);
+        items.forEach(it => {
+          const oq = Math.max(0, Number(it.qty) || 0);
+          const fq = Math.max(0, Number(it.freeQty) || 0);
+          const ik = getCartItemKey(it.productId, it.variant);
+          const rawRet = retQtyMap[ik] !== undefined ? retQtyMap[ik] : (it.variant ? 0 : (retQtyMap[it.productId] || 0));
+          const rq = Math.min(oq, Math.max(0, Number(rawRet || 0)));
+          const outQty = Math.round((Math.max(0, oq - rq) + fq) * 100) / 100;
+          if (outQty <= 0) return;
+          const row = ensureRow(it.productId, it.variant, it.name, it.unit, '');
+          row.invOut += outQty;
+          const unitCost = Number(it.purchasePrice !== undefined && it.purchasePrice !== '' ? it.purchasePrice : row.catalogCost) || 0;
+          movements.push({
+            id: `${o.id}_${ik}`, date: o.date || '', createdAt: Number(o.createdAt || 0), dir: 'OUT', source: 'Invoice',
+            skuKey: row.key, skuLabel: row.label, qty: outQty, rate: unitCost, value: Math.round(outQty * unitCost * 100) / 100,
+            party: o.shopName || 'Shop', note: `${invRef}${rq > 0 ? ` (Ret ${rq})` : ''}`
+          });
+        });
+      });
+
+      // 4. Counter Sale Invoices -> Stock OUT (it.qty already net of returnQty)
+      (allCsInv || []).forEach((inv, invIdx) => {
+        if (!inv || !inv.id) return;
+        const invNo = getCounterInvoiceNo(inv, invIdx + 1);
+        (inv.items || []).forEach((it, idx) => {
+          const qty = Math.max(0, Number(it.qty) || 0);
+          if (qty <= 0) return;
+          const row = ensureRow(it.productId, it.variant, it.name, it.unit, '');
+          row.csOut += qty;
+          const unitCost = Number(it.purchaseRate !== undefined && it.purchaseRate !== '' ? it.purchaseRate : row.catalogCost) || 0;
+          movements.push({
+            id: `${inv.id}_${idx}`, date: inv.date || '', createdAt: Number(inv.createdAt || 0), dir: 'OUT', source: 'Counter Sale',
+            skuKey: row.key, skuLabel: row.label, qty, rate: unitCost, value: Math.round(qty * unitCost * 100) / 100,
+            party: inv.customerName || 'Counter Customer', note: invNo
+          });
+        });
+      });
+
+      movements.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      stockLedgerMovements = movements;
+
+      let totalMaliat = 0, totalInQty = 0, totalOutQty = 0, netHandQty = 0, missingCostSkus = 0;
+      const rows = Object.values(skuMap).map(r => {
+        const totalIn = Math.round((r.purIn + r.manIn) * 100) / 100;
+        const totalOut = Math.round((r.invOut + r.csOut + r.manOut) * 100) / 100;
+        const balance = Math.round((totalIn - totalOut) * 100) / 100;
+        const costRate = r.catalogCost > 0 ? r.catalogCost : (r.latestPurRate > 0 ? r.latestPurRate : (r.latestManRate > 0 ? r.latestManRate : 0));
+        const maliat = Math.round(Math.max(0, balance) * costRate * 100) / 100;
+        totalInQty += totalIn;
+        totalOutQty += totalOut;
+        if (balance > 0) netHandQty += balance;
+        totalMaliat += maliat;
+        if (balance > 0 && costRate <= 0) missingCostSkus++;
+        return {
+          ...r,
+          purIn: Math.round(r.purIn * 100) / 100,
+          manIn: Math.round(r.manIn * 100) / 100,
+          invOut: Math.round(r.invOut * 100) / 100,
+          csOut: Math.round(r.csOut * 100) / 100,
+          manOut: Math.round(r.manOut * 100) / 100,
+          totalIn, totalOut, balance, costRate, maliat
+        };
+      }).sort((a, b) => b.maliat - a.maliat || b.balance - a.balance || a.label.localeCompare(b.label));
+
+      stockAnalyticsData = {
+        rows,
+        totalMaliat: Math.round(totalMaliat * 100) / 100,
+        totalInQty: Math.round(totalInQty * 100) / 100,
+        totalOutQty: Math.round(totalOutQty * 100) / 100,
+        netHandQty: Math.round(netHandQty * 100) / 100,
+        inStockCount: rows.filter(r => r.balance > 0).length,
+        missingCostSkus
+      };
+      return stockAnalyticsData;
+    }
+
+    async function loadStockAnalysisData(fetchCloud = false) {
+      if (!isAdminUnlocked) return;
+      if (fetchCloud && getCloudUrl()) {
+        await syncAllPurchasesFromCloud(false).catch(() => {});
+      }
+      populateStockProductSelect();
+      await computeWarehouseStockAnalytics();
+
+      const catSel = document.getElementById('stkCatFilter');
+      if (catSel && stockAnalyticsData) {
+        const cur = catSel.value || 'ALL';
+        const cats = [...new Set(stockAnalyticsData.rows.map(r => (r.category || '').trim()).filter(Boolean))].sort();
+        catSel.innerHTML = '<option value="ALL">All Categories</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (cats.includes(cur)) catSel.value = cur;
+      }
+      renderStockAnalysisTab();
+    }
+
+    function getFilteredStockAnalysisRows() {
+      if (!stockAnalyticsData) return [];
+      const q = (document.getElementById('stkAnalysisSearch')?.value || '').trim().toLowerCase();
+      const st = document.getElementById('stkStatusFilter')?.value || 'ALL';
+      const cat = document.getElementById('stkCatFilter')?.value || 'ALL';
+      return stockAnalyticsData.rows.filter(r => {
+        if (cat !== 'ALL' && (r.category || '') !== cat) return false;
+        if (st === 'IN_STOCK' && r.balance <= 0) return false;
+        if (st === 'LOW' && (r.balance <= 0 || r.balance > 5)) return false;
+        if (st === 'OUT' && r.balance > 0) return false;
+        if (q && !`${r.label} ${r.category} ${r.unit}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderStockAnalysisTab() {
+      const data = stockAnalyticsData;
+      if (!data) return;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      document.getElementById('stkWarehouseMaliatLbl').textContent = `${cur} ${formatPrice(data.totalMaliat)}`;
+      document.getElementById('stkValuationMetaLbl').textContent = `${data.inStockCount} SKUs • ${data.netHandQty} Pcs in warehouse${data.missingCostSkus ? ` • ${data.missingCostSkus} SKU rate missing` : ''}`;
+      document.getElementById('stkTotInLbl').textContent = String(data.totalInQty);
+      document.getElementById('stkTotOutLbl').textContent = String(data.totalOutQty);
+      document.getElementById('stkNetQtyLbl').textContent = String(data.netHandQty);
+
+      const rows = getFilteredStockAnalysisRows();
+      document.getElementById('stkAnalysisCountLbl').textContent = `${rows.length} SKUs`;
+      const listEl = document.getElementById('stkAnalysisList');
+      if (!listEl) return;
+      if (!rows.length) {
+        listEl.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Is filter mein koi SKU nahi mila.</p>';
+        return;
+      }
+      listEl.innerHTML = rows.map(r => {
+        const bCls = r.balance <= 0 ? 'out' : (r.balance <= 5 ? 'low' : 'ok');
+        return `<div class="ops-card">
+          <div class="ops-card-head" style="margin-bottom:2px;">
+            <div style="min-width:0;flex:1;">
+              <strong style="font-size:0.82rem;color:#0f172a;">${escapeHtml(r.label)}</strong>
+              <div style="font-size:0.68rem;color:#64748b;">Cost: <strong>${r.costRate > 0 ? cur + ' ' + formatPrice(r.costRate) : 'Not Set'}</strong>${r.category ? ' • ' + escapeHtml(r.category) : ''}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <span class="stk-badge ${bCls}">Bal: ${r.balance} pcs</span>
+              <div style="font-size:0.74rem;font-weight:800;color:#15803d;margin-top:2px;">${cur} ${formatPrice(r.maliat)}</div>
+            </div>
+          </div>
+          <div class="stk-row-stats">
+            <div class="stk-mini-cell"><span>Pur IN</span><strong style="color:#1d4ed8;">+${r.purIn}</strong></div>
+            <div class="stk-mini-cell"><span>Manual IN</span><strong style="color:#15803d;">+${r.manIn}</strong></div>
+            <div class="stk-mini-cell"><span>Inv+CS Out</span><strong style="color:#dc2626;">-${Math.round((r.invOut + r.csOut) * 100) / 100}</strong></div>
+            <div class="stk-mini-cell" style="cursor:pointer;background:#eff6ff;border-color:#93c5fd;" onclick="openStockLedgerModal('${escapeHtml(r.key)}')"><span>ManOut / Log</span><strong style="color:#1e40af;">${r.manOut ? '-' + r.manOut + ' ' : ''}👁️</strong></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function exportStockAnalysisPDF() {
+      const rows = getFilteredStockAnalysisRows();
+      if (!rows.length) { showToast('Koi SKU nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - STOCK ANALYSIS`, 10, 10);
+      doc.setFontSize(9); doc.text(`Date: ${getTodayDateStr()}  |  SKUs: ${rows.length}  |  Warehouse Maliat: ${cur} ${formatPrice(stockAnalyticsData?.totalMaliat || 0)}`, 10, 18.5);
+      let y = 34, sumVal = 0, sumBal = 0;
+      doc.setFillColor(226, 232, 240); doc.rect(8, y, 194, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8);
+      doc.text('#', 10, y + 5); doc.text('Product SKU', 18, y + 5); doc.text('Cost', 94, y + 5, { align: 'right' }); doc.text('IN', 115, y + 5, { align: 'right' }); doc.text('OUT', 135, y + 5, { align: 'right' }); doc.text('Balance', 162, y + 5, { align: 'right' }); doc.text('Maliat', 199, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      rows.forEach((row, i) => {
+        if (y > 274) { doc.addPage(); y = 16; }
+        sumVal += row.maliat;
+        if (row.balance > 0) sumBal += row.balance;
+        doc.text(String(i + 1), 10, y);
+        doc.text(String(row.label || '').slice(0, 32), 18, y);
+        doc.text(row.costRate > 0 ? formatPrice(row.costRate) : '-', 94, y, { align: 'right' });
+        doc.text(String(row.totalIn), 115, y, { align: 'right' });
+        doc.text(String(row.totalOut), 135, y, { align: 'right' });
+        doc.setFont('helvetica', 'bold'); doc.text(String(row.balance), 162, y, { align: 'right' });
+        doc.text(`${cur} ${formatPrice(row.maliat)}`, 199, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
+        doc.setDrawColor(226, 232, 240); doc.line(8, y + 2, 202, y + 2); y += 6.6;
+      });
+      doc.setFillColor(r, g, b); doc.roundedRect(8, Math.min(274, y + 3), 194, 10, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+      doc.text(`STOCK IN HAND: ${Math.round(sumBal * 100) / 100} Pcs   |   TOTAL MALIAT: ${cur} ${formatPrice(sumVal)}`, 198, Math.min(274, y + 3) + 6.5, { align: 'right' });
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Stock-Analysis-${getTodayDateStr()}.pdf`);
+      showToast('📕 Stock Analysis PDF saved!');
+    }
+
+    function printStockAnalysis() {
+      const rows = getFilteredStockAnalysisRows();
+      if (!rows.length) { showToast('Koi SKU nahi hai.'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      let tBal = 0, tVal = 0;
+      const body = rows.map((r, i) => {
+        if (r.balance > 0) tBal += r.balance;
+        tVal += r.maliat;
+        return `<tr><td class="ctr">${i + 1}</td><td><strong>${escapeHtml(r.label)}</strong></td><td class="num">${r.costRate > 0 ? cur + ' ' + formatPrice(r.costRate) : '-'}</td><td class="num">${r.purIn}</td><td class="num">${r.manIn}</td><td class="num">${r.totalOut}</td><td class="num"><strong>${r.balance}</strong></td><td class="num"><strong>${cur} ${formatPrice(r.maliat)}</strong></td></tr>`;
+      }).join('');
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — STOCK ANALYSIS &amp; MALIAT</h1>
+        <p>Date: <strong>${escapeHtml(getTodayDateStr())}</strong> | SKUs: <strong>${rows.length}</strong> | Total Maliat: <strong>${cur} ${formatPrice(tVal)}</strong></p></div>
+        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Product SKU</th><th class="num">Cost</th><th class="num">Pur IN</th><th class="num">Man IN</th><th class="num">Total OUT</th><th class="num">Balance</th><th class="num">Maliat</th></tr></thead>
+        <tbody>${body}</tbody><tfoot><tr style="background:#dcfce7;font-weight:900;"><td colspan="6">WAREHOUSE TOTAL (POSITIVE STOCK)</td><td class="num">${Math.round(tBal * 100) / 100}</td><td class="num">${cur} ${formatPrice(tVal)}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Stock-Analysis-${getTodayDateStr()}`);
+    }
+
+    // ---- Stock In / Out Chronological Ledger Sub-Modal ----
+    async function openStockLedgerModal(skuKey = '') {
+      if (!isAdminUnlocked) return;
+      if (!stockAnalyticsData) await computeWarehouseStockAnalytics();
+      const sel = document.getElementById('stkLedgerSkuFilter');
+      if (sel && stockAnalyticsData) {
+        sel.innerHTML = '<option value="ALL">All Products / SKUs</option>' + stockAnalyticsData.rows.map(r => `<option value="${escapeHtml(r.key)}">${escapeHtml(r.label)} (Bal: ${r.balance})</option>`).join('');
+        sel.value = skuKey && stockAnalyticsData.rows.some(r => r.key === skuKey) ? skuKey : 'ALL';
+      }
+      document.getElementById('stkLedgerTypeFilter').value = 'ALL';
+      renderStockLedgerModal();
+      openModal('stockLedgerModal');
+    }
+
+    function clearStockLedgerDateFilter() {
+      document.getElementById('stkLedgerFrom').value = '';
+      document.getElementById('stkLedgerTo').value = '';
+      renderStockLedgerModal();
+    }
+
+    function getFilteredStockLedgerRows() {
+      const skuKey = document.getElementById('stkLedgerSkuFilter')?.value || 'ALL';
+      const tFilter = document.getElementById('stkLedgerTypeFilter')?.value || 'ALL';
+      const from = document.getElementById('stkLedgerFrom')?.value || '';
+      const to = document.getElementById('stkLedgerTo')?.value || '';
+      return stockLedgerMovements.filter(m => {
+        if (skuKey !== 'ALL' && m.skuKey !== skuKey) return false;
+        if (tFilter === 'IN' && m.dir !== 'IN') return false;
+        if (tFilter === 'OUT' && m.dir !== 'OUT') return false;
+        if (tFilter === 'MANUAL' && !m.isManual) return false;
+        if (from && m.date && m.date < from) return false;
+        if (to && m.date && m.date > to) return false;
+        return true;
+      });
+    }
+
+    function renderStockLedgerModal() {
+      const rows = getFilteredStockLedgerRows();
+      const skuKey = document.getElementById('stkLedgerSkuFilter')?.value || 'ALL';
+      const titleEl = document.getElementById('stkLedgerModalTitle');
+      if (titleEl) {
+        const hit = skuKey !== 'ALL' ? stockAnalyticsData?.rows?.find(r => r.key === skuKey) : null;
+        titleEl.textContent = hit ? `📦 In/Out: ${hit.label}` : '📦 Stock In / Out Ledger';
+      }
+      let tIn = 0, tOut = 0;
+      rows.forEach(m => { if (m.dir === 'IN') tIn += m.qty; else tOut += m.qty; });
+      tIn = Math.round(tIn * 100) / 100;
+      tOut = Math.round(tOut * 100) / 100;
+      document.getElementById('stkLedgInLbl').textContent = `+${tIn}`;
+      document.getElementById('stkLedgOutLbl').textContent = `-${tOut}`;
+      document.getElementById('stkLedgNetLbl').textContent = String(Math.round((tIn - tOut) * 100) / 100);
+
+      const wrap = document.getElementById('stkLedgerListWrap');
+      if (!wrap) return;
+      if (!rows.length) {
+        wrap.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Koi stock movement nahi mila.</p>';
+        return;
+      }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      wrap.innerHTML = rows.slice(0, 300).map(m => `
+        <div class="ops-card" style="border-left:4px solid ${m.dir === 'IN' ? '#16a34a' : '#dc2626'};">
+          <div class="ops-card-head" style="margin-bottom:2px;">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="stk-badge ${m.dir === 'IN' ? 'ok' : 'out'}">${m.dir === 'IN' ? '📥 IN' : '📤 OUT'} • ${escapeHtml(m.source)}</span>
+                <strong style="font-size:0.78rem;color:#0f172a;">${escapeHtml(m.skuLabel)}</strong>
+              </div>
+              <div style="font-size:0.7rem;color:#64748b;">📅 ${escapeHtml(m.date)} • ${escapeHtml(m.party)}${m.note ? ' • ' + escapeHtml(m.note) : ''}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <strong style="font-size:0.86rem;color:${m.dir === 'IN' ? '#15803d' : '#dc2626'};">${m.dir === 'IN' ? '+' : '-'}${m.qty} pcs</strong>
+              ${m.rate > 0 ? `<div style="font-size:0.68rem;color:#475569;">@ ${cur} ${formatPrice(m.rate)}</div>` : ''}
+            </div>
+          </div>
+          ${m.isManual ? `<div style="display:flex;justify-content:flex-end;margin-top:3px;"><button type="button" class="btn btn-danger btn-sm" style="padding:3px 7px;font-size:0.68rem;" onclick="deleteManualStockMovement('${escapeHtml(m.id)}')">🗑️ Delete Manual Entry</button></div>` : ''}
+        </div>`).join('');
+    }
+
+    async function exportStockLedgerPDF() {
+      const rows = getFilteredStockLedgerRows();
+      if (!rows.length) { showToast('Koi movement nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const [r, g, b] = hexToRgb(settings.themeColor);
+      doc.setFillColor(r, g, b); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - STOCK IN / OUT LEDGER`, 10, 10);
+      doc.setFontSize(9); doc.text(`Entries: ${rows.length}  |  Generated: ${getTodayDateStr()}`, 10, 18.5);
+      let y = 34;
+      doc.setFillColor(226, 232, 240); doc.rect(8, y, 194, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8);
+      doc.text('Date', 10, y + 5); doc.text('Type', 33, y + 5); doc.text('Product SKU', 60, y + 5); doc.text('Party / Note', 124, y + 5); doc.text('In / Out', 199, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      rows.slice(0, 500).forEach(m => {
+        if (y > 274) { doc.addPage(); y = 16; }
+        doc.text(m.date || '-', 10, y);
+        doc.text(String(m.source || '').slice(0, 14), 33, y);
+        doc.text(String(m.skuLabel || '').slice(0, 32), 60, y);
+        doc.text(`${m.party || ''}${m.note ? ' ' + m.note : ''}`.slice(0, 30), 124, y);
+        doc.setFont('helvetica', 'bold'); doc.text(`${m.dir === 'IN' ? '+' : '-'}${m.qty}`, 199, y, { align: 'right' }); doc.setFont('helvetica', 'normal');
+        doc.setDrawColor(226, 232, 240); doc.line(8, y + 2, 202, y + 2); y += 6.5;
+      });
+      triggerBlobDownload(doc.output('blob'), `Green-Traders-Stock-InOut-${getTodayDateStr()}.pdf`);
+      showToast('📕 Stock In/Out PDF saved!');
+    }
+
+    function printStockLedger() {
+      const rows = getFilteredStockLedgerRows();
+      if (!rows.length) { showToast('Koi movement nahi hai.'); return; }
+      let tIn = 0, tOut = 0;
+      const body = rows.slice(0, 500).map((m, i) => {
+        if (m.dir === 'IN') tIn += m.qty; else tOut += m.qty;
+        return `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(m.date)}</td><td>${escapeHtml(m.source)}</td><td><strong>${escapeHtml(m.skuLabel)}</strong></td><td>${escapeHtml(m.party)}${m.note ? ` (${escapeHtml(m.note)})` : ''}</td><td class="num" style="color:${m.dir === 'IN' ? '#15803d' : '#dc2626'};"><strong>${m.dir === 'IN' ? '+' : '-'}${m.qty}</strong></td></tr>`;
+      }).join('');
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — STOCK IN / OUT LEDGER</h1>
+        <p>Entries: <strong>${rows.length}</strong> | Total IN: <strong>+${Math.round(tIn * 100) / 100}</strong> | Total OUT: <strong>-${Math.round(tOut * 100) / 100}</strong></p></div>
+        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Date</th><th>Source</th><th>Product SKU</th><th>Party / Note</th><th class="num">Qty</th></tr></thead><tbody>${body}</tbody></table>`;
+      printHtmlDocument(html, `Stock-In-Out-${getTodayDateStr()}`);
     }
 
     // ---- Admin Counter Sale Module (Strictly Separate from Catalogue Orders) ----
@@ -8126,6 +9845,7 @@
       window._csMenuOutsideBound = true;
       document.addEventListener('click', (e) => {
         if (!e.target?.closest?.('.cs-action-menu-wrap')) closeCounterActionMenus();
+        if (!e.target?.closest?.('#purBillSkuSearch') && !e.target?.closest?.('#purBillSkuResultsBox')) hidePurchaseSkuResultsSoon();
       });
     }
 
@@ -11231,6 +12951,296 @@
       }, 120);
     }
 
+    // Pure-JS Offline QR Code Generator (ISO/IEC 18004 Byte Mode, EC Level M, Versions 1-10)
+    const _qrDataUrlCache = {};
+    const _QR_GF_EXP = new Uint8Array(512);
+    const _QR_GF_LOG = new Uint8Array(256);
+    (() => {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        _QR_GF_EXP[i] = x;
+        _QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) _QR_GF_EXP[i] = _QR_GF_EXP[i - 255];
+    })();
+    function _qrGfMul(a, b) {
+      return (a === 0 || b === 0) ? 0 : _QR_GF_EXP[_QR_GF_LOG[a] + _QR_GF_LOG[b]];
+    }
+    function _qrPolyMul(p, q) {
+      const r = new Uint8Array(p.length + q.length - 1);
+      for (let i = 0; i < p.length; i++) {
+        for (let j = 0; j < q.length; j++) r[i + j] ^= _qrGfMul(p[i], q[j]);
+      }
+      return r;
+    }
+    function _qrRsGenPoly(deg) {
+      let g = new Uint8Array([1]);
+      for (let i = 0; i < deg; i++) g = _qrPolyMul(g, new Uint8Array([1, _QR_GF_EXP[i]]));
+      return g;
+    }
+    function _qrRsCompute(data, ecLen) {
+      const gen = _qrRsGenPoly(ecLen);
+      const res = new Uint8Array(data.length + ecLen);
+      res.set(data);
+      for (let i = 0; i < data.length; i++) {
+        const f = res[i];
+        if (f !== 0) {
+          for (let j = 0; j < gen.length; j++) res[i + j] ^= _qrGfMul(gen[j], f);
+        }
+      }
+      return res.slice(data.length);
+    }
+    // [totalDataCw, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data] for EC Level M (Versions 1..10)
+    const _QR_SPEC_M = [
+      null,
+      [16, 10, 1, 16, 0, 0],
+      [28, 16, 1, 28, 0, 0],
+      [44, 26, 1, 44, 0, 0],
+      [64, 18, 2, 32, 0, 0],
+      [86, 24, 2, 43, 0, 0],
+      [108, 16, 4, 27, 0, 0],
+      [124, 18, 4, 31, 0, 0],
+      [154, 22, 2, 38, 2, 39],
+      [182, 22, 3, 36, 2, 37],
+      [216, 26, 4, 43, 1, 44]
+    ];
+    const _QR_ALIGN_POS = [
+      null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+      [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+    ];
+    function _qrEncodeMatrix(text) {
+      const raw = new TextEncoder().encode(String(text || ''));
+      let ver = 1;
+      while (ver <= 10) {
+        const hdrBits = 4 + (ver <= 9 ? 8 : 16);
+        if (hdrBits + raw.length * 8 <= _QR_SPEC_M[ver][0] * 8) break;
+        ver++;
+      }
+      if (ver > 10) return null;
+      const spec = _QR_SPEC_M[ver], totalDataCw = spec[0], ecPerBlk = spec[1];
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+      pushBits(4, 4); // Byte mode
+      pushBits(raw.length, ver <= 9 ? 8 : 16);
+      for (const b of raw) pushBits(b, 8);
+      const maxBits = totalDataCw * 8;
+      const term = Math.min(4, maxBits - bits.length);
+      for (let i = 0; i < term; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const dataCw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        dataCw.push(b);
+      }
+      let padFlag = true;
+      while (dataCw.length < totalDataCw) {
+        dataCw.push(padFlag ? 0xec : 0x11);
+        padFlag = !padFlag;
+      }
+      const blocks = [], ecs = [];
+      let off = 0;
+      for (let i = 0; i < spec[2]; i++) {
+        const blk = Uint8Array.from(dataCw.slice(off, off + spec[3]));
+        off += spec[3];
+        blocks.push(blk);
+        ecs.push(_qrRsCompute(blk, ecPerBlk));
+      }
+      for (let i = 0; i < spec[4]; i++) {
+        const blk = Uint8Array.from(dataCw.slice(off, off + spec[5]));
+        off += spec[5];
+        blocks.push(blk);
+        ecs.push(_qrRsCompute(blk, ecPerBlk));
+      }
+      const codeBits = [];
+      const maxDataLen = Math.max(spec[3], spec[5]);
+      for (let i = 0; i < maxDataLen; i++) {
+        for (const blk of blocks) {
+          if (i < blk.length) for (let b = 7; b >= 0; b--) codeBits.push((blk[i] >>> b) & 1);
+        }
+      }
+      for (let i = 0; i < ecPerBlk; i++) {
+        for (const ec of ecs) {
+          for (let b = 7; b >= 0; b--) codeBits.push((ec[i] >>> b) & 1);
+        }
+      }
+      const sz = 17 + 4 * ver;
+      const base = Array.from({ length: sz }, () => new Int8Array(sz)); // 1=dark, 0=light
+      const fn = Array.from({ length: sz }, () => new Uint8Array(sz));
+      const setFn = (r, c, d) => { if (r >= 0 && r < sz && c >= 0 && c < sz) { base[r][c] = d ? 1 : 0; fn[r][c] = 1; } };
+      const drawFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const rr = r0 + dr, cc = c0 + dc;
+            if (rr < 0 || rr >= sz || cc < 0 || cc >= sz) continue;
+            const dark = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 &&
+              (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setFn(rr, cc, dark);
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, sz - 7);
+      drawFinder(sz - 7, 0);
+      const ap = _QR_ALIGN_POS[ver];
+      for (const ar of ap) {
+        for (const ac of ap) {
+          if (fn[ar][ac]) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              setFn(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+            }
+          }
+        }
+      }
+      for (let i = 8; i < sz - 8; i++) {
+        if (!fn[6][i]) setFn(6, i, i % 2 === 0);
+        if (!fn[i][6]) setFn(i, 6, i % 2 === 0);
+      }
+      setFn(4 * ver + 9, 8, true);
+      // Reserve format cells
+      for (let i = 0; i < 9; i++) {
+        if (i !== 6) { fn[8][i] = 1; fn[i][8] = 1; }
+      }
+      for (let i = sz - 8; i < sz; i++) { fn[8][i] = 1; }
+      for (let i = sz - 7; i < sz; i++) { fn[i][8] = 1; }
+      if (ver >= 7) {
+        let vInfo = ver << 12;
+        for (let i = 17; i >= 12; i--) { if ((vInfo >>> i) & 1) vInfo ^= (0x1f25 << (i - 12)); }
+        const vBits = (ver << 12) | vInfo;
+        let k = 0;
+        for (let i = 0; i < 6; i++) {
+          for (let j = 0; j < 3; j++) {
+            const dark = ((vBits >>> k) & 1) === 1;
+            setFn(i, sz - 11 + j, dark);
+            setFn(sz - 11 + j, i, dark);
+            k++;
+          }
+        }
+      }
+      // Place data bits zigzag
+      let bitIdx = 0;
+      for (let right = sz - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < sz; vert++) {
+          const r = (((right + 1) & 2) === 0) ? (sz - 1 - vert) : vert;
+          for (let j = 0; j < 2; j++) {
+            const c = right - j;
+            if (!fn[r][c]) {
+              base[r][c] = (bitIdx < codeBits.length && codeBits[bitIdx]) ? 1 : 0;
+              bitIdx++;
+            }
+          }
+        }
+      }
+      const maskCond = (m, r, c) => {
+        switch (m) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+          case 6: return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+          default: return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+        }
+      };
+      const applyFormat = (mat, mask) => {
+        const fmt5 = mask; // EC Level M = 00 -> (0 << 3) | mask
+        let d = fmt5 << 10;
+        for (let i = 14; i >= 10; i--) { if ((d >>> i) & 1) d ^= (0x537 << (i - 10)); }
+        const fBits = ((fmt5 << 10) | d) ^ 0x5412;
+        for (let i = 0; i <= 5; i++) mat[8][i] = (fBits >>> i) & 1;
+        mat[8][7] = (fBits >>> 6) & 1;
+        mat[8][8] = (fBits >>> 7) & 1;
+        mat[7][8] = (fBits >>> 8) & 1;
+        for (let i = 9; i <= 14; i++) mat[14 - i][8] = (fBits >>> i) & 1;
+        for (let i = 0; i <= 7; i++) mat[sz - 1 - i][8] = (fBits >>> i) & 1;
+        for (let i = 8; i <= 14; i++) mat[8][sz - 15 + i] = (fBits >>> i) & 1;
+      };
+      const evalPenalty = (mat) => {
+        let pen = 0, darkCnt = 0;
+        for (let r = 0; r < sz; r++) {
+          let run = 1, last = mat[r][0];
+          for (let c = 0; c < sz; c++) {
+            if (mat[r][c]) darkCnt++;
+            if (c > 0) {
+              if (mat[r][c] === last) { run++; }
+              else { if (run >= 5) pen += 3 + (run - 5); run = 1; last = mat[r][c]; }
+            }
+            if (r < sz - 1 && c < sz - 1 && mat[r][c] === mat[r + 1][c] && mat[r][c] === mat[r][c + 1] && mat[r][c] === mat[r + 1][c + 1]) pen += 3;
+          }
+          if (run >= 5) pen += 3 + (run - 5);
+        }
+        for (let c = 0; c < sz; c++) {
+          let run = 1, last = mat[0][c];
+          for (let r = 1; r < sz; r++) {
+            if (mat[r][c] === last) { run++; }
+            else { if (run >= 5) pen += 3 + (run - 5); run = 1; last = mat[r][c]; }
+          }
+          if (run >= 5) pen += 3 + (run - 5);
+        }
+        const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+        for (let r = 0; r < sz; r++) {
+          for (let c = 0; c <= sz - 11; c++) {
+            let m1 = true, m2 = true, m3 = true, m4 = true;
+            for (let k = 0; k < 11; k++) {
+              if (mat[r][c + k] !== p1[k]) m1 = false;
+              if (mat[r][c + k] !== p2[k]) m2 = false;
+              if (mat[c + k][r] !== p1[k]) m3 = false;
+              if (mat[c + k][r] !== p2[k]) m4 = false;
+            }
+            if (m1) pen += 40; if (m2) pen += 40; if (m3) pen += 40; if (m4) pen += 40;
+          }
+        }
+        const pct = (darkCnt * 100) / (sz * sz);
+        pen += Math.min(Math.floor(Math.abs(pct - 50) / 5), 10) * 10;
+        return pen;
+      };
+      let bestMask = 0, bestPen = Infinity, bestMat = null;
+      for (let m = 0; m < 8; m++) {
+        const cand = Array.from({ length: sz }, (_, r) => {
+          const row = new Int8Array(sz);
+          for (let c = 0; c < sz; c++) row[c] = fn[r][c] ? base[r][c] : (base[r][c] ^ (maskCond(m, r, c) ? 1 : 0));
+          return row;
+        });
+        applyFormat(cand, m);
+        const p = evalPenalty(cand);
+        if (p < bestPen) { bestPen = p; bestMask = m; bestMat = cand; }
+      }
+      return bestMat;
+    }
+
+    function generateQrPngDataUrl(text, targetPx = 160) {
+      const key = String(text || '').trim();
+      if (!key) return '';
+      if (_qrDataUrlCache[key]) return _qrDataUrlCache[key];
+      const mat = _qrEncodeMatrix(key);
+      if (!mat) return '';
+      const quiet = 3;
+      const mods = mat.length + quiet * 2;
+      const scale = Math.max(3, Math.floor(targetPx / mods));
+      const px = mods * scale;
+      const canvas = document.createElement('canvas');
+      canvas.width = px;
+      canvas.height = px;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, px, px);
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < mat.length; r++) {
+        for (let c = 0; c < mat.length; c++) {
+          if (mat[r][c]) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+        }
+      }
+      const url = canvas.toDataURL('image/png');
+      _qrDataUrlCache[key] = url;
+      return url;
+    }
+
     function buildInvoiceHtml(order) {
       const cur = escapeHtml(settings.currency || 'Rs.');
       const biz = escapeHtml(settings.bizName || 'GREEN TRADERS');
@@ -11253,6 +13263,8 @@
       }).join('');
       const invCode = escapeHtml(getOrderInvoiceNo(order));
       const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+      const shopLoc = normalizeShopLocation(order.shopLocation);
+      const shopQrUrl = shopLoc ? generateQrPngDataUrl(shopLoc.mapsUrl, 160) : '';
       return `
         <div class="print-invoice">
           <div class="print-inv-header">
@@ -11293,7 +13305,14 @@
           <div class="print-totals-wrap">
             <div class="print-sign-note">
               ${settings.footerNote ? `<div>${escapeHtml(settings.footerNote)}</div>` : ''}
-              <div style="margin-top:18px;">Signature: ________________________</div>
+              <div class="print-sign-gps-row">
+                <div class="print-sign-line">Signature: ________________________</div>
+                ${shopQrUrl ? `
+                  <div class="print-shop-gps-qr">
+                    <img src="${shopQrUrl}" alt="Shop GPS QR" />
+                    <span>📍 Shop Location</span>
+                  </div>` : ''}
+              </div>
             </div>
             <div class="print-totals-box">
               <div class="print-totals-row"><span>Gross Total:</span><strong>${cur} ${formatPrice(order.grossTotal)}</strong></div>
@@ -12527,9 +14546,9 @@
 
     async function exportBackup() {
       sortProductsList();
-      const [orders, hisab, expenses, counterCustomers, counterInvoices, counterLedger, purchaseHistory] = await Promise.all([
+      const [orders, hisab, expenses, counterCustomers, counterInvoices, counterLedger, purchaseHistory, stockMovements] = await Promise.all([
         dbGetAll('orders'), dbGetAll('hisab'), dbGetAll('expenses'),
-        dbGetAll('counterCustomers'), dbGetAll('counterInvoices'), dbGetAll('counterLedger'), dbGetAll('purchaseHistory')
+        dbGetAll('counterCustomers'), dbGetAll('counterInvoices'), dbGetAll('counterLedger'), dbGetAll('purchaseHistory'), dbGetAll('stockMovements')
       ]);
       const srcMeta = getSyncSourceMeta();
       const payload = {
@@ -12548,7 +14567,8 @@
         counterCustomers,
         counterInvoices,
         counterLedger,
-        purchaseHistory
+        purchaseHistory,
+        stockMovements
       };
       triggerBlobDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `Green-Traders-backup-${getTodayDateStr()}.json`);
       showToast('Full Backup downloaded!');
@@ -12560,7 +14580,7 @@
           const data = JSON.parse(e.target.result);
           if (!data || typeof data !== 'object') throw new Error('Invalid');
           const hasCloud = Boolean(getCloudUrl());
-          const stats = { prod: 0, tabs: 0, team: 0, shops: 0, bills: 0, hisab: 0, exp: 0, cc: 0, csInv: 0, csLedg: 0, pur: 0 };
+          const stats = { prod: 0, tabs: 0, team: 0, shops: 0, bills: 0, hisab: 0, exp: 0, cc: 0, csInv: 0, csLedg: 0, pur: 0, stk: 0 };
           const incomingFromBooker = data.exportedByRole === 'booker';
           const incomingFromMainAdmin = data.exportedByRole === 'main_admin';
 
@@ -12642,9 +14662,12 @@
               if (!sv || typeof sv !== 'object') continue;
               const locS = mergedShops[sk];
               if (!locS || getRecordMergeTs(sv) > getRecordMergeTs(locS)) {
-                mergedShops[sk] = sv;
+                const preservedLoc = normalizeShopLocation(sv.shopLocation) || normalizeShopLocation(locS?.shopLocation);
+                mergedShops[sk] = preservedLoc ? { ...sv, shopLocation: preservedLoc } : sv;
                 stats.shops++;
                 if (hasCloud) queuePendingShopKey(sk);
+              } else if (!normalizeShopLocation(locS.shopLocation) && normalizeShopLocation(sv.shopLocation)) {
+                mergedShops[sk] = { ...locS, shopLocation: normalizeShopLocation(sv.shopLocation) };
               }
             }
             localStorage.setItem('gt_saved_shops_v1', JSON.stringify(mergedShops));
@@ -12746,6 +14769,7 @@
           stats.csInv = await mergeArrayStore('counterInvoices', data.counterInvoices, pendDels.counterInvoices);
           stats.csLedg = await mergeArrayStore('counterLedger', data.counterLedger, pendDels.counterLedger);
           stats.pur = await mergeArrayStore('purchaseHistory', data.purchaseHistory, pendDels.purchases);
+          stats.stk = await mergeArrayStore('stockMovements', data.stockMovements, pendDels.stockMovements);
 
           // 6. Recalculate invoice sequences, hisab net totals & profit, and counter balances
           await recalculateAllMergedTotals();
@@ -12760,7 +14784,7 @@
           if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
           if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
           if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
-          if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
+          if (document.getElementById('expensesModal')?.classList.contains('open')) await reloadExpensesModalActiveTab(false);
           if (document.getElementById('counterSaleModal')?.classList.contains('open')) await loadCounterSaleData(false);
           if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
           if (document.getElementById('purchaseModal')?.classList.contains('open')) await loadPurchaseData(false);
@@ -12770,6 +14794,8 @@
           if (stats.prod) sumParts.push(`+${stats.prod} products`);
           if (stats.bills) sumParts.push(`+${stats.bills} bills`);
           if (stats.csInv || stats.csLedg || stats.cc) sumParts.push(`+${stats.csInv + stats.csLedg + stats.cc} counter`);
+          if (stats.pur) sumParts.push(`+${stats.pur} purchases`);
+          if (stats.stk) sumParts.push(`+${stats.stk} stock`);
           if (stats.hisab) sumParts.push(`+${stats.hisab} hisab`);
           if (stats.team) sumParts.push(`+${stats.team} team`);
           showToast(sumParts.length
@@ -12998,7 +15024,7 @@
         y += 7.3;
       });
 
-      if (y > 255) { doc.addPage(); y = 18; }
+      if (y > 250) { doc.addPage(); y = 18; }
       y += 4;
       doc.setFillColor(240, 253, 244); doc.setDrawColor(r, g, b); doc.setLineWidth(0.5);
       const boxH = (Number(order.itemDiscountTotal) > 0 || Number(order.billDiscount) > 0) ? 24 : 16;
@@ -13019,8 +15045,20 @@
       doc.text('NET BILL:', 122, y + boxH - 2.8); doc.text(`${cur} ${formatPrice(order.netTotal)}`, 197, y + boxH - 2.8, { align: 'right' });
 
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(71, 85, 105);
-      if (settings.footerNote) doc.text(String(settings.footerNote).slice(0, 58), 10, y + 6);
+      if (settings.footerNote) doc.text(String(settings.footerNote).slice(0, 48), 10, y + 6);
       doc.text('Signature: ________________________', 10, y + 18);
+
+      const shopLocPdf = normalizeShopLocation(order.shopLocation);
+      const shopQrPdf = shopLocPdf ? generateQrPngDataUrl(shopLocPdf.mapsUrl, 160) : '';
+      if (shopQrPdf) {
+        try {
+          doc.setDrawColor(203, 213, 225);
+          doc.roundedRect(90, y + 0.5, 22, 22.5, 1.5, 1.5, 'S');
+          doc.addImage(shopQrPdf, 'PNG', 93, y + 1.5, 16, 16);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(5.8); doc.setTextColor(4, 21, 61);
+          doc.text('Shop Location', 101, y + 21, { align: 'center' });
+        } catch (_) {}
+      }
 
       const safeInv = invCode.replace(/[^a-z0-9]+/gi, '-');
       return { blob: doc.output('blob'), fileName: `Invoice-${safeInv}-${(order.shopName || 'Shop').replace(/[^a-z0-9]+/gi, '-').slice(0, 22)}.pdf` };
