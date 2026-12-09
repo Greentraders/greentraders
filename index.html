@@ -556,9 +556,9 @@
     .print-a4-page.two-up .print-table th, .print-a4-page.two-up .print-table td { padding:4px 6px; }
     .print-a4-page.two-up .print-totals-wrap { margin-top:auto; padding-top:6px; }
     .print-a4-page.two-up .print-sign-line { padding-top:12px; font-size:10.5px; }
-    .print-a4-page.two-up .print-shop-gps-qr { padding:2px 3px; }
-    .print-a4-page.two-up .print-shop-gps-qr img { width:44px; height:44px; }
-    .print-a4-page.two-up .print-shop-gps-qr span { font-size:6.8px; }
+    .print-a4-page.two-up .print-shop-gps-qr { padding:2px 4px; }
+    .print-a4-page.two-up .print-shop-gps-qr img { width:52px; height:52px; }
+    .print-a4-page.two-up .print-shop-gps-qr span { font-size:7px; }
     .print-cut-gap { height:14mm; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .print-cut-line { width:100%; border-top:1.5px dashed #94a3b8; position:relative; text-align:center; }
     .print-cut-line span { position:relative; top:-8px; background:#fff; padding:0 10px; font-size:9.5px; font-weight:700; color:#64748b; letter-spacing:0.4px; }
@@ -593,8 +593,8 @@
     .print-sign-gps-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:nowrap; break-inside:avoid; page-break-inside:avoid; }
     .print-sign-line { font-size:11px; color:#334155; font-weight:600; padding-top:18px; white-space:nowrap; }
     .print-shop-gps-qr { display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid #cbd5e1; border-radius:6px; padding:3px 5px; background:#fff; flex-shrink:0; break-inside:avoid; page-break-inside:avoid; }
-    .print-shop-gps-qr img { width:54px; height:54px; display:block; image-rendering:pixelated; }
-    .print-shop-gps-qr span { font-size:7.5px; font-weight:800; color:#04153d; margin-top:2px; white-space:nowrap; text-align:center; letter-spacing:0.1px; }
+    .print-shop-gps-qr img { width:64px; height:64px; display:block; background:#fff; image-rendering:pixelated; }
+    .print-shop-gps-qr span { font-size:7.8px; font-weight:800; color:#04153d; margin-top:2px; white-space:nowrap; text-align:center; letter-spacing:0.1px; }
     .gps-capture-box { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:7px 9px; }
     .gps-capture-box.has-gps { background:#f0fdf4; border-color:#86efac; }
     .gps-capture-box.has-err { background:#fef2f2; border-color:#fca5a5; }
@@ -13423,13 +13423,13 @@
         let d = fmt5 << 10;
         for (let i = 14; i >= 10; i--) { if ((d >>> i) & 1) d ^= (0x537 << (i - 10)); }
         const fBits = ((fmt5 << 10) | d) ^ 0x5412;
-        for (let i = 0; i <= 5; i++) mat[8][i] = (fBits >>> i) & 1;
-        mat[8][7] = (fBits >>> 6) & 1;
+        for (let i = 0; i <= 5; i++) mat[8][i] = (fBits >>> (14 - i)) & 1;
+        mat[8][7] = (fBits >>> 8) & 1;
         mat[8][8] = (fBits >>> 7) & 1;
-        mat[7][8] = (fBits >>> 8) & 1;
-        for (let i = 9; i <= 14; i++) mat[14 - i][8] = (fBits >>> i) & 1;
-        for (let i = 0; i <= 7; i++) mat[sz - 1 - i][8] = (fBits >>> i) & 1;
-        for (let i = 8; i <= 14; i++) mat[8][sz - 15 + i] = (fBits >>> i) & 1;
+        mat[7][8] = (fBits >>> 6) & 1;
+        for (let i = 0; i <= 5; i++) mat[i][8] = (fBits >>> i) & 1;
+        for (let i = 0; i <= 6; i++) mat[sz - 1 - i][8] = (fBits >>> (14 - i)) & 1;
+        for (let i = 0; i <= 7; i++) mat[8][sz - 8 + i] = (fBits >>> (7 - i)) & 1;
       };
       const evalPenalty = (mat) => {
         let pen = 0, darkCnt = 0;
@@ -13484,15 +13484,16 @@
       return bestMat;
     }
 
-    function generateQrPngDataUrl(text, targetPx = 160) {
+    function generateQrPngDataUrl(text, targetPx = 240) {
       const key = String(text || '').trim();
       if (!key) return '';
-      if (_qrDataUrlCache[key]) return _qrDataUrlCache[key];
+      const cacheKey = `${targetPx}|${key}`;
+      if (_qrDataUrlCache[cacheKey]) return _qrDataUrlCache[cacheKey];
       const mat = _qrEncodeMatrix(key);
       if (!mat) return '';
-      const quiet = 3;
+      const quiet = 4;
       const mods = mat.length + quiet * 2;
-      const scale = Math.max(3, Math.floor(targetPx / mods));
+      const scale = Math.max(4, Math.floor(targetPx / mods));
       const px = mods * scale;
       const canvas = document.createElement('canvas');
       canvas.width = px;
@@ -13508,7 +13509,7 @@
         }
       }
       const url = canvas.toDataURL('image/png');
-      _qrDataUrlCache[key] = url;
+      _qrDataUrlCache[cacheKey] = url;
       return url;
     }
 
@@ -13535,7 +13536,7 @@
       const invCode = escapeHtml(getOrderInvoiceNo(order));
       const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
       const shopLoc = normalizeShopLocation(order.shopLocation);
-      const shopQrUrl = shopLoc ? generateQrPngDataUrl(shopLoc.mapsUrl, 160) : '';
+      const shopQrUrl = shopLoc ? generateQrPngDataUrl(shopLoc.mapsUrl, 240) : '';
       return `
         <div class="print-invoice">
           <div class="print-inv-header">
@@ -15326,14 +15327,14 @@
       doc.text('Signature: ________________________', 10, y + 18);
 
       const shopLocPdf = normalizeShopLocation(order.shopLocation);
-      const shopQrPdf = shopLocPdf ? generateQrPngDataUrl(shopLocPdf.mapsUrl, 160) : '';
+      const shopQrPdf = shopLocPdf ? generateQrPngDataUrl(shopLocPdf.mapsUrl, 240) : '';
       if (shopQrPdf) {
         try {
-          doc.setDrawColor(203, 213, 225);
-          doc.roundedRect(90, y + 0.5, 22, 22.5, 1.5, 1.5, 'S');
-          doc.addImage(shopQrPdf, 'PNG', 93, y + 1.5, 16, 16);
+          doc.setFillColor(255, 255, 255); doc.setDrawColor(203, 213, 225);
+          doc.roundedRect(89, y, 24, 24.5, 1.5, 1.5, 'FD');
+          doc.addImage(shopQrPdf, 'PNG', 92, y + 1.2, 18, 18);
           doc.setFont('helvetica', 'bold'); doc.setFontSize(5.8); doc.setTextColor(4, 21, 61);
-          doc.text('Shop Location', 101, y + 21, { align: 'center' });
+          doc.text('Shop Location', 101, y + 22.3, { align: 'center' });
         } catch (_) {}
       }
 
