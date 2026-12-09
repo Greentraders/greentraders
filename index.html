@@ -1162,8 +1162,7 @@
               <span style="color:#b45309;">⏳ Pending Process: <strong id="dePendingProcCount">0</strong></span>
             </div>
             <div class="dayend-bottom-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btnProcessSelected" onclick="processSelectedOrders()">⚡ Process Selected (<span id="btnProcSelCnt">0</span>)</button>
-              <button type="button" class="btn btn-whatsapp btn-sm" id="btnProcessAll" onclick="processAllVisibleOrders()">✅ Process All (<span id="btnProcAllCnt">0</span>)</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" id="btnProcessOrderAction" onclick="processSelectedOrAllOrders()">✅ Process All (0)</button>
               <button type="button" class="btn btn-gold btn-sm" id="btnPassEditUnlock" onclick="passwordEditOrUnlockSelectedOrders()">🔐 Edit (Pass)</button>
             </div>
           </div>
@@ -4995,7 +4994,7 @@
       if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
       if (uSub) uSub.textContent = (bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
-        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v10';
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v11';
       if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
@@ -7162,14 +7161,26 @@
       const procEl = document.getElementById('deProcessedCount');
       const visTotEl = document.getElementById('deVisibleTotalCount');
       const pendEl = document.getElementById('dePendingProcCount');
-      const procSelCntEl = document.getElementById('btnProcSelCnt');
-      const procAllCntEl = document.getElementById('btnProcAllCnt');
+      const procActionBtn = document.getElementById('btnProcessOrderAction');
       const passEditBtn = document.getElementById('btnPassEditUnlock');
       if (procEl) procEl.textContent = String(procTotal);
       if (visTotEl) visTotEl.textContent = String(visible.length);
       if (pendEl) pendEl.textContent = String(pendTotal);
-      if (procSelCntEl) procSelCntEl.textContent = String(selPendingCount);
-      if (procAllCntEl) procAllCntEl.textContent = String(pendTotal);
+      if (procActionBtn) {
+        if (selectedVisible.length > 0) {
+          procActionBtn.classList.remove('btn-whatsapp');
+          procActionBtn.classList.add('btn-primary');
+          procActionBtn.textContent = selPendingCount > 0
+            ? `⚡ Process Selected (${selPendingCount})`
+            : `🔒 Selected Locked (${selectedVisible.length})`;
+        } else {
+          procActionBtn.classList.remove('btn-primary');
+          procActionBtn.classList.add('btn-whatsapp');
+          procActionBtn.textContent = pendTotal > 0
+            ? `✅ Process All (${pendTotal})`
+            : `🔒 All Processed (${procTotal})`;
+        }
+      }
       if (passEditBtn) {
         if (selectedVisible.length === 1) passEditBtn.textContent = '🔐 Edit Selected (Pass)';
         else if (selectedVisible.length > 1 && selectedVisible.some(o => o.isProcessed)) passEditBtn.textContent = '🔓 Unlock Selected (Pass)';
@@ -7203,51 +7214,45 @@
         return;
       }
       const now = Date.now();
-      const actor = getActiveAuditActor();
+      const src = getSyncSourceMeta();
       const hasCloud = Boolean(getCloudUrl());
       for (const o of pending) {
-        const updated = {
+        const updated = applyAuditMetadata({
           ...o,
           isProcessed: true,
           processedAt: now,
-          processedBy: actor,
-          updatedAt: now,
-          updatedBy: actor,
+          processedBy: src.sourceId,
+          processedByName: src.sourceName,
           pendingSync: hasCloud
-        };
+        }, o);
         await dbPut('orders', updated);
       }
-      if (hasCloud) refreshSyncPendingCounters();
+      selectedOrderIds.clear();
+      if (hasCloud && typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
       await loadOrdersForDate(false);
       showToast(`🔒 ${pending.length} order${pending.length > 1 ? 's' : ''} process & lock ho gaye! Data Total SKU-Wise mein shamil ho gaya.`, 3500);
     }
 
-    async function processSelectedOrders() {
-      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin orders process kar sakta hai!'); return; }
-      const visible = filterOrdersForRole(dayEndOrders);
-      const picked = visible.filter(o => selectedOrderIds.has(o.id));
-      if (!picked.length) {
-        showToast('Pehle kam az kam 1 order select karein (checkbox tick karein)!', 2800);
-        return;
-      }
-      const pending = picked.filter(o => !o.isProcessed);
-      if (!pending.length) {
-        showToast('🔒 Select kiye gaye orders pehle se Processed & Locked hain!', 2800);
-        return;
-      }
-      await processOrdersList(pending);
-    }
-
-    async function processAllVisibleOrders() {
+    async function processSelectedOrAllOrders() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin orders process kar sakta hai!'); return; }
       const visible = filterOrdersForRole(dayEndOrders);
       if (!visible.length) { showToast('Is date/filter par koi order nahi hai.'); return; }
-      const pending = visible.filter(o => !o.isProcessed);
-      if (!pending.length) {
+      const selectedVisible = visible.filter(o => selectedOrderIds.has(o.id));
+      if (selectedVisible.length > 0) {
+        const pendingSel = selectedVisible.filter(o => !o.isProcessed);
+        if (!pendingSel.length) {
+          showToast('🔒 Select kiye gaye orders pehle se Processed & Locked hain!', 2800);
+          return;
+        }
+        await processOrdersList(pendingSel);
+        return;
+      }
+      const pendingAll = visible.filter(o => !o.isProcessed);
+      if (!pendingAll.length) {
         showToast('🔒 Tamam orders pehle se Processed & Locked hain!', 2800);
         return;
       }
-      await processOrdersList(pending);
+      await processOrdersList(pendingAll);
     }
 
     async function unlockOrdersListWithPassword(ordersToUnlock) {
@@ -7255,21 +7260,21 @@
       const locked = (ordersToUnlock || []).filter(o => o && o.isProcessed);
       if (!locked.length) { showToast('Koi processed order selected nahi hai.'); return; }
       const now = Date.now();
-      const actor = getActiveAuditActor();
+      const src = getSyncSourceMeta();
       const hasCloud = Boolean(getCloudUrl());
       for (const o of locked) {
-        const updated = {
+        const updated = applyAuditMetadata({
           ...o,
           isProcessed: false,
           unlockedAt: now,
-          unlockedBy: actor,
-          updatedAt: now,
-          updatedBy: actor,
+          unlockedBy: src.sourceId,
+          unlockedByName: src.sourceName,
           pendingSync: hasCloud
-        };
+        }, o);
         await dbPut('orders', updated);
       }
-      if (hasCloud) refreshSyncPendingCounters();
+      selectedOrderIds.clear();
+      if (hasCloud && typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
       await loadOrdersForDate(false);
       showToast(`🔓 ${locked.length} order${locked.length > 1 ? 's' : ''} unlock ho gaye!`, 3000);
     }
