@@ -539,6 +539,18 @@
     /* Order Multi-Select & Printing */
     .order-select-bar { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:6px 8px; margin-bottom:8px; font-size:0.78rem; }
     .order-card.order-selected { border:2px solid var(--accent); background:#f0fdf4; }
+    .order-card.order-processed { border-color:#0284c7; background:#f8fafc; }
+    .order-card.order-processed.order-selected { border:2px solid #0284c7; background:#eff6ff; }
+    .proc-badge { display:inline-flex; align-items:center; gap:3px; background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px; margin-left:4px; vertical-align:middle; white-space:nowrap; }
+    .pend-proc-badge { display:inline-flex; align-items:center; gap:3px; background:#fef3c7; color:#b45309; border:1px solid #fcd34d; font-size:0.63rem; font-weight:800; padding:1px 5px; border-radius:4px; margin-left:4px; vertical-align:middle; white-space:nowrap; }
+    .order-lock-chip { display:inline-flex; align-items:center; gap:3px; padding:4px 7px; border-radius:6px; background:#f1f5f9; border:1px solid #cbd5e1; font-size:0.68rem; font-weight:800; color:#475569; white-space:nowrap; }
+    .dayend-bottom-bar { display:flex; flex-direction:column; gap:6px; margin-top:8px; padding:8px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; position:sticky; bottom:0; z-index:4; }
+    .dayend-proc-status { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:0.72rem; font-weight:800; color:#334155; }
+    .dayend-bottom-actions { display:flex; gap:6px; flex-wrap:wrap; width:100%; }
+    .dayend-bottom-actions .btn { flex:1 1 92px; padding:8px 8px; font-size:0.75rem; font-weight:800; justify-content:center; white-space:nowrap; }
+    .sku-scope-bar { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px; background:#f1f5f9; padding:4px; border-radius:9px; border:1px solid #cbd5e1; }
+    .sku-scope-btn { border:none; background:transparent; border-radius:7px; padding:6px 8px; font-size:0.73rem; font-weight:800; color:#475569; cursor:pointer; text-align:center; white-space:nowrap; }
+    .sku-scope-btn.active { background:#04153d; color:#fff; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
     .order-chk { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; margin-top:2px; }
 
     .print-sheet { display:none; color:#0f172a; background:#fff; }
@@ -1143,9 +1155,24 @@
               <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('shop-print')"><span>🖨️ Print Shop-Wise List</span></button>
             </div>
           </div>
-          <div id="shopOrdersList" style="max-height:430px; overflow-y:auto;"></div>
+          <div id="shopOrdersList" style="max-height:385px; overflow-y:auto;"></div>
+          <div class="dayend-bottom-bar" id="dayEndProcessBar">
+            <div class="dayend-proc-status">
+              <span>🔒 Processed &amp; Locked: <strong id="deProcessedCount" style="color:#15803d;">0</strong> / <span id="deVisibleTotalCount">0</span></span>
+              <span style="color:#b45309;">⏳ Pending Process: <strong id="dePendingProcCount">0</strong></span>
+            </div>
+            <div class="dayend-bottom-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnProcessSelected" onclick="processSelectedOrders()">⚡ Process Selected (<span id="btnProcSelCnt">0</span>)</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" id="btnProcessAll" onclick="processAllVisibleOrders()">✅ Process All (<span id="btnProcAllCnt">0</span>)</button>
+              <button type="button" class="btn btn-gold btn-sm" id="btnPassEditUnlock" onclick="passwordEditOrUnlockSelectedOrders()">🔐 Edit (Pass)</button>
+            </div>
+          </div>
         </div>
         <div id="reportSkuPanel" style="display:none;">
+          <div class="sku-scope-bar" id="skuScopeBar">
+            <button type="button" class="sku-scope-btn active" id="skuScopeBtnProcessed" onclick="switchSkuReportScope('processed')">🔒 Processed Only (<span id="skuSrcProcessedCnt">0</span>)</button>
+            <button type="button" class="sku-scope-btn" id="skuScopeBtnAll" onclick="switchSkuReportScope('all')">📋 All Orders (<span id="skuSrcAllCnt">0</span>)</button>
+          </div>
           <div class="cs-action-menu-wrap" id="dayEndSkuMenuWrap" style="margin-bottom:6px;">
             <div class="cs-menu-bar">
               <div style="display:flex; align-items:center; gap:5px; min-width:0;">
@@ -1161,11 +1188,11 @@
               <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); downloadShortSkuPurchasePDF()"><span id="deSkuMenuShortPdfLbl">🛒 Short Items PDF (0)</span></button>
               <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); printShortSkuPurchaseList()"><span id="deSkuMenuShortPrintLbl">🖨️ Short Items Print (0)</span></button>
               <div class="cs-menu-divider"></div>
-              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('sku-pdf')"><span>📕 All SKUs PDF</span></button>
-              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('sku-print')"><span>🖨️ Print All SKUs</span></button>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('sku-pdf')"><span>📕 SKUs Summary PDF</span></button>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('sku-print')"><span>🖨️ Print SKUs Summary</span></button>
             </div>
           </div>
-          <div id="skuSummaryTableWrap" style="max-height:430px; overflow-y:auto;"></div>
+          <div id="skuSummaryTableWrap" style="max-height:395px; overflow-y:auto;"></div>
         </div>
       </div>
     </div>
@@ -2520,7 +2547,7 @@
     let isMultiMoveMode = false, selectedForMove = new Set();
     let tempProductImage = '', tempLogoImage = '';
     let cartItems = {}, currentEditingOrderId = '', currentOrderDate = '', currentOrderShopLocation = null, cartGpsManualAction = false, dayEndOrders = [], submitMode = 'save';
-    let selectedOrderIds = new Set(), selectedSkuKeys = new Set(), returnToAfterOrderSave = '', gateLoginBusy = false, printRestoreTimer = null;
+    let selectedOrderIds = new Set(), selectedSkuKeys = new Set(), skuReportScope = 'processed', returnToAfterOrderSave = '', gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabPendingViewTab = 'active', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
     let expensesList = [];
@@ -4968,7 +4995,7 @@
       if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
       if (uSub) uSub.textContent = (bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
-        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v9';
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v10';
       if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
@@ -6701,6 +6728,11 @@
         paymentType, billDiscount: bDisc, items, grossTotal: t.gross, itemDiscountTotal: t.itemDisc, totalDiscount: t.totalDisc, netTotal: t.net
       };
       if (cleanLoc) orderPayload.shopLocation = cleanLoc;
+      if (existingOrd && existingOrd.isProcessed) {
+        orderPayload.isProcessed = true;
+        orderPayload.processedAt = existingOrd.processedAt || Date.now();
+        if (existingOrd.processedBy) orderPayload.processedBy = existingOrd.processedBy;
+      }
       const order = applyAuditMetadata(orderPayload, existingOrd);
       if (!cleanLoc && order.shopLocation) delete order.shopLocation;
       order.pendingSync = Boolean(getCloudUrl());
@@ -6994,6 +7026,21 @@
       document.getElementById('rtabSkus').classList.toggle('active', tab === 'skus');
       document.getElementById('reportShopPanel').style.display = tab === 'shops' ? 'block' : 'none';
       document.getElementById('reportSkuPanel').style.display = tab === 'skus' ? 'block' : 'none';
+      if (tab === 'skus') {
+        document.getElementById('skuScopeBtnProcessed')?.classList.toggle('active', skuReportScope === 'processed');
+        document.getElementById('skuScopeBtnAll')?.classList.toggle('active', skuReportScope === 'all');
+      }
+    }
+    function switchSkuReportScope(scope = 'processed') {
+      skuReportScope = scope === 'all' ? 'all' : 'processed';
+      document.getElementById('skuScopeBtnProcessed')?.classList.toggle('active', skuReportScope === 'processed');
+      document.getElementById('skuScopeBtnAll')?.classList.toggle('active', skuReportScope === 'all');
+      renderDayEndUI();
+    }
+    function getDayEndSkuSourceOrders() {
+      const visible = filterOrdersForRole(dayEndOrders);
+      if (skuReportScope === 'processed') return visible.filter(o => Boolean(o.isProcessed));
+      return visible;
     }
 
     async function loadOrdersForDate(fetchCloud = false) {
@@ -7092,7 +7139,11 @@
       const visible = filterOrdersForRole(dayEndOrders);
       const visibleIds = new Set(visible.map(o => o.id));
       let count = 0;
-      for (const id of selectedOrderIds) { if (visibleIds.has(id)) count++; }
+      const selectedVisible = [];
+      for (const o of visible) {
+        if (selectedOrderIds.has(o.id)) { count++; selectedVisible.push(o); }
+      }
+      for (const id of [...selectedOrderIds]) { if (!visibleIds.has(id)) selectedOrderIds.delete(id); }
       const lbl = document.getElementById('selectedOrderCountLbl');
       const allChk = document.getElementById('orderSelectAllChk');
       const clrBtn = document.getElementById('btnClearSelOrders');
@@ -7104,6 +7155,26 @@
       }
       if (clrBtn) clrBtn.style.display = count > 0 ? 'inline-flex' : 'none';
       if (menuPrintLbl) menuPrintLbl.textContent = `🖨️ Print Selected (${count})`;
+
+      const procTotal = visible.filter(o => Boolean(o.isProcessed)).length;
+      const pendTotal = visible.length - procTotal;
+      const selPendingCount = selectedVisible.filter(o => !o.isProcessed).length;
+      const procEl = document.getElementById('deProcessedCount');
+      const visTotEl = document.getElementById('deVisibleTotalCount');
+      const pendEl = document.getElementById('dePendingProcCount');
+      const procSelCntEl = document.getElementById('btnProcSelCnt');
+      const procAllCntEl = document.getElementById('btnProcAllCnt');
+      const passEditBtn = document.getElementById('btnPassEditUnlock');
+      if (procEl) procEl.textContent = String(procTotal);
+      if (visTotEl) visTotEl.textContent = String(visible.length);
+      if (pendEl) pendEl.textContent = String(pendTotal);
+      if (procSelCntEl) procSelCntEl.textContent = String(selPendingCount);
+      if (procAllCntEl) procAllCntEl.textContent = String(pendTotal);
+      if (passEditBtn) {
+        if (selectedVisible.length === 1) passEditBtn.textContent = '🔐 Edit Selected (Pass)';
+        else if (selectedVisible.length > 1 && selectedVisible.some(o => o.isProcessed)) passEditBtn.textContent = '🔓 Unlock Selected (Pass)';
+        else passEditBtn.textContent = '🔐 Edit (Pass)';
+      }
     }
     function toggleOrderSelect(id, checked) {
       if (checked) selectedOrderIds.add(id); else selectedOrderIds.delete(id);
@@ -7124,9 +7195,120 @@
     }
     function clearSelectedOrders() { selectedOrderIds.clear(); renderDayEndUI(); }
 
-    function updateSkuSelectionUI() {
+    async function processOrdersList(ordersToProcess) {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin orders process kar sakta hai!'); return; }
+      const pending = (ordersToProcess || []).filter(o => o && !o.isProcessed);
+      if (!pending.length) {
+        showToast('✅ Selected orders pehle se Processed & Locked hain!', 2800);
+        return;
+      }
+      const now = Date.now();
+      const actor = getActiveAuditActor();
+      const hasCloud = Boolean(getCloudUrl());
+      for (const o of pending) {
+        const updated = {
+          ...o,
+          isProcessed: true,
+          processedAt: now,
+          processedBy: actor,
+          updatedAt: now,
+          updatedBy: actor,
+          pendingSync: hasCloud
+        };
+        await dbPut('orders', updated);
+      }
+      if (hasCloud) refreshSyncPendingCounters();
+      await loadOrdersForDate(false);
+      showToast(`🔒 ${pending.length} order${pending.length > 1 ? 's' : ''} process & lock ho gaye! Data Total SKU-Wise mein shamil ho gaya.`, 3500);
+    }
+
+    async function processSelectedOrders() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin orders process kar sakta hai!'); return; }
       const visible = filterOrdersForRole(dayEndOrders);
-      const skus = buildSkuSummaryList(visible);
+      const picked = visible.filter(o => selectedOrderIds.has(o.id));
+      if (!picked.length) {
+        showToast('Pehle kam az kam 1 order select karein (checkbox tick karein)!', 2800);
+        return;
+      }
+      const pending = picked.filter(o => !o.isProcessed);
+      if (!pending.length) {
+        showToast('🔒 Select kiye gaye orders pehle se Processed & Locked hain!', 2800);
+        return;
+      }
+      await processOrdersList(pending);
+    }
+
+    async function processAllVisibleOrders() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin orders process kar sakta hai!'); return; }
+      const visible = filterOrdersForRole(dayEndOrders);
+      if (!visible.length) { showToast('Is date/filter par koi order nahi hai.'); return; }
+      const pending = visible.filter(o => !o.isProcessed);
+      if (!pending.length) {
+        showToast('🔒 Tamam orders pehle se Processed & Locked hain!', 2800);
+        return;
+      }
+      await processOrdersList(pending);
+    }
+
+    async function unlockOrdersListWithPassword(ordersToUnlock) {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin unlock kar sakta hai!'); return; }
+      const locked = (ordersToUnlock || []).filter(o => o && o.isProcessed);
+      if (!locked.length) { showToast('Koi processed order selected nahi hai.'); return; }
+      const now = Date.now();
+      const actor = getActiveAuditActor();
+      const hasCloud = Boolean(getCloudUrl());
+      for (const o of locked) {
+        const updated = {
+          ...o,
+          isProcessed: false,
+          unlockedAt: now,
+          unlockedBy: actor,
+          updatedAt: now,
+          updatedBy: actor,
+          pendingSync: hasCloud
+        };
+        await dbPut('orders', updated);
+      }
+      if (hasCloud) refreshSyncPendingCounters();
+      await loadOrdersForDate(false);
+      showToast(`🔓 ${locked.length} order${locked.length > 1 ? 's' : ''} unlock ho gaye!`, 3000);
+    }
+
+    function passwordEditOrUnlockSelectedOrders() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const visible = filterOrdersForRole(dayEndOrders);
+      if (!visible.length) { showToast('Koi order maujood nahi hai.'); return; }
+      const picked = visible.filter(o => selectedOrderIds.has(o.id));
+      if (!picked.length) {
+        showToast('Edit ya Unlock karne ke liye upar se kam az kam 1 order select karein!', 3000);
+        return;
+      }
+      if (picked.length === 1) {
+        const target = picked[0];
+        requestAppPasswordConfirm({
+          title: target.isProcessed ? '🔐 Locked Order Edit (Password)' : '🔐 Edit Selected Order',
+          message: `${target.shopName} (${getOrderInvoiceNo(target)}) ko edit karne ke liye App Password darj karein:`,
+          btnText: '🔓 Verify & Edit',
+          onConfirm: () => editSavedOrder(target.id, true)
+        });
+        return;
+      }
+      const lockedPicked = picked.filter(o => o.isProcessed);
+      if (!lockedPicked.length) {
+        showToast('Edit karne ke liye sirf 1 order select karein (multiple select sirf Locked orders unlock karne ke liye hai)!', 3200);
+        return;
+      }
+      requestAppPasswordConfirm({
+        title: '🔓 Unlock Processed Orders',
+        message: `${lockedPicked.length} Processed & Locked orders ko unlock karne ke liye App Password darj karein:`,
+        btnText: '🔓 Verify & Unlock',
+        onConfirm: () => unlockOrdersListWithPassword(lockedPicked)
+      });
+    }
+
+    function updateSkuSelectionUI() {
+      const skuSource = getDayEndSkuSourceOrders();
+      const skus = buildSkuSummaryList(skuSource);
       const validKeys = new Set(skus.map(s => s.key));
       for (const k of [...selectedSkuKeys]) { if (!validKeys.has(k)) selectedSkuKeys.delete(k); }
       const selCnt = skus.filter(s => selectedSkuKeys.has(s.key)).length;
@@ -7154,8 +7336,8 @@
       updateSkuSelectionUI();
     }
     function toggleSelectAllSkus(checked) {
-      const visible = filterOrdersForRole(dayEndOrders);
-      const skus = buildSkuSummaryList(visible);
+      const skuSource = getDayEndSkuSourceOrders();
+      const skus = buildSkuSummaryList(skuSource);
       skus.forEach(s => { if (checked) selectedSkuKeys.add(s.key); else selectedSkuKeys.delete(s.key); });
       renderDayEndUI();
     }
@@ -7183,12 +7365,13 @@
       const shopBox = document.getElementById('shopOrdersList');
       shopBox.innerHTML = visible.length === 0 ? '<p style="text-align:center;color:var(--muted);padding:20px;">Is date par koi order save nahi hai.</p>' : visible.map((o, idx) => {
         const isSel = selectedOrderIds.has(o.id);
+        const isProc = Boolean(o.isProcessed);
         return `
-        <div class="order-card ${isSel ? 'order-selected' : ''}" data-ord-id="${escapeHtml(o.id)}">
+        <div class="order-card ${isSel ? 'order-selected' : ''} ${isProc ? 'order-processed' : ''}" data-ord-id="${escapeHtml(o.id)}">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px;">
             <div style="display:flex; align-items:flex-start; gap:7px; min-width:0; flex:1;">
               <input type="checkbox" class="order-chk" ${isSel ? 'checked' : ''} onchange="toggleOrderSelect('${o.id}', this.checked)" aria-label="Select invoice" />
-              <div style="min-width:0;"><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><span style="background:#dbeafe;color:#1e40af;font-size:0.68rem;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:5px;white-space:nowrap;">${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</span><div style="font-size:0.71rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
+              <div style="min-width:0;"><strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong><span style="background:#dbeafe;color:#1e40af;font-size:0.68rem;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:5px;white-space:nowrap;">${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</span>${isProc ? `<span class="proc-badge">🔒 Processed</span>` : `<span class="pend-proc-badge">⏳ Pending</span>`}<div style="font-size:0.71rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', o.bookerName].filter(Boolean).map(escapeHtml).join(' • ')}</div></div>
             </div>
             <strong style="color:var(--accent); flex-shrink:0;">${cur} ${formatPrice(o.netTotal)}</strong>
           </div>
@@ -7196,24 +7379,45 @@
             ${(o.items || []).map(it => { const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0)); return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} × ${formatPrice(nr)} = ${formatPrice(nr * it.qty)}`; }).join('<br>')}
             ${o.billDiscount > 0 ? `<br><span style="color:#dc2626;">Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}</span>` : ''}
           </div>
-          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-primary btn-sm" onclick="printSavedOrder('${o.id}')">🖨️ Print</button>
             <button class="btn btn-whatsapp btn-sm" onclick="shareSavedOrderPDF('${o.id}')">📤 Share PDF</button>
-            <button class="btn btn-secondary btn-sm" onclick="editSavedOrder('${o.id}')">✏️ Edit</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>
+            <button class="btn ${isProc ? 'btn-gold' : 'btn-secondary'} btn-sm" onclick="editSavedOrder('${o.id}')">${isProc ? '✏️ Edit 🔒' : '✏️ Edit'}</button>
+            ${isProc
+              ? `<span class="order-lock-chip" title="Processed order accidental delete se locked hai">🔒 Locked</span>`
+              : `<button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>`}
           </div>
         </div>`;
       }).join('');
       updateOrderSelectionUI();
 
-      const skus = buildSkuSummaryList(visible), skuWrap = document.getElementById('skuSummaryTableWrap');
-      skuWrap.innerHTML = skus.length === 0 ? '<p style="text-align:center;color:var(--muted);padding:20px;">No SKUs for this date.</p>' : `
-        <table class="sku-table"><thead><tr><th style="width:24px;text-align:center;">✓</th><th>#</th><th>Product</th><th>Qty</th><th>Free</th><th>Total</th><th>Net</th></tr></thead><tbody>
-        ${skus.map((s, idx) => {
-          const isSel = selectedSkuKeys.has(s.key);
-          return `<tr class="${isSel ? 'sku-selected' : ''}"><td style="text-align:center;"><input type="checkbox" class="sku-chk" data-sku-key="${escapeHtml(s.key)}" ${isSel ? 'checked' : ''} onchange="toggleSkuSelectByRow(this)" aria-label="Select short item" /></td><td>${idx + 1}</td><td><strong>${escapeHtml(s.name)}</strong>${s.discount > 0 ? `<br><span style="color:#dc2626;font-size:0.68rem;">Less: ${cur}${formatPrice(s.discount)}</span>` : ''}</td><td>${s.qty}</td><td>${s.freeQty}</td><td><strong>${s.qty + s.freeQty}</strong></td><td><strong>${cur} ${formatPrice(s.net)}</strong></td></tr>`;
-        }).join('')}
-        </tbody></table>`;
+      const processedVisible = visible.filter(o => Boolean(o.isProcessed));
+      const procCntEl = document.getElementById('skuSrcProcessedCnt');
+      const allCntEl = document.getElementById('skuSrcAllCnt');
+      if (procCntEl) procCntEl.textContent = String(processedVisible.length);
+      if (allCntEl) allCntEl.textContent = String(visible.length);
+      document.getElementById('skuScopeBtnProcessed')?.classList.toggle('active', skuReportScope === 'processed');
+      document.getElementById('skuScopeBtnAll')?.classList.toggle('active', skuReportScope === 'all');
+
+      const skuSource = getDayEndSkuSourceOrders();
+      const skus = buildSkuSummaryList(skuSource), skuWrap = document.getElementById('skuSummaryTableWrap');
+      if (!skus.length) {
+        skuWrap.innerHTML = (skuReportScope === 'processed' && visible.length > 0)
+          ? `<div style="text-align:center;color:var(--muted);padding:18px 12px;font-size:0.82rem;line-height:1.5;">
+               Abhi koi order <strong>Process &amp; Lock</strong> nahi hua.<br/>
+               <strong>Shop-Wise List</strong> se orders select kar ke neeche <strong>⚡ Process Selected</strong> ya <strong>✅ Process All</strong> dabayein — phir un ka SKU data yahan shamil ho jayega.<br/>
+               <button type="button" class="btn btn-secondary btn-sm" style="margin-top:9px;" onclick="switchSkuReportScope('all')">📋 View All Orders SKUs (${visible.length})</button>
+             </div>`
+          : '<p style="text-align:center;color:var(--muted);padding:20px;">No SKUs for this date.</p>';
+      } else {
+        skuWrap.innerHTML = `
+          <table class="sku-table"><thead><tr><th style="width:24px;text-align:center;">✓</th><th>#</th><th>Product</th><th>Qty</th><th>Free</th><th>Total</th><th>Net</th></tr></thead><tbody>
+          ${skus.map((s, idx) => {
+            const isSel = selectedSkuKeys.has(s.key);
+            return `<tr class="${isSel ? 'sku-selected' : ''}"><td style="text-align:center;"><input type="checkbox" class="sku-chk" data-sku-key="${escapeHtml(s.key)}" ${isSel ? 'checked' : ''} onchange="toggleSkuSelectByRow(this)" aria-label="Select short item" /></td><td>${idx + 1}</td><td><strong>${escapeHtml(s.name)}</strong>${s.discount > 0 ? `<br><span style="color:#dc2626;font-size:0.68rem;">Less: ${cur}${formatPrice(s.discount)}</span>` : ''}</td><td>${s.qty}</td><td>${s.freeQty}</td><td><strong>${s.qty + s.freeQty}</strong></td><td><strong>${cur} ${formatPrice(s.net)}</strong></td></tr>`;
+          }).join('')}
+          </tbody></table>`;
+      }
       updateSkuSelectionUI();
     }
 
@@ -7231,8 +7435,21 @@
       if (!o) { showToast('🔒 Order access nahi hai!'); return; }
       printSingleOrderInvoice(o);
     }
-    function editSavedOrder(id) {
+    function editSavedOrder(id, bypassPassCheck = false) {
       const o = findAccessibleOrderById(id); if (!o) return;
+      if (o.isProcessed && !bypassPassCheck) {
+        if (!isAdminUnlocked) {
+          showToast('🔒 Yeh order Processed & Locked hai — edit nahi ho sakta!', 3000);
+          return;
+        }
+        requestAppPasswordConfirm({
+          title: '🔐 Processed Order Edit',
+          message: `${o.shopName} (${getOrderInvoiceNo(o)}) Processed & Locked hai. Edit karne ke liye App Password darj karein:`,
+          btnText: '🔓 Verify & Edit',
+          onConfirm: () => editSavedOrder(id, true)
+        });
+        return;
+      }
       const fromDayEnd = Boolean(document.getElementById('dayEndModal')?.classList.contains('open'));
       const fromUserReports = Boolean(!fromDayEnd && activeTab === 'reports' && !isAdminUnlocked);
       returnToAfterOrderSave = fromDayEnd ? 'dayEnd' : (fromUserReports ? 'userReports' : '');
@@ -7248,9 +7465,22 @@
       document.getElementById('cartShopArea').value = o.shopArea || ''; document.getElementById('cartShopPhone').value = o.shopPhone || '';
       document.getElementById('cartBookerName').value = o.bookerName ? `${o.bookerName}${o.bookerDesignation ? ' (' + o.bookerDesignation + ')' : ''}` : 'Admin';
     }
-    async function deleteSavedOrder(id) {
+    async function deleteSavedOrder(id, bypassPassCheck = false) {
       const o = findAccessibleOrderById(id); if (!o) return;
-      if (!confirm('Delete this shop order?')) return;
+      if (o.isProcessed && !bypassPassCheck) {
+        if (!isAdminUnlocked) {
+          showToast('🔒 Yeh order Processed & Locked hai — delete nahi ho sakta!', 3000);
+          return;
+        }
+        requestAppPasswordConfirm({
+          title: '🔒 Locked Order Delete?',
+          message: `${o.shopName} (${getOrderInvoiceNo(o)}) Processed & Locked hai! Delete karne ke liye App Password darj karein:`,
+          btnText: '🔓 Verify & Delete',
+          onConfirm: () => deleteSavedOrder(id, true)
+        });
+        return;
+      }
+      if (!o.isProcessed && !confirm('Delete this shop order?')) return;
       await dbDelete('orders', id);
       if (getCloudUrl()) queuePendingDelete('orders', { date: o.date, id });
       if (isAdminUnlocked) await loadOrdersForDate(false);
@@ -13376,12 +13606,14 @@
           ? '<p style="text-align:center;color:var(--muted);padding:20px;">Is date par aapki koi invoice nahi hai.</p>'
           : visible.map((o, idx) => {
             const timeStr = o.createdAt ? new Date(o.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+            const isProc = Boolean(o.isProcessed);
             return `
-              <div class="order-card" data-ord-id="${escapeHtml(o.id)}">
+              <div class="order-card ${isProc ? 'order-processed' : ''}" data-ord-id="${escapeHtml(o.id)}">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px;">
                   <div style="min-width:0;">
                     <strong>${idx + 1}. ${escapeHtml(o.shopName)}</strong>
                     <span style="background:#dbeafe;color:#1e40af;font-size:0.68rem;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:5px;white-space:nowrap;">${escapeHtml(getOrderInvoiceNo(o, idx + 1))}</span>
+                    ${isProc ? `<span class="proc-badge">🔒 Processed</span>` : ''}
                     <div style="font-size:0.72rem; color:var(--muted);">${[o.shopArea, o.shopPhone, o.paymentType || 'Cash', timeStr].filter(Boolean).map(escapeHtml).join(' • ')}</div>
                   </div>
                   <strong style="color:var(--accent); flex-shrink:0;">${cur} ${formatPrice(o.netTotal)}</strong>
@@ -13390,11 +13622,12 @@
                   ${(o.items || []).map(it => { const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0)); return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} × ${formatPrice(nr)} = ${formatPrice(nr * it.qty)}`; }).join('<br>')}
                   ${o.billDiscount > 0 ? `<br><span style="color:#dc2626;">Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}</span>` : ''}
                 </div>
-                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
                   <button class="btn btn-primary btn-sm" onclick="printSavedOrder('${o.id}')">🖨️ Print</button>
                   <button class="btn btn-whatsapp btn-sm" onclick="shareSavedOrderPDF('${o.id}')">📤 Share PDF</button>
-                  <button class="btn btn-secondary btn-sm" onclick="editSavedOrder('${o.id}')">✏️ Edit / Add SKU</button>
-                  <button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>
+                  ${isProc
+                    ? `<span class="order-lock-chip" title="Admin ne yeh order process & lock kar diya hai">🔒 Locked by Admin</span>`
+                    : `<button class="btn btn-secondary btn-sm" onclick="editSavedOrder('${o.id}')">✏️ Edit / Add SKU</button><button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>`}
                 </div>
               </div>`;
           }).join('');
@@ -13445,10 +13678,15 @@
     }
 
     function openExportPrompt(actionType) {
-      const visible = filterOrdersForRole(dayEndOrders);
-      if (!visible.length) { showToast('Is filter/date par koi order nahi hai.'); return; }
-      pendingExportAction = actionType;
       const isSku = actionType.startsWith('sku-'), isPrint = actionType.endsWith('-print');
+      const visible = isSku ? getDayEndSkuSourceOrders() : filterOrdersForRole(dayEndOrders);
+      if (!visible.length) {
+        showToast(isSku && skuReportScope === 'processed'
+          ? 'Pehle kam az kam 1 order Process karein (ya All Orders switch karein)!'
+          : 'Is filter/date par koi order nahi hai.');
+        return;
+      }
+      pendingExportAction = actionType;
       document.getElementById('exportPromptTitle').textContent = isSku ? '📦 SKU Summary Details' : '🏪 Shop-Wise Summary Details';
       document.getElementById('exportPromptSub').textContent = isSku
         ? `SKU summary ${isPrint ? 'print' : 'save'} karne se pehle batayein yeh kis Area aur Booker ki hai:`
@@ -13995,7 +14233,7 @@
     }
 
     function printSkuWiseReport(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders);
+      const visible = getDayEndSkuSourceOrders();
       const dateStr = getReportRangeLabel();
       printSkuWiseReportFromList(visible, dateStr, meta);
     }
@@ -14184,7 +14422,7 @@
     }
 
     function getSelectedShortSkusList() {
-      const visible = filterOrdersForRole(dayEndOrders);
+      const visible = getDayEndSkuSourceOrders();
       const allSkus = buildSkuSummaryList(visible);
       const picked = allSkus.filter(s => selectedSkuKeys.has(s.key));
       if (!picked.length) {
@@ -14364,7 +14602,7 @@
     }
 
     async function downloadSkuPDF(meta = { areaName: 'All Areas', bookedBy: 'Admin' }) {
-      const visible = filterOrdersForRole(dayEndOrders);
+      const visible = getDayEndSkuSourceOrders();
       const dateStr = getReportRangeLabel();
       const res = await buildSkuSummaryPDFDoc(visible, dateStr, meta);
       if (res) { triggerBlobDownload(res.blob, res.fileName); showToast('SKU Summary PDF saved!'); }
