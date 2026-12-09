@@ -72,6 +72,7 @@
     .btn-whatsapp { background:var(--whatsapp); color:#fff; }
     .btn-secondary { background:#e2e8f0; color:var(--text); }
     .btn-danger { background:#fee2e2; color:var(--danger); }
+    .btn-danger-solid { background:#dc2626; color:#fff; }
     .btn-sm { padding:6px 9px; font-size:0.76rem; border-radius:6px; }
 
     body.role-user .admin-only { display:none !important; }
@@ -348,9 +349,9 @@
     .ops-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px; }
     .ops-actions-row { display:grid; grid-template-columns:repeat(2,1fr); gap:5px; margin-top:2px; }
     .ops-actions-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:2px; }
-    .exp-subtabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:#e2e8f0; padding:3px; border-radius:10px; flex-shrink:0; }
-    .exp-subtab { border:none; background:transparent; padding:6px 4px; border-radius:7px; font-size:0.73rem; font-weight:800; cursor:pointer; color:#334155; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center; }
-    .exp-subtab.active { background:#fff; color:var(--primary); box-shadow:0 1px 4px rgba(0,0,0,0.12); }
+    .sup-chips-row { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+    .sup-chip { border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; padding:3px 8px; border-radius:7px; font-size:0.7rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px; max-width:100%; }
+    .sup-chip.active { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
     .pur-form-box { background:#f8fafc; border:1.5px solid #93c5fd; border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; }
     .stk-form-box { background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; }
     .stk-maliat-banner { background:#04153d; border:2px solid #22c55e; border-radius:11px; padding:9px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -359,7 +360,7 @@
     .stk-badge.low { background:#fef3c7; color:#b45309; }
     .stk-badge.out { background:#fee2e2; color:#dc2626; }
     .stk-type-toggle { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:8px; }
-    .stk-type-btn { border:none; background:transparent; padding:6px 4px; border-radius:6px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; }
+    .stk-type-btn { border:none; background:transparent; padding:7px 4px; border-radius:6px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; }
     .stk-type-btn.active.in { background:#16a34a; color:#fff; }
     .stk-type-btn.active.out { background:#dc2626; color:#fff; }
     .stk-bottom-menu { background:#fff; border-top:1.5px solid #cbd5e1; padding:7px 0 2px; display:flex; flex-direction:column; gap:5px; }
@@ -1485,234 +1486,245 @@
     </div>
   </div>
 
-  <!-- Admin Expenses & Purchase + Stock Modal -->
+  <!-- 1. Dedicated Daily Expenses Modal (Admin Only - Pure Expenses) -->
   <div class="modal-backdrop modal-page-window" id="expensesModal">
     <div class="modal" style="max-width:600px;">
-      <div class="modal-header"><h2 id="expModalMainTitle">💸 Expenses &amp; Purchase (Admin)</h2><button class="close-btn" onclick="closeModal('expensesModal')">&times;</button></div>
+      <div class="modal-header"><h2>💸 Daily Expenses (Admin)</h2><button class="close-btn" onclick="closeModal('expensesModal')">&times;</button></div>
       <div class="modal-body" style="gap:7px;">
-        <div class="exp-subtabs">
-          <button type="button" class="exp-subtab active" id="expSubTabBtnExpenses" onclick="switchExpensesModalTab('expenses')">💸 Expenses</button>
-          <button type="button" class="exp-subtab" id="expSubTabBtnPurchase" onclick="switchExpensesModalTab('purchase')">🛒 Purchasing</button>
-          <button type="button" class="exp-subtab" id="expSubTabBtnStock" onclick="switchExpensesModalTab('stock')">📦 Stock In/Out</button>
+        <div class="date-range-row">
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="expFromDate" onchange="loadExpensesRange(false)" /></div>
+          <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="expToDate" onchange="loadExpensesRange(false)" /></div>
         </div>
-
-        <!-- TAB 1: DAILY EXPENSES -->
-        <div id="expPanelExpenses" style="display:flex; flex-direction:column; gap:7px;">
-          <div class="date-range-row">
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From Date</label><input type="date" id="expFromDate" onchange="loadExpensesRange(false)" /></div>
-            <div><label style="font-size:0.72rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To Date</label><input type="date" id="expToDate" onchange="loadExpensesRange(false)" /></div>
-          </div>
-          <form onsubmit="saveExpenseEntry(event)" style="background:#fefce8; border:1px solid #fde047; border-radius:10px; padding:9px; display:flex; flex-direction:column; gap:7px;">
-            <input type="hidden" id="expEditId" />
-            <strong style="font-size:0.82rem; color:#854d0e;" id="expFormTitle">+ Add Daily Expense</strong>
-            <div class="form-row">
-              <div class="form-group"><label>Date *</label><input type="date" id="expDate" required /></div>
-              <div class="form-group"><label>Category *</label>
-                <select id="expCategory">
-                  <option value="Fuel / Petrol">⛽ Fuel / Petrol</option>
-                  <option value="Loader / Freight">🚚 Loader / Freight</option>
-                  <option value="Tea / Food">☕ Tea / Food</option>
-                  <option value="Shop Rent / Bills">🏪 Shop Rent / Bills</option>
-                  <option value="Salary / Commission">👷 Salary / Commission</option>
-                  <option value="Misc / Other">📝 Misc / Other</option>
-                </select>
+        <form onsubmit="saveExpenseEntry(event)" style="background:#fefce8; border:1.5px solid #fde047; border-radius:10px; padding:9px; display:flex; flex-direction:column; gap:7px;">
+          <input type="hidden" id="expEditId" />
+          <strong style="font-size:0.82rem; color:#854d0e;" id="expFormTitle">+ Add Daily Expense</strong>
+          <div class="form-row">
+            <div class="form-group"><label>Date *</label><input type="date" id="expDate" required /></div>
+            <div class="form-group">
+              <label>Expense Head / Kis Cheez Ka *</label>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <select id="expCategory" onchange="onExpCategoryChange()" style="flex:1;"></select>
+                <button type="button" id="btnExpManualCat" class="btn btn-secondary btn-sm" style="padding:7px 8px; white-space:nowrap;" onclick="toggleManualExpenseCategory()" title="Manual likhein kis cheez ka expense hai">✏️ Manual</button>
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group"><label>Description / Note *</label><input type="text" id="expDesc" placeholder="e.g. Van petrol / Mazdoori" required /></div>
-              <div class="form-group"><label>Amount (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" min="1" id="expAmount" placeholder="1500" required /></div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">✅ Save Expense</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="btnExpCancelEdit" style="display:none;" onclick="resetExpenseForm()">Cancel Edit</button>
-            </div>
-          </form>
-          <div class="summary-grid">
-            <div class="summary-tile" style="background:#fef9c3; border-color:#facc15;"><span>Total Expenses</span><strong id="expTotalAmt" style="color:#a16207;">Rs. 0</strong></div>
-            <div class="summary-tile"><span>Entries Count</span><strong id="expCountLbl">0</strong></div>
           </div>
-          <div class="ops-actions-row">
-            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportExpensesPDF()">📕 Save PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printExpensesSummary()">🖨️ Print</button>
+          <div class="form-group" id="expCustomCatGroup" style="display:none;">
+            <label style="color:#92400e;">✏️ Manual Expense Name (Kis Cheez Ka Expense Hai?) *</label>
+            <input type="text" id="expCustomCatInput" placeholder="e.g. Bijli Bill / Bike Repair / Guard Salary / Packing" />
           </div>
-          <div id="expensesListWrap" class="ops-list-box"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Detail / Note *</label><input type="text" id="expDesc" placeholder="e.g. Van petrol / Chhota hathi / Chai" required /></div>
+            <div class="form-group"><label>Amount (<span class="currencyLabel">Rs.</span>) *</label><input type="number" step="any" min="1" id="expAmount" placeholder="1500" required /></div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">✅ Save Expense</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExpCancelEdit" style="display:none;" onclick="resetExpenseForm()">Cancel Edit</button>
+          </div>
+        </form>
+        <div class="summary-grid">
+          <div class="summary-tile" style="background:#fef9c3; border-color:#facc15;"><span>Total Expenses</span><strong id="expTotalAmt" style="color:#a16207;">Rs. 0</strong></div>
+          <div class="summary-tile"><span>Entries Count</span><strong id="expCountLbl">0</strong></div>
+        </div>
+        <div class="ops-actions-row">
+          <button type="button" class="btn btn-danger-solid btn-sm" onclick="exportExpensesPDF()">📕 Save PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printExpensesSummary()">🖨️ Print</button>
+        </div>
+        <div id="expensesListWrap" class="ops-list-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Dedicated Purchasing & Supplier Bills Modal (Stock IN + Khata) -->
+  <div class="modal-backdrop modal-page-window" id="purchasingModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header"><h2>🛒 Purchasing &amp; Supplier Bills</h2><button class="close-btn" onclick="closeModal('purchasingModal')">&times;</button></div>
+      <div class="modal-body" style="gap:7px;">
+        <div class="pur-form-box">
+          <input type="hidden" id="purBillEditId" />
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <strong style="font-size:0.82rem; color:#04153d;" id="purBillFormTitle">🛒 New Purchase Bill (Stock IN)</strong>
+            <span class="inv-code-badge" id="purBillNoPreview" style="font-size:0.74rem; padding:2px 7px;">PUR1</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Purchase Date *</label><input type="date" id="purBillDate" onchange="refreshPurchaseBillNoPreview()" required /></div>
+            <div class="form-group"><label>Bill # (Auto/Edit)</label><input type="text" id="purBillNoInput" placeholder="e.g. PUR1" /></div>
+          </div>
+          <div class="form-group" style="position:relative;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <label style="margin:0;">Supplier / Shop Name * (Kis shop se khareeda)</label>
+              <span id="purSavedSupCountBadge" style="font-size:0.66rem; font-weight:800; color:#15803d;"></span>
+            </div>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <input type="text" id="purBillSupplier" placeholder="Supplier likhein ya neeche se select karein..." oninput="renderPurchaseSupplierDropdown(true)" onfocus="renderPurchaseSupplierDropdown(true)" autocomplete="off" style="flex:1;" />
+              <button type="button" id="btnTogglePurSuppliers" class="btn btn-secondary btn-sm" style="padding:7px 9px; white-space:nowrap;" onclick="togglePurchaseSupplierDropdown(event)">🏪 Saved ▼</button>
+            </div>
+            <div id="purSupplierQuickChips" class="sup-chips-row"></div>
+            <div id="purSupplierDropdownBox" class="cs-sku-dropdown" style="display:none; margin-top:4px;"></div>
+          </div>
+
+          <div class="cart-add-panel" style="padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <strong style="font-size:0.76rem; color:#15803d;">🔍 Add Product SKU to Purchase</strong>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="addCustomPurchaseBillLine()">+ Custom Item</button>
+            </div>
+            <input type="text" id="purBillSkuSearch" placeholder="Product name / unit search karein..." oninput="renderPurchaseSkuSearchResults()" onfocus="renderPurchaseSkuSearchResults()" />
+            <div id="purBillSkuResultsBox" class="cs-sku-dropdown" style="display:none; margin-top:5px;"></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong style="font-size:0.78rem; color:#04153d;">Purchased Items (<span id="purBillLineCountLbl">0</span> SKUs)</strong>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="resetPurchaseBillForm()">🔄 Clear / Reset</button>
+            </div>
+            <div id="purBillLinesWrap"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Discount (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="purBillDiscount" value="0" oninput="recalcPurchaseBillTotals()" /></div>
+            <div class="form-group"><label>Payment Mode</label>
+              <select id="purBillPaymentType" onchange="onPurBillPayModeChange()">
+                <option value="Cash">💵 Cash</option>
+                <option value="Credit">⏳ Credit (Udhaar)</option>
+                <option value="Bank">🏦 Bank / EasyPaisa</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Paid Now (<span class="currencyLabel">Rs.</span>)</label>
+              <div style="display:flex; gap:4px;">
+                <input type="number" step="any" min="0" id="purBillPaid" value="0" oninput="this.dataset.autoSynced='0'; recalcPurchaseBillTotals()" style="flex:1;" />
+                <button type="button" class="btn btn-whatsapp btn-sm" onclick="setPurBillPaidFull()" style="padding:5px 8px;">Full</button>
+              </div>
+            </div>
+            <div class="form-group"><label>Note (Optional)</label><input type="text" id="purBillNote" placeholder="e.g. Gatta bill / Invoice ref" /></div>
+          </div>
+
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:700; color:#15803d; cursor:pointer; margin:0;">
+            <input type="checkbox" id="purBillUpdateRateChk" checked style="width:15px; height:15px; accent-color:#16a34a;" />
+            <span>Catalogue Purchase Rate bhi update karein (naye bills ke liye)</span>
+          </label>
+
+          <div class="summary-grid summary-grid-3">
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Bill Total</span><strong id="purBillNetLbl" style="color:#1d4ed8;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purBillPaidLbl" style="color:#15803d;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Balance Due</span><strong id="purBillBalanceLbl" style="color:#b45309;">Rs. 0</strong></div>
+          </div>
+
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="savePurchaseBill()">✅ Save Purchase Bill &amp; Supplier</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnPurBillCancelEdit" style="display:none;" onclick="resetPurchaseBillForm()">Cancel Edit</button>
+          </div>
         </div>
 
-        <!-- TAB 2: SUPPLIER PURCHASE BILLS (STOCK IN) -->
-        <div id="expPanelPurchase" style="display:none; flex-direction:column; gap:7px;">
-          <datalist id="savedSuppliersList"></datalist>
-          <div class="pur-form-box">
-            <input type="hidden" id="purBillEditId" />
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong style="font-size:0.82rem; color:#04153d;" id="purBillFormTitle">🛒 New Purchase Bill (Stock IN)</strong>
-              <span class="inv-code-badge" id="purBillNoPreview" style="font-size:0.74rem; padding:2px 7px;">PUR1</span>
+        <!-- Purchase Bills History & Supplier Filter -->
+        <div style="display:flex; gap:5px; align-items:flex-end;">
+          <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From</label><input type="date" id="purFromDate" onchange="loadPurchaseBillsRange(false)" /></div>
+          <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To</label><input type="date" id="purToDate" onchange="loadPurchaseBillsRange(false)" /></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="purAllDatesBtn" onclick="togglePurchaseBillsAllDates()" style="white-space:nowrap;">All</button>
+        </div>
+        <div style="display:flex; gap:5px;">
+          <select id="purSupplierFilter" onchange="renderPurchaseBillsList()" style="flex:1;"><option value="ALL">🏪 All Suppliers / Shops</option></select>
+          <input type="text" id="purBillSearch" placeholder="🔍 Bill # / Item search..." oninput="renderPurchaseBillsList()" style="flex:1;" />
+        </div>
+        <div class="summary-grid summary-grid-3">
+          <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total Purchased</span><strong id="purListTotAmt" style="color:#1d4ed8;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purListPaidAmt" style="color:#15803d;">Rs. 0</strong></div>
+          <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span style="white-space:nowrap;">Udhaar (<span id="purListCountLbl">0</span>)</span><strong id="purListBalAmt" style="color:#b45309;">Rs. 0</strong></div>
+        </div>
+        <div class="ops-actions-row">
+          <button type="button" class="btn btn-danger-solid btn-sm" onclick="exportPurchaseBillsSummaryPDF()">📕 Save PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="printPurchaseBillsSummary()">🖨️ Print</button>
+        </div>
+        <div id="purBillsListWrap" class="ops-list-box" style="max-height:300px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Dedicated Stock In / Out & Warehouse Maliat Modal (Completely Separate from Expenses) -->
+  <div class="modal-backdrop modal-page-window" id="stockModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header"><h2>📦 Stock In / Out &amp; Warehouse Maliat</h2><button class="close-btn" onclick="closeModal('stockModal')">&times;</button></div>
+      <div class="modal-body" style="gap:7px;">
+        <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:6px 8px; font-size:0.71rem; font-weight:700; color:#1e40af;">
+          ℹ️ <strong>Warehouse Stock</strong> Expenses se bilkul alehda hai (Purchase Bills + Manual Stock IN - Invoices &amp; Manual Stock OUT).
+        </div>
+
+        <!-- Manual Stock Entry Card -->
+        <form onsubmit="saveManualStockMovement(event)" class="stk-form-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <strong style="font-size:0.8rem; color:#15803d;">✋ Manual Stock Entry (Without Expense)</strong>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.68rem;" onclick="toggleManualStockFormBody()" id="stkManualToggleBtn">Hide</button>
+          </div>
+          <div id="stkManualFormBody" style="display:flex; flex-direction:column; gap:6px;">
+            <input type="hidden" id="stkManualDirection" value="IN" />
+            <div class="stk-type-toggle">
+              <button type="button" class="stk-type-btn in active" id="stkTypeBtnIn" onclick="setManualStockDirection('IN')">📥 Manual Stock IN (+ Add)</button>
+              <button type="button" class="stk-type-btn out" id="stkTypeBtnOut" onclick="setManualStockDirection('OUT')">📤 Manual Stock OUT (- Less)</button>
             </div>
             <div class="form-row">
-              <div class="form-group"><label>Purchase Date *</label><input type="date" id="purBillDate" onchange="refreshPurchaseBillNoPreview()" required /></div>
-              <div class="form-group"><label>Bill # (Auto/Edit)</label><input type="text" id="purBillNoInput" placeholder="e.g. PUR1" /></div>
+              <div class="form-group"><label>Date *</label><input type="date" id="stkManualDate" required /></div>
+              <div class="form-group"><label>Quick Filter SKU</label><input type="text" id="stkManualSkuSearch" placeholder="🔍 Filter product list..." oninput="populateStockProductSelect()" /></div>
             </div>
             <div class="form-group">
-              <label>Supplier / Shop Name * (Kis shop se khareeda)</label>
-              <input type="text" id="purBillSupplier" list="savedSuppliersList" placeholder="e.g. Al-Noor Wholesale / Metro Cash" />
-            </div>
-
-            <div class="cart-add-panel" style="padding:6px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-                <strong style="font-size:0.76rem; color:#15803d;">🔍 Add Product SKU to Purchase</strong>
-                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="addCustomPurchaseBillLine()">+ Custom Item</button>
-              </div>
-              <input type="text" id="purBillSkuSearch" placeholder="Product name / unit search karein..." oninput="renderPurchaseSkuSearchResults()" onfocus="renderPurchaseSkuSearchResults()" />
-              <div id="purBillSkuResultsBox" class="cs-sku-dropdown" style="display:none; margin-top:5px;"></div>
-            </div>
-
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <strong style="font-size:0.78rem; color:#04153d;">Purchased Items (<span id="purBillLineCountLbl">0</span> SKUs)</strong>
-                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="resetPurchaseBillForm()">🔄 Clear / Reset</button>
-              </div>
-              <div id="purBillLinesWrap"></div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group"><label>Discount (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="purBillDiscount" value="0" oninput="recalcPurchaseBillTotals()" /></div>
-              <div class="form-group"><label>Payment Mode</label>
-                <select id="purBillPaymentType" onchange="onPurBillPayModeChange()">
-                  <option value="Cash">💵 Cash</option>
-                  <option value="Credit">⏳ Credit (Udhaar)</option>
-                  <option value="Bank">🏦 Bank / EasyPaisa</option>
-                </select>
-              </div>
+              <label>Product / SKU &amp; Variant *</label>
+              <select id="stkManualProdSelect" onchange="onManualStockProductSelect()" required></select>
             </div>
             <div class="form-row">
-              <div class="form-group">
-                <label>Paid Now (<span class="currencyLabel">Rs.</span>)</label>
-                <div style="display:flex; gap:4px;">
-                  <input type="number" step="any" min="0" id="purBillPaid" value="0" oninput="this.dataset.autoSynced='0'; recalcPurchaseBillTotals()" style="flex:1;" />
-                  <button type="button" class="btn btn-whatsapp btn-sm" onclick="setPurBillPaidFull()" style="padding:5px 8px;">Full</button>
-                </div>
+              <div class="form-group"><label>Qty (Pcs) *</label><input type="number" step="any" min="0.01" id="stkManualQty" placeholder="e.g. 50" required oninput="updateManualStockPreview()" /></div>
+              <div class="form-group"><label>Unit Cost Rate (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="stkManualRate" placeholder="Cost / pc" oninput="updateManualStockPreview()" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Note / Reason (Optional)</label><input type="text" id="stkManualNote" placeholder="e.g. Opening Stock / Damage / Count" /></div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <div id="stkManualPreviewLbl" style="font-size:0.72rem; font-weight:800; color:#15803d; padding:6px 4px;">Add Value: Rs. 0</div>
               </div>
-              <div class="form-group"><label>Note (Optional)</label><input type="text" id="purBillNote" placeholder="e.g. Gatta bill / Invoice ref" /></div>
             </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="stkManualSubmitBtn">✅ Save Manual Stock IN</button>
+          </div>
+        </form>
 
-            <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:700; color:#15803d; cursor:pointer; margin:0;">
-              <input type="checkbox" id="purBillUpdateRateChk" checked style="width:15px; height:15px; accent-color:#16a34a;" />
-              <span>Catalogue Purchase Rate bhi update karein (naye bills ke liye)</span>
-            </label>
-
-            <div class="summary-grid summary-grid-3">
-              <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Bill Total</span><strong id="purBillNetLbl" style="color:#1d4ed8;">Rs. 0</strong></div>
-              <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purBillPaidLbl" style="color:#15803d;">Rs. 0</strong></div>
-              <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Balance Due</span><strong id="purBillBalanceLbl" style="color:#b45309;">Rs. 0</strong></div>
-            </div>
-
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="savePurchaseBill()">✅ Save Purchase Bill</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="btnPurBillCancelEdit" style="display:none;" onclick="resetPurchaseBillForm()">Cancel Edit</button>
-            </div>
+        <!-- Warehouse Maliat Banner -->
+        <div class="stk-maliat-banner">
+          <div style="min-width:0;">
+            <span style="color:#86efac; font-size:0.7rem; font-weight:800; display:block;">🏭 WAREHOUSE MALIAT (AVAILABLE STOCK VALUE)</span>
+            <div style="font-size:0.68rem; color:#cbd5e1;" id="stkValuationMetaLbl">0 SKUs • 0 Pcs in warehouse</div>
           </div>
-
-          <!-- Purchase Bills History & Supplier Filter -->
-          <div style="display:flex; gap:5px; align-items:flex-end;">
-            <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From</label><input type="date" id="purFromDate" onchange="loadPurchaseBillsRange(false)" /></div>
-            <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To</label><input type="date" id="purToDate" onchange="loadPurchaseBillsRange(false)" /></div>
-            <button type="button" class="btn btn-secondary btn-sm" id="purAllDatesBtn" onclick="togglePurchaseBillsAllDates()" style="white-space:nowrap;">All</button>
-          </div>
-          <div style="display:flex; gap:5px;">
-            <select id="purSupplierFilter" onchange="renderPurchaseBillsList()" style="flex:1;"><option value="ALL">🏪 All Suppliers / Shops</option></select>
-            <input type="text" id="purBillSearch" placeholder="🔍 Bill # / Item search..." oninput="renderPurchaseBillsList()" style="flex:1;" />
-          </div>
-          <div class="summary-grid summary-grid-3">
-            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total Purchased</span><strong id="purListTotAmt" style="color:#1d4ed8;">Rs. 0</strong></div>
-            <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purListPaidAmt" style="color:#15803d;">Rs. 0</strong></div>
-            <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Udhaar Bal (<span id="purListCountLbl">0</span>)</span><strong id="purListBalAmt" style="color:#b45309;">Rs. 0</strong></div>
-          </div>
-          <div class="ops-actions-row">
-            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportPurchaseBillsSummaryPDF()">📕 Save PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printPurchaseBillsSummary()">🖨️ Print</button>
-          </div>
-          <div id="purBillsListWrap" class="ops-list-box" style="max-height:300px;"></div>
+          <strong id="stkWarehouseMaliatLbl" style="color:#fff; font-size:1.15rem; font-weight:900; white-space:nowrap;">Rs. 0</strong>
         </div>
 
-        <!-- TAB 3: STOCK IN / OUT & WAREHOUSE MALIAT ANALYSIS -->
-        <div id="expPanelStock" style="display:none; flex-direction:column; gap:7px;">
-          <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:6px 8px; font-size:0.71rem; font-weight:700; color:#1e40af;">
-            ℹ️ <strong>Manual Stock</strong> Expenses se alehda hai — sirf Warehouse Stock aur Maliat hisab rakhne ke liye (Purchase Bills + Manual Stock IN - Invoices &amp; Manual Stock OUT).
-          </div>
+        <div class="summary-grid summary-grid-3">
+          <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total IN (Pur+Man)</span><strong id="stkTotInLbl" style="color:#1d4ed8;">0</strong></div>
+          <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Total OUT (Sold+Man)</span><strong id="stkTotOutLbl" style="color:#dc2626;">0</strong></div>
+          <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Net In Hand</span><strong id="stkNetQtyLbl" style="color:#15803d;">0</strong></div>
+        </div>
 
-          <!-- Manual Stock Entry Card -->
-          <form onsubmit="saveManualStockMovement(event)" class="stk-form-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong style="font-size:0.8rem; color:#15803d;">✋ Manual Stock Entry (Without Expense)</strong>
-              <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.68rem;" onclick="toggleManualStockFormBody()" id="stkManualToggleBtn">Hide</button>
-            </div>
-            <div id="stkManualFormBody" style="display:flex; flex-direction:column; gap:6px;">
-              <input type="hidden" id="stkManualDirection" value="IN" />
-              <div class="stk-type-toggle">
-                <button type="button" class="stk-type-btn active in" id="stkTypeBtnIn" onclick="setManualStockDirection('IN')">📥 Manual Stock IN (+ Add)</button>
-                <button type="button" class="stk-type-btn" id="stkTypeBtnOut" onclick="setManualStockDirection('OUT')">📤 Manual Stock OUT (- Less)</button>
-              </div>
-              <div class="form-row">
-                <div class="form-group"><label>Date *</label><input type="date" id="stkManualDate" required /></div>
-                <div class="form-group"><label>Quick Filter SKU</label><input type="text" id="stkManualSkuSearch" placeholder="🔍 Filter product list..." oninput="populateStockProductSelect()" /></div>
-              </div>
-              <div class="form-group">
-                <label>Product / SKU &amp; Variant *</label>
-                <select id="stkManualProdSelect" onchange="onManualStockProductSelect()" required></select>
-              </div>
-              <div class="form-row">
-                <div class="form-group"><label>Qty (Pcs) *</label><input type="number" step="any" min="0.01" id="stkManualQty" placeholder="e.g. 50" required oninput="updateManualStockPreview()" /></div>
-                <div class="form-group"><label>Unit Cost Rate (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="stkManualRate" placeholder="Cost / pc" oninput="updateManualStockPreview()" /></div>
-              </div>
-              <div class="form-row">
-                <div class="form-group"><label>Note / Reason (Optional)</label><input type="text" id="stkManualNote" placeholder="e.g. Opening Stock / Warehouse Count" /></div>
-                <div class="form-group" style="justify-content:flex-end;">
-                  <div id="stkManualPreviewLbl" style="font-size:0.72rem; font-weight:800; color:#15803d; padding:6px 4px;">Value: Rs. 0</div>
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm" id="stkManualSubmitBtn">✅ Save Manual Stock IN</button>
-            </div>
-          </form>
-
-          <!-- Warehouse Maliat Banner -->
-          <div class="stk-maliat-banner">
-            <div style="min-width:0;">
-              <span style="color:#86efac; font-size:0.7rem; font-weight:800; display:block;">🏭 WAREHOUSE MALIAT (AVAILABLE STOCK VALUE)</span>
-              <div style="font-size:0.68rem; color:#cbd5e1;" id="stkValuationMetaLbl">0 SKUs • 0 Pcs in warehouse</div>
-            </div>
-            <strong id="stkWarehouseMaliatLbl" style="color:#fff; font-size:1.15rem; font-weight:900; white-space:nowrap;">Rs. 0</strong>
-          </div>
-
-          <div class="summary-grid summary-grid-3">
-            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total IN (Pur+Man)</span><strong id="stkTotInLbl" style="color:#1d4ed8;">0</strong></div>
-            <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Total OUT (Sold+Man)</span><strong id="stkTotOutLbl" style="color:#dc2626;">0</strong></div>
-            <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Net In Hand</span><strong id="stkNetQtyLbl" style="color:#15803d;">0</strong></div>
-          </div>
-
-          <!-- Bottom Stock Analysis Section -->
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
-            <strong style="font-size:0.84rem; color:#04153d;">📊 Stock Analysis (SKU-Wise)</strong>
-            <span id="stkAnalysisCountLbl" class="inv-code-badge">0 SKUs</span>
-          </div>
-          <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <input type="text" id="stkAnalysisSearch" placeholder="🔍 Search SKU..." oninput="renderStockAnalysisTab()" style="flex:1; min-width:110px;" />
-            <select id="stkStatusFilter" onchange="renderStockAnalysisTab()" style="width:auto;">
+        <!-- Bottom Stock Analysis Section -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+          <strong style="font-size:0.84rem; color:#04153d;">📊 Stock Analysis (SKU-Wise)</strong>
+          <span id="stkAnalysisCountLbl" class="inv-code-badge">0 SKUs</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <input type="text" id="stkAnalysisSearch" placeholder="🔍 Search SKU..." oninput="renderStockAnalysisTab()" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+            <select id="stkStatusFilter" onchange="renderStockAnalysisTab()">
               <option value="ALL">All Stock</option>
               <option value="IN_STOCK">✅ In Stock (&gt;0)</option>
               <option value="LOW">⚠️ Low / Short (&le;5)</option>
               <option value="OUT">🔴 Zero / Minus (&le;0)</option>
             </select>
-            <select id="stkCatFilter" onchange="renderStockAnalysisTab()" style="width:auto; max-width:125px;"><option value="ALL">All Categories</option></select>
+            <select id="stkCatFilter" onchange="renderStockAnalysisTab()"><option value="ALL">All Categories</option></select>
           </div>
-          <div id="stkAnalysisList" class="ops-list-box" style="max-height:280px;"></div>
+        </div>
+        <div id="stkAnalysisList" class="ops-list-box" style="max-height:280px;"></div>
 
-          <!-- Stock Analysis Menu Bar -->
-          <div class="stk-bottom-menu">
-            <div style="font-size:0.68rem; font-weight:800; color:#475569;">📋 Stock Analysis Menu:</div>
-            <div class="ops-actions-3">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openStockLedgerModal('')">👁️ Stock In/Out</button>
-              <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626; color:#fff;" onclick="exportStockAnalysisPDF()">📕 Save PDF</button>
-              <button type="button" class="btn btn-gold btn-sm" onclick="printStockAnalysis()">🖨️ Print</button>
-            </div>
+        <!-- Stock Analysis Menu Bar -->
+        <div class="stk-bottom-menu">
+          <div style="font-size:0.68rem; font-weight:800; color:#475569;">📋 Stock Analysis Menu:</div>
+          <div class="ops-actions-3">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openStockLedgerModal('')">👁️ Stock In/Out</button>
+            <button type="button" class="btn btn-danger-solid btn-sm" onclick="exportStockAnalysisPDF()">📕 Save PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="printStockAnalysis()">🖨️ Print</button>
           </div>
         </div>
       </div>
@@ -2460,7 +2472,7 @@
     let selectedOrderIds = new Set(), selectedSkuKeys = new Set(), returnToAfterOrderSave = '', gateLoginBusy = false, printRestoreTimer = null;
     let appInitializedAfterLogin = false;
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabPendingViewTab = 'active', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
-    let expensesList = [], expActiveSubTab = 'expenses';
+    let expensesList = [];
     let purBillLines = [], purAllBills = [], purRangeBills = [], purBillsAllDates = false, purBillEditingOrigItems = [];
     let stockMovementsList = [], stockAnalyticsData = null, stockLedgerMovements = [], stkManualDirection = 'IN';
     let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csOverviewMode = 'customers', csCashFormCollapsed = false, csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
@@ -2546,7 +2558,7 @@
       phone: '03015140572 / 03030930726 / 03016460454', currency: 'Rs.', themeColor: '#04153d',
       offerTitle: 'WHOLESALE CATALOGUE', footerNote: 'GREEN TRADERS • Shaheenabad Gujranwala • Order on WhatsApp',
       logo: '', pdfPerPage: 4, adminId: DEFAULT_ADMIN_ID, adminPin: DEFAULT_ADMIN_PASS, cloudUrl: DEFAULT_CLOUD_URL,
-      appPassword: 'green', catalogTabs: []
+      appPassword: 'green', catalogTabs: [], savedSuppliers: [], deletedSuppliers: [], customExpenseTypes: []
     };
 
     function cleanCloudUrl(u) { return (u || '').trim().replace(/\/+$/, ''); }
@@ -3160,6 +3172,23 @@
       return { tabs: [...tabMap.values()], deletedCatalogTabs: mergedDels };
     }
 
+    function mergeUniqueNamesSmart(listA, listB, excludedList = null) {
+      const delSet = new Set((Array.isArray(excludedList) ? excludedList : []).map(x => String(x || '').trim().toLowerCase()).filter(Boolean));
+      const map = new Map();
+      const addAll = (arr) => {
+        (Array.isArray(arr) ? arr : []).forEach(v => {
+          const clean = String(v || '').trim();
+          if (!clean) return;
+          const k = clean.toLowerCase();
+          if (delSet.has(k)) return;
+          if (!map.has(k)) map.set(k, clean);
+        });
+      };
+      addAll(listA);
+      addAll(listB);
+      return [...map.values()].sort((a, b) => a.localeCompare(b));
+    }
+
     function mergeSettingsForUpload(cloudSet, localSet, isMainAdm = false) {
       const base = { ...(localSet || {}) };
       if (!cloudSet || typeof cloudSet !== 'object') return base;
@@ -3172,6 +3201,10 @@
       );
       base.catalogTabs = mergedTabRes.tabs;
       base.deletedCatalogTabs = mergedTabRes.deletedCatalogTabs;
+      const mergedDelSups = mergeUniqueNamesSmart(cloudSet.deletedSuppliers, localSet?.deletedSuppliers);
+      base.deletedSuppliers = mergedDelSups;
+      base.savedSuppliers = mergeUniqueNamesSmart(cloudSet.savedSuppliers, localSet?.savedSuppliers, mergedDelSups);
+      base.customExpenseTypes = mergeUniqueNamesSmart(cloudSet.customExpenseTypes, localSet?.customExpenseTypes);
       if (!isMainAdm) {
         if (cloudSet.adminId) base.adminId = cloudSet.adminId;
         if (cloudSet.adminPin) base.adminPin = cloudSet.adminPin;
@@ -3291,8 +3324,15 @@
 
         if (cloudSettings && typeof cloudSettings === 'object') {
           if (!(isAdminUnlocked && flagsNow.settings)) {
+            const locSups = settings.savedSuppliers;
+            const locDelSups = settings.deletedSuppliers;
+            const locExpTypes = settings.customExpenseTypes;
             settings = { ...settings, ...cloudSettings, key: 'appSettings', cloudUrl: base };
             if (!Array.isArray(settings.catalogTabs)) settings.catalogTabs = [];
+            const mergedDelSups = mergeUniqueNamesSmart(cloudSettings.deletedSuppliers, locDelSups);
+            settings.deletedSuppliers = mergedDelSups;
+            settings.savedSuppliers = mergeUniqueNamesSmart(cloudSettings.savedSuppliers, locSups, mergedDelSups);
+            settings.customExpenseTypes = mergeUniqueNamesSmart(cloudSettings.customExpenseTypes, locExpTypes);
             if (!settings.appPassword || !String(settings.appPassword).trim()) settings.appPassword = 'green';
             await dbPut('settings', settings); applySettingsUI(); normalizeTabSelection(); renderWorkspaceTabs(); renderProducts(); renderSideNavMenu();
             if (remoteSetVer) localStorage.setItem(LAST_SET_VER_KEY, remoteSetVer);
@@ -3307,6 +3347,10 @@
             );
             settings.catalogTabs = mergedTabRes.tabs;
             settings.deletedCatalogTabs = mergedTabRes.deletedCatalogTabs;
+            const mergedDelSups = mergeUniqueNamesSmart(cloudSettings.deletedSuppliers, settings.deletedSuppliers);
+            settings.deletedSuppliers = mergedDelSups;
+            settings.savedSuppliers = mergeUniqueNamesSmart(cloudSettings.savedSuppliers, settings.savedSuppliers, mergedDelSups);
+            settings.customExpenseTypes = mergeUniqueNamesSmart(cloudSettings.customExpenseTypes, settings.customExpenseTypes);
             await dbPut('settings', settings); applySettingsUI(); normalizeTabSelection(); renderWorkspaceTabs(); renderProducts(); renderSideNavMenu();
             settingsUpdated = true;
           }
@@ -3951,6 +3995,8 @@
         }
         if (document.getElementById('expensesModal')?.classList.contains('open')) {
           enumerateDateRange(document.getElementById('expFromDate')?.value, document.getElementById('expToDate')?.value).forEach(d => datesToPull.add(d));
+        }
+        if (document.getElementById('purchasingModal')?.classList.contains('open')) {
           enumerateDateRange(document.getElementById('purFromDate')?.value, document.getElementById('purToDate')?.value).forEach(d => datesToPull.add(d));
         }
         if (document.getElementById('counterSaleModal')?.classList.contains('open')) {
@@ -4130,7 +4176,9 @@
           await recalculateAllMergedTotals();
           if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
           if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
-          if (document.getElementById('expensesModal')?.classList.contains('open')) await reloadExpensesModalActiveTab(false);
+          if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
+          if (document.getElementById('purchasingModal')?.classList.contains('open')) await loadPurchaseBillsRange(false);
+          if (document.getElementById('stockModal')?.classList.contains('open')) await loadStockAnalysisData(false);
           if (document.getElementById('counterSaleModal')?.classList.contains('open')) await loadCounterSaleData(false);
           if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
           if (document.getElementById('purchaseModal')?.classList.contains('open')) await loadPurchaseData(false);
@@ -4379,8 +4427,7 @@
           reportInvoiceSearch: document.getElementById('reportInvoiceSearch')?.value || '',
           userReportDate: document.getElementById('userReportDate')?.value || '',
           userReportSubTab: getActiveUserReportSubTab(),
-          userReportSearch: document.getElementById('userReportSearch')?.value || '',
-          expActiveSubTab
+          userReportSearch: document.getElementById('userReportSearch')?.value || ''
         };
         localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
       } catch (_) {}
@@ -4455,7 +4502,11 @@
         } else if (st.openModalId === 'hisabModal' && isAdminUnlocked) {
           await openHisabModal();
         } else if (st.openModalId === 'expensesModal' && isAdminUnlocked) {
-          await openExpensesModal(st.expActiveSubTab || 'expenses');
+          await openExpensesModal();
+        } else if (st.openModalId === 'purchasingModal' && isAdminUnlocked) {
+          await openPurchasingModal();
+        } else if (st.openModalId === 'stockModal' && isAdminUnlocked) {
+          await openStockModal();
         } else if (st.openModalId === 'purchaseModal' && isAdminUnlocked) {
           await openPurchaseModal();
         } else if (st.openModalId === 'orderCartModal') {
@@ -4514,6 +4565,9 @@
       const savedSettings = await dbGetAll('settings');
       if (savedSettings.length > 0) settings = { ...settings, ...savedSettings[0] }; else await dbPut('settings', settings);
       if (!Array.isArray(settings.catalogTabs)) settings.catalogTabs = [];
+      if (!Array.isArray(settings.savedSuppliers)) settings.savedSuppliers = [];
+      if (!Array.isArray(settings.deletedSuppliers)) settings.deletedSuppliers = [];
+      if (!Array.isArray(settings.customExpenseTypes)) settings.customExpenseTypes = [];
       if (!settings.appPassword || !String(settings.appPassword).trim()) settings.appPassword = 'green';
 
       const params = new URLSearchParams(window.location.search), paramCloud = cleanCloudUrl(params.get('cloud'));
@@ -4814,9 +4868,11 @@
         } else if (action === 'hisab') {
           await openHisabModal();
         } else if (action === 'expenses') {
-          await openExpensesModal('expenses');
+          await openExpensesModal();
+        } else if (action === 'purchase_bills') {
+          await openPurchasingModal();
         } else if (action === 'stock') {
-          await openExpensesModal('stock');
+          await openStockModal();
         } else if (action === 'all_report') {
           await openAllReportModal();
         } else if (action === 'manage_pass') {
@@ -4880,7 +4936,11 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('expenses')">
             <span class="side-nav-ico">💸</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Expenses &amp; Purchase</div><div class="side-nav-item-sub">Daily expenses, supplier bills &amp; stock</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Expenses</div><div class="side-nav-item-sub">Daily expenses ledger &amp; manual expense types</div></div>
+          </button>
+          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('purchase_bills')">
+            <span class="side-nav-ico">🛒</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Purchasing (Bills)</div><div class="side-nav-item-sub">Supplier purchase bills, saved suppliers &amp; khata</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('stock')">
             <span class="side-nav-ico">📦</span>
@@ -8331,62 +8391,80 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // ---- Admin Expenses, Supplier Purchase Bills & Stock In/Out Module ----
-    async function openExpensesModal(initialTab = 'expenses') {
+    // ---- Module 1: Daily Expenses (Strictly Separate from Stock & Purchasing) ----
+    const DEFAULT_EXPENSE_CATEGORIES = [
+      'Fuel / Petrol',
+      'Loader / Freight',
+      'Tea / Food',
+      'Shop Rent / Bills',
+      'Salary / Commission',
+      'Misc / Other'
+    ];
+
+    async function openExpensesModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       const today = getTodayDateStr();
       const f = document.getElementById('expFromDate'), t = document.getElementById('expToDate'), d = document.getElementById('expDate');
       if (f && !f.value) f.value = today;
       if (t && !t.value) t.value = f.value;
       if (d && !d.value) d.value = today;
-      const pf = document.getElementById('purFromDate'), pt = document.getElementById('purToDate'), pd = document.getElementById('purBillDate');
-      if (pf && !pf.value) pf.value = today;
-      if (pt && !pt.value) pt.value = pf.value;
-      if (pd && !pd.value) pd.value = today;
-      const sd = document.getElementById('stkManualDate');
-      if (sd && !sd.value) sd.value = today;
+      renderExpenseCategoryOptions();
       resetExpenseForm();
-      await switchExpensesModalTab(initialTab || 'expenses');
+      await loadExpensesRange(false);
       openModal('expensesModal');
     }
 
-    async function switchExpensesModalTab(tab = 'expenses') {
-      expActiveSubTab = (tab === 'purchase' || tab === 'stock') ? tab : 'expenses';
-      document.getElementById('expSubTabBtnExpenses')?.classList.toggle('active', expActiveSubTab === 'expenses');
-      document.getElementById('expSubTabBtnPurchase')?.classList.toggle('active', expActiveSubTab === 'purchase');
-      document.getElementById('expSubTabBtnStock')?.classList.toggle('active', expActiveSubTab === 'stock');
-
-      const pe = document.getElementById('expPanelExpenses');
-      const pp = document.getElementById('expPanelPurchase');
-      const ps = document.getElementById('expPanelStock');
-      if (pe) pe.style.display = expActiveSubTab === 'expenses' ? 'flex' : 'none';
-      if (pp) pp.style.display = expActiveSubTab === 'purchase' ? 'flex' : 'none';
-      if (ps) ps.style.display = expActiveSubTab === 'stock' ? 'flex' : 'none';
-
-      const titleEl = document.getElementById('expModalMainTitle');
-      if (titleEl) {
-        titleEl.textContent = expActiveSubTab === 'stock'
-          ? '📦 Stock In / Out & Warehouse Maliat'
-          : (expActiveSubTab === 'purchase' ? '🛒 Purchasing & Supplier Bills' : '💸 Expenses & Purchase (Admin)');
+    function renderExpenseCategoryOptions(selectedVal = '') {
+      const sel = document.getElementById('expCategory');
+      if (!sel) return;
+      const customList = Array.isArray(settings.customExpenseTypes) ? settings.customExpenseTypes : [];
+      const allCats = mergeUniqueNamesSmart(DEFAULT_EXPENSE_CATEGORIES, customList);
+      const icons = {
+        'Fuel / Petrol': '⛽ ',
+        'Loader / Freight': '🚚 ',
+        'Tea / Food': '☕ ',
+        'Shop Rent / Bills': '🏪 ',
+        'Salary / Commission': '👷 ',
+        'Misc / Other': '📝 '
+      };
+      sel.innerHTML = allCats.map(c => `<option value="${escapeHtml(c)}">${icons[c] || '📌 '}${escapeHtml(c)}</option>`).join('')
+        + '<option value="__MANUAL__">✏️ Manual / Custom Type...</option>';
+      if (selectedVal) {
+        if ([...sel.options].some(o => o.value === selectedVal)) sel.value = selectedVal;
+        else {
+          sel.value = '__MANUAL__';
+          const customInp = document.getElementById('expCustomCatInput');
+          if (customInp) customInp.value = selectedVal;
+        }
       }
+      onExpCategoryChange();
+    }
 
-      if (expActiveSubTab === 'expenses') {
-        await loadExpensesRange(false);
-      } else if (expActiveSubTab === 'purchase') {
-        await loadPurchaseBillsRange(false);
+    function onExpCategoryChange() {
+      const sel = document.getElementById('expCategory');
+      const grp = document.getElementById('expCustomCatGroup');
+      const inp = document.getElementById('expCustomCatInput');
+      const btn = document.getElementById('btnExpManualCat');
+      if (!sel || !grp) return;
+      const isManual = sel.value === '__MANUAL__';
+      grp.style.display = isManual ? 'flex' : 'none';
+      if (inp) inp.required = isManual;
+      if (btn) btn.className = isManual ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+    }
+
+    function toggleManualExpenseCategory() {
+      const sel = document.getElementById('expCategory');
+      if (!sel) return;
+      if (sel.value === '__MANUAL__') {
+        sel.value = 'Misc / Other';
+        onExpCategoryChange();
       } else {
-        await loadStockAnalysisData(false);
+        sel.value = '__MANUAL__';
+        onExpCategoryChange();
+        setTimeout(() => document.getElementById('expCustomCatInput')?.focus(), 50);
       }
-      if (typeof saveUIState === 'function') saveUIState();
     }
 
-    async function reloadExpensesModalActiveTab(fetchCloud = false) {
-      if (expActiveSubTab === 'purchase') await loadPurchaseBillsRange(fetchCloud);
-      else if (expActiveSubTab === 'stock') await loadStockAnalysisData(fetchCloud);
-      else await loadExpensesRange(fetchCloud);
-    }
-
-    // ---- Tab 1: Daily Expenses ----
     async function loadExpensesRange(fetchCloud = false) {
       if (!isAdminUnlocked) return;
       const f = document.getElementById('expFromDate'), t = document.getElementById('expToDate');
@@ -8403,6 +8481,9 @@
       document.getElementById('expEditId').value = '';
       document.getElementById('expFormTitle').textContent = '+ Add Daily Expense';
       document.getElementById('expDate').value = document.getElementById('expToDate')?.value || getTodayDateStr();
+      renderExpenseCategoryOptions('Fuel / Petrol');
+      const ci = document.getElementById('expCustomCatInput');
+      if (ci) ci.value = '';
       document.getElementById('expDesc').value = '';
       document.getElementById('expAmount').value = '';
       document.getElementById('btnExpCancelEdit').style.display = 'none';
@@ -8413,10 +8494,28 @@
       if (!isAdminUnlocked) return;
       const editId = document.getElementById('expEditId').value.trim();
       const dateStr = document.getElementById('expDate').value || getTodayDateStr();
-      const category = document.getElementById('expCategory').value;
+      const rawCat = document.getElementById('expCategory')?.value || 'Misc / Other';
+      const customCat = (document.getElementById('expCustomCatInput')?.value || '').trim();
+      const category = rawCat === '__MANUAL__' ? customCat : rawCat;
+      if (!category) {
+        showToast('Kis cheez ka expense hai? Manual name likhein!');
+        document.getElementById('expCustomCatInput')?.focus();
+        return;
+      }
       const description = document.getElementById('expDesc').value.trim();
       const amount = Math.max(0, parseFloat(document.getElementById('expAmount').value) || 0);
-      if (!description || amount <= 0) { showToast('Description aur valid amount likhein!'); return; }
+      if (!description || amount <= 0) { showToast('Detail aur valid amount likhein!'); return; }
+
+      if (rawCat === '__MANUAL__' && !DEFAULT_EXPENSE_CATEGORIES.some(d => d.toLowerCase() === category.toLowerCase())) {
+        const curCustom = Array.isArray(settings.customExpenseTypes) ? settings.customExpenseTypes : [];
+        if (!curCustom.some(c => c.toLowerCase() === category.toLowerCase())) {
+          settings.customExpenseTypes = [...curCustom, category];
+          settings.updatedAt = Date.now();
+          await dbPut('settings', settings);
+          if (typeof cloudSaveSettings === 'function') cloudSaveSettings();
+        }
+      }
+
       const existing = editId ? expensesList.find(x => x.id === editId) : null;
       if (existing && existing.date !== dateStr && getCloudUrl()) {
         queuePendingDelete('expenses', { date: existing.date, id: existing.id });
@@ -8438,7 +8537,7 @@
       document.getElementById('expEditId').value = ex.id;
       document.getElementById('expFormTitle').textContent = '✏️ Edit Expense';
       document.getElementById('expDate').value = ex.date;
-      document.getElementById('expCategory').value = ex.category || 'Misc / Other';
+      renderExpenseCategoryOptions(ex.category || 'Misc / Other');
       document.getElementById('expDesc').value = ex.description || '';
       document.getElementById('expAmount').value = ex.amount || '';
       document.getElementById('btnExpCancelEdit').style.display = 'inline-flex';
@@ -8520,7 +8619,164 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // ---- Tab 2: Supplier Purchase Bills (Multi-SKU + Khata + Auto Stock IN) ----
+    // ---- Module 2: Purchasing & Supplier Bills (Multi-SKU + Saved Suppliers + Khata + Stock IN) ----
+    async function openPurchasingModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const today = getTodayDateStr();
+      const pf = document.getElementById('purFromDate'), pt = document.getElementById('purToDate'), pd = document.getElementById('purBillDate');
+      if (pf && !pf.value) pf.value = today;
+      if (pt && !pt.value) pt.value = pf.value;
+      if (pd && !pd.value) pd.value = today;
+      hidePurchaseSupplierDropdown();
+      await loadPurchaseBillsRange(false);
+      openModal('purchasingModal');
+    }
+
+    function getAllSavedSuppliersList() {
+      const delSet = new Set((Array.isArray(settings.deletedSuppliers) ? settings.deletedSuppliers : []).map(x => String(x || '').trim().toLowerCase()).filter(Boolean));
+      const map = new Map();
+      const pushName = (raw) => {
+        const clean = String(raw || '').trim();
+        if (!clean || clean === 'Direct Purchase') return;
+        const k = clean.toLowerCase();
+        if (delSet.has(k)) return;
+        if (!map.has(k)) map.set(k, clean);
+      };
+      (Array.isArray(settings.savedSuppliers) ? settings.savedSuppliers : []).forEach(pushName);
+      (purAllBills || []).forEach(b => pushName(b.supplierName));
+      return [...map.values()].sort((a, b) => a.localeCompare(b));
+    }
+
+    async function saveSupplierNameToDirectory(rawName, syncNow = true) {
+      const clean = String(rawName || '').trim();
+      if (!clean || clean === 'Direct Purchase') return false;
+      const key = clean.toLowerCase();
+      if (Array.isArray(settings.deletedSuppliers)) {
+        settings.deletedSuppliers = settings.deletedSuppliers.filter(x => String(x || '').trim().toLowerCase() !== key);
+      }
+      if (!Array.isArray(settings.savedSuppliers)) settings.savedSuppliers = [];
+      const existsIdx = settings.savedSuppliers.findIndex(x => String(x || '').trim().toLowerCase() === key);
+      if (existsIdx === -1) {
+        settings.savedSuppliers.push(clean);
+      } else {
+        settings.savedSuppliers[existsIdx] = clean;
+      }
+      settings.updatedAt = Date.now();
+      await dbPut('settings', settings);
+      if (syncNow && typeof cloudSaveSettings === 'function') cloudSaveSettings();
+      populateSupplierDatalistAndFilter();
+      return true;
+    }
+
+    async function removeSavedSupplierName(rawName, ev = null) {
+      if (ev) ev.stopPropagation();
+      const clean = String(rawName || '').trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      settings.savedSuppliers = (Array.isArray(settings.savedSuppliers) ? settings.savedSuppliers : []).filter(x => String(x || '').trim().toLowerCase() !== key);
+      if (!Array.isArray(settings.deletedSuppliers)) settings.deletedSuppliers = [];
+      if (!settings.deletedSuppliers.some(x => String(x || '').trim().toLowerCase() === key)) settings.deletedSuppliers.push(clean);
+      settings.updatedAt = Date.now();
+      await dbPut('settings', settings);
+      if (typeof cloudSaveSettings === 'function') cloudSaveSettings();
+      populateSupplierDatalistAndFilter();
+      renderPurchaseSupplierDropdown(true);
+      showToast(`Removed "${clean}" from Saved Suppliers.`);
+    }
+
+    function selectPurchaseSupplier(name) {
+      const inp = document.getElementById('purBillSupplier');
+      if (inp) inp.value = String(name || '').trim();
+      hidePurchaseSupplierDropdown();
+      renderPurchaseSupplierQuickChips();
+    }
+
+    function hidePurchaseSupplierDropdown() {
+      const box = document.getElementById('purSupplierDropdownBox');
+      if (box) box.style.display = 'none';
+    }
+
+    function togglePurchaseSupplierDropdown(ev = null) {
+      if (ev) ev.stopPropagation();
+      const box = document.getElementById('purSupplierDropdownBox');
+      if (!box) return;
+      if (box.style.display === 'block') hidePurchaseSupplierDropdown();
+      else renderPurchaseSupplierDropdown(false);
+    }
+
+    function renderPurchaseSupplierQuickChips() {
+      const chipsEl = document.getElementById('purSupplierQuickChips');
+      const badgeEl = document.getElementById('purSavedSupCountBadge');
+      const allSups = getAllSavedSuppliersList();
+      if (badgeEl) badgeEl.textContent = allSups.length ? `${allSups.length} Saved` : '';
+      if (!chipsEl) return;
+      if (!allSups.length) { chipsEl.innerHTML = ''; return; }
+      const curVal = (document.getElementById('purBillSupplier')?.value || '').trim().toLowerCase();
+      // Prioritize recently billed suppliers
+      const statsOrder = {};
+      (purAllBills || []).forEach(b => {
+        const k = String(b.supplierName || '').trim().toLowerCase();
+        if (k && statsOrder[k] === undefined) statsOrder[k] = Number(b.createdAt || 0);
+      });
+      const ordered = [...allSups].sort((a, b) => (statsOrder[b.toLowerCase()] || 0) - (statsOrder[a.toLowerCase()] || 0) || a.localeCompare(b)).slice(0, 6);
+      chipsEl.innerHTML = ordered.map(s => {
+        const act = curVal === s.toLowerCase();
+        const encoded = encodeURIComponent(s);
+        return `<button type="button" class="sup-chip${act ? ' active' : ''}" onclick="selectPurchaseSupplier(decodeURIComponent('${encoded}'))">🏪 ${escapeHtml(s)}</button>`;
+      }).join('');
+    }
+
+    function renderPurchaseSupplierDropdown(filterByInput = true) {
+      const box = document.getElementById('purSupplierDropdownBox');
+      if (!box) return;
+      const typed = (document.getElementById('purBillSupplier')?.value || '').trim();
+      const q = filterByInput ? typed.toLowerCase() : '';
+      const allSups = getAllSavedSuppliersList();
+      const filtered = allSups.filter(s => !q || s.toLowerCase().includes(q));
+      const cur = escapeHtml(settings.currency || 'Rs.');
+
+      // Compute bill stats per supplier
+      const supStats = {};
+      (purAllBills || []).forEach(b => {
+        const k = String(b.supplierName || '').trim().toLowerCase();
+        if (!k) return;
+        if (!supStats[k]) supStats[k] = { count: 0, bal: 0 };
+        supStats[k].count++;
+        supStats[k].bal += Number(b.balanceDue || 0);
+      });
+
+      const exactExists = typed && allSups.some(s => s.toLowerCase() === typed.toLowerCase());
+      let html = '';
+      if (typed && !exactExists && typed !== 'Direct Purchase') {
+        const encNew = encodeURIComponent(typed);
+        html += `<div class="cs-sku-row" style="background:#eff6ff; cursor:pointer;" onclick="saveSupplierNameToDirectory(decodeURIComponent('${encNew}'), true).then(() => selectPurchaseSupplier(decodeURIComponent('${encNew}')))">
+          <div style="font-weight:800; color:#1d4ed8; font-size:0.76rem;">➕ "${escapeHtml(typed)}" ko Saved Suppliers mein Save karein</div>
+        </div>`;
+      }
+      if (!filtered.length && !html) {
+        box.style.display = 'block';
+        box.innerHTML = '<div style="padding:9px;text-align:center;color:#64748b;font-size:0.75rem;">Abhi koi saved supplier nahi — upar naam likh kar bill save karein.</div>';
+        return;
+      }
+      html += filtered.map(s => {
+        const st = supStats[s.toLowerCase()] || { count: 0, bal: 0 };
+        const enc = encodeURIComponent(s);
+        return `<div class="cs-sku-row" style="cursor:pointer;" onclick="selectPurchaseSupplier(decodeURIComponent('${enc}'))">
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:800; color:#0f172a; font-size:0.78rem;">🏪 ${escapeHtml(s)}</div>
+            <div style="font-size:0.67rem; color:#64748b;">${st.count} bill${st.count === 1 ? '' : 's'}${st.bal > 0 ? ` • <strong style="color:#b45309;">Udhaar: ${cur} ${formatPrice(st.bal)}</strong>` : ' • Saved Supplier'}</div>
+          </div>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" style="padding:3px 7px; font-size:0.69rem;" onclick="event.stopPropagation(); selectPurchaseSupplier(decodeURIComponent('${enc}'))">Select</button>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:3px 6px; font-size:0.68rem;" title="Remove from Saved" onclick="removeSavedSupplierName(decodeURIComponent('${enc}'), event)">✕</button>
+          </div>
+        </div>`;
+      }).join('');
+      box.style.display = 'block';
+      box.innerHTML = html;
+      renderPurchaseSupplierQuickChips();
+    }
+
     function buildPurchaseBillsFromHistory(rawList) {
       const grouped = {};
       (rawList || []).forEach(rec => {
@@ -8602,15 +8858,14 @@
     }
 
     function populateSupplierDatalistAndFilter() {
-      const suppliers = [...new Set(purAllBills.map(b => (b.supplierName || '').trim()).filter(Boolean))].sort((a, c) => a.localeCompare(c));
-      const dl = document.getElementById('savedSuppliersList');
-      if (dl) dl.innerHTML = suppliers.map(s => `<option value="${escapeHtml(s)}"></option>`).join('');
+      const suppliers = getAllSavedSuppliersList();
       const sel = document.getElementById('purSupplierFilter');
       if (sel) {
         const cur = sel.value || 'ALL';
         sel.innerHTML = '<option value="ALL">🏪 All Suppliers / Shops</option>' + suppliers.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
         if (suppliers.includes(cur)) sel.value = cur;
       }
+      renderPurchaseSupplierQuickChips();
     }
 
     function renderPurchaseSkuSearchResults() {
@@ -8816,7 +9071,9 @@
       document.getElementById('purBillSkuSearch').value = '';
       document.getElementById('btnPurBillCancelEdit').style.display = 'none';
       hidePurchaseSkuResultsSoon();
+      hidePurchaseSupplierDropdown();
       refreshPurchaseBillNoPreview();
+      renderPurchaseSupplierQuickChips();
       renderPurchaseBillLines();
     }
 
@@ -8909,10 +9166,11 @@
         }
       }
 
+      await saveSupplierNameToDirectory(supplierName, true);
       resetPurchaseBillForm();
       await loadPurchaseBillsRange(false);
       if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
-      showToast(`✅ Purchase Bill ${billNo} saved! Stock IN update ho gaya.`);
+      showToast(`✅ Purchase Bill ${billNo} & Supplier saved!`);
     }
 
     function editPurchaseBill(billKey) {
@@ -8943,7 +9201,8 @@
         lineTotal: Math.round((Number(it.qty) || 0) * (Number(it.ratePerUnit) || 0) * 100) / 100
       }));
       renderPurchaseBillLines();
-      document.getElementById('expPanelPurchase')?.scrollTo({ top: 0, behavior: 'smooth' });
+      renderPurchaseSupplierQuickChips();
+      document.querySelector('#purchasingModal .modal-body')?.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function payPurchaseBillBalance(billKey) {
@@ -9148,7 +9407,17 @@
       printHtmlDocument(html, `Purchases-${getTodayDateStr()}`);
     }
 
-    // ---- Tab 3: Stock In / Out, Manual Stock & Warehouse Valuation ----
+    // ---- Module 3: Stock In / Out, Manual Stock & Warehouse Valuation (Separate Window) ----
+    async function openStockModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const today = getTodayDateStr();
+      const sd = document.getElementById('stkManualDate');
+      if (sd && !sd.value) sd.value = today;
+      setManualStockDirection(stkManualDirection || 'IN');
+      await loadStockAnalysisData(false);
+      openModal('stockModal');
+    }
+
     function toggleManualStockFormBody() {
       const body = document.getElementById('stkManualFormBody');
       const btn = document.getElementById('stkManualToggleBtn');
@@ -9160,13 +9429,14 @@
 
     function setManualStockDirection(dir = 'IN') {
       stkManualDirection = dir === 'OUT' ? 'OUT' : 'IN';
-      document.getElementById('stkManualDirection').value = stkManualDirection;
+      const hid = document.getElementById('stkManualDirection');
+      if (hid) hid.value = stkManualDirection;
       document.getElementById('stkTypeBtnIn')?.classList.toggle('active', stkManualDirection === 'IN');
       document.getElementById('stkTypeBtnOut')?.classList.toggle('active', stkManualDirection === 'OUT');
       const subBtn = document.getElementById('stkManualSubmitBtn');
       if (subBtn) {
         subBtn.textContent = stkManualDirection === 'IN' ? '✅ Save Manual Stock IN' : '📤 Save Manual Stock OUT';
-        subBtn.className = stkManualDirection === 'IN' ? 'btn btn-primary btn-sm' : 'btn btn-danger btn-sm';
+        subBtn.className = stkManualDirection === 'IN' ? 'btn btn-primary btn-sm' : 'btn btn-danger-solid btn-sm';
       }
       updateManualStockPreview();
     }
@@ -9846,6 +10116,7 @@
       document.addEventListener('click', (e) => {
         if (!e.target?.closest?.('.cs-action-menu-wrap')) closeCounterActionMenus();
         if (!e.target?.closest?.('#purBillSkuSearch') && !e.target?.closest?.('#purBillSkuResultsBox')) hidePurchaseSkuResultsSoon();
+        if (!e.target?.closest?.('#purBillSupplier') && !e.target?.closest?.('#btnTogglePurSuppliers') && !e.target?.closest?.('#purSupplierDropdownBox')) hidePurchaseSupplierDropdown();
       });
     }
 
@@ -14597,6 +14868,10 @@
             settings.catalogTabs = mergedTabRes.tabs;
             settings.deletedCatalogTabs = mergedTabRes.deletedCatalogTabs;
             if (JSON.stringify(settings.catalogTabs || []) !== prevTabJson) stats.tabs = settings.catalogTabs.length;
+            const mergedDelSups = mergeUniqueNamesSmart(data.settings.deletedSuppliers, settings.deletedSuppliers);
+            settings.deletedSuppliers = mergedDelSups;
+            settings.savedSuppliers = mergeUniqueNamesSmart(data.settings.savedSuppliers, settings.savedSuppliers, mergedDelSups);
+            settings.customExpenseTypes = mergeUniqueNamesSmart(data.settings.customExpenseTypes, settings.customExpenseTypes);
 
             if (!incomingFromBooker || !settings.bizName) {
               const incSetTs = Number(data.settings.updatedAt || 0);
@@ -14784,7 +15059,9 @@
           if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
           if (document.getElementById('dayEndModal')?.classList.contains('open')) await loadOrdersForDate(false);
           if (document.getElementById('hisabModal')?.classList.contains('open')) await loadHisabData(false);
-          if (document.getElementById('expensesModal')?.classList.contains('open')) await reloadExpensesModalActiveTab(false);
+          if (document.getElementById('expensesModal')?.classList.contains('open')) await loadExpensesRange(false);
+          if (document.getElementById('purchasingModal')?.classList.contains('open')) await loadPurchaseBillsRange(false);
+          if (document.getElementById('stockModal')?.classList.contains('open')) await loadStockAnalysisData(false);
           if (document.getElementById('counterSaleModal')?.classList.contains('open')) await loadCounterSaleData(false);
           if (document.getElementById('allReportModal')?.classList.contains('open')) await loadAllReportData(false);
           if (document.getElementById('purchaseModal')?.classList.contains('open')) await loadPurchaseData(false);
