@@ -263,7 +263,7 @@
     .summary-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:5px; }
     .summary-grid-3 { grid-template-columns:repeat(3, 1fr); gap:4px; }
     .summary-tile { background:#f0fdf4; border:1px solid #86efac; border-radius:7px; padding:5px 7px; text-align:center; min-width:0; }
-    .summary-tile span { font-size:0.61rem; font-weight:700; color:#475569; display:block; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .summary-tile > span { font-size:0.61rem; font-weight:700; color:#475569; display:block; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .summary-tile strong { font-size:0.83rem; font-weight:800; color:var(--primary); display:block; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .order-card { border:1px solid #cbd5e1; border-radius:9px; padding:7px 9px; background:#fff; margin-bottom:6px; }
     .sku-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
@@ -557,7 +557,7 @@
     .print-a4-page.two-up .print-totals-wrap { margin-top:auto; padding-top:6px; }
     .print-a4-page.two-up .print-sign-line { padding-top:12px; font-size:10.5px; }
     .print-a4-page.two-up .print-shop-gps-qr { padding:2px 4px; }
-    .print-a4-page.two-up .print-shop-gps-qr img { width:52px; height:52px; }
+    .print-a4-page.two-up .print-shop-gps-qr img { width:56px; height:56px; }
     .print-a4-page.two-up .print-shop-gps-qr span { font-size:7px; }
     .print-cut-gap { height:14mm; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .print-cut-line { width:100%; border-top:1.5px dashed #94a3b8; position:relative; text-align:center; }
@@ -593,7 +593,7 @@
     .print-sign-gps-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:nowrap; break-inside:avoid; page-break-inside:avoid; }
     .print-sign-line { font-size:11px; color:#334155; font-weight:600; padding-top:18px; white-space:nowrap; }
     .print-shop-gps-qr { display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid #cbd5e1; border-radius:6px; padding:3px 5px; background:#fff; flex-shrink:0; break-inside:avoid; page-break-inside:avoid; }
-    .print-shop-gps-qr img { width:64px; height:64px; display:block; background:#fff; image-rendering:pixelated; }
+    .print-shop-gps-qr img { width:68px; height:68px; display:block; background:#fff; image-rendering:pixelated; }
     .print-shop-gps-qr span { font-size:7.8px; font-weight:800; color:#04153d; margin-top:2px; white-space:nowrap; text-align:center; letter-spacing:0.1px; }
     .gps-capture-box { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:7px 9px; }
     .gps-capture-box.has-gps { background:#f0fdf4; border-color:#86efac; }
@@ -1537,107 +1537,158 @@
   <!-- 2. Dedicated Purchasing & Supplier Bills Modal (Stock IN + Khata) -->
   <div class="modal-backdrop modal-page-window" id="purchasingModal">
     <div class="modal" style="max-width:600px;">
-      <div class="modal-header"><h2>🛒 Purchasing &amp; Supplier Bills</h2><button class="close-btn" onclick="closeModal('purchasingModal')">&times;</button></div>
+      <div class="modal-header"><h2>🛒 Purchasing &amp; Saved Suppliers</h2><button class="close-btn" onclick="closeModal('purchasingModal')">&times;</button></div>
       <div class="modal-body" style="gap:7px;">
-        <div class="pur-form-box">
-          <input type="hidden" id="purBillEditId" />
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <strong style="font-size:0.82rem; color:#04153d;" id="purBillFormTitle">🛒 New Purchase Bill (Stock IN)</strong>
-            <span class="inv-code-badge" id="purBillNoPreview" style="font-size:0.74rem; padding:2px 7px;">PUR1</span>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label>Purchase Date *</label><input type="date" id="purBillDate" onchange="refreshPurchaseBillNoPreview()" required /></div>
-            <div class="form-group"><label>Bill # (Auto/Edit)</label><input type="text" id="purBillNoInput" placeholder="e.g. PUR1" /></div>
-          </div>
-          <div class="form-group" style="position:relative;">
+        <div class="report-tabs">
+          <button type="button" class="report-tab active" id="purSubTabBtnBills" onclick="switchPurchasingSubTab('bills')">🛒 Purchase Bill &amp; List</button>
+          <button type="button" class="report-tab" id="purSubTabBtnSuppliers" onclick="switchPurchasingSubTab('suppliers')">🏪 Saved Suppliers (<span id="purSuppliersTabBadge">0</span>)</button>
+        </div>
+
+        <div id="purViewTabBills" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="pur-form-box">
+            <input type="hidden" id="purBillEditId" />
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <label style="margin:0;">Supplier / Shop Name * (Kis shop se khareeda)</label>
-              <span id="purSavedSupCountBadge" style="font-size:0.66rem; font-weight:800; color:#15803d;"></span>
+              <strong style="font-size:0.82rem; color:#04153d;" id="purBillFormTitle">🛒 New Purchase Bill (Stock IN)</strong>
+              <span class="inv-code-badge" id="purBillNoPreview" style="font-size:0.74rem; padding:2px 7px;">PUR1</span>
             </div>
-            <div style="display:flex; gap:4px; align-items:center;">
-              <input type="text" id="purBillSupplier" placeholder="Supplier likhein ya neeche se select karein..." oninput="renderPurchaseSupplierDropdown(true)" onfocus="renderPurchaseSupplierDropdown(true)" autocomplete="off" style="flex:1;" />
-              <button type="button" id="btnTogglePurSuppliers" class="btn btn-secondary btn-sm" style="padding:7px 9px; white-space:nowrap;" onclick="togglePurchaseSupplierDropdown(event)">🏪 Saved ▼</button>
+            <div class="form-row">
+              <div class="form-group"><label>Purchase Date *</label><input type="date" id="purBillDate" onchange="refreshPurchaseBillNoPreview()" required /></div>
+              <div class="form-group"><label>Bill # (Auto/Edit)</label><input type="text" id="purBillNoInput" placeholder="e.g. PUR1" /></div>
             </div>
-            <div id="purSupplierQuickChips" class="sup-chips-row"></div>
-            <div id="purSupplierDropdownBox" class="cs-sku-dropdown" style="display:none; margin-top:4px;"></div>
-          </div>
+            <div class="form-group" style="position:relative;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <label style="margin:0;">Supplier / Customer Name * (Kis se khareeda)</label>
+                <span id="purSavedSupCountBadge" style="font-size:0.66rem; font-weight:800; color:#15803d;"></span>
+              </div>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <input type="text" id="purBillSupplier" placeholder="Supplier likhein ya neeche se select karein..." oninput="renderPurchaseSupplierDropdown(true)" onfocus="renderPurchaseSupplierDropdown(true)" autocomplete="off" style="flex:1;" />
+                <button type="button" id="btnTogglePurSuppliers" class="btn btn-secondary btn-sm" style="padding:7px 9px; white-space:nowrap;" onclick="togglePurchaseSupplierDropdown(event)">🏪 Saved ▼</button>
+              </div>
+              <div id="purSupplierQuickChips" class="sup-chips-row"></div>
+              <div id="purSupplierDropdownBox" class="cs-sku-dropdown" style="display:none; margin-top:4px;"></div>
+            </div>
 
-          <div class="cart-add-panel" style="padding:6px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-              <strong style="font-size:0.76rem; color:#15803d;">🔍 Add Product SKU to Purchase</strong>
-              <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="addCustomPurchaseBillLine()">+ Custom Item</button>
+            <div class="cart-add-panel" style="padding:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                <strong style="font-size:0.76rem; color:#15803d;">🔍 Add Product SKU to Purchase</strong>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="addCustomPurchaseBillLine()">+ Custom Item</button>
+              </div>
+              <input type="text" id="purBillSkuSearch" placeholder="Product name / unit search karein..." oninput="renderPurchaseSkuSearchResults()" onfocus="renderPurchaseSkuSearchResults()" />
+              <div id="purBillSkuResultsBox" class="cs-sku-dropdown" style="display:none; margin-top:5px;"></div>
             </div>
-            <input type="text" id="purBillSkuSearch" placeholder="Product name / unit search karein..." oninput="renderPurchaseSkuSearchResults()" onfocus="renderPurchaseSkuSearchResults()" />
-            <div id="purBillSkuResultsBox" class="cs-sku-dropdown" style="display:none; margin-top:5px;"></div>
-          </div>
 
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <strong style="font-size:0.78rem; color:#04153d;">Purchased Items (<span id="purBillLineCountLbl">0</span> SKUs)</strong>
-              <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="resetPurchaseBillForm()">🔄 Clear / Reset</button>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong style="font-size:0.78rem; color:#04153d;">Purchased Items (<span id="purBillLineCountLbl">0</span> SKUs)</strong>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="resetPurchaseBillForm()">🔄 Clear / Reset</button>
+              </div>
+              <div id="purBillLinesWrap"></div>
             </div>
-            <div id="purBillLinesWrap"></div>
-          </div>
 
-          <div class="form-row">
-            <div class="form-group"><label>Discount (<span class="currencyLabel">Rs.</span>)</label><input type="number" step="any" min="0" id="purBillDiscount" value="0" oninput="recalcPurchaseBillTotals()" /></div>
-            <div class="form-group"><label>Payment Mode</label>
-              <select id="purBillPaymentType" onchange="onPurBillPayModeChange()">
-                <option value="Cash">💵 Cash</option>
-                <option value="Credit">⏳ Credit (Udhaar)</option>
-                <option value="Bank">🏦 Bank / EasyPaisa</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Paid Now (<span class="currencyLabel">Rs.</span>)</label>
-              <div style="display:flex; gap:4px;">
-                <input type="number" step="any" min="0" id="purBillPaid" value="0" oninput="this.dataset.autoSynced='0'; recalcPurchaseBillTotals()" style="flex:1;" />
-                <button type="button" class="btn btn-whatsapp btn-sm" onclick="setPurBillPaidFull()" style="padding:5px 8px;">Full</button>
+            <div class="form-row">
+              <div class="form-group"><label>Payment Mode</label>
+                <select id="purBillPaymentType" onchange="onPurBillPayModeChange()">
+                  <option value="Cash">💵 Cash</option>
+                  <option value="Credit">⏳ Credit (Udhaar)</option>
+                  <option value="Bank">🏦 Bank / EasyPaisa</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Amount Paid (<span class="currencyLabel">Rs.</span>)</label>
+                <div style="display:flex; gap:4px;">
+                  <input type="number" step="any" min="0" id="purBillPaid" value="0" oninput="this.dataset.autoSynced='0'; recalcPurchaseBillTotals()" style="flex:1;" />
+                  <button type="button" class="btn btn-whatsapp btn-sm" onclick="setPurBillPaidFull()" style="padding:5px 8px;">Full</button>
+                </div>
               </div>
             </div>
             <div class="form-group"><label>Note (Optional)</label><input type="text" id="purBillNote" placeholder="e.g. Gatta bill / Invoice ref" /></div>
+
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:700; color:#15803d; cursor:pointer; margin:0;">
+              <input type="checkbox" id="purBillUpdateRateChk" checked style="width:15px; height:15px; accent-color:#16a34a;" />
+              <span>Catalogue Purchase Rate bhi update karein (naye bills ke liye)</span>
+            </label>
+
+            <div class="summary-grid summary-grid-3">
+              <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Bill Total</span><strong id="purBillNetLbl" style="color:#1d4ed8;">Rs. 0</strong></div>
+              <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Amount Paid</span><strong id="purBillPaidLbl" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Balance Due</span><strong id="purBillBalanceLbl" style="color:#b45309;">Rs. 0</strong></div>
+            </div>
+
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSavePurchaseBill" style="flex:1;" onclick="savePurchaseBill()">✅ Save Purchase Bill &amp; Supplier</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnPurBillCancelEdit" style="display:none;" onclick="resetPurchaseBillForm()">Cancel Edit</button>
+            </div>
           </div>
 
-          <label style="display:flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:700; color:#15803d; cursor:pointer; margin:0;">
-            <input type="checkbox" id="purBillUpdateRateChk" checked style="width:15px; height:15px; accent-color:#16a34a;" />
-            <span>Catalogue Purchase Rate bhi update karein (naye bills ke liye)</span>
-          </label>
-
+          <!-- Purchase Bills History & Supplier Filter -->
+          <div style="display:flex; gap:5px; align-items:flex-end;">
+            <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From</label><input type="date" id="purFromDate" onchange="loadPurchaseBillsRange(false)" /></div>
+            <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To</label><input type="date" id="purToDate" onchange="loadPurchaseBillsRange(false)" /></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="purAllDatesBtn" onclick="togglePurchaseBillsAllDates()" style="white-space:nowrap;">All</button>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <select id="purSupplierFilter" onchange="renderPurchaseBillsList()" style="flex:1;"><option value="ALL">🏪 All Suppliers / Shops</option></select>
+            <input type="text" id="purBillSearch" placeholder="🔍 Bill # / Item search..." oninput="renderPurchaseBillsList()" style="flex:1;" />
+          </div>
           <div class="summary-grid summary-grid-3">
-            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Bill Total</span><strong id="purBillNetLbl" style="color:#1d4ed8;">Rs. 0</strong></div>
-            <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purBillPaidLbl" style="color:#15803d;">Rs. 0</strong></div>
-            <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Balance Due</span><strong id="purBillBalanceLbl" style="color:#b45309;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total Purchased</span><strong id="purListTotAmt" style="color:#1d4ed8;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Amount Paid</span><strong id="purListPaidAmt" style="color:#15803d;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Udhaar (<span id="purListCountLbl">0</span>)</span><strong id="purListBalAmt" style="color:#b45309;">Rs. 0</strong></div>
+          </div>
+          <div class="ops-actions-row">
+            <button type="button" class="btn btn-danger-solid btn-sm" onclick="exportPurchaseBillsSummaryPDF()">📕 Save PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="printPurchaseBillsSummary()">🖨️ Print</button>
+          </div>
+          <div id="purBillsListWrap" class="ops-list-box" style="max-height:320px;"></div>
+        </div>
+
+        <!-- Saved Suppliers / Customers Directory & All Purchasing Invoices Tab -->
+        <div id="purViewTabSuppliers" style="display:none; flex-direction:column; gap:7px;">
+          <div id="purSupDirWrap" style="display:flex; flex-direction:column; gap:7px;">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <input type="text" id="purSupDirSearch" placeholder="🔍 Saved Supplier / Customer search karein..." oninput="renderPurchasingSuppliersView()" style="flex:1;" />
+              <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="promptAddSavedSupplier()">➕ Add</button>
+            </div>
+            <div class="summary-grid summary-grid-3">
+              <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Saved Parties</span><strong id="purSupDirCountLbl" style="color:#1d4ed8;">0</strong></div>
+              <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Total Purchased</span><strong id="purSupDirTotLbl" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Total Udhaar</span><strong id="purSupDirBalLbl" style="color:#b45309;">Rs. 0</strong></div>
+            </div>
+            <div id="purSupDirListWrap" class="ops-list-box" style="max-height:460px;"></div>
           </div>
 
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="savePurchaseBill()">✅ Save Purchase Bill &amp; Supplier</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btnPurBillCancelEdit" style="display:none;" onclick="resetPurchaseBillForm()">Cancel Edit</button>
+          <div id="purSupDetailWrap" style="display:none; flex-direction:column; gap:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; background:#eff6ff; border:1px solid #93c5fd; border-radius:9px; padding:7px 9px;">
+              <div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1;">
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 8px;" onclick="backToPurchasingSuppliersList()">← Back</button>
+                <div style="min-width:0;">
+                  <div style="font-size:0.88rem; font-weight:900; color:#04153d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="purSupDetName">🏪 Supplier</div>
+                  <div style="font-size:0.69rem; color:#475569; font-weight:700;" id="purSupDetSub">All Purchasing Invoices</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:0.72rem;" onclick="startNewBillForSelectedSupplier()">➕ New Bill</button>
+            </div>
+            <div class="summary-grid summary-grid-3">
+              <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total Bills (<span id="purSupDetCnt">0</span>)</span><strong id="purSupDetTotAmt" style="color:#1d4ed8;">Rs. 0</strong></div>
+              <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Amount Paid</span><strong id="purSupDetPaidAmt" style="color:#15803d;">Rs. 0</strong></div>
+              <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Balance Due</span><strong id="purSupDetBalAmt" style="color:#b45309;">Rs. 0</strong></div>
+            </div>
+            <div class="ops-actions-row">
+              <button type="button" class="btn btn-danger-solid btn-sm" onclick="exportSelectedSupplierPurchasesPDF()">📕 Save Supplier PDF</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="printSelectedSupplierPurchases()">🖨️ Print Ledger</button>
+            </div>
+            <div id="purSupDetBillsWrap" class="ops-list-box" style="max-height:400px;"></div>
           </div>
         </div>
-
-        <!-- Purchase Bills History & Supplier Filter -->
-        <div style="display:flex; gap:5px; align-items:flex-end;">
-          <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">From</label><input type="date" id="purFromDate" onchange="loadPurchaseBillsRange(false)" /></div>
-          <div style="flex:1;"><label style="font-size:0.68rem;font-weight:700;color:#475569;display:block;margin-bottom:2px;">To</label><input type="date" id="purToDate" onchange="loadPurchaseBillsRange(false)" /></div>
-          <button type="button" class="btn btn-secondary btn-sm" id="purAllDatesBtn" onclick="togglePurchaseBillsAllDates()" style="white-space:nowrap;">All</button>
-        </div>
-        <div style="display:flex; gap:5px;">
-          <select id="purSupplierFilter" onchange="renderPurchaseBillsList()" style="flex:1;"><option value="ALL">🏪 All Suppliers / Shops</option></select>
-          <input type="text" id="purBillSearch" placeholder="🔍 Bill # / Item search..." oninput="renderPurchaseBillsList()" style="flex:1;" />
-        </div>
-        <div class="summary-grid summary-grid-3">
-          <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Total Purchased</span><strong id="purListTotAmt" style="color:#1d4ed8;">Rs. 0</strong></div>
-          <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Paid</span><strong id="purListPaidAmt" style="color:#15803d;">Rs. 0</strong></div>
-          <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span style="white-space:nowrap;">Udhaar (<span id="purListCountLbl">0</span>)</span><strong id="purListBalAmt" style="color:#b45309;">Rs. 0</strong></div>
-        </div>
-        <div class="ops-actions-row">
-          <button type="button" class="btn btn-danger-solid btn-sm" onclick="exportPurchaseBillsSummaryPDF()">📕 Save PDF</button>
-          <button type="button" class="btn btn-gold btn-sm" onclick="printPurchaseBillsSummary()">🖨️ Print</button>
-        </div>
-        <div id="purBillsListWrap" class="ops-list-box" style="max-height:300px;"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- Purchase Invoice View / Detail Modal -->
+  <div class="modal-backdrop" id="purInvoiceViewModal">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header"><h2>🧾 Purchase Invoice Detail</h2><button class="close-btn" onclick="closeModal('purInvoiceViewModal')">&times;</button></div>
+      <div class="modal-body" id="purInvoiceViewBody" style="gap:8px;"></div>
     </div>
   </div>
 
@@ -2474,6 +2525,7 @@
     let hisabRangeOrders = [], hisabAllOrders = [], hisabMapById = {}, hisabActiveSubTab = 'hisab', hisabPendingScope = 'all', hisabPendingViewTab = 'active', hisabReturnTargetId = '', hisabDraftCash = {}, hisabPendingDraftAdd = {};
     let expensesList = [];
     let purBillLines = [], purAllBills = [], purRangeBills = [], purBillsAllDates = false, purBillEditingOrigItems = [];
+    let purModalViewTab = 'bills', purSelectedSupplierName = '';
     let stockMovementsList = [], stockAnalyticsData = null, stockLedgerMovements = [], stkManualDirection = 'IN';
     let csCustomers = [], csAllInvoices = [], csRangeInvoices = [], csAllLedger = [], csBillLines = [], csActiveSubTab = 'bill', csOverviewMode = 'customers', csCashFormCollapsed = false, csKhataCustId = '', csKhataSubTab = 'invoices', csReturnTargetInvId = '';
     let csSelectedInvoiceIds = new Set();
@@ -4612,6 +4664,18 @@
     let deferredPwaPrompt = null;
     function initPwaSupport() {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        let hadController = Boolean(navigator.serviceWorker.controller);
+        let swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController || swReloaded) { hadController = true; return; }
+          swReloaded = true;
+          const hasOpenEdit = Boolean(document.querySelector('.modal-backdrop.open')) || Object.keys(cartItems || {}).length > 0;
+          if (!hasOpenEdit) {
+            location.reload();
+          } else {
+            showToast('🔄 New app update (v8) ready! Save karke refresh karein.', 4500);
+          }
+        });
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
@@ -4870,7 +4934,9 @@
         } else if (action === 'expenses') {
           await openExpensesModal();
         } else if (action === 'purchase_bills') {
-          await openPurchasingModal();
+          await openPurchasingModal('bills');
+        } else if (action === 'suppliers_khata') {
+          await openPurchasingModal('suppliers');
         } else if (action === 'stock') {
           await openStockModal();
         } else if (action === 'all_report') {
@@ -4900,9 +4966,9 @@
       if (logoEl) { logoEl.src = settings.logo || 'pwa-192x192.png'; logoEl.style.display = 'block'; }
       const uName = document.getElementById('drawerUserName'), uSub = document.getElementById('drawerUserSub'), rBadge = document.getElementById('drawerRoleBadge');
       if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
-      if (uSub) uSub.textContent = bookerSession
+      if (uSub) uSub.textContent = (bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
-        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders');
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v9';
       if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
@@ -4940,7 +5006,11 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('purchase_bills')">
             <span class="side-nav-ico">🛒</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Purchasing (Bills)</div><div class="side-nav-item-sub">Supplier purchase bills, saved suppliers &amp; khata</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Purchasing (Bills)</div><div class="side-nav-item-sub">Purchase bills, amount paid &amp; history</div></div>
+          </button>
+          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('suppliers_khata')">
+            <span class="side-nav-ico">🏪</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Suppliers / Party Invoices</div><div class="side-nav-item-sub">Saved suppliers list — select karke sari invoices dekhein</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('stock')">
             <span class="side-nav-ico">📦</span>
@@ -8619,8 +8689,8 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // ---- Module 2: Purchasing & Supplier Bills (Multi-SKU + Saved Suppliers + Khata + Stock IN) ----
-    async function openPurchasingModal() {
+    // ---- Module 2: Purchasing & Saved Suppliers (Multi-SKU + Party Invoices + View/Edit + Stock IN) ----
+    async function openPurchasingModal(initialTab = 'bills', preselectSupplier = '') {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       const today = getTodayDateStr();
       const pf = document.getElementById('purFromDate'), pt = document.getElementById('purToDate'), pd = document.getElementById('purBillDate');
@@ -8628,8 +8698,20 @@
       if (pt && !pt.value) pt.value = pf.value;
       if (pd && !pd.value) pd.value = today;
       hidePurchaseSupplierDropdown();
+      purSelectedSupplierName = preselectSupplier || '';
       await loadPurchaseBillsRange(false);
+      switchPurchasingSubTab(initialTab === 'suppliers' ? 'suppliers' : 'bills');
       openModal('purchasingModal');
+    }
+
+    function switchPurchasingSubTab(tab) {
+      purModalViewTab = tab === 'suppliers' ? 'suppliers' : 'bills';
+      document.getElementById('purSubTabBtnBills')?.classList.toggle('active', purModalViewTab === 'bills');
+      document.getElementById('purSubTabBtnSuppliers')?.classList.toggle('active', purModalViewTab === 'suppliers');
+      const vb = document.getElementById('purViewTabBills'), vs = document.getElementById('purViewTabSuppliers');
+      if (vb) vb.style.display = purModalViewTab === 'bills' ? 'flex' : 'none';
+      if (vs) vs.style.display = purModalViewTab === 'suppliers' ? 'flex' : 'none';
+      if (purModalViewTab === 'suppliers') renderPurchasingSuppliersView();
     }
 
     function getAllSavedSuppliersList() {
@@ -8681,6 +8763,8 @@
       if (typeof cloudSaveSettings === 'function') cloudSaveSettings();
       populateSupplierDatalistAndFilter();
       renderPurchaseSupplierDropdown(true);
+      if (purSelectedSupplierName && purSelectedSupplierName.toLowerCase() === key) purSelectedSupplierName = '';
+      renderPurchasingSuppliersView();
       showToast(`Removed "${clean}" from Saved Suppliers.`);
     }
 
@@ -8855,6 +8939,7 @@
       refreshPurchaseBillNoPreview();
       renderPurchaseBillLines();
       renderPurchaseBillsList();
+      renderPurchasingSuppliersView();
     }
 
     function populateSupplierDatalistAndFilter() {
@@ -8865,6 +8950,8 @@
         sel.innerHTML = '<option value="ALL">🏪 All Suppliers / Shops</option>' + suppliers.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
         if (suppliers.includes(cur)) sel.value = cur;
       }
+      const badge = document.getElementById('purSuppliersTabBadge');
+      if (badge) badge.textContent = suppliers.length;
       renderPurchaseSupplierQuickChips();
     }
 
@@ -9009,9 +9096,7 @@
 
     function onPurBillPayModeChange() {
       const mode = document.getElementById('purBillPaymentType')?.value || 'Cash';
-      const subTotal = purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0);
-      const disc = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
-      const net = Math.max(0, Math.round((subTotal - disc) * 100) / 100);
+      const net = Math.max(0, Math.round(purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0) * 100) / 100);
       const paidInp = document.getElementById('purBillPaid');
       if (paidInp) {
         if (mode === 'Credit') {
@@ -9026,9 +9111,7 @@
     }
 
     function setPurBillPaidFull() {
-      const subTotal = purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0);
-      const disc = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
-      const net = Math.max(0, Math.round((subTotal - disc) * 100) / 100);
+      const net = Math.max(0, Math.round(purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0) * 100) / 100);
       const paidInp = document.getElementById('purBillPaid');
       if (paidInp) {
         paidInp.value = String(net);
@@ -9038,9 +9121,7 @@
     }
 
     function recalcPurchaseBillTotals() {
-      const subTotal = Math.round(purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0) * 100) / 100;
-      const disc = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
-      const net = Math.max(0, Math.round((subTotal - disc) * 100) / 100);
+      const net = Math.max(0, Math.round(purBillLines.reduce((s, l) => s + (Number(l.lineTotal) || 0), 0) * 100) / 100);
       const mode = document.getElementById('purBillPaymentType')?.value || 'Cash';
       const paidInp = document.getElementById('purBillPaid');
       if (paidInp && !(document.getElementById('purBillEditId')?.value || '').trim() && mode !== 'Credit' && (!paidInp.value || paidInp.dataset.autoSynced === '1')) {
@@ -9063,13 +9144,14 @@
       document.getElementById('purBillDate').value = getTodayDateStr();
       document.getElementById('purBillNoInput').value = allocateNextPurchaseBillNo(getTodayDateStr());
       document.getElementById('purBillSupplier').value = '';
-      document.getElementById('purBillDiscount').value = '0';
       document.getElementById('purBillPaymentType').value = 'Cash';
       const paidInp = document.getElementById('purBillPaid');
       if (paidInp) { paidInp.value = '0'; paidInp.dataset.autoSynced = '1'; }
       document.getElementById('purBillNote').value = '';
       document.getElementById('purBillSkuSearch').value = '';
       document.getElementById('btnPurBillCancelEdit').style.display = 'none';
+      const saveBtn = document.getElementById('btnSavePurchaseBill');
+      if (saveBtn) saveBtn.textContent = '✅ Save Purchase Bill & Supplier';
       hidePurchaseSkuResultsSoon();
       hidePurchaseSupplierDropdown();
       refreshPurchaseBillNoPreview();
@@ -9084,13 +9166,12 @@
       const billNoRaw = (document.getElementById('purBillNoInput')?.value || '').trim();
       const billNo = billNoRaw || allocateNextPurchaseBillNo(dateStr);
       const editBillId = (document.getElementById('purBillEditId')?.value || '').trim();
-      if (!supplierName) { showToast('Supplier / Shop ka naam zaroor likhein!'); document.getElementById('purBillSupplier')?.focus(); return; }
+      if (!supplierName) { showToast('Supplier / Customer ka naam zaroor likhein!'); document.getElementById('purBillSupplier')?.focus(); return; }
       const validLines = purBillLines.filter(l => Number(l.qty) > 0 && String(l.productName || '').trim());
       if (!validLines.length) { showToast('Kam az kam 1 item bill mein add karein!'); return; }
 
-      const subTotal = validLines.reduce((s, l) => s + (Math.max(0, Number(l.qty) || 0) * Math.max(0, Number(l.ratePerUnit) || 0)), 0);
-      const billDiscount = Math.max(0, parseFloat(document.getElementById('purBillDiscount')?.value) || 0);
-      const netTotal = Math.max(0, Math.round((subTotal - billDiscount) * 100) / 100);
+      const netTotal = Math.max(0, Math.round(validLines.reduce((s, l) => s + (Math.max(0, Number(l.qty) || 0) * Math.max(0, Number(l.ratePerUnit) || 0)), 0) * 100) / 100);
+      const billDiscount = 0;
       const paymentType = document.getElementById('purBillPaymentType')?.value || 'Cash';
       const billPaid = Math.min(netTotal, Math.max(0, parseFloat(document.getElementById('purBillPaid')?.value) || 0));
       const billNote = (document.getElementById('purBillNote')?.value || '').trim();
@@ -9098,7 +9179,6 @@
       const hasCloud = Boolean(getCloudUrl());
 
       const billId = editBillId && !editBillId.startsWith('single::') ? editBillId : makeUniqueRecordId('pbill');
-      const newIds = new Set();
 
       // Remove stale lines when editing or when date changed
       for (const oldRec of purBillEditingOrigItems) {
@@ -9116,7 +9196,6 @@
         const ratePerUnit = Math.round((Number(l.ratePerUnit) || 0) * 100) / 100;
         const totalAmount = Math.round(qty * ratePerUnit * 100) / 100;
         const recId = (!editBillId.startsWith('single::') && l.lineId) ? l.lineId : makeUniqueRecordId('pur');
-        newIds.add(recId);
         const oldMatch = purBillEditingOrigItems.find(x => x.id === recId) || null;
         const entry = applyAuditMetadata({
           id: recId,
@@ -9167,15 +9246,18 @@
       }
 
       await saveSupplierNameToDirectory(supplierName, true);
+      const wasEditing = Boolean(editBillId);
       resetPurchaseBillForm();
       await loadPurchaseBillsRange(false);
       if (typeof refreshSyncPendingCounters === 'function') await refreshSyncPendingCounters();
-      showToast(`✅ Purchase Bill ${billNo} & Supplier saved!`);
+      showToast(wasEditing ? `✅ Purchase Bill ${billNo} updated!` : `✅ Purchase Bill ${billNo} & Supplier saved!`);
     }
 
     function editPurchaseBill(billKey) {
       const b = purAllBills.find(x => x.billId === billKey);
       if (!b) return;
+      closeModal('purInvoiceViewModal');
+      switchPurchasingSubTab('bills');
       purBillEditingOrigItems = b.items.slice();
       document.getElementById('purBillEditId').value = b.billId;
       document.getElementById('purBillFormTitle').textContent = `✏️ Edit Bill (${b.billNo})`;
@@ -9183,12 +9265,13 @@
       document.getElementById('purBillDate').value = b.date;
       document.getElementById('purBillNoInput').value = b.billNo;
       document.getElementById('purBillSupplier').value = b.supplierName;
-      document.getElementById('purBillDiscount').value = String(b.billDiscount || 0);
       document.getElementById('purBillPaymentType').value = b.paymentType || 'Cash';
       const paidInp = document.getElementById('purBillPaid');
       if (paidInp) { paidInp.value = String(b.paidAmount || 0); paidInp.dataset.autoSynced = '0'; }
       document.getElementById('purBillNote').value = b.note || '';
       document.getElementById('btnPurBillCancelEdit').style.display = 'inline-flex';
+      const saveBtn = document.getElementById('btnSavePurchaseBill');
+      if (saveBtn) saveBtn.textContent = '💾 Update Purchase Bill';
       purBillLines = b.items.map(it => ({
         lineId: it.id,
         productId: it.productId || '',
@@ -9263,6 +9346,43 @@
       });
     }
 
+    function renderPurchaseBillCardHtml(b) {
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const encId = encodeURIComponent(b.billId);
+      return `
+        <div class="ops-card" style="${b.balanceDue > 0 ? 'border-color:#f59e0b; background:#fffbeb;' : ''}">
+          <div class="ops-card-head">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="inv-code-badge">${escapeHtml(b.billNo)}</span>
+                <strong style="font-size:0.84rem;color:#0f172a;">🏪 ${escapeHtml(b.supplierName)}</strong>
+              </div>
+              <div style="font-size:0.7rem;color:#64748b;">📅 ${escapeHtml(b.date)} • ${escapeHtml(b.paymentType)} • ${b.items.length} SKU (${b.totalQty} pcs)</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <strong style="font-size:0.86rem;color:#1d4ed8;">${cur} ${formatPrice(b.netTotal)}</strong>
+              <div style="font-size:0.68rem;font-weight:800;color:#15803d;">Paid: ${cur} ${formatPrice(b.paidAmount)}</div>
+              <div style="font-size:0.68rem;font-weight:800;color:${b.balanceDue > 0 ? '#b45309' : '#15803d'};">${b.balanceDue > 0 ? `Bal: ${cur} ${formatPrice(b.balanceDue)}` : '✅ Clear'}</div>
+            </div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:5px 7px;font-size:0.71rem;margin:4px 0;">
+            ${b.items.map(it => `<div style="display:flex;justify-content:space-between;gap:6px;padding:1px 0;">
+              <span>• ${escapeHtml(it.productName)}${it.variant ? ` (${escapeHtml(it.variant)})` : ''}</span>
+              <span style="white-space:nowrap;font-weight:700;">${it.qty} × ${cur}${formatPrice(it.ratePerUnit)} = ${cur}${formatPrice(it.totalAmount)}</span>
+            </div>`).join('')}
+          </div>
+          ${b.note ? `<div style="font-size:0.69rem;color:#475569;margin-bottom:4px;">📝 ${escapeHtml(b.note)}</div>` : ''}
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="viewPurchaseBillInvoice(decodeURIComponent('${encId}'))">👁️ View Invoice</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="editPurchaseBill(decodeURIComponent('${encId}'))">✏️ Edit</button>
+            ${b.balanceDue > 0 ? `<button type="button" class="btn btn-whatsapp btn-sm" onclick="payPurchaseBillBalance(decodeURIComponent('${encId}'))">💵 Pay Bal</button>` : ''}
+            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportSinglePurchaseBillPDF(decodeURIComponent('${encId}'))">📕 PDF</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="printSinglePurchaseBill(decodeURIComponent('${encId}'))">🖨️ Print</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePurchaseBill(decodeURIComponent('${encId}'))">🗑️</button>
+          </div>
+        </div>`;
+    }
+
     function renderPurchaseBillsList() {
       const bills = getFilteredPurchaseBills();
       const cur = escapeHtml(settings.currency || 'Rs.');
@@ -9279,36 +9399,220 @@
         wrap.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Is filter mein koi purchase bill nahi hai.</p>';
         return;
       }
-      wrap.innerHTML = bills.map(b => `
-        <div class="ops-card" style="${b.balanceDue > 0 ? 'border-color:#f59e0b; background:#fffbeb;' : ''}">
+      wrap.innerHTML = bills.map(renderPurchaseBillCardHtml).join('');
+    }
+
+    function viewPurchaseBillInvoice(billKey) {
+      const b = purAllBills.find(x => x.billId === billKey);
+      if (!b) return;
+      const body = document.getElementById('purInvoiceViewBody');
+      if (!body) return;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      const encId = encodeURIComponent(b.billId);
+      body.innerHTML = `
+        <div style="background:#04153d; color:#fff; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-size:0.95rem; font-weight:900;">${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())}</div>
+            <div style="font-size:0.7rem; color:#86efac; font-weight:700;">PURCHASE INVOICE</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.84rem; font-weight:900;">${escapeHtml(b.billNo)}</div>
+            <div style="font-size:0.7rem; color:#cbd5e1;">📅 ${escapeHtml(b.date)}</div>
+          </div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:8px 10px; font-size:0.78rem;">
+          <div style="font-weight:900; color:#0f172a; font-size:0.88rem; margin-bottom:2px;">🏪 ${escapeHtml(b.supplierName)}</div>
+          <div style="color:#475569;">Payment Mode: <strong>${escapeHtml(b.paymentType)}</strong> • Items: <strong>${b.items.length} SKU (${b.totalQty} pcs)</strong></div>
+          ${b.note ? `<div style="color:#475569; margin-top:2px;">📝 Note: ${escapeHtml(b.note)}</div>` : ''}
+        </div>
+        <div style="overflow-x:auto; border:1px solid #cbd5e1; border-radius:9px;">
+          <table class="sku-table">
+            <thead><tr><th>#</th><th>Item / SKU</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr></thead>
+            <tbody>
+              ${b.items.map((it, idx) => `<tr>
+                <td>${idx + 1}</td>
+                <td><strong>${escapeHtml(it.productName)}</strong>${it.variant ? `<br><small style="color:#475569;">${escapeHtml(it.variant)}</small>` : ''}</td>
+                <td style="text-align:right;">${it.qty}</td>
+                <td style="text-align:right;">${cur} ${formatPrice(it.ratePerUnit)}</td>
+                <td style="text-align:right;"><strong>${cur} ${formatPrice(it.totalAmount)}</strong></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="summary-grid summary-grid-3">
+          <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Bill Total</span><strong style="color:#1d4ed8;">${cur} ${formatPrice(b.netTotal)}</strong></div>
+          <div class="summary-tile" style="background:#dcfce7; border-color:#86efac;"><span>Amount Paid</span><strong style="color:#15803d;">${cur} ${formatPrice(b.paidAmount)}</strong></div>
+          <div class="summary-tile" style="background:#fef3c7; border-color:#fcd34d;"><span>Balance Due</span><strong style="color:#b45309;">${cur} ${formatPrice(b.balanceDue)}</strong></div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="editPurchaseBill(decodeURIComponent('${encId}'))">✏️ Edit / Update</button>
+          ${b.balanceDue > 0 ? `<button type="button" class="btn btn-whatsapp btn-sm" style="flex:1;" onclick="closeModal('purInvoiceViewModal'); payPurchaseBillBalance(decodeURIComponent('${encId}'))">💵 Pay Balance</button>` : ''}
+          <button type="button" class="btn btn-danger-solid btn-sm" style="flex:1;" onclick="exportSinglePurchaseBillPDF(decodeURIComponent('${encId}'))">📕 Save PDF</button>
+          <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="printSinglePurchaseBill(decodeURIComponent('${encId}'))">🖨️ Print</button>
+        </div>`;
+      openModal('purInvoiceViewModal');
+    }
+
+    async function promptAddSavedSupplier() {
+      const name = prompt('Naye Supplier / Customer ka naam likhein:');
+      if (!name || !name.trim()) return;
+      await saveSupplierNameToDirectory(name.trim(), true);
+      renderPurchasingSuppliersView();
+      showToast(`✅ "${name.trim()}" Saved Suppliers mein add ho gaya!`);
+    }
+
+    function selectPurchasingSupplierDetail(supName) {
+      purSelectedSupplierName = String(supName || '').trim();
+      renderPurchasingSuppliersView();
+    }
+
+    function backToPurchasingSuppliersList() {
+      purSelectedSupplierName = '';
+      renderPurchasingSuppliersView();
+    }
+
+    function startNewBillForSelectedSupplier() {
+      const sup = purSelectedSupplierName || '';
+      resetPurchaseBillForm();
+      if (sup) selectPurchaseSupplier(sup);
+      switchPurchasingSubTab('bills');
+      document.querySelector('#purchasingModal .modal-body')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getBillsForSupplier(supName) {
+      const target = String(supName || '').trim().toLowerCase();
+      return (purAllBills || []).filter(b => String(b.supplierName || '').trim().toLowerCase() === target);
+    }
+
+    function renderPurchasingSuppliersView() {
+      const dirWrap = document.getElementById('purSupDirWrap');
+      const detWrap = document.getElementById('purSupDetailWrap');
+      if (!dirWrap || !detWrap) return;
+      const cur = escapeHtml(settings.currency || 'Rs.');
+
+      if (purSelectedSupplierName) {
+        dirWrap.style.display = 'none';
+        detWrap.style.display = 'flex';
+        const bills = getBillsForSupplier(purSelectedSupplierName);
+        let tPur = 0, tPaid = 0, tBal = 0;
+        bills.forEach(b => { tPur += b.netTotal; tPaid += b.paidAmount; tBal += b.balanceDue; });
+        document.getElementById('purSupDetName').textContent = `🏪 ${purSelectedSupplierName}`;
+        document.getElementById('purSupDetSub').textContent = `${bills.length} Purchasing Invoice${bills.length === 1 ? '' : 's'} (All Dates)`;
+        document.getElementById('purSupDetCnt').textContent = bills.length;
+        document.getElementById('purSupDetTotAmt').textContent = `${cur} ${formatPrice(tPur)}`;
+        document.getElementById('purSupDetPaidAmt').textContent = `${cur} ${formatPrice(tPaid)}`;
+        document.getElementById('purSupDetBalAmt').textContent = `${cur} ${formatPrice(tBal)}`;
+        const listEl = document.getElementById('purSupDetBillsWrap');
+        if (listEl) {
+          listEl.innerHTML = bills.length
+            ? bills.map(renderPurchaseBillCardHtml).join('')
+            : '<p style="text-align:center;color:#64748b;padding:24px;">Is party ki abhi koi purchase invoice save nahi hai. Upar "+ New Bill" se banayein.</p>';
+        }
+        return;
+      }
+
+      dirWrap.style.display = 'flex';
+      detWrap.style.display = 'none';
+      const allSups = getAllSavedSuppliersList();
+      const q = (document.getElementById('purSupDirSearch')?.value || '').trim().toLowerCase();
+      const statsMap = {};
+      (purAllBills || []).forEach(b => {
+        const k = String(b.supplierName || '').trim().toLowerCase();
+        if (!k) return;
+        if (!statsMap[k]) statsMap[k] = { count: 0, tot: 0, paid: 0, bal: 0, lastDate: b.date || '' };
+        statsMap[k].count++;
+        statsMap[k].tot += Number(b.netTotal || 0);
+        statsMap[k].paid += Number(b.paidAmount || 0);
+        statsMap[k].bal += Number(b.balanceDue || 0);
+      });
+
+      const filtered = allSups.filter(s => !q || s.toLowerCase().includes(q));
+      let gTot = 0, gBal = 0;
+      allSups.forEach(s => {
+        const st = statsMap[s.toLowerCase()];
+        if (st) { gTot += st.tot; gBal += st.bal; }
+      });
+      document.getElementById('purSupDirCountLbl').textContent = allSups.length;
+      document.getElementById('purSupDirTotLbl').textContent = `${cur} ${formatPrice(gTot)}`;
+      document.getElementById('purSupDirBalLbl').textContent = `${cur} ${formatPrice(gBal)}`;
+
+      const listEl = document.getElementById('purSupDirListWrap');
+      if (!listEl) return;
+      if (!filtered.length) {
+        listEl.innerHTML = '<p style="text-align:center;color:#64748b;padding:24px;">Abhi koi saved supplier/party nahi hai. Bill save karein ya "+ Add" dabayein.</p>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(s => {
+        const st = statsMap[s.toLowerCase()] || { count: 0, tot: 0, paid: 0, bal: 0, lastDate: '' };
+        const enc = encodeURIComponent(s);
+        return `<div class="ops-card" style="cursor:pointer; ${st.bal > 0 ? 'border-color:#f59e0b; background:#fffbeb;' : ''}" onclick="selectPurchasingSupplierDetail(decodeURIComponent('${enc}'))">
           <div class="ops-card-head">
             <div style="min-width:0;">
-              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                <span class="inv-code-badge">${escapeHtml(b.billNo)}</span>
-                <strong style="font-size:0.84rem;color:#0f172a;">🏪 ${escapeHtml(b.supplierName)}</strong>
+              <strong style="font-size:0.88rem; color:#0f172a;">🏪 ${escapeHtml(s)}</strong>
+              <div style="font-size:0.7rem; color:#475569; margin-top:2px;">
+                🧾 <strong>${st.count}</strong> Invoice${st.count === 1 ? '' : 's'}${st.lastDate ? ` • Last: ${escapeHtml(st.lastDate)}` : ''}
               </div>
-              <div style="font-size:0.7rem;color:#64748b;">📅 ${escapeHtml(b.date)} • ${escapeHtml(b.paymentType)} • ${b.items.length} SKU (${b.totalQty} pcs)</div>
+              <div style="font-size:0.69rem; color:#64748b;">Total: <strong>${cur} ${formatPrice(st.tot)}</strong> • Paid: <strong style="color:#15803d;">${cur} ${formatPrice(st.paid)}</strong></div>
             </div>
-            <div style="text-align:right;flex-shrink:0;">
-              <strong style="font-size:0.86rem;color:#1d4ed8;">${cur} ${formatPrice(b.netTotal)}</strong>
-              <div style="font-size:0.68rem;font-weight:800;color:${b.balanceDue > 0 ? '#b45309' : '#15803d'};">${b.balanceDue > 0 ? `Bal: ${cur} ${formatPrice(b.balanceDue)}` : '✅ Paid'}</div>
+            <div style="text-align:right; flex-shrink:0; display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              <span style="font-size:0.74rem; font-weight:900; color:${st.bal > 0 ? '#b45309' : '#15803d'};">${st.bal > 0 ? `Bal: ${cur} ${formatPrice(st.bal)}` : '✅ Clear'}</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn btn-primary btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="event.stopPropagation(); selectPurchasingSupplierDetail(decodeURIComponent('${enc}'))">📂 Invoices (${st.count})</button>
+                <button type="button" class="btn btn-danger btn-sm" style="padding:3px 7px; font-size:0.7rem;" title="Remove" onclick="removeSavedSupplierName(decodeURIComponent('${enc}'), event)">🗑️</button>
+              </div>
             </div>
           </div>
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:5px 7px;font-size:0.71rem;margin:4px 0;">
-            ${b.items.map(it => `<div style="display:flex;justify-content:space-between;gap:6px;padding:1px 0;">
-              <span>• ${escapeHtml(it.productName)}${it.variant ? ` (${escapeHtml(it.variant)})` : ''}</span>
-              <span style="white-space:nowrap;font-weight:700;">${it.qty} × ${cur}${formatPrice(it.ratePerUnit)} = ${cur}${formatPrice(it.totalAmount)}</span>
-            </div>`).join('')}
-          </div>
-          ${b.note ? `<div style="font-size:0.69rem;color:#475569;margin-bottom:4px;">📝 ${escapeHtml(b.note)}</div>` : ''}
-          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
-            ${b.balanceDue > 0 ? `<button type="button" class="btn btn-whatsapp btn-sm" onclick="payPurchaseBillBalance('${escapeHtml(b.billId)}')">💵 Pay Bal</button>` : ''}
-            <button type="button" class="btn btn-secondary btn-sm" onclick="editPurchaseBill('${escapeHtml(b.billId)}')">✏️ Edit</button>
-            <button type="button" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;" onclick="exportSinglePurchaseBillPDF('${escapeHtml(b.billId)}')">📕 PDF</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printSinglePurchaseBill('${escapeHtml(b.billId)}')">🖨️ Print</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deletePurchaseBill('${escapeHtml(b.billId)}')">🗑️</button>
-          </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
+    }
+
+    async function exportSelectedSupplierPurchasesPDF() {
+      const sup = purSelectedSupplierName;
+      if (!sup) return;
+      const bills = getBillsForSupplier(sup);
+      if (!bills.length) { showToast('Is party ki koi invoice nahi hai.'); return; }
+      const ok = await ensureJsPDF(); if (!ok) { showToast('Internet required for PDF.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const cur = settings.currency || 'Rs.', [r, g, bClr] = hexToRgb(settings.themeColor);
+      doc.setFillColor(r, g, bClr); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
+      doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - SUPPLIER LEDGER`, 10, 10);
+      doc.setFontSize(9.5); doc.text(`Supplier: ${sup}   |   Invoices: ${bills.length}`, 10, 18.5);
+      let y = 34, tNet = 0, tPaid = 0, tBal = 0;
+      doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setTextColor(15, 23, 42); doc.setFontSize(8.2);
+      doc.text('#', 12, y + 5); doc.text('Date / Bill #', 20, y + 5); doc.text('Items', 64, y + 5); doc.text('Total', 142, y + 5, { align: 'right' }); doc.text('Paid', 170, y + 5, { align: 'right' }); doc.text('Balance', 197, y + 5, { align: 'right' });
+      y += 11; doc.setFont('helvetica', 'normal');
+      bills.forEach((b, i) => {
+        if (y > 274) { doc.addPage(); y = 16; }
+        tNet += b.netTotal; tPaid += b.paidAmount; tBal += b.balanceDue;
+        doc.text(String(i + 1), 12, y);
+        doc.text(`${b.date} ${b.billNo}`.slice(0, 22), 20, y);
+        doc.text(`${b.items.length} SKU (${b.totalQty} pcs)`, 64, y);
+        doc.text(`${cur} ${formatPrice(b.netTotal)}`, 142, y, { align: 'right' });
+        doc.text(`${cur} ${formatPrice(b.paidAmount)}`, 170, y, { align: 'right' });
+        doc.text(`${cur} ${formatPrice(b.balanceDue)}`, 197, y, { align: 'right' });
+        doc.setDrawColor(226, 232, 240); doc.line(10, y + 2, 200, y + 2); y += 6.8;
+      });
+      doc.setFillColor(r, g, bClr); doc.roundedRect(10, Math.min(274, y + 3), 190, 10, 2, 2, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(`TOTAL: ${cur} ${formatPrice(tNet)}  |  PAID: ${cur} ${formatPrice(tPaid)}  |  BALANCE: ${cur} ${formatPrice(tBal)}`, 196, Math.min(274, y + 3) + 6.5, { align: 'right' });
+      triggerBlobDownload(doc.output('blob'), `Supplier-${sup.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`);
+      showToast('📕 Supplier Ledger PDF saved!');
+    }
+
+    function printSelectedSupplierPurchases() {
+      const sup = purSelectedSupplierName;
+      if (!sup) return;
+      const bills = getBillsForSupplier(sup);
+      if (!bills.length) { showToast('Is party ki koi invoice nahi hai.'); return; }
+      const cur = escapeHtml(settings.currency || 'Rs.');
+      let tNet = 0, tPaid = 0, tBal = 0;
+      const rowsHtml = bills.map((b, i) => {
+        tNet += b.netTotal; tPaid += b.paidAmount; tBal += b.balanceDue;
+        return `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(b.date)}<br><small>${escapeHtml(b.billNo)}</small></td><td>${b.items.map(x => `${escapeHtml(x.productName)} (${x.qty}×${formatPrice(x.ratePerUnit)})`).join(', ')}</td><td class="num">${cur} ${formatPrice(b.netTotal)}</td><td class="num">${cur} ${formatPrice(b.paidAmount)}</td><td class="num">${cur} ${formatPrice(b.balanceDue)}</td></tr>`;
+      }).join('');
+      const html = `<div class="print-summary-head"><h1>${escapeHtml((settings.bizName || 'GREEN TRADERS').toUpperCase())} — ${escapeHtml(sup)}</h1><p>Purchasing Invoices: <strong>${bills.length}</strong></p></div>
+        <table class="print-table"><thead><tr><th class="ctr">#</th><th>Date / Bill</th><th>Purchased Items</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead>
+        <tbody>${rowsHtml}</tbody><tfoot><tr style="background:#eff6ff;font-weight:900;"><td colspan="3">TOTAL</td><td class="num">${cur} ${formatPrice(tNet)}</td><td class="num">${cur} ${formatPrice(tPaid)}</td><td class="num">${cur} ${formatPrice(tBal)}</td></tr></tfoot></table>`;
+      printHtmlDocument(html, `Supplier-${sup}`);
     }
 
     async function exportSinglePurchaseBillPDF(billKey) {
@@ -9320,7 +9624,7 @@
       doc.setFillColor(r, g, bClr); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5);
       doc.text(`${(settings.bizName || 'GREEN TRADERS').toUpperCase()} - PURCHASE BILL`, 10, 10);
       doc.setFontSize(9.5); doc.text(`Bill #: ${b.billNo}  |  Date: ${b.date}  |  Mode: ${b.paymentType}`, 10, 18.5);
-      doc.setTextColor(15, 23, 42); doc.setFontSize(10.5); doc.text(`Supplier / Shop: ${b.supplierName}`, 10, 34);
+      doc.setTextColor(15, 23, 42); doc.setFontSize(10.5); doc.text(`Supplier / Party: ${b.supplierName}`, 10, 34);
       let y = 41;
       doc.setFillColor(226, 232, 240); doc.rect(10, y, 190, 7.5, 'F'); doc.setFontSize(8.5);
       doc.text('#', 12, y + 5); doc.text('Item / Product SKU', 21, y + 5); doc.text('Qty', 135, y + 5, { align: 'right' }); doc.text('Rate', 165, y + 5, { align: 'right' }); doc.text('Amount', 197, y + 5, { align: 'right' });
@@ -9336,10 +9640,14 @@
         doc.setDrawColor(226, 232, 240); doc.line(10, y + 2.2, 200, y + 2.2); y += 6.8;
       });
       y += 3;
-      doc.setFillColor(248, 250, 252); doc.roundedRect(10, y, 190, 20, 2, 2, 'FD');
+      doc.setFillColor(248, 250, 252); doc.roundedRect(10, y, 190, b.billDiscount > 0 ? 20 : 14, 2, 2, 'FD');
       doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
-      doc.text(`Subtotal: ${cur} ${formatPrice(b.subTotal)}   |   Discount: ${cur} ${formatPrice(b.billDiscount)}`, 14, y + 7);
-      doc.text(`Net Bill: ${cur} ${formatPrice(b.netTotal)}   |   Paid: ${cur} ${formatPrice(b.paidAmount)}   |   Balance Due: ${cur} ${formatPrice(b.balanceDue)}`, 14, y + 15);
+      if (b.billDiscount > 0) {
+        doc.text(`Subtotal: ${cur} ${formatPrice(b.subTotal)}   |   Discount: ${cur} ${formatPrice(b.billDiscount)}`, 14, y + 7);
+        doc.text(`Bill Total: ${cur} ${formatPrice(b.netTotal)}   |   Amount Paid: ${cur} ${formatPrice(b.paidAmount)}   |   Balance Due: ${cur} ${formatPrice(b.balanceDue)}`, 14, y + 15);
+      } else {
+        doc.text(`Bill Total: ${cur} ${formatPrice(b.netTotal)}   |   Amount Paid: ${cur} ${formatPrice(b.paidAmount)}   |   Balance Due: ${cur} ${formatPrice(b.balanceDue)}`, 14, y + 9);
+      }
       triggerBlobDownload(doc.output('blob'), `Purchase-${b.billNo.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`);
       showToast('📕 Purchase Bill PDF saved!');
     }
@@ -9353,9 +9661,9 @@
         <table class="print-table"><thead><tr><th class="ctr">#</th><th>Product / SKU</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Total</th></tr></thead><tbody>
         ${b.items.map((it, i) => `<tr><td class="ctr">${i + 1}</td><td>${escapeHtml(it.productName)}${it.variant ? ` (${escapeHtml(it.variant)})` : ''}</td><td class="num">${it.qty}</td><td class="num">${cur} ${formatPrice(it.ratePerUnit)}</td><td class="num"><strong>${cur} ${formatPrice(it.totalAmount)}</strong></td></tr>`).join('')}
         </tbody><tfoot>
-        <tr><td colspan="4">Discount</td><td class="num">${cur} ${formatPrice(b.billDiscount)}</td></tr>
-        <tr style="background:#eff6ff;font-weight:900;"><td colspan="4">NET BILL TOTAL (${escapeHtml(b.paymentType)})</td><td class="num">${cur} ${formatPrice(b.netTotal)}</td></tr>
-        <tr><td colspan="4">Paid Amount</td><td class="num">${cur} ${formatPrice(b.paidAmount)}</td></tr>
+        ${b.billDiscount > 0 ? `<tr><td colspan="4">Discount</td><td class="num">${cur} ${formatPrice(b.billDiscount)}</td></tr>` : ''}
+        <tr style="background:#eff6ff;font-weight:900;"><td colspan="4">BILL TOTAL (${escapeHtml(b.paymentType)})</td><td class="num">${cur} ${formatPrice(b.netTotal)}</td></tr>
+        <tr><td colspan="4">Amount Paid</td><td class="num">${cur} ${formatPrice(b.paidAmount)}</td></tr>
         <tr style="background:#fef3c7;font-weight:900;"><td colspan="4">BALANCE DUE</td><td class="num">${cur} ${formatPrice(b.balanceDue)}</td></tr>
         </tfoot></table>`;
       printHtmlDocument(html, `Purchase-${b.billNo}`);
@@ -13484,7 +13792,7 @@
       return bestMat;
     }
 
-    function generateQrPngDataUrl(text, targetPx = 240) {
+    function generateQrPngDataUrl(text, targetPx = 328) {
       const key = String(text || '').trim();
       if (!key) return '';
       const cacheKey = `${targetPx}|${key}`;
@@ -13493,7 +13801,7 @@
       if (!mat) return '';
       const quiet = 4;
       const mods = mat.length + quiet * 2;
-      const scale = Math.max(4, Math.floor(targetPx / mods));
+      const scale = Math.max(5, Math.floor(targetPx / mods));
       const px = mods * scale;
       const canvas = document.createElement('canvas');
       canvas.width = px;
@@ -13536,7 +13844,7 @@
       const invCode = escapeHtml(getOrderInvoiceNo(order));
       const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
       const shopLoc = normalizeShopLocation(order.shopLocation);
-      const shopQrUrl = shopLoc ? generateQrPngDataUrl(shopLoc.mapsUrl, 240) : '';
+      const shopQrUrl = shopLoc ? generateQrPngDataUrl(shopLoc.mapsUrl, 328) : '';
       return `
         <div class="print-invoice">
           <div class="print-inv-header">
@@ -15327,7 +15635,7 @@
       doc.text('Signature: ________________________', 10, y + 18);
 
       const shopLocPdf = normalizeShopLocation(order.shopLocation);
-      const shopQrPdf = shopLocPdf ? generateQrPngDataUrl(shopLocPdf.mapsUrl, 240) : '';
+      const shopQrPdf = shopLocPdf ? generateQrPngDataUrl(shopLocPdf.mapsUrl, 328) : '';
       if (shopQrPdf) {
         try {
           doc.setFillColor(255, 255, 255); doc.setDrawColor(203, 213, 225);
