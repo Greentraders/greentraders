@@ -506,6 +506,13 @@
     .btn-gate-glow:active { transform:scale(0.98); }
     .btn-gate-glow:disabled { opacity:0.65; cursor:not-allowed; }
     .gate-session-note { font-size:0.71rem; color:#93c5fd; text-align:center; line-height:1.4; background:rgba(14,165,233,0.1); border:1px solid rgba(56,189,248,0.22); border-radius:9px; padding:7px 10px; }
+    .btn-gate-fp { width:100%; padding:11px; font-size:0.9rem; font-weight:800; border:1.5px solid rgba(56,189,248,0.72); border-radius:12px; cursor:pointer; color:#e0f2fe; background:linear-gradient(135deg,rgba(14,165,233,0.32),rgba(22,163,74,0.3)); box-shadow:0 4px 16px rgba(14,165,233,0.25); display:flex; align-items:center; justify-content:center; gap:7px; }
+    .btn-gate-fp:active { transform:scale(0.98); }
+    .btn-fingerprint { background:linear-gradient(135deg,#0284c7,#0ea5e9); color:#fff; border:none; box-shadow:0 3px 10px rgba(14,165,233,0.28); }
+    .btn-fingerprint:hover { filter:brightness(1.06); }
+    .bio-modal-box { background:#f0f9ff; border:1.5px solid #7dd3fc; border-radius:9px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; }
+    .bio-save-row { display:flex; align-items:center; gap:7px; font-size:0.73rem; font-weight:700; color:#0369a1; background:#f0f9ff; border:1px solid #bae6fd; border-radius:7px; padding:6px 8px; cursor:pointer; }
+    .bio-save-row input { width:16px; height:16px; accent-color:#0284c7; flex-shrink:0; }
 
     /* Fingerprint Biometric Unlock Animation Overlay */
     .auth-gate.unlocking .auth-gate-card { transform:scale(0.95); opacity:0.22; filter:blur(3px); transition:transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease; pointer-events:none; }
@@ -697,7 +704,12 @@
           </div>
         </div>
         <div id="gateLoginErr" class="auth-err" style="background:rgba(220,38,38,0.22); border-color:rgba(248,113,113,0.55); color:#fecaca;">❌ ID ya Password galat hai (ya account block hai)!</div>
+        <label id="gateBioEnrollRow" style="display:none; align-items:center; gap:7px; font-size:0.74rem; font-weight:700; color:#bae6fd; background:rgba(14,165,233,0.12); border:1px solid rgba(56,189,248,0.3); border-radius:9px; padding:7px 9px; cursor:pointer;">
+          <input type="checkbox" id="gateEnrollBioChk" checked style="width:16px; height:16px; accent-color:#38bdf8; flex-shrink:0;" />
+          <span>👆 Agli baar ke liye Phone Fingerprint Login save karein</span>
+        </label>
         <button type="submit" id="btnGateLogin" class="btn-gate-glow">🔓 Login Karein</button>
+        <button type="button" id="btnGateBiometric" class="btn-gate-fp" style="display:none;" onclick="loginWithGateFingerprint()">👆 Fingerprint Se Login Karein</button>
         <p class="gate-session-note">🔒 Security: Ek dafa Admin ya User ID &amp; Password se login karein — jab tak aap Logout na karein account login rahega.</p>
       </form>
     </div>
@@ -873,6 +885,9 @@
       <div class="modal-header"><h2>👑 Admin Login (Full Rights)</h2><button class="close-btn" onclick="closeModal('adminLoginModal')">&times;</button></div>
       <form onsubmit="verifyAdminLogin(event)">
         <div class="modal-body">
+          <div id="admBioModalBox" class="bio-modal-box" style="display:none;">
+            <button type="button" class="btn btn-fingerprint btn-sm" style="width:100%;" onclick="verifyAdminWithFingerprint()">👆 Fingerprint Se Admin Login</button>
+          </div>
           <div class="form-group"><label>Admin ID *</label><input type="text" id="admIdInput" placeholder="admin" required autocomplete="username" /></div>
           <div class="form-group"><label>Password *</label><input type="password" inputmode="numeric" id="admPassInput" placeholder="••••" required autocomplete="off" /></div>
           <div id="admLoginErr" class="auth-err">❌ Admin ID ya Password galat hai!</div>
@@ -891,6 +906,9 @@
       <div class="modal-header"><h2>🔑 Booker Login (Take Order)</h2><button class="close-btn" onclick="closeModal('bookerLoginModal')">&times;</button></div>
       <form onsubmit="verifyBookerLogin(event)">
         <div class="modal-body">
+          <div id="bkBioModalBox" class="bio-modal-box" style="display:none;">
+            <button type="button" class="btn btn-fingerprint btn-sm" style="width:100%;" onclick="verifyBookerWithFingerprint()">👆 Fingerprint Se Login Karein</button>
+          </div>
           <p style="font-size:0.82rem; color:#475569;">Apni Booker ID aur Password daalein (ek baar login kafi hai):</p>
           <div class="form-group"><label>User ID *</label><input type="text" id="bkUserInput" placeholder="e.g. ali" required autocomplete="username" /></div>
           <div class="form-group"><label>Password *</label><input type="password" id="bkPassInput" placeholder="••••" required autocomplete="off" /></div>
@@ -1499,9 +1517,16 @@
       <div class="modal-header"><h2>🔓 Unlock Hisab for Edit</h2><button class="close-btn" onclick="closeModal('hisabUnlockModal')">&times;</button></div>
       <form onsubmit="confirmHisabUnlockModal(event)">
         <div class="modal-body">
-          <p style="font-size:0.8rem;color:#475569;">Save All ke baad Hisab lock ho jata hai. Edit karne ke liye password aur reason darj karein.</p>
-          <div class="form-group"><label>Password *</label><input type="password" id="hisabUnlockPassInput" placeholder="Enter password..." required /></div>
+          <p style="font-size:0.8rem;color:#475569;">Save All ke baad Hisab lock ho jata hai. Edit karne ke liye password ya Phone Fingerprint use karein.</p>
+          <div id="hisabBioBox" class="bio-modal-box" style="display:none;">
+            <button type="button" class="btn btn-fingerprint btn-sm" style="width:100%;" onclick="triggerHisabBiometricUnlock()">👆 Fingerprint Se Unlock Karein</button>
+          </div>
           <div class="form-group"><label>Reason for Edit *</label><input type="text" id="hisabUnlockReasonInput" maxlength="120" placeholder="e.g. Late cash received / Return correction" required /></div>
+          <div class="form-group"><label>Password *</label><input type="password" id="hisabUnlockPassInput" placeholder="Enter password..." required /></div>
+          <label id="hisabBioSaveRow" class="bio-save-row" style="display:none;">
+            <input type="checkbox" id="hisabBioSaveChk" checked />
+            <span>👆 Phone Fingerprint bhi save karein (agli baar ke liye)</span>
+          </label>
           <div id="hisabUnlockErr" style="display:none;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;font-size:0.78rem;font-weight:700;"></div>
         </div>
         <div class="modal-footer">
@@ -1851,7 +1876,10 @@
       <div class="modal-header"><h2>🔐 Cloud Sync Password</h2><button class="close-btn" onclick="closeModal('syncPassModal')">&times;</button></div>
       <form onsubmit="confirmSyncPassModal(event)">
         <div class="modal-body">
-          <p style="font-size:0.82rem;color:#475569;">App abhi <strong>Offline Mode</strong> par chal rahi hai. Cloud par Sync karne ke liye Sync Password darj karein:</p>
+          <p style="font-size:0.82rem;color:#475569;">App abhi <strong>Offline Mode</strong> par chal rahi hai. Cloud par Sync karne ke liye Phone Fingerprint ya Sync Password use karein:</p>
+          <div id="syncBioBox" class="bio-modal-box" style="display:none;">
+            <button type="button" class="btn btn-fingerprint btn-sm" style="width:100%;" onclick="triggerSyncPassBiometric()">👆 Fingerprint Se Sync Karein</button>
+          </div>
           <div class="form-group">
             <label>Sync Password *</label>
             <div style="display:flex; gap:6px; align-items:center;">
@@ -1859,6 +1887,10 @@
               <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSyncPassVis()" aria-label="Show password">👁️</button>
             </div>
           </div>
+          <label id="syncBioSaveRow" class="bio-save-row" style="display:none;">
+            <input type="checkbox" id="syncBioSaveChk" checked />
+            <span>👆 Agli baar ke liye Phone Fingerprint save karein</span>
+          </label>
           <div id="syncPassErr" style="display:none;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;font-size:0.78rem;font-weight:700;">❌ Galat Sync Password! Dobara try karein.</div>
         </div>
         <div class="modal-footer">
@@ -1939,13 +1971,24 @@
     </div>
   </div>
 
-  <!-- Admin Manage App Password Modal (No Old Password / Email Required) -->
+  <!-- Admin Manage App Password & Fingerprint Modal -->
   <div class="modal-backdrop modal-page-window" id="manageAppPassModal">
-    <div class="modal" style="max-width:390px;">
-      <div class="modal-header"><h2>🔐 Manage App Password</h2><button class="close-btn" onclick="closeModal('manageAppPassModal')">&times;</button></div>
+    <div class="modal" style="max-width:410px;">
+      <div class="modal-header"><h2>🔐 App Password &amp; Fingerprint</h2><button class="close-btn" onclick="closeModal('manageAppPassModal')">&times;</button></div>
       <form onsubmit="saveManageAppPassword(event)">
         <div class="modal-body">
-          <p style="font-size:0.8rem; color:#475569;">Yeh central App Password Cloud Sync, Custom Tab Delete aur Hisab Unlock ke liye use hota hai (initial default: <code>green</code>). Team members ke login passwords is se bilkul alag rahenge.</p>
+          <p style="font-size:0.8rem; color:#475569;">Yeh central App Password Cloud Sync, Master Catalogue, Order Edit/Unlock aur Hisab Unlock ke liye use hota hai (initial default: <code>green</code>).</p>
+          <div class="bio-modal-box" id="manageBioSetupBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="font-size:0.82rem; color:#0c4a6e;">👆 Phone Fingerprint Lock</strong>
+              <span id="manageBioStatusBadge" style="font-size:0.7rem; font-weight:800; padding:2px 7px; border-radius:999px; background:#e2e8f0; color:#475569;">Checking...</span>
+            </div>
+            <p id="manageBioHelpText" style="font-size:0.73rem; color:#334155; margin:0; line-height:1.35;">Phone ka Fingerprint enable karne se har password screen (Login, Master, Edit, Sync, Hisab) ek touch mein khul jayegi.</p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-fingerprint btn-sm" id="btnRegisterBioManage" style="flex:1;" onclick="setupFingerprintFromManageModal()">👆 Enable Phone Fingerprint</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btnClearBioManage" style="display:none;" onclick="removeDeviceBiometricLock()">🗑️ Remove</button>
+            </div>
+          </div>
           <div class="form-group">
             <label>New App Password *</label>
             <div style="display:flex; gap:6px; align-items:center;">
@@ -1964,15 +2007,22 @@
 
   <!-- Reusable App Password Confirmation Modal (Tab Delete, Purchase Lock, Master Lock etc.) -->
   <div class="modal-backdrop compact-pass-modal" id="appPassConfirmModal">
-    <div class="modal" style="max-width:340px;">
+    <div class="modal" style="max-width:350px;">
       <div class="modal-header"><h2 id="appPassConfirmTitle">🔐 Enter App Password</h2><button class="close-btn" onclick="closeModal('appPassConfirmModal')">&times;</button></div>
       <form onsubmit="submitAppPassConfirm(event)">
         <div class="modal-body">
-          <p id="appPassConfirmMsg" style="font-size:0.78rem; color:#475569; margin:0;">Is action ko confirm karne ke liye App Password darj karein:</p>
+          <p id="appPassConfirmMsg" style="font-size:0.78rem; color:#475569; margin:0;">Is action ko confirm karne ke liye App Password ya Phone Fingerprint use karein:</p>
+          <div id="appPassBioBox" class="bio-modal-box" style="display:none;">
+            <button type="button" class="btn btn-fingerprint btn-sm" id="btnAppPassBiometric" style="width:100%;" onclick="triggerAppPassBiometric()">👆 Phone Fingerprint Se Open Karein</button>
+          </div>
           <div class="form-group">
             <label>App Password *</label>
             <input type="password" id="appPassConfirmInput" placeholder="Enter app password..." autocomplete="off" required />
           </div>
+          <label id="appPassBioSaveRow" class="bio-save-row" style="display:none;">
+            <input type="checkbox" id="appPassBioSaveChk" checked />
+            <span>👆 Phone Fingerprint save karein (agli baar direct open ho)</span>
+          </label>
           <div id="appPassConfirmErr" style="display:none;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:6px 8px;font-size:0.76rem;font-weight:700;">❌ Galat App Password!</div>
         </div>
         <div class="modal-footer">
@@ -2896,6 +2946,31 @@
       const inp = document.getElementById('syncPassInput');
       if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
     }
+    async function triggerSyncPassBiometric(silentIfMissing = false) {
+      try {
+        const res = await verifyDeviceBiometric('app_pass');
+        if (!res.ok) {
+          if (!silentIfMissing && res.reason !== 'cancelled') showToast('👆 Pehle Sync Password likh kar Fingerprint save karein.', 3000);
+          return false;
+        }
+        const cb = pendingSyncCallback;
+        pendingSyncCallback = null;
+        const inp = document.getElementById('syncPassInput');
+        if (inp) { inp.value = ''; inp.type = 'password'; }
+        closeModal('syncPassModal');
+        showToast('👆 Fingerprint Verified! Syncing...');
+        if (typeof cb === 'function') {
+          activeSyncAuthorized = true;
+          try { await cb(); } finally { activeSyncAuthorized = false; }
+        }
+        return true;
+      } catch (err) {
+        if (!silentIfMissing && err?.name !== 'NotAllowedError' && err?.name !== 'AbortError') {
+          showToast('👆 Fingerprint verify nahi ho saka — Sync Password use karein.', 2800);
+        }
+        return false;
+      }
+    }
     function requestSyncWithPassword(cb) {
       if (!getCloudUrl()) { alert('Pehle Firebase Cloud URL save karein!'); return; }
       pendingSyncCallback = cb;
@@ -2903,8 +2978,13 @@
       const err = document.getElementById('syncPassErr');
       if (inp) { inp.value = ''; inp.type = 'password'; }
       if (err) err.style.display = 'none';
+      syncBiometricUI();
       openModal('syncPassModal');
-      setTimeout(() => inp?.focus(), 80);
+      if (isBiometricReadyForAppPass()) {
+        triggerSyncPassBiometric(true);
+      } else {
+        setTimeout(() => inp?.focus(), 80);
+      }
     }
     async function confirmSyncPassModal(e) {
       e.preventDefault();
@@ -2915,6 +2995,25 @@
         if (err) err.style.display = 'block';
         if (inp) { inp.focus(); inp.select(); }
         return;
+      }
+      const saveBioChk = document.getElementById('syncBioSaveChk');
+      if (saveBioChk && saveBioChk.checked && !isBiometricReadyForAppPass()) {
+        const curBio = getBiometricRecord();
+        if (curBio) {
+          curBio.appPassAuthorized = true;
+          localStorage.setItem(BIOMETRIC_STORAGE_KEY, JSON.stringify(curBio));
+          syncBiometricUI();
+        } else {
+          try {
+            await registerDeviceBiometric({
+              role: isAdminUnlocked ? 'admin' : 'booker',
+              username: bookerSession?.username || (settings.adminId || 'admin'),
+              userId: bookerSession?.id || 'admin',
+              displayName: bookerSession?.name || 'Green Traders Lock',
+              appPassAuthorized: true
+            });
+          } catch (_) {}
+        }
       }
       const cb = pendingSyncCallback;
       pendingSyncCallback = null;
@@ -4677,12 +4776,15 @@
       initPwaSupport();
       initSideDrawerSwipe();
       startAutoSync();
+      await checkBiometricSupport();
+      syncBiometricUI();
 
       if (restoreAuthSession()) {
         document.body.classList.remove('auth-locked');
         await loadProductsAndBootUI(true);
       } else {
         document.body.classList.add('auth-locked');
+        syncBiometricUI();
         setTimeout(() => { const el = document.getElementById('gateUserInput'); if (el) el.focus(); }, 120);
       }
     }
@@ -4699,7 +4801,7 @@
           if (!hasOpenEdit) {
             location.reload();
           } else {
-            showToast('🔄 New app update (v8) ready! Save karke refresh karein.', 4500);
+            showToast('🔄 New app update (v12) ready! Save karke refresh karein.', 4500);
           }
         });
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
@@ -4764,6 +4866,247 @@
       });
     }
 
+    const BIOMETRIC_STORAGE_KEY = 'gt_biometric_lock_v1';
+    let biometricPlatformAvailable = null;
+
+    function bufToBase64Url(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+    function base64UrlToBuf(b64u) {
+      const pad = b64u.length % 4 ? '='.repeat(4 - (b64u.length % 4)) : '';
+      const b64 = (b64u + pad).replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+    function isValidWebAuthnRpId(host) {
+      if (!host) return false;
+      if (host === 'localhost') return true;
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':')) return false;
+      return host.includes('.');
+    }
+    async function checkBiometricSupport() {
+      if (biometricPlatformAvailable !== null) return biometricPlatformAvailable;
+      try {
+        if (!window.isSecureContext || !window.PublicKeyCredential || !navigator.credentials) {
+          biometricPlatformAvailable = false;
+          return false;
+        }
+        if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
+          biometricPlatformAvailable = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        } else {
+          biometricPlatformAvailable = true;
+        }
+      } catch (_) {
+        biometricPlatformAvailable = false;
+      }
+      return biometricPlatformAvailable;
+    }
+    function getBiometricRecord() {
+      try {
+        const raw = localStorage.getItem(BIOMETRIC_STORAGE_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        return (obj && obj.credId) ? obj : null;
+      } catch (_) { return null; }
+    }
+    function isBiometricReadyForAppPass() {
+      const rec = getBiometricRecord();
+      return Boolean(rec && rec.credId && rec.appPassAuthorized && biometricPlatformAvailable !== false);
+    }
+    async function registerDeviceBiometric(profile = {}) {
+      const supported = await checkBiometricSupport();
+      if (!supported) {
+        showToast('⚠️ Is phone/browser mein Fingerprint Lock available nahi hai (HTTPS app mein chalega).', 3800);
+        return null;
+      }
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const uidStr = String(profile.userId || profile.username || 'admin');
+      const userIdBytes = new TextEncoder().encode(uidStr.slice(0, 64));
+      const rpObj = { name: settings?.bizName || 'Green Traders' };
+      if (isValidWebAuthnRpId(location.hostname)) rpObj.id = location.hostname;
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge,
+          rp: rpObj,
+          user: {
+            id: userIdBytes,
+            name: String(profile.username || 'admin'),
+            displayName: String(profile.displayName || 'Admin')
+          },
+          pubKeyCredParams: [
+            { type: 'public-key', alg: -7 },
+            { type: 'public-key', alg: -257 }
+          ],
+          authenticatorSelection: {
+            authenticatorAttachment: 'platform',
+            residentKey: 'preferred',
+            userVerification: 'required'
+          },
+          timeout: 60000,
+          attestation: 'none'
+        }
+      });
+      if (!cred || !cred.rawId) return null;
+      const prev = getBiometricRecord();
+      const rec = {
+        credId: bufToBase64Url(cred.rawId),
+        role: profile.role || 'admin',
+        userId: profile.userId || '',
+        username: String(profile.username || 'admin'),
+        displayName: String(profile.displayName || 'Admin'),
+        appPassAuthorized: Boolean(profile.appPassAuthorized || (prev && prev.appPassAuthorized && (profile.role === 'admin' || profile.role === 'admin_user'))),
+        enrolledAt: Date.now()
+      };
+      localStorage.setItem(BIOMETRIC_STORAGE_KEY, JSON.stringify(rec));
+      syncBiometricUI();
+      return rec;
+    }
+    async function verifyDeviceBiometric(purpose = 'app_pass') {
+      const rec = getBiometricRecord();
+      if (!rec || !rec.credId) return { ok: false, reason: 'not_enrolled' };
+      if (purpose === 'app_pass' && !rec.appPassAuthorized) return { ok: false, reason: 'not_authorized' };
+      const supported = await checkBiometricSupport();
+      if (!supported) return { ok: false, reason: 'unsupported' };
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const publicKey = {
+        challenge,
+        allowCredentials: [{
+          type: 'public-key',
+          id: base64UrlToBuf(rec.credId),
+          transports: ['internal']
+        }],
+        userVerification: 'required',
+        timeout: 60000
+      };
+      if (isValidWebAuthnRpId(location.hostname)) publicKey.rpId = location.hostname;
+      const assertion = await navigator.credentials.get({ publicKey });
+      if (!assertion || !assertion.rawId) return { ok: false, reason: 'cancelled' };
+      return { ok: true, rec };
+    }
+    function syncBiometricUI() {
+      const rec = getBiometricRecord();
+      const canBio = biometricPlatformAvailable !== false && Boolean(window.isSecureContext && window.PublicKeyCredential);
+      const hasLoginBio = Boolean(rec && rec.credId && canBio);
+      const hasAppPassBio = Boolean(rec && rec.credId && rec.appPassAuthorized && canBio);
+
+      const gBtn = document.getElementById('btnGateBiometric');
+      const gEnroll = document.getElementById('gateBioEnrollRow');
+      if (gBtn) {
+        gBtn.style.display = hasLoginBio ? 'flex' : 'none';
+        if (hasLoginBio) gBtn.textContent = `👆 Fingerprint Login (${rec.displayName || rec.username || 'Saved'})`;
+      }
+      if (gEnroll) gEnroll.style.display = (!hasLoginBio && canBio) ? 'flex' : 'none';
+
+      const apBioBox = document.getElementById('appPassBioBox');
+      const apSaveRow = document.getElementById('appPassBioSaveRow');
+      if (apBioBox) apBioBox.style.display = hasAppPassBio ? 'flex' : 'none';
+      if (apSaveRow) apSaveRow.style.display = (!hasAppPassBio && canBio) ? 'flex' : 'none';
+
+      const hBioBox = document.getElementById('hisabBioBox');
+      const hSaveRow = document.getElementById('hisabBioSaveRow');
+      if (hBioBox) hBioBox.style.display = hasAppPassBio ? 'flex' : 'none';
+      if (hSaveRow) hSaveRow.style.display = (!hasAppPassBio && canBio) ? 'flex' : 'none';
+
+      const sBioBox = document.getElementById('syncBioBox');
+      const sSaveRow = document.getElementById('syncBioSaveRow');
+      if (sBioBox) sBioBox.style.display = hasAppPassBio ? 'flex' : 'none';
+      if (sSaveRow) sSaveRow.style.display = (!hasAppPassBio && canBio) ? 'flex' : 'none';
+
+      const admBioBox = document.getElementById('admBioModalBox');
+      if (admBioBox) admBioBox.style.display = (hasLoginBio && rec.role === 'admin') ? 'flex' : 'none';
+      const bkBioBox = document.getElementById('bkBioModalBox');
+      if (bkBioBox) bkBioBox.style.display = (hasLoginBio && rec.role !== 'admin') ? 'flex' : 'none';
+
+      const mBadge = document.getElementById('manageBioStatusBadge');
+      const mHelp = document.getElementById('manageBioHelpText');
+      const mReg = document.getElementById('btnRegisterBioManage');
+      const mClr = document.getElementById('btnClearBioManage');
+      if (mBadge) {
+        if (!canBio) {
+          mBadge.textContent = 'Unavailable';
+          mBadge.style.background = '#fee2e2';
+          mBadge.style.color = '#b91c1c';
+        } else if (hasLoginBio && hasAppPassBio) {
+          mBadge.textContent = '✅ Enabled (Full App)';
+          mBadge.style.background = '#dcfce7';
+          mBadge.style.color = '#15803d';
+        } else if (hasLoginBio) {
+          mBadge.textContent = '✅ Login Only';
+          mBadge.style.background = '#dbeafe';
+          mBadge.style.color = '#1d4ed8';
+        } else {
+          mBadge.textContent = 'Not Setup Yet';
+          mBadge.style.background = '#fef3c7';
+          mBadge.style.color = '#b45309';
+        }
+      }
+      if (mHelp) {
+        if (!canBio) mHelp.textContent = 'Phone ka native Fingerprint lock sirf HTTPS website ya installed APK par kaam karta hai.';
+        else if (hasLoginBio) mHelp.textContent = `Active for: ${rec.displayName || rec.username}. Ab Login, Master Catalogue, Order Edit, Hisab & Sync Fingerprint se khulenge.`;
+        else mHelp.textContent = 'Phone ka Fingerprint enable karne se har password screen (Login, Master, Edit, Sync, Hisab) ek touch mein khul jayegi.';
+      }
+      if (mReg) {
+        mReg.style.display = canBio ? 'inline-flex' : 'none';
+        mReg.textContent = hasLoginBio ? '👆 Re-Register Fingerprint' : '👆 Enable Phone Fingerprint';
+      }
+      if (mClr) mClr.style.display = rec ? 'inline-flex' : 'none';
+    }
+    async function loginWithGateFingerprint() {
+      if (gateLoginBusy) return;
+      gateLoginBusy = true;
+      const btn = document.getElementById('btnGateBiometric');
+      const errEl = document.getElementById('gateLoginErr');
+      if (errEl) errEl.style.display = 'none';
+      if (btn) { btn.disabled = true; btn.textContent = '👆 Touch Fingerprint Sensor...'; }
+      try {
+        const res = await verifyDeviceBiometric('login');
+        if (!res.ok) {
+          showToast('👆 Fingerprint cancel ya verify nahi hua — Password use karein.', 2800);
+          return;
+        }
+        const rec = res.rec;
+        if (rec.role === 'admin') {
+          isAdminUnlocked = true; bookerSession = null;
+          saveAuthSession('admin');
+          await playFingerprintUnlockFX('👑 Admin Fingerprint Verified • Unlocking...');
+          document.body.classList.remove('auth-locked');
+          await loadProductsAndBootUI(false);
+          showToast('👑 Admin Fingerprint Login!');
+          return;
+        }
+        const map = getBookersMap();
+        const found = Object.values(map).find(b =>
+          ((rec.userId && b.id === rec.userId) || (b.username || '').trim().toLowerCase() === (rec.username || '').trim().toLowerCase()) &&
+          b.active !== false
+        );
+        if (!found) {
+          showToast('❌ Account active nahi hai — Password se dobara login karein.', 3200);
+          return;
+        }
+        const grantedAdmin = Boolean(found.isAdmin);
+        isAdminUnlocked = grantedAdmin;
+        const desig = found.designation || (grantedAdmin ? 'Admin Access' : 'Order Booker');
+        bookerSession = { id: found.id, username: found.username, name: found.name, designation: desig, area: found.area || '', password: found.password, isAdmin: grantedAdmin };
+        saveAuthSession(grantedAdmin ? 'admin_user' : 'booker', bookerSession);
+        await playFingerprintUnlockFX(`${grantedAdmin ? '👑' : '👆'} ${found.name} • Fingerprint Verified...`);
+        document.body.classList.remove('auth-locked');
+        await loadProductsAndBootUI(false);
+        showToast(`${grantedAdmin ? '👑' : '🔓'} Welcome ${found.name}!`);
+      } catch (err) {
+        if (err?.name !== 'NotAllowedError' && err?.name !== 'AbortError') {
+          showToast('👆 Fingerprint error — pehle Password se login kar ke dobara save karein.', 3200);
+        }
+      } finally {
+        gateLoginBusy = false;
+        if (btn) { btn.disabled = false; syncBiometricUI(); }
+      }
+    }
+
     async function verifyGateLogin(e) {
       e.preventDefault();
       if (gateLoginBusy) return;
@@ -4779,8 +5122,20 @@
         const adminId = String(settings.adminId || DEFAULT_ADMIN_ID).trim().toLowerCase();
         const adminPin = String(settings.adminPin || DEFAULT_ADMIN_PASS).trim();
         const map = getBookersMap();
+        const wantBioEnroll = Boolean(document.getElementById('gateEnrollBioChk')?.checked) && !getBiometricRecord();
 
         if (u === adminId && p === adminPin) {
+          if (wantBioEnroll) {
+            try {
+              await registerDeviceBiometric({
+                role: 'admin',
+                userId: 'admin',
+                username: adminId,
+                displayName: 'Main Admin',
+                appPassAuthorized: true
+              });
+            } catch (_) {}
+          }
           isAdminUnlocked = true; bookerSession = null;
           saveAuthSession('admin');
           document.getElementById('gatePassInput').value = '';
@@ -4795,8 +5150,19 @@
         const found = Object.values(map).find(b => (b.username || '').trim().toLowerCase() === u && String(b.password) === p && b.active !== false);
         if (found) {
           const grantedAdmin = Boolean(found.isAdmin);
-          isAdminUnlocked = grantedAdmin;
           const desig = found.designation || (grantedAdmin ? 'Admin Access' : 'Order Booker');
+          if (wantBioEnroll) {
+            try {
+              await registerDeviceBiometric({
+                role: grantedAdmin ? 'admin_user' : 'booker',
+                userId: found.id,
+                username: found.username,
+                displayName: found.name,
+                appPassAuthorized: grantedAdmin
+              });
+            } catch (_) {}
+          }
+          isAdminUnlocked = grantedAdmin;
           bookerSession = { id: found.id, username: found.username, name: found.name, designation: desig, area: found.area || '', password: found.password, isAdmin: grantedAdmin };
           saveAuthSession(grantedAdmin ? 'admin_user' : 'booker', bookerSession);
           document.getElementById('gatePassInput').value = '';
@@ -4854,6 +5220,7 @@
       if (uEl) uEl.value = '';
       if (pEl) { pEl.value = ''; pEl.type = 'password'; }
       if (eEl) eEl.style.display = 'none';
+      syncBiometricUI();
       if (customMsg) alert(customMsg);
       else if (expired) showToast('⏰ Session expired — dobara login karein!', 3500);
       else showToast('🚪 Logged out!');
@@ -4976,12 +5343,35 @@
           await openSyncMenuModal();
         } else if (action === 'user_pass') {
           openUserPassModal();
+        } else if (action === 'setup_bio') {
+          await setupBookerFingerprintFromMenu();
         } else if (action === 'logout') {
           logoutFullApp();
         }
       } catch (err) {
         console.error('Side menu action error:', err);
         showToast('Error: ' + (err?.message || 'Unable to open'));
+      }
+    }
+    async function setupBookerFingerprintFromMenu() {
+      const info = getActiveBookerInfo();
+      if (!info) return;
+      try {
+        const rec = await registerDeviceBiometric({
+          role: isAdminUnlocked ? (bookerSession ? 'admin_user' : 'admin') : 'booker',
+          userId: info.id || 'booker',
+          username: bookerSession?.username || info.name || 'user',
+          displayName: info.name || 'User',
+          appPassAuthorized: Boolean(isAdminUnlocked)
+        });
+        if (rec) {
+          renderSideNavMenu();
+          showToast(`👆 ${info.name} ke liye Phone Fingerprint Login enable ho gaya!`, 3200);
+        }
+      } catch (err) {
+        if (err?.name !== 'NotAllowedError' && err?.name !== 'AbortError') {
+          showToast('⚠️ Fingerprint enable nahi ho saka.');
+        }
       }
     }
     function renderSideNavMenu() {
@@ -4994,10 +5384,11 @@
       if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
       if (uSub) uSub.textContent = (bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
-        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v11';
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v12';
       if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
+      const bioRec = getBiometricRecord();
 
       if (isAdminUnlocked) {
         const teamMap = getBookersMap();
@@ -5052,7 +5443,7 @@
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('manage_pass')">
             <span class="side-nav-ico">🔐</span>
-            <div class="side-nav-item-text"><div class="side-nav-item-title">Manage Password</div><div class="side-nav-item-sub">Master, Product Edit, Sync &amp; Hisab locks</div></div>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Password &amp; Fingerprint ${bioRec ? '✅' : ''}</div><div class="side-nav-item-sub">Phone Fingerprint Lock, Master, Sync &amp; Hisab</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('purchase')">
             <span class="side-nav-ico">✏️</span>
@@ -5076,6 +5467,10 @@
           <button type="button" class="side-nav-item ${activeTab === 'reports' ? 'active' : ''}" onclick="handleSideMenuAction('reports')">
             <span class="side-nav-ico">📊</span>
             <div class="side-nav-item-text"><div class="side-nav-item-title">Reports ${todayOrdersCount > 0 ? `(${todayOrdersCount})` : ''}</div><div class="side-nav-item-sub">My booking summary &amp; invoices</div></div>
+          </button>
+          <button type="button" class="side-nav-item" onclick="handleSideMenuAction('setup_bio')">
+            <span class="side-nav-ico">👆</span>
+            <div class="side-nav-item-text"><div class="side-nav-item-title">Fingerprint Login ${bioRec ? '✅' : ''}</div><div class="side-nav-item-sub">${bioRec ? 'Active — tap to update phone fingerprint' : 'Enable phone fingerprint unlock'}</div></div>
           </button>
           <button type="button" class="side-nav-item" onclick="handleSideMenuAction('user_pass')">
             <span class="side-nav-ico">🔑</span>
@@ -5648,15 +6043,44 @@
       }
     }
 
-    // ---- Central App Password Management (Separate from Team & Admin Credentials) ----
-    function openManageAppPassModal() {
+    // ---- Central App Password & Fingerprint Management ----
+    async function openManageAppPassModal() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      await checkBiometricSupport();
       const inp = document.getElementById('manageAppPassInput');
       const err = document.getElementById('manageAppPassErr');
       if (inp) inp.value = getAppPassword();
       if (err) { err.style.display = 'none'; err.textContent = ''; }
+      syncBiometricUI();
       openModal('manageAppPassModal');
       setTimeout(() => { inp?.focus(); inp?.select(); }, 80);
+    }
+    async function setupFingerprintFromManageModal() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const info = getActiveBookerInfo() || { id: 'admin', name: 'Main Admin' };
+      try {
+        const rec = await registerDeviceBiometric({
+          role: bookerSession ? 'admin_user' : 'admin',
+          userId: info.id || 'admin',
+          username: bookerSession?.username || (settings.adminId || DEFAULT_ADMIN_ID),
+          displayName: info.name || 'Main Admin',
+          appPassAuthorized: true
+        });
+        if (rec) {
+          renderSideNavMenu();
+          showToast('✅ Phone Fingerprint Lock enable ho gaya! Ab har password screen Fingerprint se khul jayegi.', 3600);
+        }
+      } catch (err) {
+        if (err?.name !== 'NotAllowedError' && err?.name !== 'AbortError') {
+          showToast('⚠️ Fingerprint enable nahi ho saka — browser HTTPS check karein.', 3400);
+        }
+      }
+    }
+    function removeDeviceBiometricLock() {
+      localStorage.removeItem(BIOMETRIC_STORAGE_KEY);
+      syncBiometricUI();
+      renderSideNavMenu();
+      showToast('🗑️ Phone Fingerprint Lock remove ho gaya.');
     }
     async function saveManageAppPassword(e) {
       e.preventDefault();
@@ -5675,6 +6099,28 @@
       closeModal('manageAppPassModal');
       showToast('✅ App Password update ho gaya!');
     }
+    async function triggerAppPassBiometric(silentIfMissing = false) {
+      try {
+        const res = await verifyDeviceBiometric('app_pass');
+        if (!res.ok) {
+          if (!silentIfMissing && res.reason !== 'cancelled') showToast('👆 Pehle ek dafa App Password se Fingerprint save karein.', 3000);
+          return false;
+        }
+        const cb = appPassConfirmCallback;
+        appPassConfirmCallback = null;
+        const inp = document.getElementById('appPassConfirmInput');
+        if (inp) inp.value = '';
+        closeModal('appPassConfirmModal');
+        showToast('👆 Fingerprint Verified!');
+        if (typeof cb === 'function') await cb();
+        return true;
+      } catch (err) {
+        if (!silentIfMissing && err?.name !== 'NotAllowedError' && err?.name !== 'AbortError') {
+          showToast('👆 Fingerprint verify nahi ho saka — App Password use karein.', 2800);
+        }
+        return false;
+      }
+    }
     function requestAppPasswordConfirm({ title, message, btnText, onConfirm }) {
       appPassConfirmCallback = onConfirm;
       const tEl = document.getElementById('appPassConfirmTitle');
@@ -5687,8 +6133,13 @@
       if (bEl && btnText) bEl.textContent = btnText;
       if (inp) inp.value = '';
       if (err) err.style.display = 'none';
+      syncBiometricUI();
       openModal('appPassConfirmModal');
-      setTimeout(() => inp?.focus(), 80);
+      if (isBiometricReadyForAppPass()) {
+        triggerAppPassBiometric(true);
+      } else {
+        setTimeout(() => inp?.focus(), 80);
+      }
     }
     async function submitAppPassConfirm(e) {
       e.preventDefault();
@@ -5699,6 +6150,25 @@
         if (err) err.style.display = 'block';
         if (inp) { inp.focus(); inp.select(); }
         return;
+      }
+      const saveBioChk = document.getElementById('appPassBioSaveChk');
+      if (saveBioChk && saveBioChk.checked && !isBiometricReadyForAppPass()) {
+        const curBio = getBiometricRecord();
+        if (curBio) {
+          curBio.appPassAuthorized = true;
+          localStorage.setItem(BIOMETRIC_STORAGE_KEY, JSON.stringify(curBio));
+          syncBiometricUI();
+        } else {
+          try {
+            await registerDeviceBiometric({
+              role: isAdminUnlocked ? 'admin' : 'booker',
+              username: bookerSession?.username || (settings.adminId || DEFAULT_ADMIN_ID),
+              userId: bookerSession?.id || 'admin',
+              displayName: bookerSession?.name || 'Main Admin',
+              appPassAuthorized: true
+            });
+          } catch (_) {}
+        }
       }
       const cb = appPassConfirmCallback;
       appPassConfirmCallback = null;
@@ -5733,6 +6203,15 @@
       saveUIState();
     }
 
+    async function verifyAdminWithFingerprint() {
+      try {
+        const res = await verifyDeviceBiometric('login');
+        if (!res.ok || res.rec.role !== 'admin') { showToast('👆 Admin Fingerprint verify nahi hua.'); return; }
+        isAdminUnlocked = true; bookerSession = null; saveAuthSession('admin');
+        closeModal('adminLoginModal'); switchTab('admin'); showToast('👑 Admin Unlocked via Fingerprint!');
+      } catch (_) {}
+    }
+
     function verifyAdminLogin(e) {
       e.preventDefault();
       const id = document.getElementById('admIdInput').value.trim().toLowerCase(), pw = document.getElementById('admPassInput').value.trim();
@@ -5743,6 +6222,21 @@
     }
 
     function logoutAdmin() { logoutFullApp(); }
+
+    async function verifyBookerWithFingerprint() {
+      try {
+        const res = await verifyDeviceBiometric('login');
+        if (!res.ok) { showToast('👆 Fingerprint verify nahi hua.'); return; }
+        const rec = res.rec;
+        const map = getBookersMap();
+        const found = Object.values(map).find(b => ((rec.userId && b.id === rec.userId) || (b.username || '').toLowerCase() === (rec.username || '').toLowerCase()) && b.active !== false);
+        if (!found) { showToast('❌ Booker account active nahi hai.'); return; }
+        const grantedAdmin = Boolean(found.isAdmin);
+        bookerSession = { id: found.id, username: found.username, name: found.name, designation: found.designation || 'Order Booker', area: found.area || '', password: found.password, isAdmin: grantedAdmin };
+        isAdminUnlocked = grantedAdmin; saveAuthSession(grantedAdmin ? 'admin_user' : 'booker', bookerSession);
+        closeModal('bookerLoginModal'); switchTab('customer'); showToast(`👆 Welcome ${found.name}!`);
+      } catch (_) {}
+    }
 
     async function verifyBookerLogin(e) {
       e.preventDefault();
@@ -8049,22 +8543,14 @@
       document.getElementById('hisabUnlockReasonInput').value = '';
       const errEl = document.getElementById('hisabUnlockErr');
       if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      syncBiometricUI();
       openModal('hisabUnlockModal');
+      if (isBiometricReadyForAppPass()) {
+        triggerHisabBiometricUnlock(true);
+      }
     }
 
-    async function confirmHisabUnlockModal(e) {
-      e.preventDefault();
-      const pass = (document.getElementById('hisabUnlockPassInput')?.value || '').trim();
-      const reason = (document.getElementById('hisabUnlockReasonInput')?.value || '').trim();
-      const errEl = document.getElementById('hisabUnlockErr');
-      if (pass !== getAppPassword()) {
-        if (errEl) { errEl.textContent = '❌ Galat password! Sahi App Password likhein.'; errEl.style.display = 'block'; }
-        return;
-      }
-      if (!reason) {
-        if (errEl) { errEl.textContent = '❌ Edit karne ka reason zaroori hai.'; errEl.style.display = 'block'; }
-        return;
-      }
+    async function performHisabUnlockAction(reason) {
       const singleId = hisabUnlockSingleId;
       hisabUnlockSingleId = '';
       if (singleId) {
@@ -8086,6 +8572,59 @@
       closeModal('hisabUnlockModal');
       renderHisabUI();
       showToast(`🔓 Hisab unlock ho gaya (${reason})`);
+    }
+
+    async function triggerHisabBiometricUnlock(silentIfMissing = false) {
+      try {
+        const res = await verifyDeviceBiometric('app_pass');
+        if (!res.ok) {
+          if (!silentIfMissing && res.reason !== 'cancelled') showToast('👆 Pehle password ke sath Fingerprint save karein.', 3000);
+          return false;
+        }
+        const rawReason = (document.getElementById('hisabUnlockReasonInput')?.value || '').trim();
+        await performHisabUnlockAction(rawReason || 'Fingerprint Verified');
+        return true;
+      } catch (err) {
+        if (!silentIfMissing && err?.name !== 'NotAllowedError' && err?.name !== 'AbortError') {
+          showToast('👆 Fingerprint verify nahi ho saka — Password use karein.', 2800);
+        }
+        return false;
+      }
+    }
+
+    async function confirmHisabUnlockModal(e) {
+      e.preventDefault();
+      const pass = (document.getElementById('hisabUnlockPassInput')?.value || '').trim();
+      const reason = (document.getElementById('hisabUnlockReasonInput')?.value || '').trim();
+      const errEl = document.getElementById('hisabUnlockErr');
+      if (pass !== getAppPassword()) {
+        if (errEl) { errEl.textContent = '❌ Galat password! Sahi App Password likhein.'; errEl.style.display = 'block'; }
+        return;
+      }
+      if (!reason) {
+        if (errEl) { errEl.textContent = '❌ Edit karne ka reason zaroori hai.'; errEl.style.display = 'block'; }
+        return;
+      }
+      const saveBioChk = document.getElementById('hisabBioSaveChk');
+      if (saveBioChk && saveBioChk.checked && !isBiometricReadyForAppPass()) {
+        const curBio = getBiometricRecord();
+        if (curBio) {
+          curBio.appPassAuthorized = true;
+          localStorage.setItem(BIOMETRIC_STORAGE_KEY, JSON.stringify(curBio));
+          syncBiometricUI();
+        } else {
+          try {
+            await registerDeviceBiometric({
+              role: isAdminUnlocked ? 'admin' : 'booker',
+              username: bookerSession?.username || (settings.adminId || DEFAULT_ADMIN_ID),
+              userId: bookerSession?.id || 'admin',
+              displayName: bookerSession?.name || 'Main Admin',
+              appPassAuthorized: true
+            });
+          } catch (_) {}
+        }
+      }
+      await performHisabUnlockAction(reason);
     }
 
     let hisabViewTargetId = '';
