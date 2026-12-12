@@ -1,4 +1,4 @@
-const CACHE_NAME = 'green-traders-pwa-v13';
+const CACHE_NAME = 'green-traders-pwa-v14';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -59,4 +59,4 @@ self.addEventListener('fetch', (event) => {
       });
     })
   );
-})
+});
