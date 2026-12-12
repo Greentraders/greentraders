@@ -1,4 +1,4 @@
-const CACHE_NAME = 'green-traders-pwa-v14';
+const CACHE_NAME = 'green-traders-pwa-v15';
 const STATIC_ASSETS = [
   './',
   './index.html',
