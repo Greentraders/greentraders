@@ -513,16 +513,17 @@
     .bio-modal-box { background:#f0f9ff; border:1.5px solid #7dd3fc; border-radius:9px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; }
     .bio-save-row { display:flex; align-items:center; gap:7px; font-size:0.73rem; font-weight:700; color:#0369a1; background:#f0f9ff; border:1px solid #bae6fd; border-radius:7px; padding:6px 8px; cursor:pointer; }
     .bio-save-row input { width:16px; height:16px; accent-color:#0284c7; flex-shrink:0; }
-    .pur-scope-box { margin-top:8px; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:9px; padding:8px 9px; display:flex; flex-direction:column; gap:5px; }
+    .pur-scope-box { margin-top:7px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:5px; }
     .pur-scope-box.changed { background:#eff6ff; border-color:#60a5fa; }
-    .pur-scope-head { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
-    .pur-scope-badge { font-size:0.66rem; font-weight:800; padding:2px 7px; border-radius:999px; background:#fef3c7; color:#92400e; }
+    .pur-scope-head { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    .pur-scope-badge { font-size:0.62rem; font-weight:800; padding:1px 6px; border-radius:999px; background:#e2e8f0; color:#475569; white-space:nowrap; }
     .pur-scope-box.changed .pur-scope-badge { background:#dbeafe; color:#1d4ed8; }
-    .pur-scope-opt { display:flex; align-items:flex-start; gap:7px; background:#fff; border:1.5px solid #cbd5e1; border-radius:7px; padding:6px 8px; cursor:pointer; transition:border-color 0.15s, background 0.15s; }
+    .pur-scope-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .pur-scope-opt { display:flex; align-items:center; gap:6px; background:#fff; border:1.5px solid #cbd5e1; border-radius:7px; padding:6px 7px; cursor:pointer; min-height:42px; transition:border-color 0.15s, background 0.15s; }
     .pur-scope-opt.active { border-color:#16a34a; background:#f0fdf4; }
-    .pur-scope-opt input { width:15px; height:15px; margin-top:2px; accent-color:#16a34a; flex-shrink:0; }
-    .pur-scope-title { font-size:0.75rem; font-weight:800; color:#0f172a; line-height:1.25; }
-    .pur-scope-sub { font-size:0.67rem; color:#475569; line-height:1.3; margin-top:1px; }
+    .pur-scope-opt input { width:14px; height:14px; margin:0; accent-color:#16a34a; flex-shrink:0; }
+    .pur-scope-title { font-size:0.72rem; font-weight:800; color:#0f172a; line-height:1.2; }
+    .pur-scope-sub { font-size:0.62rem; color:#64748b; line-height:1.2; margin-top:1px; }
 
     /* Fingerprint Biometric Unlock Animation Overlay */
     .auth-gate.unlocking .auth-gate-card { transform:scale(0.95); opacity:0.22; filter:blur(3px); transition:transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease; pointer-events:none; }
@@ -1275,30 +1276,25 @@
             </div>
             <div id="prodPurScopeBox" class="pur-scope-box" style="display:none;">
               <div class="pur-scope-head">
-                <span style="font-size:0.74rem; font-weight:800; color:#1e293b;">📊 Purchase Rate Kin Invoices Par Apply Ho?</span>
-                <span id="prodPurScopeBadge" class="pur-scope-badge">Profit Protection</span>
+                <span style="font-size:0.7rem; font-weight:800; color:#334155;">📊 Apply Purchase Rate On:</span>
+                <span id="prodPurScopeBadge" class="pur-scope-badge">Profit Safe</span>
               </div>
-              <label class="pur-scope-opt active" data-scope="future">
-                <input type="radio" name="prodPurScope" value="future" checked onchange="syncProdPurScopeStyles()" />
-                <div>
-                  <div class="pur-scope-title">🛡️ Sirf Aaj Se Next / Nayi Invoices (Recommended)</div>
-                  <div class="pur-scope-sub">Pichli tamam invoices ka Purchase Rate aur Profit Margin bilkul change nahi hoga.</div>
-                </div>
-              </label>
-              <label class="pur-scope-opt" data-scope="today_plus">
-                <input type="radio" name="prodPurScope" value="today_plus" onchange="syncProdPurScopeStyles()" />
-                <div>
-                  <div class="pur-scope-title">📅 Sirf Aaj (<span id="prodPurScopeTodayLbl"></span>) + Next Invoices</div>
-                  <div class="pur-scope-sub">Aaj ki bani hui + aage ki invoices update hongi; pichli dates ka profit safe rahega.</div>
-                </div>
-              </label>
-              <label class="pur-scope-opt" data-scope="all_past">
-                <input type="radio" name="prodPurScope" value="all_past" onchange="syncProdPurScopeStyles()" />
-                <div>
-                  <div class="pur-scope-title">📜 Pichli Saari + Next Invoices (All Previous)</div>
-                  <div class="pur-scope-sub">Is product ki purani aur nayi tamam Order &amp; Counter Sale invoices ka Profit recalculate hoga.</div>
-                </div>
-              </label>
+              <div class="pur-scope-grid">
+                <label class="pur-scope-opt active" data-scope="future">
+                  <input type="radio" name="prodPurScope" value="future" checked onchange="syncProdPurScopeStyles()" />
+                  <div>
+                    <div class="pur-scope-title">🛡️ Next Only</div>
+                    <div class="pur-scope-sub">Sirf aaj se next</div>
+                  </div>
+                </label>
+                <label class="pur-scope-opt" data-scope="all_past">
+                  <input type="radio" name="prodPurScope" value="all_past" onchange="syncProdPurScopeStyles()" />
+                  <div>
+                    <div class="pur-scope-title">📜 All + Next</div>
+                    <div class="pur-scope-sub">Pichli bhi update</div>
+                  </div>
+                </label>
+              </div>
             </div>
             <div class="calc-hint" id="calcHintText">💡 T.P aur Discount % likhein, Sale Price khud adjust ho jayegi!</div>
           </div>
@@ -4839,7 +4835,7 @@
           if (!hasOpenEdit) {
             location.reload();
           } else {
-            showToast('🔄 New app update (v14) ready! Save karke refresh karein.', 4500);
+            showToast('🔄 New app update (v15) ready! Save karke refresh karein.', 4500);
           }
         });
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
@@ -5533,7 +5529,7 @@
       if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
       if (uSub) uSub.textContent = (bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
-        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v14';
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v15';
       if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
@@ -15895,9 +15891,7 @@
       const changed = hasPurchaseRateChangedInModal();
       box.classList.toggle('changed', changed);
       const badge = document.getElementById('prodPurScopeBadge');
-      if (badge) badge.textContent = changed ? '⚡ Rate Updated' : 'Profit Protection';
-      const todayLbl = document.getElementById('prodPurScopeTodayLbl');
-      if (todayLbl) todayLbl.textContent = getTodayDateStr();
+      if (badge) badge.textContent = changed ? '⚡ Rate Updated' : 'Profit Safe';
       syncProdPurScopeStyles();
     }
 
@@ -15921,10 +15915,10 @@
     }
 
     async function applyPurchaseRateScopeToInvoices(oldProd, newProd, scope) {
-      const todayStr = getTodayDateStr();
       const hasCloud = Boolean(getCloudUrl());
       const oldName = String(oldProd?.name || '').trim();
       const newName = String(newProd?.name || '').trim();
+      const applyToExisting = (scope === 'all_past');
       let ordersUpdated = 0, ordersFrozen = 0, csUpdated = 0, csFrozen = 0;
 
       // 1. Order Booking Invoices (orders + cached hisab netProfit)
@@ -15932,7 +15926,6 @@
       const updatedOrderById = {};
       for (const ord of (allOrders || [])) {
         if (!ord || !ord.id || !Array.isArray(ord.items)) continue;
-        const inTargetScope = scope === 'all_past' || (scope === 'today_plus' && String(ord.date || '') >= todayStr);
         let touched = false;
         let wasUpdated = false;
         for (const it of ord.items) {
@@ -15940,7 +15933,7 @@
           const varName = it.variant || '';
           const newRate = getEffectivePurRateFromProd(newProd, varName);
           const oldRate = getEffectivePurRateFromProd(oldProd, varName);
-          if (inTargetScope) {
+          if (applyToExisting) {
             const targetVal = newRate !== null ? newRate : 0;
             if (it.purchasePrice === undefined || it.purchasePrice === '' || isNaN(Number(it.purchasePrice)) || Number(it.purchasePrice) !== targetVal) {
               it.purchasePrice = targetVal;
@@ -15984,7 +15977,6 @@
       const allCs = await dbGetAll('counterInvoices');
       for (const inv of (allCs || [])) {
         if (!inv || !inv.id || !Array.isArray(inv.items)) continue;
-        const inTargetScope = scope === 'all_past' || (scope === 'today_plus' && String(inv.date || '') >= todayStr);
         let touched = false;
         let wasUpdated = false;
         for (const it of inv.items) {
@@ -15992,7 +15984,7 @@
           const varName = it.variant || '';
           const newRate = getEffectivePurRateFromProd(newProd, varName);
           const oldRate = getEffectivePurRateFromProd(oldProd, varName);
-          if (inTargetScope) {
+          if (applyToExisting) {
             const targetVal = newRate !== null ? newRate : 0;
             if (it.purchaseRate === undefined || it.purchaseRate === '' || isNaN(Number(it.purchaseRate)) || Number(it.purchaseRate) !== targetVal) {
               it.purchaseRate = targetVal;
@@ -16126,7 +16118,7 @@
       if (idx >= 0) products[idx] = item; else products.push(item);
 
       let scopeRes = { ordersUpdated: 0, csUpdated: 0 };
-      if (existing && (purScope === 'all_past' || purScope === 'today_plus' || purRateChanged)) {
+      if (existing && (purScope === 'all_past' || purRateChanged)) {
         try {
           scopeRes = await applyPurchaseRateScopeToInvoices(existing, item, purScope);
         } catch (scopeErr) {
@@ -16180,10 +16172,8 @@
       const totAffected = scopeRes.ordersUpdated + scopeRes.csUpdated;
       if (purScope === 'all_past' && totAffected > 0) {
         showToast(`✅ Saved! Pichli + aaj ki ${totAffected} invoices ka Purchase Rate & Profit update ho gaya.`, 3800);
-      } else if (purScope === 'today_plus' && totAffected > 0) {
-        showToast(`✅ Saved! Aaj ki ${totAffected} invoices + future bills update ho gayin (pichle din safe hain).`, 3800);
       } else if (purScope === 'future' && purRateChanged) {
-        showToast('✅ Saved! Naya Purchase Rate sirf next/future invoices par lagega (pichla profit safe hai).', 3600);
+        showToast('✅ Saved! Naya Purchase Rate sirf aaj se next invoices par lagega (pichla profit safe hai).', 3600);
       } else {
         showToast(`Saved locally at #${item.sortOrder}!`);
       }
