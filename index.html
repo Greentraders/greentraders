@@ -258,7 +258,8 @@
     }
 
     .report-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#e2e8f0; padding:3px; border-radius:9px; }
-    .report-tab { border:none; background:transparent; padding:6px 4px; border-radius:7px; font-size:0.76rem; font-weight:800; cursor:pointer; color:#334155; }
+    .report-tabs.report-tabs-3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+    .report-tab { border:none; background:transparent; padding:6px 4px; border-radius:7px; font-size:0.74rem; font-weight:800; cursor:pointer; color:#334155; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .report-tab.active { background:#fff; color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
     .summary-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:5px; }
     .summary-grid-3 { grid-template-columns:repeat(3, 1fr); gap:4px; }
@@ -562,6 +563,20 @@
     .proc-badge { display:inline-flex; align-items:center; gap:3px; background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px; margin-left:4px; vertical-align:middle; white-space:nowrap; }
     .pend-proc-badge { display:inline-flex; align-items:center; gap:3px; background:#fef3c7; color:#b45309; border:1px solid #fcd34d; font-size:0.63rem; font-weight:800; padding:1px 5px; border-radius:4px; margin-left:4px; vertical-align:middle; white-space:nowrap; }
     .order-lock-chip { display:inline-flex; align-items:center; gap:3px; padding:4px 7px; border-radius:6px; background:#f1f5f9; border:1px solid #cbd5e1; font-size:0.68rem; font-weight:800; color:#475569; white-space:nowrap; }
+    .btn:disabled { opacity:0.48; cursor:not-allowed; pointer-events:none; filter:grayscale(0.35); }
+    .shop-suggest-wrap { position:relative; }
+    .shop-suggest-menu { position:absolute; top:100%; left:0; right:0; margin-top:3px; background:#fff; border:1.5px solid #16a34a; border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,0.18); max-height:210px; overflow-y:auto; z-index:40; }
+    .shop-suggest-item { display:flex; flex-direction:column; gap:2px; width:100%; text-align:left; border:none; border-bottom:1px solid #e2e8f0; background:#fff; padding:8px 10px; cursor:pointer; }
+    .shop-suggest-item:last-child { border-bottom:none; }
+    .shop-suggest-item:hover, .shop-suggest-item:active { background:#f0fdf4; }
+    .shop-suggest-top { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:0.82rem; font-weight:800; color:#0f172a; }
+    .shop-suggest-sub { font-size:0.7rem; color:#475569; display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+    .cust-code-pill { display:inline-flex; align-items:center; justify-content:center; padding:1px 6px; border-radius:5px; background:#04153d; color:#fff; font-size:0.66rem; font-weight:900; letter-spacing:0.3px; white-space:nowrap; flex-shrink:0; }
+    .cust-area-group { border:1px solid #cbd5e1; border-radius:10px; background:#fff; margin-bottom:8px; overflow:hidden; }
+    .cust-area-head { display:flex; justify-content:space-between; align-items:center; gap:6px; background:#eff6ff; border-bottom:1px solid #bfdbfe; padding:7px 10px; font-size:0.78rem; font-weight:900; color:#1e3a8a; }
+    .cust-row-card { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-bottom:1px solid #f1f5f9; }
+    .cust-row-card:last-child { border-bottom:none; }
+    .cust-row-meta { font-size:0.71rem; color:#475569; margin-top:2px; line-height:1.35; }
     .dayend-bottom-bar { display:flex; flex-direction:column; gap:6px; margin-top:8px; padding:8px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; position:sticky; bottom:0; z-index:4; }
     .dayend-proc-status { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:0.72rem; font-weight:800; color:#334155; }
     .dayend-bottom-actions { display:flex; gap:6px; flex-wrap:wrap; width:100%; }
@@ -1081,11 +1096,15 @@
             <input type="date" id="cartOrderDate" style="width:auto; padding:4px 8px; font-size:0.82rem; font-weight:700;" oninput="currentOrderDate = this.value || getTodayDateStr()" />
           </div>
           <div class="form-row">
-            <div class="form-group"><label>Shop Name *</label><input type="text" id="cartShopName" list="savedShopsList" placeholder="e.g. Bismillah Store" required oninput="autoFillShopInfo(); updateCartBottomBar();" /><datalist id="savedShopsList"></datalist></div>
+            <div class="form-group shop-suggest-wrap">
+              <label>Shop / Customer Name *</label>
+              <input type="text" id="cartShopName" autocomplete="off" placeholder="e.g. Amir Gs store" required oninput="onCartShopNameInput()" onfocus="onCartShopNameInput(true)" />
+              <div id="shopSuggestDropdown" class="shop-suggest-menu" style="display:none;"></div>
+            </div>
             <div class="form-group"><label>Booked By (Auto)</label><input type="text" id="cartBookerName" readonly style="background:#f1f5f9;" /></div>
           </div>
           <div class="form-row">
-            <div class="form-group"><label>Area / Bazaar</label><input type="text" id="cartShopArea" placeholder="e.g. Shaheenabad" /></div>
+            <div class="form-group"><label>Area / Bazaar *</label><input type="text" id="cartShopArea" required placeholder="e.g. Rahwali (Zaroori)" /></div>
             <div class="form-group"><label>Contact Number</label><input type="tel" id="cartShopPhone" placeholder="e.g. 0300-1234567" /></div>
           </div>
           <div class="gps-capture-box" id="cartShopGpsBox">
@@ -1134,30 +1153,33 @@
     <div class="modal" style="max-width:590px;">
       <div class="modal-header"><h2>🧾 Invoices &amp; Reports</h2><button class="close-btn" onclick="closeModal('dayEndModal')">&times;</button></div>
       <div class="modal-body">
-        <div class="date-range-row">
-          <div><label>From Date</label><input type="date" id="reportFromDate" onchange="loadOrdersForDate(false)" /></div>
-          <div><label>To Date</label><input type="date" id="reportToDate" onchange="loadOrdersForDate(false)" /></div>
+        <div id="deReportControlsWrap" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="date-range-row">
+            <div><label>From Date</label><input type="date" id="reportFromDate" onchange="loadOrdersForDate(false)" /></div>
+            <div><label>To Date</label><input type="date" id="reportToDate" onchange="loadOrdersForDate(false)" /></div>
+          </div>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <select id="reportBookerFilter" style="flex:1; min-width:0; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Bookers</option></select>
+            <select id="reportAreaFilter" style="flex:1; min-width:0; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
+            <button type="button" class="btn btn-whatsapp btn-sm" style="padding:5px 9px; white-space:nowrap; flex-shrink:0;" onclick="createInvoiceFromDayEnd()">➕ Bill</button>
+          </div>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <input type="text" id="reportInvoiceSearch" placeholder="🔍 Invoice # (GT01/...) ya Shop..." oninput="onInvoiceSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();findOrderByInvoiceSearch();}" style="flex:1;" />
+            <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px; white-space:nowrap;" onclick="findOrderByInvoiceSearch()">🔍 Find</button>
+          </div>
+          <div class="summary-grid summary-grid-3" id="deSummaryGrid">
+            <div class="summary-tile"><span>Total Shops</span><strong id="deShopsCount">0</strong></div>
+            <div class="summary-tile"><span>Qty (+Free)</span><strong id="deQtyCount">0</strong></div>
+            <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Discount</span><strong id="deDiscTotal" style="color:#dc2626;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#fff7ed; border-color:#fdba74;"><span>Est. Cost</span><strong id="deCostTotal" style="color:#b45309;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Sale</span><strong id="deNetTotal" style="color:#1d4ed8;">Rs. 0</strong></div>
+            <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Est. Profit</span><strong id="deProfitTotal" style="color:#15803d;">Rs. 0</strong></div>
+          </div>
         </div>
-        <div style="display:flex; gap:5px; align-items:center;">
-          <select id="reportBookerFilter" style="flex:1; min-width:0; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Bookers</option></select>
-          <select id="reportAreaFilter" style="flex:1; min-width:0; display:none;" onchange="renderDayEndUI()"><option value="ALL">All Areas</option></select>
-          <button type="button" class="btn btn-whatsapp btn-sm" style="padding:5px 9px; white-space:nowrap; flex-shrink:0;" onclick="createInvoiceFromDayEnd()">➕ Bill</button>
-        </div>
-        <div style="display:flex; gap:5px; align-items:center;">
-          <input type="text" id="reportInvoiceSearch" placeholder="🔍 Invoice # (GT01/...) ya Shop..." oninput="onInvoiceSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();findOrderByInvoiceSearch();}" style="flex:1;" />
-          <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px; white-space:nowrap;" onclick="findOrderByInvoiceSearch()">🔍 Find</button>
-        </div>
-        <div class="summary-grid summary-grid-3">
-          <div class="summary-tile"><span>Total Shops</span><strong id="deShopsCount">0</strong></div>
-          <div class="summary-tile"><span>Qty (+Free)</span><strong id="deQtyCount">0</strong></div>
-          <div class="summary-tile" style="background:#fef2f2; border-color:#fca5a5;"><span>Discount</span><strong id="deDiscTotal" style="color:#dc2626;">Rs. 0</strong></div>
-          <div class="summary-tile" style="background:#fff7ed; border-color:#fdba74;"><span>Est. Cost</span><strong id="deCostTotal" style="color:#b45309;">Rs. 0</strong></div>
-          <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Net Sale</span><strong id="deNetTotal" style="color:#1d4ed8;">Rs. 0</strong></div>
-          <div class="summary-tile" style="background:#dcfce7; border-color:#4ade80;"><span>Est. Profit</span><strong id="deProfitTotal" style="color:#15803d;">Rs. 0</strong></div>
-        </div>
-        <div class="report-tabs">
-          <button class="report-tab active" id="rtabShops" onclick="switchReportTab('shops')">🏪 Shop-Wise List</button>
-          <button class="report-tab" id="rtabSkus" onclick="switchReportTab('skus')">📦 Total SKU-Wise</button>
+        <div class="report-tabs report-tabs-3">
+          <button class="report-tab active" id="rtabShops" onclick="switchReportTab('shops')">🏪 Shop-Wise</button>
+          <button class="report-tab" id="rtabSkus" onclick="switchReportTab('skus')">📦 SKU-Wise</button>
+          <button class="report-tab" id="rtabCustomers" onclick="switchReportTab('customers')">👥 Customers</button>
         </div>
         <div id="reportShopPanel">
           <div class="cs-action-menu-wrap" id="dayEndShopMenuWrap" style="margin-bottom:6px;">
@@ -1178,10 +1200,8 @@
               </div>
             </div>
             <div class="cs-menu-dropdown" id="dayEndShopMenuDropdown">
-              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); printSelectedOrders()"><span id="deShopMenuPrintSelLbl">🖨️ Print Selected (0)</span></button>
-              <div class="cs-menu-divider"></div>
-              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('shop-pdf')"><span>📕 Shop-Wise List PDF</span></button>
-              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); openExportPrompt('shop-print')"><span>🖨️ Print Shop-Wise List</span></button>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); printSelectedOrders()"><span id="deShopMenuPrintSelLbl">🖨️ 1. Print (0)</span></button>
+              <button type="button" class="cs-menu-item" onclick="closeDayEndActionMenus(); shareOrDownloadSelectedOrdersPDF()"><span id="deShopMenuPdfSelLbl">📄 2. PDF (0)</span></button>
             </div>
           </div>
           <div id="shopOrdersList" style="max-height:385px; overflow-y:auto;"></div>
@@ -1192,7 +1212,7 @@
             </div>
             <div class="dayend-bottom-actions">
               <button type="button" class="btn btn-whatsapp btn-sm" id="btnProcessOrderAction" onclick="processSelectedOrAllOrders()">✅ Process All (0)</button>
-              <button type="button" class="btn btn-gold btn-sm" id="btnPassEditUnlock" onclick="passwordEditOrUnlockSelectedOrders()">🔐 Edit (Pass)</button>
+              <button type="button" class="btn btn-gold btn-sm" id="btnPassEditUnlock" onclick="passwordEditOrUnlockSelectedOrders()">🔓 Unlock (Pass)</button>
             </div>
           </div>
         </div>
@@ -1222,7 +1242,42 @@
           </div>
           <div id="skuSummaryTableWrap" style="max-height:395px; overflow-y:auto;"></div>
         </div>
+        <div id="reportCustomerPanel" style="display:none;">
+          <div class="summary-grid summary-grid-3" style="margin-bottom:7px;">
+            <div class="summary-tile"><span>Total Customers</span><strong id="custTotalCount">0</strong></div>
+            <div class="summary-tile" style="background:#eff6ff; border-color:#93c5fd;"><span>Areas</span><strong id="custAreaCount" style="color:#1d4ed8;">0</strong></div>
+            <div class="summary-tile" style="background:#f8fafc; border-color:#cbd5e1;"><span>Next Code</span><strong id="custNextCodeLbl" style="color:#04153d;">GT01</strong></div>
+          </div>
+          <div style="display:flex; gap:5px; align-items:center; margin-bottom:6px; flex-wrap:wrap;">
+            <input type="text" id="custListSearch" placeholder="🔍 GT01, Customer Name, Phone..." oninput="renderCustomerListTab()" style="flex:1 1 150px;" />
+            <select id="custListAreaFilter" style="flex:0 1 130px; min-width:105px;" onchange="renderCustomerListTab()"><option value="ALL">All Areas</option></select>
+            <button type="button" class="btn btn-whatsapp btn-sm" style="padding:7px 9px; white-space:nowrap; flex-shrink:0;" onclick="openCustomerFormModal()">+ Customer</button>
+          </div>
+          <div id="customerListWrap" style="max-height:460px; overflow-y:auto;"></div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Customer Modal -->
+  <div class="modal-backdrop compact-pass-modal" id="customerFormModal">
+    <div class="modal" style="max-width:410px;">
+      <div class="modal-header"><h2 id="custFormTitle">👤 Add Customer</h2><button class="close-btn" onclick="closeModal('customerFormModal')">&times;</button></div>
+      <form onsubmit="saveCustomerFormModal(event)">
+        <div class="modal-body">
+          <input type="hidden" id="custFormOrigKey" />
+          <div class="form-row">
+            <div class="form-group"><label>Customer Code (Auto)</label><input type="text" id="custFormCode" readonly style="background:#f1f5f9; font-weight:900; color:#04153d;" /></div>
+            <div class="form-group"><label>Contact Number</label><input type="tel" id="custFormPhone" placeholder="e.g. 0300-1234567" /></div>
+          </div>
+          <div class="form-group"><label>Customer / Shop Name *</label><input type="text" id="custFormName" required placeholder="e.g. Amir Gs store" /></div>
+          <div class="form-group"><label>Area / Bazaar *</label><input type="text" id="custFormArea" required placeholder="e.g. Rahwali (Zaroori)" /></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('customerFormModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">💾 Save Customer</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -3520,7 +3575,7 @@
         const flagsNow = getPendingSyncFlags();
         const needProducts = forceCatalog || products.length === 0 || (remoteProdVer && remoteProdVer !== cachedProdVer);
         const needSettings = forceCatalog || !settings.bizName || (remoteSetVer && remoteSetVer !== cachedSetVer);
-        const needShops = isAdminUnlocked && (forceCatalog || Object.keys(getSavedShopsMap()).length === 0 || !remoteShopsVer || remoteShopsVer !== cachedShopsVer);
+        const needShops = (isAdminUnlocked || Boolean(bookerSession)) && (forceCatalog || Object.keys(getSavedShopsMap()).length === 0 || !remoteShopsVer || remoteShopsVer !== cachedShopsVer);
         const needBookers = forceCatalog || Object.keys(getBookersMap()).length === 0 || !remoteBookersVer || remoteBookersVer !== cachedBookersVer;
         const needCcust = isAdminUnlocked && (forceCatalog || !cachedCcustVer || (remoteCcustVer && remoteCcustVer !== cachedCcustVer));
 
@@ -3566,7 +3621,7 @@
             settingsUpdated = true;
           }
         }
-        if (isAdminUnlocked && cloudShops && typeof cloudShops === 'object') {
+        if ((isAdminUnlocked || Boolean(bookerSession)) && cloudShops && typeof cloudShops === 'object') {
           const localShops = getSavedShopsMap();
           const pendingShopSet = new Set(getPendingIdList(PENDING_SHOP_KEYS_KEY));
           const mergedShops = { ...localShops };
@@ -3576,12 +3631,17 @@
             if (pendingShopSet.has(sKey) && locShop) continue;
             const locCoord = normalizeShopLocation(locShop?.shopLocation);
             const cloudCoord = normalizeShopLocation(sVal.shopLocation);
-            const mergedEntry = { ...sVal };
+            const mergedEntry = { ...locShop, ...sVal };
+            if (!mergedEntry.code && locShop?.code) mergedEntry.code = locShop.code;
+            const locLast = String(locShop?.lastOrderDate || '');
+            const cldLast = String(sVal.lastOrderDate || '');
+            if (locLast > cldLast) mergedEntry.lastOrderDate = locLast;
+            mergedEntry.totalOrders = Math.max(Number(locShop?.totalOrders || 0), Number(sVal.totalOrders || 0));
             if (cloudCoord || locCoord) mergedEntry.shopLocation = cloudCoord || locCoord;
             mergedShops[sKey] = mergedEntry;
           }
           localStorage.setItem('gt_saved_shops_v1', JSON.stringify(mergedShops));
-          renderShopsDatalist();
+          await ensureCustomerDirectoryAndCodes();
           if (remoteShopsVer) localStorage.setItem(LAST_SHOPS_VER_KEY, remoteShopsVer);
         }
         if (cloudBookers && typeof cloudBookers === 'object') {
@@ -4544,36 +4604,198 @@
     }
 
     function getSavedShopsMap() { try { return JSON.parse(localStorage.getItem('gt_saved_shops_v1') || '{}'); } catch (_) { return {}; } }
-    function saveShopDirectoryEntry(name, area, phone, shopLocation = null) {
-      if (!name) return;
-      const map = getSavedShopsMap(), key = name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
+    function normalizeShopKey(name) {
+      return String(name || '').trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
+    }
+    function parseGtCustomerCodeNum(code) {
+      const m = /^GT(\d+)$/i.exec(String(code || '').trim());
+      return m ? parseInt(m[1], 10) : 0;
+    }
+    function formatGtCustomerCode(num) {
+      const n = Math.max(1, parseInt(num, 10) || 1);
+      return `GT${String(n).padStart(2, '0')}`;
+    }
+    function getNextCustomerCode(mapOpt = null) {
+      const map = mapOpt || getSavedShopsMap();
+      let maxNum = 0;
+      for (const s of Object.values(map)) {
+        const n = parseGtCustomerCodeNum(s?.code);
+        if (n > maxNum) maxNum = n;
+      }
+      return formatGtCustomerCode(maxNum + 1);
+    }
+
+    let _cachedOrderStatsForCustomers = {};
+    async function ensureCustomerDirectoryAndCodes(allOrdersOpt = null) {
+      const map = getSavedShopsMap();
+      let allOrders = allOrdersOpt;
+      if (!Array.isArray(allOrders)) {
+        try { allOrders = await dbGetAll('orders'); } catch (_) { allOrders = []; }
+      }
+      const orderStats = {};
+      for (const o of (allOrders || [])) {
+        if (!o || !String(o.shopName || '').trim()) continue;
+        const k = normalizeShopKey(o.shopName);
+        if (!k) continue;
+        if (!orderStats[k]) {
+          orderStats[k] = {
+            name: String(o.shopName).trim(),
+            area: String(o.shopArea || '').trim(),
+            phone: String(o.shopPhone || '').trim(),
+            shopLocation: normalizeShopLocation(o.shopLocation),
+            lastOrderDate: String(o.date || '').trim(),
+            firstTs: Number(o.createdAt || 0) || Date.now(),
+            totalOrders: 0
+          };
+        }
+        const st = orderStats[k];
+        st.totalOrders += 1;
+        const oDate = String(o.date || '').trim();
+        if (oDate && (!st.lastOrderDate || oDate >= st.lastOrderDate)) {
+          st.lastOrderDate = oDate;
+          if (String(o.shopArea || '').trim()) st.area = String(o.shopArea).trim();
+          if (String(o.shopPhone || '').trim()) st.phone = String(o.shopPhone).trim();
+          const nLoc = normalizeShopLocation(o.shopLocation);
+          if (nLoc) st.shopLocation = nLoc;
+        } else {
+          if (!st.area && String(o.shopArea || '').trim()) st.area = String(o.shopArea).trim();
+          if (!st.phone && String(o.shopPhone || '').trim()) st.phone = String(o.shopPhone).trim();
+          if (!st.shopLocation) st.shopLocation = normalizeShopLocation(o.shopLocation);
+        }
+        const cTs = Number(o.createdAt || 0);
+        if (cTs && cTs < st.firstTs) st.firstTs = cTs;
+      }
+      _cachedOrderStatsForCustomers = orderStats;
+
+      let dirty = false;
+      const changedKeys = new Set();
+      for (const [k, st] of Object.entries(orderStats)) {
+        const prev = (map[k] && typeof map[k] === 'object') ? map[k] : null;
+        if (!prev) {
+          const entry = {
+            name: st.name,
+            area: st.area,
+            phone: st.phone,
+            lastOrderDate: st.lastOrderDate,
+            totalOrders: st.totalOrders,
+            createdAt: st.firstTs,
+            updatedAt: Date.now()
+          };
+          if (st.shopLocation) entry.shopLocation = st.shopLocation;
+          map[k] = entry;
+          dirty = true;
+          changedKeys.add(k);
+        } else {
+          let entryDirty = false;
+          if (!prev.area && st.area) { prev.area = st.area; entryDirty = true; }
+          if (!prev.phone && st.phone) { prev.phone = st.phone; entryDirty = true; }
+          if (!normalizeShopLocation(prev.shopLocation) && st.shopLocation) { prev.shopLocation = st.shopLocation; entryDirty = true; }
+          if (st.lastOrderDate && st.lastOrderDate > String(prev.lastOrderDate || '')) {
+            prev.lastOrderDate = st.lastOrderDate;
+            entryDirty = true;
+          }
+          if (Number(prev.totalOrders || 0) !== st.totalOrders) {
+            prev.totalOrders = st.totalOrders;
+            entryDirty = true;
+          }
+          if (entryDirty) {
+            prev.updatedAt = Date.now();
+            dirty = true;
+            changedKeys.add(k);
+          }
+        }
+      }
+
+      const usedNums = new Set();
+      let maxNum = 0;
+      const missingKeys = [];
+      const entries = Object.entries(map).filter(([, v]) => v && typeof v === 'object' && String(v.name || '').trim());
+      entries.sort((a, b) => {
+        const ta = Number(a[1].createdAt || 0) || Number.MAX_SAFE_INTEGER;
+        const tb = Number(b[1].createdAt || 0) || Number.MAX_SAFE_INTEGER;
+        if (ta !== tb) return ta - tb;
+        return String(a[1].name || '').localeCompare(String(b[1].name || ''));
+      });
+      for (const [k, v] of entries) {
+        const num = parseGtCustomerCodeNum(v.code);
+        if (num > 0 && !usedNums.has(num)) {
+          usedNums.add(num);
+          if (num > maxNum) maxNum = num;
+          const normCode = formatGtCustomerCode(num);
+          if (v.code !== normCode) {
+            v.code = normCode;
+            dirty = true;
+            changedKeys.add(k);
+          }
+        } else {
+          missingKeys.push(k);
+        }
+      }
+      for (const k of missingKeys) {
+        maxNum += 1;
+        usedNums.add(maxNum);
+        map[k].code = formatGtCustomerCode(maxNum);
+        if (!map[k].createdAt) map[k].createdAt = Date.now();
+        map[k].updatedAt = Date.now();
+        dirty = true;
+        changedKeys.add(k);
+      }
+
+      if (dirty) {
+        localStorage.setItem('gt_saved_shops_v1', JSON.stringify(map));
+        if (getCloudUrl()) {
+          changedKeys.forEach(k => queuePendingShopKey(k));
+        }
+      }
+      renderShopsDatalist();
+      return map;
+    }
+
+    function saveShopDirectoryEntry(name, area, phone, shopLocation = null, orderDate = '', opts = {}) {
+      if (!name) return null;
+      const map = getSavedShopsMap(), key = normalizeShopKey(name);
+      if (!key) return null;
       const prev = (map[key] && typeof map[key] === 'object') ? map[key] : {};
       const existingLoc = normalizeShopLocation(prev.shopLocation);
       const incomingLoc = normalizeShopLocation(shopLocation);
-      const nextLoc = existingLoc || incomingLoc;
+      const nextLoc = incomingLoc || existingLoc;
+      const code = parseGtCustomerCodeNum(prev.code) > 0 ? formatGtCustomerCode(parseGtCustomerCodeNum(prev.code)) : getNextCustomerCode(map);
+      const prevLast = String(prev.lastOrderDate || '').trim();
+      const incDate = String(orderDate || '').trim();
+      const nextLast = (incDate && (!prevLast || incDate >= prevLast)) ? incDate : prevLast;
+      let nextTotal = Number(prev.totalOrders || 0);
+      if (opts && opts.isNewOrder) nextTotal += 1;
+      else if (incDate && nextTotal === 0) nextTotal = 1;
       const entry = {
+        code,
         name: name.trim(),
         area: (area || prev.area || '').trim(),
-        phone: (phone || prev.phone || '').trim()
+        phone: (phone || prev.phone || '').trim(),
+        lastOrderDate: nextLast,
+        totalOrders: nextTotal,
+        createdAt: prev.createdAt || Date.now(),
+        updatedAt: Date.now()
       };
       if (nextLoc) entry.shopLocation = nextLoc;
       map[key] = entry;
-      localStorage.setItem('gt_saved_shops_v1', JSON.stringify(map)); renderShopsDatalist();
+      localStorage.setItem('gt_saved_shops_v1', JSON.stringify(map));
+      renderShopsDatalist();
       queuePendingShopKey(key);
+      return { key, entry };
     }
+
     function renderShopsDatalist() {
-      const dl = document.getElementById('savedShopsList'); if (!dl) return;
-      if (!isAdminUnlocked) { dl.innerHTML = ''; return; }
-      const list = Object.values(getSavedShopsMap()).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-      dl.innerHTML = list.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml([s.area, s.phone].filter(Boolean).join(' • '))}</option>`).join('');
+      // Replaced native datalist with live clickable #shopSuggestDropdown
+      const box = document.getElementById('shopSuggestDropdown');
+      if (box && box.style.display !== 'none') renderShopSuggestDropdown(document.getElementById('cartShopName')?.value || '');
     }
     function findShopEntryRaw(name) {
       if (!name) return null;
-      const map = getSavedShopsMap(), key = name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
+      const map = getSavedShopsMap(), key = normalizeShopKey(name);
       return map[key] || Object.values(map).find(s => (s.name || '').toLowerCase() === name.trim().toLowerCase()) || null;
     }
     function findShopInfo(name) {
-      if (!name || !isAdminUnlocked) return null;
+      if (!name) return null;
       return findShopEntryRaw(name);
     }
     function autoFillShopInfo() {
@@ -4596,12 +4818,95 @@
       }
     }
 
+    function closeShopSuggestDropdown() {
+      const box = document.getElementById('shopSuggestDropdown');
+      if (box) box.style.display = 'none';
+    }
+    function renderShopSuggestDropdown(rawQuery = '') {
+      const box = document.getElementById('shopSuggestDropdown');
+      if (!box) return;
+      const q = String(rawQuery || '').trim().toLowerCase();
+      const entries = Object.entries(getSavedShopsMap())
+        .filter(([, s]) => s && String(s.name || '').trim())
+        .filter(([, s]) => {
+          if (!q) return true;
+          const hay = `${s.code || ''} ${s.name || ''} ${s.area || ''} ${s.phone || ''}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => {
+          const sa = String(a[1].name || '').toLowerCase(), sb = String(b[1].name || '').toLowerCase();
+          const ca = String(a[1].code || '').toLowerCase(), cb = String(b[1].code || '').toLowerCase();
+          if (q) {
+            const aStarts = sa.startsWith(q) || ca.startsWith(q) ? 0 : 1;
+            const bStarts = sb.startsWith(q) || cb.startsWith(q) ? 0 : 1;
+            if (aStarts !== bStarts) return aStarts - bStarts;
+          }
+          return sa.localeCompare(sb);
+        })
+        .slice(0, 25);
+
+      if (!entries.length) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = entries.map(([k, s]) => `
+        <button type="button" class="shop-suggest-item" onmousedown="event.preventDefault(); selectShopSuggestion('${escapeHtml(k)}')" onclick="selectShopSuggestion('${escapeHtml(k)}')">
+          <div class="shop-suggest-top">
+            <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(s.name)}</span>
+            ${s.code ? `<span class="cust-code-pill">${escapeHtml(s.code)}</span>` : ''}
+          </div>
+          <div class="shop-suggest-sub">
+            <span>📍 ${escapeHtml(s.area || 'No Area')}${s.phone ? ' • 📞 ' + escapeHtml(s.phone) : ''}</span>
+            <span>${s.lastOrderDate ? 'Last: ' + escapeHtml(formatDateDDMMYYYY(s.lastOrderDate)) : 'Saved Customer'}</span>
+          </div>
+        </button>`).join('');
+      box.style.display = 'block';
+    }
+    function onCartShopNameInput(fromFocus = false) {
+      const val = document.getElementById('cartShopName')?.value || '';
+      if (!fromFocus) {
+        autoFillShopInfo();
+        updateCartBottomBar();
+      }
+      renderShopSuggestDropdown(val);
+    }
+    function selectShopSuggestion(key) {
+      const map = getSavedShopsMap();
+      const s = map[key];
+      if (!s) { closeShopSuggestDropdown(); return; }
+      const nameEl = document.getElementById('cartShopName');
+      const areaEl = document.getElementById('cartShopArea');
+      const phoneEl = document.getElementById('cartShopPhone');
+      if (nameEl) nameEl.value = s.name || '';
+      if (areaEl) areaEl.value = s.area || '';
+      if (phoneEl) phoneEl.value = s.phone || '';
+      const savedLoc = normalizeShopLocation(s.shopLocation);
+      if (savedLoc) {
+        currentOrderShopLocation = savedLoc;
+        cartGpsManualAction = false;
+        renderCartShopGpsUI(`Reused saved shop GPS: ${savedLoc.lat}, ${savedLoc.lng}`);
+      } else {
+        currentOrderShopLocation = null;
+        renderCartShopGpsUI();
+      }
+      closeShopSuggestDropdown();
+      updateCartBottomBar();
+    }
+    if (!window._shopSuggestOutsideBound) {
+      window._shopSuggestOutsideBound = true;
+      document.addEventListener('click', (e) => {
+        if (!e.target?.closest?.('.shop-suggest-wrap')) closeShopSuggestDropdown();
+      });
+    }
+
     const UI_STATE_KEY = 'gt_ui_state_v1';
     let isRestoringUIState = false;
     let userReportOrders = [];
     let pendingSharePdf = null;
 
     function getActiveReportTab() {
+      if (document.getElementById('rtabCustomers')?.classList.contains('active')) return 'customers';
       return document.getElementById('rtabSkus')?.classList.contains('active') ? 'skus' : 'shops';
     }
     function getActiveUserReportSubTab() {
@@ -4707,7 +5012,7 @@
           if (aSel && st.reportAreaFilter && [...aSel.options].some(o => o.value === st.reportAreaFilter)) aSel.value = st.reportAreaFilter;
           const iInp = document.getElementById('reportInvoiceSearch');
           if (iInp && typeof st.reportInvoiceSearch === 'string') iInp.value = st.reportInvoiceSearch;
-          switchReportTab(st.reportTab === 'skus' ? 'skus' : 'shops');
+          switchReportTab(st.reportTab === 'customers' ? 'customers' : (st.reportTab === 'skus' ? 'skus' : 'shops'));
           renderDayEndUI();
           openModal('dayEndModal');
         } else if (st.openModalId === 'hisabModal' && isAdminUnlocked) {
@@ -4760,7 +5065,7 @@
 
       normalizeTabSelection();
       applyRoleAccessUI();
-      renderShopsDatalist(); updateBookersCountUI(); updateLoggedBookerUI();
+      await ensureCustomerDirectoryAndCodes(); updateBookersCountUI(); updateLoggedBookerUI();
       applySettingsUI(); populateCategoryFilter(); renderWorkspaceTabs();
       const restored = shouldRestoreUI ? await restoreUIState() : false;
       if (!restored) switchTab('customer');
@@ -4835,7 +5140,7 @@
           if (!hasOpenEdit) {
             location.reload();
           } else {
-            showToast('🔄 New app update (v15) ready! Save karke refresh karein.', 4500);
+            showToast('🔄 New app update (v16) ready! Save karke refresh karein.', 4500);
           }
         });
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
@@ -5529,7 +5834,7 @@
       if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
       if (uSub) uSub.textContent = (bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
-        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v15';
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v16';
       if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
@@ -7097,6 +7402,7 @@
       if (picker) picker.style.display = 'none';
       const sInp = document.getElementById('cartAddSearch');
       if (sInp) sInp.value = '';
+      closeShopSuggestDropdown();
       renderCartLines(); openModal('orderCartModal');
     }
 
@@ -7345,8 +7651,10 @@
 
     async function saveShopOrder(e) {
       e.preventDefault();
+      closeShopSuggestDropdown();
       const shopName = document.getElementById('cartShopName').value.trim(), shopArea = document.getElementById('cartShopArea').value.trim(), shopPhone = document.getElementById('cartShopPhone').value.trim();
-      if (!shopName) { alert('Shop Name likhein!'); return; }
+      if (!shopName) { showToast('❌ Shop / Customer Name likhein!'); document.getElementById('cartShopName')?.focus(); return; }
+      if (!shopArea) { showToast('❌ Area / Bazaar likhna zaroori hai — bina Area ke bill save nahi hoga!', 3200); document.getElementById('cartShopArea')?.focus(); return; }
       const items = Object.values(cartItems).map(x => {
         const copy = { ...x };
         // Lock purchase rate onto saved invoice so future rate changes do not affect this bill
@@ -7390,7 +7698,8 @@
       const order = applyAuditMetadata(orderPayload, existingOrd);
       if (!cleanLoc && order.shopLocation) delete order.shopLocation;
       order.pendingSync = Boolean(getCloudUrl());
-      await dbPut('orders', order); saveShopDirectoryEntry(shopName, shopArea, shopPhone, cleanLoc);
+      await dbPut('orders', order);
+      saveShopDirectoryEntry(shopName, shopArea, shopPhone, cleanLoc, dateStr, { isNewOrder: !existingOrd });
       if (dateChanged) {
         queuePendingDelete('orders', { date: existingOrd.date, id: order.id });
       }
@@ -7672,18 +7981,28 @@
       if (fInp && !fInp.value) fInp.value = getTodayDateStr();
       if (tInp && !tInp.value) tInp.value = fInp ? fInp.value : getTodayDateStr();
       const invSearch = document.getElementById('reportInvoiceSearch'); if (invSearch) invSearch.value = '';
+      await ensureCustomerDirectoryAndCodes();
       await loadOrdersForDate(false); openModal('dayEndModal');
     }
 
     function switchReportTab(tab) {
-      document.getElementById('rtabShops').classList.toggle('active', tab === 'shops');
-      document.getElementById('rtabSkus').classList.toggle('active', tab === 'skus');
-      document.getElementById('reportShopPanel').style.display = tab === 'shops' ? 'block' : 'none';
-      document.getElementById('reportSkuPanel').style.display = tab === 'skus' ? 'block' : 'none';
-      if (tab === 'skus') {
+      const mode = tab === 'customers' ? 'customers' : (tab === 'skus' ? 'skus' : 'shops');
+      document.getElementById('rtabShops')?.classList.toggle('active', mode === 'shops');
+      document.getElementById('rtabSkus')?.classList.toggle('active', mode === 'skus');
+      document.getElementById('rtabCustomers')?.classList.toggle('active', mode === 'customers');
+      document.getElementById('reportShopPanel').style.display = mode === 'shops' ? 'block' : 'none';
+      document.getElementById('reportSkuPanel').style.display = mode === 'skus' ? 'block' : 'none';
+      const custPanel = document.getElementById('reportCustomerPanel');
+      if (custPanel) custPanel.style.display = mode === 'customers' ? 'block' : 'none';
+      const ctrlWrap = document.getElementById('deReportControlsWrap');
+      if (ctrlWrap) ctrlWrap.style.display = mode === 'customers' ? 'none' : 'flex';
+      if (mode === 'skus') {
         document.getElementById('skuScopeBtnProcessed')?.classList.toggle('active', skuReportScope === 'processed');
         document.getElementById('skuScopeBtnAll')?.classList.toggle('active', skuReportScope === 'all');
+      } else if (mode === 'customers') {
+        ensureCustomerDirectoryAndCodes().then(() => renderCustomerListTab());
       }
+      saveUIState();
     }
     function switchSkuReportScope(scope = 'processed') {
       skuReportScope = scope === 'all' ? 'all' : 'processed';
@@ -7808,17 +8127,20 @@
       const allChk = document.getElementById('orderSelectAllChk');
       const clrBtn = document.getElementById('btnClearSelOrders');
       const menuPrintLbl = document.getElementById('deShopMenuPrintSelLbl');
+      const menuPdfLbl = document.getElementById('deShopMenuPdfSelLbl');
       if (lbl) lbl.textContent = `${count}/${visible.length}`;
       if (allChk) {
         allChk.checked = visible.length > 0 && count === visible.length;
         allChk.indeterminate = count > 0 && count < visible.length;
       }
       if (clrBtn) clrBtn.style.display = count > 0 ? 'inline-flex' : 'none';
-      if (menuPrintLbl) menuPrintLbl.textContent = `🖨️ Print Selected (${count})`;
+      if (menuPrintLbl) menuPrintLbl.textContent = `🖨️ 1. Print (${count})`;
+      if (menuPdfLbl) menuPdfLbl.textContent = `📄 2. PDF (${count})`;
 
       const procTotal = visible.filter(o => Boolean(o.isProcessed)).length;
       const pendTotal = visible.length - procTotal;
       const selPendingCount = selectedVisible.filter(o => !o.isProcessed).length;
+      const selLockedCount = selectedVisible.filter(o => Boolean(o.isProcessed)).length;
       const procEl = document.getElementById('deProcessedCount');
       const visTotEl = document.getElementById('deVisibleTotalCount');
       const pendEl = document.getElementById('dePendingProcCount');
@@ -7843,9 +8165,9 @@
         }
       }
       if (passEditBtn) {
-        if (selectedVisible.length === 1) passEditBtn.textContent = '🔐 Edit Selected (Pass)';
-        else if (selectedVisible.length > 1 && selectedVisible.some(o => o.isProcessed)) passEditBtn.textContent = '🔓 Unlock Selected (Pass)';
-        else passEditBtn.textContent = '🔐 Edit (Pass)';
+        if (selLockedCount > 0) passEditBtn.textContent = `🔓 Unlock (${selLockedCount})`;
+        else if (selectedVisible.length === 1) passEditBtn.textContent = '✏️ Edit Selected';
+        else passEditBtn.textContent = '🔓 Unlock (Pass)';
       }
     }
     function toggleOrderSelect(id, checked) {
@@ -7940,36 +8262,42 @@
       showToast(`🔓 ${locked.length} order${locked.length > 1 ? 's' : ''} unlock ho gaye!`, 3000);
     }
 
+    function unlockSingleProcessedOrder(id) {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin unlock kar sakta hai!'); return; }
+      const o = findAccessibleOrderById(id);
+      if (!o || !o.isProcessed) return;
+      requestAppPasswordConfirm({
+        title: '🔓 Unlock Order',
+        message: `${o.shopName} (${getOrderInvoiceNo(o)}) ko unlock karne ke liye App Password ya Fingerprint verify karein:`,
+        btnText: '🔓 Verify & Unlock',
+        onConfirm: () => unlockOrdersListWithPassword([o])
+      });
+    }
+
     function passwordEditOrUnlockSelectedOrders() {
       if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
       const visible = filterOrdersForRole(dayEndOrders);
       if (!visible.length) { showToast('Koi order maujood nahi hai.'); return; }
       const picked = visible.filter(o => selectedOrderIds.has(o.id));
       if (!picked.length) {
-        showToast('Edit ya Unlock karne ke liye upar se kam az kam 1 order select karein!', 3000);
-        return;
-      }
-      if (picked.length === 1) {
-        const target = picked[0];
-        requestAppPasswordConfirm({
-          title: target.isProcessed ? '🔐 Locked Order Edit (Password)' : '🔐 Edit Selected Order',
-          message: `${target.shopName} (${getOrderInvoiceNo(target)}) ko edit karne ke liye App Password darj karein:`,
-          btnText: '🔓 Verify & Edit',
-          onConfirm: () => editSavedOrder(target.id, true)
-        });
+        showToast('Unlock karne ke liye upar se kam az kam 1 Locked order select karein ya card par 🔓 Unlock dabayein!', 3200);
         return;
       }
       const lockedPicked = picked.filter(o => o.isProcessed);
-      if (!lockedPicked.length) {
-        showToast('Edit karne ke liye sirf 1 order select karein (multiple select sirf Locked orders unlock karne ke liye hai)!', 3200);
+      if (lockedPicked.length > 0) {
+        requestAppPasswordConfirm({
+          title: '🔓 Unlock Processed Orders',
+          message: `${lockedPicked.length} Processed & Locked order${lockedPicked.length > 1 ? 's' : ''} ko unlock karne ke liye App Password ya Fingerprint verify karein:`,
+          btnText: '🔓 Verify & Unlock',
+          onConfirm: () => unlockOrdersListWithPassword(lockedPicked)
+        });
         return;
       }
-      requestAppPasswordConfirm({
-        title: '🔓 Unlock Processed Orders',
-        message: `${lockedPicked.length} Processed & Locked orders ko unlock karne ke liye App Password darj karein:`,
-        btnText: '🔓 Verify & Unlock',
-        onConfirm: () => unlockOrdersListWithPassword(lockedPicked)
-      });
+      if (picked.length === 1) {
+        editSavedOrder(picked[0].id, true);
+        return;
+      }
+      showToast('Select kiye gaye orders pehle se unlocked hain — har order par ✏️ Edit button enabled hai!', 3000);
     }
 
     function updateSkuSelectionUI() {
@@ -8045,13 +8373,12 @@
             ${(o.items || []).map(it => { const nr = Math.max(0, Number(it.basePrice) - Number(it.lessPerUnit || 0)); return `• ${escapeHtml(it.name)}: <strong>${it.qty}</strong>${it.freeQty > 0 ? `+${it.freeQty}F` : ''} × ${formatPrice(nr)} = ${formatPrice(nr * it.qty)}`; }).join('<br>')}
             ${o.billDiscount > 0 ? `<br><span style="color:#dc2626;">Extra Bill Less: -${cur} ${formatPrice(o.billDiscount)}</span>` : ''}
           </div>
-          <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-            <button class="btn btn-primary btn-sm" onclick="printSavedOrder('${o.id}')">🖨️ Print</button>
-            <button class="btn btn-whatsapp btn-sm" onclick="shareSavedOrderPDF('${o.id}')">📤 Share PDF</button>
-            <button class="btn ${isProc ? 'btn-gold' : 'btn-secondary'} btn-sm" onclick="editSavedOrder('${o.id}')">${isProc ? '✏️ Edit 🔒' : '✏️ Edit'}</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             ${isProc
-              ? `<span class="order-lock-chip" title="Processed order accidental delete se locked hai">🔒 Locked</span>`
-              : `<button class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>`}
+              ? `<button type="button" class="btn btn-secondary btn-sm" disabled title="Pehle Unlock karein">✏️ Edit</button>
+                 <button type="button" class="btn btn-gold btn-sm" onclick="unlockSingleProcessedOrder('${o.id}')">🔓 Unlock</button>`
+              : `<button type="button" class="btn btn-secondary btn-sm" onclick="editSavedOrder('${o.id}')">✏️ Edit</button>
+                 <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedOrder('${o.id}')">🗑️</button>`}
           </div>
         </div>`;
       }).join('');
@@ -8085,6 +8412,173 @@
           </tbody></table>`;
       }
       updateSkuSelectionUI();
+      if (getActiveReportTab() === 'customers') renderCustomerListTab();
+    }
+
+    function renderCustomerListTab() {
+      const wrap = document.getElementById('customerListWrap');
+      if (!wrap) return;
+      const map = getSavedShopsMap();
+      const allCustomers = Object.entries(map)
+        .filter(([, s]) => s && String(s.name || '').trim())
+        .map(([k, s]) => ({
+          key: k,
+          code: String(s.code || '').trim(),
+          name: String(s.name || '').trim(),
+          area: String(s.area || '').trim(),
+          phone: String(s.phone || '').trim(),
+          lastOrderDate: String(s.lastOrderDate || (_cachedOrderStatsForCustomers[k]?.lastOrderDate) || '').trim(),
+          totalOrders: Number(s.totalOrders || _cachedOrderStatsForCustomers[k]?.totalOrders || 0)
+        }));
+
+      const areaMapNames = {};
+      allCustomers.forEach(c => {
+        if (c.area) {
+          const ak = c.area.toLowerCase();
+          if (!areaMapNames[ak]) areaMapNames[ak] = c.area;
+        }
+      });
+      const uniqueAreas = Object.values(areaMapNames).sort((a, b) => a.localeCompare(b));
+      const areaSel = document.getElementById('custListAreaFilter');
+      if (areaSel) {
+        const curAreaVal = areaSel.value || 'ALL';
+        const hasNoArea = allCustomers.some(c => !c.area);
+        areaSel.innerHTML = '<option value="ALL">All Areas (' + allCustomers.length + ')</option>' +
+          uniqueAreas.map(a => `<option value="${escapeHtml(a.toLowerCase())}">${escapeHtml(a)}</option>`).join('') +
+          (hasNoArea ? '<option value="__NONE__">No Area</option>' : '');
+        if ([...areaSel.options].some(o => o.value === curAreaVal)) areaSel.value = curAreaVal;
+      }
+
+      const totEl = document.getElementById('custTotalCount');
+      const areaCntEl = document.getElementById('custAreaCount');
+      const nextCodeEl = document.getElementById('custNextCodeLbl');
+      if (totEl) totEl.textContent = String(allCustomers.length);
+      if (areaCntEl) areaCntEl.textContent = String(uniqueAreas.length);
+      if (nextCodeEl) nextCodeEl.textContent = getNextCustomerCode(map);
+
+      const q = (document.getElementById('custListSearch')?.value || '').trim().toLowerCase();
+      const af = document.getElementById('custListAreaFilter')?.value || 'ALL';
+      const filtered = allCustomers.filter(c => {
+        if (af === '__NONE__' && c.area) return false;
+        if (af !== 'ALL' && af !== '__NONE__' && c.area.toLowerCase() !== af) return false;
+        if (!q) return true;
+        return (`${c.code} ${c.name} ${c.area} ${c.phone}`).toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        wrap.innerHTML = '<p style="text-align:center;color:var(--muted);padding:20px;">Koi customer nahi mila. Naya bill save karein ya "+ Customer" dabayein.</p>';
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(c => {
+        const gKey = c.area ? c.area.toLowerCase() : '__none__';
+        if (!groups[gKey]) groups[gKey] = { label: c.area || 'Area Not Set', items: [] };
+        groups[gKey].items.push(c);
+      });
+      const sortedGroupKeys = Object.keys(groups).sort((a, b) => {
+        if (a === '__none__') return 1;
+        if (b === '__none__') return -1;
+        return groups[a].label.localeCompare(groups[b].label);
+      });
+
+      wrap.innerHTML = sortedGroupKeys.map(gk => {
+        const grp = groups[gk];
+        grp.items.sort((a, b) => parseGtCustomerCodeNum(a.code) - parseGtCustomerCodeNum(b.code) || a.name.localeCompare(b.name));
+        return `
+          <div class="cust-area-group">
+            <div class="cust-area-head">
+              <span>📍 ${escapeHtml(grp.label)}</span>
+              <span>${grp.items.length} Customer${grp.items.length > 1 ? 's' : ''}</span>
+            </div>
+            ${grp.items.map(c => `
+              <div class="cust-row-card">
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                    <span class="cust-code-pill">${escapeHtml(c.code || 'GT--')}</span>
+                    <strong style="font-size:0.84rem; color:#0f172a;">${escapeHtml(c.name)}</strong>
+                  </div>
+                  <div class="cust-row-meta">
+                    ${c.phone ? `📞 ${escapeHtml(c.phone)} • ` : ''}🗓️ Last Order: <strong>${c.lastOrderDate ? escapeHtml(formatDateDDMMYYYY(c.lastOrderDate)) : 'None yet'}</strong>${c.totalOrders > 0 ? ` (${c.totalOrders} bill${c.totalOrders > 1 ? 's' : ''})` : ''}
+                  </div>
+                </div>
+                <div style="display:flex; gap:4px; flex-shrink:0;">
+                  <button type="button" class="btn btn-whatsapp btn-sm" onclick="startBillForCustomer('${escapeHtml(c.key)}')">➕ Bill</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openCustomerFormModal('${escapeHtml(c.key)}')">✏️</button>
+                </div>
+              </div>`).join('')}
+          </div>`;
+      }).join('');
+    }
+
+    function openCustomerFormModal(origKey = '') {
+      const map = getSavedShopsMap();
+      const existing = (origKey && map[origKey]) ? map[origKey] : null;
+      document.getElementById('custFormOrigKey').value = existing ? origKey : '';
+      document.getElementById('custFormTitle').textContent = existing ? '✏️ Edit Customer' : '👤 Add Customer';
+      document.getElementById('custFormCode').value = existing?.code || getNextCustomerCode(map);
+      document.getElementById('custFormName').value = existing?.name || '';
+      document.getElementById('custFormArea').value = existing?.area || '';
+      document.getElementById('custFormPhone').value = existing?.phone || '';
+      openModal('customerFormModal');
+      setTimeout(() => document.getElementById(existing ? 'custFormArea' : 'custFormName')?.focus(), 70);
+    }
+
+    async function saveCustomerFormModal(e) {
+      e.preventDefault();
+      const origKey = document.getElementById('custFormOrigKey').value.trim();
+      const name = document.getElementById('custFormName').value.trim();
+      const area = document.getElementById('custFormArea').value.trim();
+      const phone = document.getElementById('custFormPhone').value.trim();
+      if (!name) { showToast('❌ Customer / Shop Name likhein!'); document.getElementById('custFormName')?.focus(); return; }
+      if (!area) { showToast('❌ Area / Bazaar save karna zaroori hai!', 3000); document.getElementById('custFormArea')?.focus(); return; }
+
+      const map = getSavedShopsMap();
+      const newKey = normalizeShopKey(name);
+      const prev = (origKey && map[origKey]) ? map[origKey] : ((map[newKey] && typeof map[newKey] === 'object') ? map[newKey] : {});
+      const code = parseGtCustomerCodeNum(prev.code) > 0 ? formatGtCustomerCode(parseGtCustomerCodeNum(prev.code)) : getNextCustomerCode(map);
+      const entry = {
+        ...prev,
+        code,
+        name,
+        area,
+        phone,
+        createdAt: prev.createdAt || Date.now(),
+        updatedAt: Date.now()
+      };
+      if (origKey && origKey !== newKey && map[origKey]) {
+        delete map[origKey];
+      }
+      map[newKey] = entry;
+      localStorage.setItem('gt_saved_shops_v1', JSON.stringify(map));
+      queuePendingShopKey(newKey);
+      renderShopsDatalist();
+      closeModal('customerFormModal');
+      renderCustomerListTab();
+      showToast(`✅ Customer saved (${code}: ${name})!`);
+    }
+
+    function startBillForCustomer(key) {
+      const map = getSavedShopsMap();
+      const s = map[key];
+      if (!s) return;
+      currentEditingOrderId = '';
+      currentOrderDate = document.getElementById('reportFromDate')?.value || getTodayDateStr();
+      const cNameEl = document.getElementById('cartShopName');
+      const cAreaEl = document.getElementById('cartShopArea');
+      const cPhoneEl = document.getElementById('cartShopPhone');
+      if (cNameEl) cNameEl.value = s.name || '';
+      if (cAreaEl) cAreaEl.value = s.area || '';
+      if (cPhoneEl) cPhoneEl.value = s.phone || '';
+      currentOrderShopLocation = normalizeShopLocation(s.shopLocation);
+      cartGpsManualAction = false;
+      closeModal('dayEndModal');
+      if (Object.keys(cartItems).length > 0) {
+        openOrderCartModal();
+      } else {
+        switchTab('customer');
+        showToast(`✅ Customer selected: [${s.code || ''}] ${s.name} (${s.area || ''}) — products add karein!`, 3400);
+      }
     }
 
     function findAccessibleOrderById(id) {
@@ -8108,12 +8602,7 @@
           showToast('🔒 Yeh order Processed & Locked hai — edit nahi ho sakta!', 3000);
           return;
         }
-        requestAppPasswordConfirm({
-          title: '🔐 Processed Order Edit',
-          message: `${o.shopName} (${getOrderInvoiceNo(o)}) Processed & Locked hai. Edit karne ke liye App Password darj karein:`,
-          btnText: '🔓 Verify & Edit',
-          onConfirm: () => editSavedOrder(id, true)
-        });
+        showToast('🔒 Yeh order Locked hai — pehle 🔓 Unlock button dabayein!', 3000);
         return;
       }
       const fromDayEnd = Boolean(document.getElementById('dayEndModal')?.classList.contains('open'));
@@ -16403,7 +16892,10 @@
               const locS = mergedShops[sk];
               if (!locS || getRecordMergeTs(sv) > getRecordMergeTs(locS)) {
                 const preservedLoc = normalizeShopLocation(sv.shopLocation) || normalizeShopLocation(locS?.shopLocation);
-                mergedShops[sk] = preservedLoc ? { ...sv, shopLocation: preservedLoc } : sv;
+                const mergedEntry = { ...locS, ...sv };
+                if (!mergedEntry.code && locS?.code) mergedEntry.code = locS.code;
+                if (preservedLoc) mergedEntry.shopLocation = preservedLoc;
+                mergedShops[sk] = mergedEntry;
                 stats.shops++;
                 if (hasCloud) queuePendingShopKey(sk);
               } else if (!normalizeShopLocation(locS.shopLocation) && normalizeShopLocation(sv.shopLocation)) {
@@ -16411,7 +16903,7 @@
               }
             }
             localStorage.setItem('gt_saved_shops_v1', JSON.stringify(mergedShops));
-            renderShopsDatalist();
+            await ensureCustomerDirectoryAndCodes();
           }
 
           // 4. Merge Product Tombstones + Merge Products by ID + timestamp (NEVER dbClear!)
@@ -16666,10 +17158,7 @@
       return { blob: doc.output('blob'), fileName: `${safeName}-Catalogue-${getTodayDateStr()}.pdf` };
     }
 
-    async function buildSingleInvoicePDF(order) {
-      if (!order) return null;
-      const ok = await ensureJsPDF(); if (!ok) { alert('Internet connection slow ya band hai — PDF engine load nahi ho saka.'); return null; }
-      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    function drawOrderInvoiceIntoJsPdf(doc, order) {
       const cur = settings.currency || 'Rs.', [r, g, b] = hexToRgb(settings.themeColor);
       const bizUpper = (settings.bizName || 'GREEN TRADERS').toUpperCase();
       const invCode = getOrderInvoiceNo(order);
@@ -16801,9 +17290,43 @@
           doc.text('Shop Location', 101, y + 22.3, { align: 'center' });
         } catch (_) {}
       }
+      return invCode;
+    }
 
+    async function buildSingleInvoicePDF(order) {
+      if (!order) return null;
+      const ok = await ensureJsPDF(); if (!ok) { alert('Internet connection slow ya band hai — PDF engine load nahi ho saka.'); return null; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const invCode = drawOrderInvoiceIntoJsPdf(doc, order);
       const safeInv = invCode.replace(/[^a-z0-9]+/gi, '-');
       return { blob: doc.output('blob'), fileName: `Invoice-${safeInv}-${(order.shopName || 'Shop').replace(/[^a-z0-9]+/gi, '-').slice(0, 22)}.pdf` };
+    }
+
+    async function shareOrDownloadSelectedOrdersPDF() {
+      if (!isAdminUnlocked) { showToast('🔒 Sirf Admin access!'); return; }
+      const visible = filterOrdersForRole(dayEndOrders);
+      const picked = visible.filter(o => selectedOrderIds.has(o.id));
+      if (!picked.length) {
+        showToast('Pehle kam az kam 1 invoice select karein (ya Select All dabayein)!', 3000);
+        return;
+      }
+      if (picked.length === 1) {
+        await shareSingleOrderInvoicePDF(picked[0]);
+        return;
+      }
+      showToast(`⏳ ${picked.length} invoices ka PDF ban raha hai...`, 2000);
+      const ok = await ensureJsPDF(); if (!ok) { alert('Internet connection slow ya band hai — PDF engine load nahi ho saka.'); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      for (let i = 0; i < picked.length; i++) {
+        if (i > 0) doc.addPage();
+        drawOrderInvoiceIntoJsPdf(doc, picked[i]);
+      }
+      const dateStr = getReportRangeLabel().replace(/[^a-z0-9]+/gi, '-');
+      const cur = settings.currency || 'Rs.';
+      const grandNet = picked.reduce((sum, o) => sum + Number(o.netTotal || 0), 0);
+      const fileName = `Invoices-${picked.length}-${dateStr}.pdf`;
+      const shareText = `${settings.bizName || 'GREEN TRADERS'} - ${picked.length} Invoices (${getReportRangeLabel()})\nTotal Net: ${cur} ${formatPrice(grandNet)}`;
+      await presentOrSharePdfFile(doc.output('blob'), fileName, `${picked.length} Invoices PDF`, shareText);
     }
 
     async function presentOrSharePdfFile(blob, fileName, title, text) {
