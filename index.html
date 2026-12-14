@@ -12,7 +12,6 @@
   <link rel="icon" type="image/png" href="pwa-192x192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>GREEN TRADERS - Catalogue & Orders</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
   <style>
     :root { --primary:#04153d; --accent:#15803d; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1; --danger:#dc2626; --whatsapp:#16a34a; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
@@ -3236,17 +3235,32 @@
       openModal('cloudSyncModal');
     }
 
-    async function cloudRequest(path, method = 'GET', body = undefined, query = '') {
+    async function cloudRequest(path, method = 'GET', body = undefined, query = '', timeoutMs = 12000) {
       if (!activeSyncAuthorized) return null;
       const base = getCloudUrl(); if (!base) return null;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        throw new Error('Offline mode');
+      }
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), Math.max(3000, Number(timeoutMs) || 12000)) : null;
       const opts = { method, cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
       if (body !== undefined) {
         opts.headers = { 'Content-Type': 'application/json' };
         opts.body = JSON.stringify(body);
       }
-      const res = await fetch(`${base}/${path}.json${query ? '?' + query : ''}`, opts);
-      if (!res.ok) throw new Error('Cloud error ' + res.status);
-      return await res.json();
+      try {
+        const res = await fetch(`${base}/${path}.json${query ? '?' + query : ''}`, opts);
+        if (!res.ok) throw new Error('Cloud error ' + res.status);
+        return await res.json();
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Internet slow hai — request timeout ho gayi');
+        }
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
     async function mergeCloudRecordIfNewer(storeName, cloudObj, localById, delIds = null, normalizeFn = null) {
@@ -5077,7 +5091,10 @@
       applySettingsUI(); populateCategoryFilter(); renderWorkspaceTabs();
       const restored = shouldRestoreUI ? await restoreUIState() : false;
       if (!restored) switchTab('customer');
-      if (!appInitializedAfterLogin) { initDragAndDrop(); initViewerSwipe(); initCatalogEndTabAutoShift(); appInitializedAfterLogin = true; }
+      if (!appInitializedAfterLogin) {
+        initDragAndDrop(); initViewerSwipe(); initCatalogEndTabAutoShift(); appInitializedAfterLogin = true;
+        setTimeout(() => { if (typeof prefetchJsPdfInBackground === 'function') prefetchJsPdfInBackground(); }, 2500);
+      }
       refreshTodayOrdersCount();
       updateLastSyncedUI();
       renderSideNavMenu();
@@ -5141,18 +5158,27 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         let hadController = Boolean(navigator.serviceWorker.controller);
         let swReloaded = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (!hadController || swReloaded) { hadController = true; return; }
+        const promptOrApplyAppUpdate = () => {
+          if (swReloaded) return;
           swReloaded = true;
           const hasOpenEdit = Boolean(document.querySelector('.modal-backdrop.open')) || Object.keys(cartItems || {}).length > 0;
           if (!hasOpenEdit) {
             location.reload();
           } else {
-            showToast('🔄 New app update (v17) ready! Save karke refresh karein.', 4500);
+            showToast('🔄 New app update (v18) ready! Save karke refresh karein.', 4500);
+          }
+        };
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController) { hadController = true; return; }
+          promptOrApplyAppUpdate();
+        });
+        navigator.serviceWorker.addEventListener('message', (ev) => {
+          if (ev?.data?.type === 'APP_HTML_UPDATED') {
+            promptOrApplyAppUpdate();
           }
         });
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
-          reg.update().catch(() => {});
+          if (navigator.onLine !== false) reg.update().catch(() => {});
         }).catch(() => {});
       }
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -5267,7 +5293,10 @@
           return false;
         }
         if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
-          biometricPlatformAvailable = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+          biometricPlatformAvailable = await Promise.race([
+            PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(),
+            new Promise((r) => setTimeout(() => r(true), 900))
+          ]);
         } else {
           biometricPlatformAvailable = true;
         }
@@ -5842,7 +5871,7 @@
       if (uName) uName.textContent = settings.bizName || 'GREEN TRADERS';
       if (uSub) uSub.textContent = (bookerSession
         ? `${bookerSession.name}${bookerSession.area ? ' • ' + bookerSession.area : ''}`
-        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v17';
+        : (info ? `${info.name} • Full Control` : 'Catalogue & Orders')) + ' • v18';
       if (rBadge) rBadge.textContent = isAdminUnlocked ? (bookerSession ? '👑 Admin Access' : '👑 Main Admin') : (info?.designation || 'Team Member');
 
       const syncSub = getCloudUrl() ? `Offline • Last: ${formatLastSyncedLabel(getLastSyncedAt())}` : 'Local Cache Only';
@@ -17054,12 +17083,49 @@
       reader.readAsText(file);
     }
 
-    function ensureJsPDF() {
+    let jsPdfLoadPromise = null;
+    function loadScriptWithTimeout(src, timeoutMs = 11000) {
       return new Promise((resolve) => {
-        if (window.jspdf && window.jspdf.jsPDF) { resolve(true); return; }
-        const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js';
-        s.onload = () => resolve(Boolean(window.jspdf && window.jspdf.jsPDF)); s.onerror = () => resolve(false); document.head.appendChild(s);
+        const s = document.createElement('script');
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(ok);
+        };
+        const timer = setTimeout(() => {
+          try { s.remove(); } catch (_) {}
+          finish(false);
+        }, timeoutMs);
+        s.async = true;
+        s.src = src;
+        s.onload = () => finish(Boolean(window.jspdf && window.jspdf.jsPDF));
+        s.onerror = () => finish(false);
+        document.head.appendChild(s);
       });
+    }
+    function ensureJsPDF() {
+      if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(true);
+      if (jsPdfLoadPromise) return jsPdfLoadPromise;
+      jsPdfLoadPromise = (async () => {
+        const urls = [
+          'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js',
+          'https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js'
+        ];
+        for (const u of urls) {
+          const ok = await loadScriptWithTimeout(u, 11000);
+          if (ok && window.jspdf && window.jspdf.jsPDF) return true;
+        }
+        jsPdfLoadPromise = null;
+        return false;
+      })();
+      return jsPdfLoadPromise;
+    }
+    function prefetchJsPdfInBackground() {
+      if (window.jspdf && window.jspdf.jsPDF) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      ensureJsPDF().catch(() => {});
     }
     function hexToRgb(hex) { const n = parseInt((hex || '#04153d').replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 
